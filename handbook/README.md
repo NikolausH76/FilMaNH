@@ -628,6 +628,21 @@ sets that up.
 
 ![Pair station](images/31-station-koppeln.png)
 
+**Main device:** a FilMaNH Station that works on its own can be the main device. It then connects the printers and
+keeps the inventory; this computer only shows it and brings it the print files from Bambu Studio. **Search for
+station** finds it on your home network, **Pair** shows a code that you allow on the station.
+
+- **Transfer …** sends all data of this computer to the station: inventory, prints with their print folders (without
+  timelapse videos), photos, filament catalog and access codes. Only once the station confirms the takeover does
+  FilMaNH restart and show **… is the main device – view only here.** at the top. Changes are then made on the station
+  only; you pair phones there.
+- **Bring back …** makes this computer the main device again: the station's data comes here, FilMaNH restarts, and the
+  station works with this computer again, without pairing anew.
+- If the station is gone, **Continue without the station** carries on with this computer's data from before the
+  transfer. Whatever the station recorded since stays on it.
+
+Settings such as language, timelapse or autostart stay with each device; prices and costs move along.
+
 **Data:**
 
 - **Backup:** daily and automatic, the last 14; **Back up now** creates one right away, **Open folder** shows them.
@@ -704,6 +719,8 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
   paired any more, the service stops after a few minutes. Nothing goes to the internet.
 - While **Allow station** is on, this service also runs for stations, and FilMaNH answers a station’s search on your
   local network (UDP, port 47474). Only paired stations get any data.
+- If a station is the main device, the data including access codes go to it over the paired, encrypted connection,
+  and this computer fetches its inventory every 30 seconds.
 - FilMaNH only goes online to check for updates, to update the catalog (when you click), for a Spoolman import if
   you start one, and for a shop link when you paste one or scan it with your phone (then FilMaNH fetches exactly that
   page – never an address on your own network).

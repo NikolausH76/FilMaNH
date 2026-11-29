@@ -633,6 +633,21 @@ sonst richtet **Freigeben** das ein.
 
 ![Station koppeln](bilder/31-station-koppeln.png)
 
+**Hauptgerät:** Eine FilMaNH Station, die allein arbeitet, kann das Hauptgerät sein. Sie verbindet dann die Drucker
+und führt den Bestand; dieser Rechner zeigt ihn nur an und bringt ihr die Druckdateien aus Bambu Studio. **Station
+suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Station erlaubst.
+
+- **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
+  Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet
+  FilMaNH neu und zeigt oben **Hauptgerät ist … – hier nur ansehen.** Ändern geht dann nur an der Station; Handys
+  koppelst du dort.
+- **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät: Die Daten der Station kommen hierher, FilMaNH startet
+  neu, und die Station arbeitet wieder mit diesem Rechner, ohne neues Koppeln.
+- Ist die Station nicht mehr da, arbeitet **Ohne Station weiterarbeiten** mit dem Stand dieses Rechners von vor der
+  Übertragung weiter. Was die Station seitdem erfasst hat, bleibt auf ihr.
+
+Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; Preise und Kosten wandern mit.
+
 **Daten:**
 
 - **Sicherung:** täglich automatisch, die letzten 14 Stände; **Jetzt sichern** legt sofort eine an, **Ordner öffnen**
@@ -712,6 +727,8 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
   Handys. Ist kein Handy mehr gekoppelt, geht der Dienst nach wenigen Minuten aus. Ins Internet geht dabei nichts.
 - Ist **Station erlauben** an, läuft dieser Dienst auch für Stationen, und FilMaNH antwortet im lokalen Netzwerk auf
   die Suche einer Station (UDP, Port 47474). Daten bekommen nur gekoppelte Stationen.
+- Ist eine Station Hauptgerät, gehen die Daten samt Zugangscodes über die gekoppelte, verschlüsselte Verbindung auf
+  sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand.
 - Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung (auf Klick), einen
   Spoolman-Import, wenn du einen startest, und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy
   scannst (dann ruft FilMaNH genau diese Seite ab – nie eine Adresse im eigenen Netzwerk).
