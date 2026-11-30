@@ -166,6 +166,17 @@ Scan spools, put them in slots, weigh, photograph and edit them, printers and AM
 on your computer, on your home network and encrypted, plus a widget with the running prints. The **Android** app is available for download below; the **iPhone** app is coming soon to the
 App Store. Guides: [Android](handbook/android.md) · [iPhone](handbook/iphone.md)
 
+## Next to the printer: FilMaNH Station
+
+<p align="center">
+  <a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/NikolausH76/FilMaNH-Station/main/fotos/station-start.jpg" width="480" alt="FilMaNH Station in its printed case"></a>
+</p>
+
+A Raspberry Pi with a 7-inch touch display, a scale and a label printer right next to the printers: put the spool on
+the scale, tap, and the remaining amount is right again. Add new spools, print labels, keep an eye on printers and
+cameras. The station works together with FilMaNH on the computer or on its own, and can also be the main device.
+Ready-made image and a case to print: [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md)
+
 ## Download
 
 | System | Download |

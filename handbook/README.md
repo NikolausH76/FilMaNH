@@ -623,7 +623,7 @@ with a QR code to download the Android app. **Hide** removes the hint.
 What the apps can do is described in the handbooks for [iPhone](iphone.md) and [Android](android.md).
 
 **Station:** pairing with the FilMaNH Station, a touch display with scale and label printer next to the printers
-(coming soon). Turn on **Allow station**, then choose the computer on the station. Computer and station show the same
+([image and case](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md)). Turn on **Allow station**, then choose the computer on the station. Computer and station show the same
 six-digit code; if it matches, click **Allow** in the **Pair station** window. Paired stations are listed under
 **Paired stations** and can be removed there with **Remove**. The station needs no phone and is allowed independently
 of it. On Windows, the **Windows Firewall** row shows whether the station can find the computer; otherwise **Allow**

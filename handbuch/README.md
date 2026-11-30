@@ -628,7 +628,7 @@ mit QR-Code zum Laden der Android-App. **Ausblenden** entfernt den Hinweis.
 Was die Apps können, steht in den Handbüchern für [iPhone](iphone.md) und [Android](android.md).
 
 **Station:** Koppeln mit der FilMaNH Station, einem Touch-Display mit Waage und Etikettendrucker neben den Druckern
-(erscheint demnächst). **Station erlauben** einschalten, dann an der Station den Rechner wählen. Rechner und Station
+([Image und Gehäuse](https://github.com/NikolausH76/FilMaNH-Station)). **Station erlauben** einschalten, dann an der Station den Rechner wählen. Rechner und Station
 zeigen denselben sechsstelligen Code; stimmt er, im Fenster **Station koppeln** auf **Erlauben** klicken. Gekoppelte
 Stationen stehen unter **Gekoppelte Stationen** und lassen sich dort **Entfernen**. Die Station braucht kein Handy und
 wird unabhängig davon erlaubt. Unter Windows zeigt die Zeile **Windows-Firewall**, ob die Station den Rechner findet;

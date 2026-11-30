@@ -165,6 +165,17 @@ Spulen scannen, in Slots legen, wiegen, fotografieren und bearbeiten, Drucker un
 FilMaNH auf deinem Rechner, im Heimnetz und verschlüsselt, dazu ein Widget mit den laufenden Drucken. Die App für **Android** gibt es unten zum Download, die für das **iPhone** erscheint
 demnächst im App Store. Anleitungen: [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
 
+## Neben dem Drucker: FilMaNH Station
+
+<p align="center">
+  <a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="https://raw.githubusercontent.com/NikolausH76/FilMaNH-Station/main/fotos/station-start.jpg" width="480" alt="FilMaNH Station im gedruckten Gehäuse"></a>
+</p>
+
+Ein Raspberry Pi mit 7-Zoll-Touch-Display, Waage und Etikettendrucker direkt neben den Druckern: Spule auflegen,
+antippen, der Rest stimmt wieder. Neue Spulen anlegen, Etiketten drucken, Drucker und Kameras im Blick. Die Station
+arbeitet mit FilMaNH auf dem Rechner zusammen oder allein und kann auch das Hauptgerät sein. Fertiges Image und
+Gehäuse zum Drucken: [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station)
+
 ## Download
 
 | System | Download |
