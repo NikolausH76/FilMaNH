@@ -322,7 +322,12 @@ deducted from the spool in the head it ran on. If a spool runs out and the U1 co
 spool (auto refill), FilMaNH splits the usage between both. Prints that ran while FilMaNH was off are caught up from
 the U1's print history: finished prints are deducted, cancelled ones appear as **End unknown**.
 
-**Live** shows about one frame per second; FilMaNH requests the camera only while the image is open. **Light**
+If Spoolman is set up on the U1 (Extended firmware, your own Spoolman server), it reports the Spoolman spool in each
+head. FilMaNH then puts the spool imported from Spoolman into that head; one it doesn’t know yet is read from Spoolman
+via the printer and created, like spools with a chip. FilMaNH changes nothing in Spoolman.
+
+**Live** shows the camera video smoothly with the Extended firmware (25 frames per second); with the original firmware
+about one frame per second, for which FilMaNH requests the camera only while the image is open. **Light**
 switches the chamber light, **Storage** lists the print files on the U1 and deletes them on request. FilMaNH does not
 fetch timelapses from the U1.
 

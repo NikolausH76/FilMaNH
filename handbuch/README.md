@@ -322,7 +322,12 @@ Spule in dem Kopf gebucht, auf dem es lief. Läuft eine Spule leer und der U1 ma
 weiter (Auto-Refill), teilt FilMaNH den Verbrauch auf beide auf. Was lief, während FilMaNH aus war, holt es aus dem
 Druckverlauf des U1 nach: Fertige Drucke werden gebucht, abgebrochene stehen unter **Ende offen**.
 
-**Live** zeigt etwa ein Bild pro Sekunde; dafür fordert FilMaNH die Kamera an, solange das Bild offen ist. **Licht**
+Ist am U1 Spoolman eingerichtet (Extended Firmware, eigener Spoolman-Server), meldet er je Kopf die Spoolman-Spule.
+FilMaNH nimmt dann die aus Spoolman übernommene Spule in den Kopf; eine, die es noch nicht kennt, liest es über den
+Drucker aus Spoolman und legt sie an, wie Spulen mit Chip. In Spoolman ändert FilMaNH nichts.
+
+**Live** zeigt mit der Extended Firmware das Video der Kamera flüssig (25 Bilder pro Sekunde); mit der Original-Firmware
+etwa ein Bild pro Sekunde, dafür fordert FilMaNH die Kamera an, solange das Bild offen ist. **Licht**
 schaltet die Kammerbeleuchtung, **Speicher** zeigt die Druckdateien auf dem U1 und löscht sie auf Wunsch. Zeitraffer
 holt FilMaNH vom U1 nicht.
 
