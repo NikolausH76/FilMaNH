@@ -131,6 +131,10 @@ weight and empty spool weight. Optionally add the price (gross or net), location
 spools, each with its own number. If a filament is not in the catalog: **Without catalog** and enter it yourself.
 Your own filament presets from Bambu Studio are in the catalog too.
 
+**Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
+yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
+is taken. With several spools, the first gets the number you entered, the others the next free ones.
+
 Under **More details**: net weight, **Remaining now** (for a spool that is already in use; empty means full), empty
 spool, VAT, purchase date, shop, batch and EAN.
 
@@ -186,6 +190,10 @@ The **Rating** (1–5 stars) applies to the filament, i.e. to all spools of that
 clears it. Under **Edit** you can enter EANs by hand, several separated by commas (e.g. with spool and refill). You
 can also change the **Brand**, **Product**, **Material** and **Color** there (with the same colour choice as when
 creating); this applies to all spools of this filament.
+
+Under **Edit** you can also change the **Number**, with the same rules. The label then counts as missing and appears
+under **Missing labels**. If you bring back an empty spool with **Unarchive** whose number another spool now has, it
+gets a new number.
 
 If a spool only gets a **price** later, FilMaNH recalculates the costs of the prints already deducted from it.
 If an existing price changes, past costs stay as they were – unless you tick **Recalculate costs of past prints

@@ -131,6 +131,11 @@ Leergewicht aus. Dazu optional Preis (brutto oder netto), Lagerort und **Anzahl*
 eigener Nummer. Steht ein Filament nicht im Katalog: **Ohne Katalog** und selbst eintragen.
 Auch deine eigenen Filamentprofile aus Bambu Studio stehen im Katalog.
 
+**Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes
+Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivierten) Spule, deren altes Etikett mit ihr
+weggeht. Die Nummer einer Spule im Bestand ist vergeben. Bei mehreren Spulen bekommt die erste die eingetragene
+Nummer, die weiteren die nächsten freien.
+
 Unter **Weitere Angaben**: Füllung, **Rest jetzt** (für eine schon angebrochene Spule; leer heißt voll), leere Spule,
 MwSt, Kaufdatum, Händler, Charge und EAN.
 
@@ -186,6 +191,10 @@ Die **Bewertung** (1–5 Sterne) gilt für das Filament, also für alle Spulen d
 löscht sie. Unter **Bearbeiten** lassen sich EANs von Hand eintragen, mehrere durch Komma getrennt (z.B. mit Spule
 und Refill). Dort lassen sich auch **Hersteller**, **Bezeichnung**, **Material** und **Farbe** ändern (mit derselben Farbauswahl
 wie beim Anlegen); das gilt für alle Spulen dieses Filaments.
+
+Unter **Bearbeiten** lässt sich auch die **Nummer** ändern, nach denselben Regeln. Danach gilt das Etikett als fehlend
+und steht unter **Fehlende Etiketten**. Holst du mit **Zurückholen** eine leere Spule zurück, deren Nummer inzwischen
+eine andere Spule trägt, bekommt sie eine neue Nummer.
 
 Bekommt eine Spule erst nachträglich einen **Preis**, rechnet FilMaNH die Kosten ihrer schon gebuchten Drucke damit
 nach. Ändert sich ein vorhandener Preis, bleiben die bisherigen Kosten – außer mit **Kosten bisheriger Drucke mit
