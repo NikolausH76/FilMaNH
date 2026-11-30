@@ -7,7 +7,8 @@
 <p align="center">
   <b>Filament- und Spulenverwaltung für Bambu-Lab-Drucker und den Snapmaker U1</b><br>
   Was steckt im AMS, wie viel ist noch auf der Spule, was hat der Druck gekostet?<br>
-  Lokal auf deinem Rechner, ohne Cloud und ohne Einstellungen am Drucker.
+  Lokal auf deinem Rechner, ohne Cloud und ohne Einstellungen am Drucker.<br>
+  Dazu die <a href="https://github.com/NikolausH76/FilMaNH-Station"><b>FilMaNH Station</b></a>: Raspberry Pi mit Touch-Display, Waage und Etikettendrucker direkt am Drucker.
 </p>
 
 <p align="center">
@@ -29,6 +30,7 @@
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/macOS-Download-2A59D6?style=for-the-badge" alt="Download für macOS"></a>
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/Windows-Download-2A59D6?style=for-the-badge" alt="Download für Windows"></a>
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk"><img src="https://img.shields.io/badge/Android-Download-2A59D6?style=for-the-badge" alt="Download für Android"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="https://img.shields.io/badge/Raspberry_Pi-FilMaNH_Station-2A59D6?style=for-the-badge" alt="FilMaNH Station für den Raspberry Pi"></a>
   <img src="https://img.shields.io/badge/iPhone-bald_im_App_Store-555?style=for-the-badge" alt="iPhone: bald im App Store">
 </p>
 
@@ -82,7 +84,10 @@ jedem Druck etwas eintragen musst.
 - **Snapmaker U1:** die vier Köpfe mit ihren Spulen, ohne Zugangscode; wechselt der U1 bei leerer Spule von
   selbst auf einen anderen Kopf, wird der Verbrauch auf beide Spulen gebucht
 - AMS, AMS 2 Pro und AMS HT als Bild: Spulen in echter Farbe, Material, Feuchte, Temperatur, Trocknung mit Restzeit
-- Live-Bild: Video bei H2, X1 und P2S, laufende Einzelbilder bei P1, A1 und dem Snapmaker U1
+- **Snapmaker U1 mit Extended Firmware (paxx12):** flüssiges Live-Bild, Spoolman-Spule je Kopf, Spulen per
+  NFC-Aufkleber den Köpfen zuordnen
+- Live-Bild: Video bei H2, X1 und P2S, laufende Einzelbilder bei P1 und A1; beim Snapmaker U1 flüssig mit Extended
+  Firmware, sonst Einzelbilder
 - Live-Bild auskoppeln: eigenes Fenster ohne Titelleiste, frei in der Größe, auf Wunsch immer im Vordergrund
 - Feuchteverlauf der letzten 7 Tage, Druckstunden gesamt je Drucker
 - H2C und H2D mit zwei Düsen: AMS und externe Spulen je Düse
@@ -102,6 +107,7 @@ jedem Druck etwas eintragen musst.
 
 - Rest, Preis, Händler, Lagerort, Bewertung und Verlauf je Spule
 - Wiegen macht den Bestand genau – FilMaNH lernt daraus die Abweichung je Filament
+- **USB-Waage** am Rechner (z. B. Dymo M5): Das Gewicht steht beim Wiegen und bei neuen Spulen gleich drin
 - Hinweis, wenn Filament zu lange offen liegt (PETG nach 30 Tagen, TPU nach 14, PA und PC nach 7)
 - Filter nach Zustand, Material, Hersteller und Lagerort; sortieren nach Füllstand, Name, Hersteller und mehr
 - Katalog mit den neuesten Bambu-Studio-Profilen und deinen eigenen Filamentprofilen aus Bambu Studio
@@ -134,6 +140,8 @@ jedem Druck etwas eintragen musst.
 - Nummer, Farbe, Hersteller, Öffnungsdatum und QR-Code; auf Wunsch Drucktemperatur, Lagerort, Kaufdatum, Preis
 - Brother QL per USB direkt, ohne Treiber (Mac); jeder Drucker des Systems für Rollen und A4-/Letter-Bögen
 - **Fehlende Etiketten** druckt genau die neuen Spulen
+- **NFC-Aufkleber** im OpenSpool-Format: Die Android-App beschreibt und liest sie, FilMaNH zeigt den Inhalt auch als
+  QR-Code für andere NFC-Apps
 
 </td>
 <td width="50%" valign="top">
@@ -184,6 +192,7 @@ Gehäuse zum Drucken: [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-S
 | **Windows** · 10 und 11, 64 Bit | [Releases](https://github.com/NikolausH76/FilMaNH/releases/latest) → `FilMaNH_…_x64-setup.exe` |
 | **Android** · ab Android 9 | **[FilMaNH-Android.apk](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk)** · [Installieren](handbuch/android.md#1-installieren) |
 | **iPhone** | demnächst im App Store |
+| **Raspberry Pi** · FilMaNH Station | [Image, Gehäuse und Anleitung](https://github.com/NikolausH76/FilMaNH-Station) |
 
 <img src="handbuch/bilder/android-download.png" width="140" alt="QR-Code: Android-App laden"><br>
 <sub>Android-App: mit dem Handy scannen</sub>
@@ -192,8 +201,8 @@ Neue Versionen meldet das Programm auf dem Rechner selbst und installiert sie au
 
 **Sprachen:** Deutsch, English, Español, Français, Italiano, Nederlands, Polski – am Rechner und am Handy.
 
-**Voraussetzungen:** Bambu-Lab-Drucker oder Snapmaker U1 im selben Netzwerk wie der Rechner (geprüft mit A1 mini, P2S
-und H2C). Den Zugangscode übernimmt FilMaNH aus Bambu Studio, sonst steht er am Drucker unter
+**Voraussetzungen:** Bambu-Lab-Drucker oder Snapmaker U1 im selben Netzwerk wie der Rechner (geprüft mit A1 mini, P2S,
+H2C und Snapmaker U1). Den Zugangscode übernimmt FilMaNH aus Bambu Studio, sonst steht er am Drucker unter
 **Einstellungen › WLAN**; der Snapmaker U1 braucht keinen.
 
 ## Handbuch
@@ -215,18 +224,21 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
 
 - **AMS HT** als eigene Einheit
-- **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C und A1 mini)
+- **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C, A1 mini und Snapmaker U1)
 - **Etiketten unter Windows** direkt auf einen Drucker des Systems
+- **USB-Waage unter Windows** (am Mac geprüft)
 - **Widget der Android-App** auf einem echten Handy (im Emulator geprüft)
-- **Spule leer gelaufen:** Läuft eine Spule im Druck leer, setzt ein Klick ihren Rest auf 0
+- **NFC-Aufkleber:** Beschreiben und Lesen mit der Android-App, Zuordnen am Snapmaker U1 – noch nicht mit einem
+  echten Aufkleber
 - **Trocknen im AMS 2 Pro und AMS HT:** Die eingelegten Spulen gelten danach als getrocknet – nicht, wenn die
   Trocknung vor der Hälfte der Zeit abgebrochen wurde
 - **Spulenwechsel im Druck:** Ersatzspule im AMS oder von Hand getauscht – der Verbrauch wird an dieser Schicht auf
   beide Spulen aufgeteilt
 - **Druck ohne Druckdatei** (z.B. H2 ohne USB-Stick): Verbrauch je Spule eintragen, mit Vorschlag aus der RFID-Anzeige
-- **Snapmaker U1:** Drucke erfassen und buchen, auch beim Wechsel auf einen anderen Kopf bei leerer Spule
-  (Auto-Refill), Nachholen aus dem Druckverlauf und die Extended Firmware mit Anmeldung – im Simulator geprüft, am
-  Gerät bisher Verbindung, Köpfe, Kamera und Licht
+- **Snapmaker U1:** Wechsel auf einen anderen Kopf bei leerer Spule (Auto-Refill), Nachholen aus dem Druckverlauf
+  und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
+  Original- und Extended Firmware.
+- **Spoolman am Snapmaker U1** (Extended Firmware): die Spule je Kopf aus Spoolman übernehmen
 
 ## Fragen und Fehler
 

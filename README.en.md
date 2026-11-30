@@ -7,7 +7,8 @@
 <p align="center">
   <b>Filament and spool manager for Bambu Lab printers and the Snapmaker U1</b><br>
   What's in the AMS, how much is left on the spool, what did the print cost?<br>
-  Runs locally on your computer, no cloud, no printer settings to change.
+  Runs locally on your computer, no cloud, no printer settings to change.<br>
+  Plus the <a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><b>FilMaNH Station</b></a>: a Raspberry Pi with touch display, scale and label printer right at the printer.
 </p>
 
 <p align="center">
@@ -29,6 +30,7 @@
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/macOS-Download-2A59D6?style=for-the-badge" alt="Download for macOS"></a>
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/Windows-Download-2A59D6?style=for-the-badge" alt="Download for Windows"></a>
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk"><img src="https://img.shields.io/badge/Android-Download-2A59D6?style=for-the-badge" alt="Download for Android"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><img src="https://img.shields.io/badge/Raspberry_Pi-FilMaNH_Station-2A59D6?style=for-the-badge" alt="FilMaNH Station for the Raspberry Pi"></a>
   <img src="https://img.shields.io/badge/iPhone-soon_on_the_App_Store-555?style=for-the-badge" alt="iPhone: soon on the App Store">
 </p>
 
@@ -83,7 +85,10 @@ anything after each print.
   itself when a spool runs out, the usage is deducted from both spools
 - AMS, AMS 2 Pro and AMS HT as a picture: spools in their real colour, material, humidity, temperature, drying with time
   left
-- Live view: video on H2, X1 and P2S, continuous still images on P1, A1 and the Snapmaker U1
+- **Snapmaker U1 with Extended firmware (paxx12):** smooth live view, Spoolman spool per toolhead, assign spools to
+  the toolheads via NFC tags
+- Live view: video on H2, X1 and P2S, continuous still images on P1 and A1; smooth on the Snapmaker U1 with Extended
+  firmware, otherwise still images
 - Pop out the live view: its own window without a title bar, freely resizable, optionally always on top
 - Humidity history of the last 7 days, total print hours per printer
 - H2C and H2D with two nozzles: AMS and external spools per nozzle
@@ -103,6 +108,7 @@ anything after each print.
 
 - Remaining amount, price, shop, location, rating and history for every spool
 - Weighing makes the stock exact – FilMaNH learns the deviation per filament from it
+- **USB scale** on the computer (e.g. Dymo M5): the weight is filled in when weighing and for new spools
 - Notice when filament has been open too long (PETG after 30 days, TPU after 14, PA and PC after 7)
 - Filter by state, material, brand and location; sort by fill level, name, brand and more
 - Catalog with the newest Bambu Studio profiles and your own filament presets from Bambu Studio
@@ -135,6 +141,8 @@ anything after each print.
 - Number, colour, brand, date opened and QR code; optionally print temperature, location, purchase date, price
 - Brother QL via USB directly, no driver needed (Mac); any system printer for rolls and A4/Letter sheets
 - **Missing labels** prints exactly the new spools
+- **NFC tags** in OpenSpool format: the Android app writes and reads them, FilMaNH also shows the content as a QR
+  code for other NFC apps
 
 </td>
 <td width="50%" valign="top">
@@ -185,6 +193,7 @@ Ready-made image and a case to print: [FilMaNH Station](https://github.com/Nikol
 | **Windows** · 10 and 11, 64-bit | [Releases](https://github.com/NikolausH76/FilMaNH/releases/latest) → `FilMaNH_…_x64-setup.exe` |
 | **Android** · Android 9 or later | **[FilMaNH-Android.apk](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk)** · [How to install](handbook/android.md#1-installing) |
 | **iPhone** | coming soon to the App Store |
+| **Raspberry Pi** · FilMaNH Station | [Image, case and instructions](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md) |
 
 <img src="handbook/images/android-download.png" width="140" alt="QR code: download the Android app"><br>
 <sub>Android app: scan with your phone</sub>
@@ -193,8 +202,8 @@ The program on your computer announces new versions itself and installs them wit
 
 **Languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Polski – on the computer and on the phone.
 
-**Requirements:** Bambu Lab printers or a Snapmaker U1 on the same network as the computer (tested with A1 mini, P2S
-and H2C). FilMaNH takes the access code from Bambu Studio; otherwise you find it on the printer under
+**Requirements:** Bambu Lab printers or a Snapmaker U1 on the same network as the computer (tested with A1 mini, P2S,
+H2C and Snapmaker U1). FilMaNH takes the access code from Bambu Studio; otherwise you find it on the printer under
 **Settings › WLAN**. The Snapmaker U1 needs none.
 
 ## User guide
@@ -216,19 +225,21 @@ missing or the situation hasn't come up. If you use them, a short [report](https
 helps.
 
 - **AMS HT** as a unit of its own
-- **Live view on X1, P1 and P2S** (tested with H2C and A1 mini)
+- **Live view on X1, P1 and P2S** (tested with H2C, A1 mini and Snapmaker U1)
 - **Labels on Windows** printed directly to a system printer
+- **USB scale on Windows** (tested on the Mac)
 - **Android app widget** on a real phone (checked in the emulator)
-- **Spool ran out:** if a spool runs out during a print, one click sets its remaining amount to 0
+- **NFC tags:** writing and reading with the Android app, assigning on the Snapmaker U1 – not yet with a real tag
 - **Drying in the AMS 2 Pro and AMS HT:** the loaded spools count as dried afterwards – not if drying was stopped
   before half the time
 - **Spool change during a print:** AMS backup spool or swapped by hand – usage is split between both spools at that
   layer
 - **Print without a print file** (e.g. H2 without a USB drive): enter the usage per spool, with a suggestion from the
   RFID reading
-- **Snapmaker U1:** capturing and deducting prints, also when it switches to another head because a spool ran out
-  (auto refill), catching up from the print history, and the Extended firmware with login – checked in the simulator;
-  on the device so far connection, toolheads, camera and light
+- **Snapmaker U1:** switching to another head because a spool ran out (auto refill), catching up from the print
+  history, and the Extended firmware with login – checked in the simulator. Capturing and deducting prints works on
+  the device, with the original and the Extended firmware.
+- **Spoolman on the Snapmaker U1** (Extended firmware): taking over the spool per toolhead from Spoolman
 
 ## Questions and bugs
 
