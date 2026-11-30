@@ -648,11 +648,14 @@ station** finds it on your home network, **Pair** shows a code that you allow on
 - **Transfer …** sends all data of this computer to the station: inventory, prints with their print folders (without
   timelapse videos), photos, filament catalog and access codes. Only once the station confirms the takeover does
   FilMaNH restart and show **… is the main device – view only here.** at the top. Changes are then made on the station
-  only; you pair phones there.
-- **Bring back …** makes this computer the main device again: the station's data comes here, FilMaNH restarts, and the
-  station works with this computer again, without pairing anew.
-- If the station is gone, **Continue without the station** carries on with this computer's data from before the
-  transfer. Whatever the station recorded since stays on it.
+  only; you pair phones there. Live view and notifications then come through the station, and costs and “almost empty”
+  are as set there; if the station can’t be reached or has a different version, it says so at the top.
+- **Bring back …** makes this computer the main device again: all of the station's data comes here, timelapse videos
+  included, FilMaNH restarts, and the station works with this computer again, without pairing anew.
+- **Bring back and unpair …** does the same, but the station is no longer used afterwards: it is unpaired and records
+  nothing.
+- If the station is gone, **Continue without the station** carries on with its latest data, which this computer kept a
+  copy of every 30 seconds. Photos and timelapses of prints since the transfer stay on the station.
 
 Settings such as language, timelapse or autostart stay with each device; prices and costs move along.
 

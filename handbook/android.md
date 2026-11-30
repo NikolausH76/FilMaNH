@@ -102,7 +102,7 @@ amount right away. This needs the empty spool weight – if it is missing, enter
 
 **Edit** at the top right. Brand, product, material, color name and color apply to the filament, i.e. to all spools
 of this kind. The color comes from the color library (Standard, Matte, Silk, Galaxy, Transparent, Multicolor) or
-is typed in as a color value (#RRGGBB); **+** adds colors for gradient and multicolor filament. Also remaining,
+is typed in as a color value (#RRGGBB); **+** adds colors for gradient and multicolor filament. Also number, remaining,
 empty spool, location, minimum stock, price (gross or net), VAT, shop, purchase date, **Opened on**, batch and note.
 If the price of a spool that has already been printed with changes, **Recalculate costs of past prints with the new
 price** recalculates those as well.
@@ -116,7 +116,11 @@ price** recalculates those as well.
 
 **+** at the bottom right of the spool list. The search covers your existing filaments and the computer's catalog
 (brand, product, color). **Custom filament** to enter it yourself (color as when editing), below it the **Existing
-filaments** and the **Catalog**. Then fill, empty spool, price, purchase, location, EAN and quantity, then **Create**.
+filaments** and the **Catalog**. Then fill, empty spool, price, purchase, location, EAN, number and quantity, then **Create**.
+
+**Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
+yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
+is taken. With several spools, the first gets the number you entered, the others the next free ones.
 
 The computer prints the label: its spool list shows **Missing labels** with all new spools.
 

@@ -106,7 +106,7 @@ Ohne Leergewicht geht das nicht – dann unter **Bearbeiten** bei **Leere Spule*
 **Bearbeiten** oben rechts. Hersteller, Bezeichnung, Material, Farbname und Farbe gelten für das Filament, also für
 alle Spulen dieser Sorte. Die Farbe kommt aus der Farbbibliothek (Standard, Matt, Seide, Galaxy, Transparent,
 Mehrfarbig) oder als Farbwert (#RRGGBB) eingetippt; **+** fügt Farben für Verlaufs- und mehrfarbiges Filament hinzu.
-Dazu Rest, leere Spule, Lagerort, Mindestbestand, Preis (brutto oder netto), MwSt., Händler, Kaufdatum, **Geöffnet
+Dazu Nummer, Rest, leere Spule, Lagerort, Mindestbestand, Preis (brutto oder netto), MwSt., Händler, Kaufdatum, **Geöffnet
 am**, Charge und Notiz. Ändert sich der Preis einer Spule, mit der schon gedruckt wurde, rechnet **Kosten bisheriger
 Drucke mit dem neuen Preis rechnen** auch diese neu.
 
@@ -119,8 +119,13 @@ Drucke mit dem neuen Preis rechnen** auch diese neu.
 
 **+** unten rechts in der Spulenliste. Die Suche geht über deine vorhandenen Filamente und den Katalog des Rechners
 (Hersteller, Bezeichnung, Farbe). **Eigenes Filament** zum selbst Eintragen (Farbe wie beim Bearbeiten), darunter die
-**Vorhandenen Filamente** und der **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN und Anzahl,
+**Vorhandenen Filamente** und der **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl,
 dann **Anlegen**.
+
+**Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes
+Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivierten) Spule, deren altes Etikett mit ihr
+weggeht. Die Nummer einer Spule im Bestand ist vergeben. Bei mehreren Spulen bekommt die erste die eingetragene
+Nummer, die weiteren die nächsten freien.
 
 Das Etikett druckt der Rechner: Dort steht in der Spulenliste **Fehlende Etiketten** mit allen neuen Spulen.
 

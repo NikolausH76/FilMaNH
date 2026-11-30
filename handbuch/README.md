@@ -654,11 +654,15 @@ suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Sta
 - **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
   Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet
   FilMaNH neu und zeigt oben **Hauptgerät ist … – hier nur ansehen.** Ändern geht dann nur an der Station; Handys
-  koppelst du dort.
-- **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät: Die Daten der Station kommen hierher, FilMaNH startet
-  neu, und die Station arbeitet wieder mit diesem Rechner, ohne neues Koppeln.
-- Ist die Station nicht mehr da, arbeitet **Ohne Station weiterarbeiten** mit dem Stand dieses Rechners von vor der
-  Übertragung weiter. Was die Station seitdem erfasst hat, bleibt auf ihr.
+  koppelst du dort. Live-Bild und Mitteilungen kommen dann über die Station, Kosten und „fast leer“ gelten wie dort;
+  ist die Station nicht erreichbar oder hat sie eine andere Version, steht das oben.
+- **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät: Alle Daten der Station kommen hierher, auch die
+  Zeitraffer-Videos, FilMaNH startet neu, und die Station arbeitet wieder mit diesem Rechner, ohne neues Koppeln.
+- **Zurückholen und entkoppeln …** macht dasselbe, die Station wird danach aber nicht mehr verwendet: Sie ist entkoppelt
+  und erfasst nichts mehr.
+- Ist die Station nicht mehr da, arbeitet **Ohne Station weiterarbeiten** mit ihrem letzten Stand weiter, den dieser
+  Rechner alle 30 Sekunden mitgeschrieben hat. Fotos und Zeitraffer der Drucke seit der Übertragung bleiben auf der
+  Station.
 
 Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; Preise und Kosten wandern mit.
 

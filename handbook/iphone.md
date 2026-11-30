@@ -51,6 +51,7 @@ All printers with picture, connection and the current print with layer and time 
 picture: every spool in its colour in its window, the loaded slot marked, a slot with filament but no assigned spool
 dashed; under each window the spool number or the reported material. Plus humidity and temperature (while drying, the
 time left), then the external spool (left/right with two nozzles, as on H2D and H2C).
+On the Snapmaker U1 the four **Heads** appear as tiles **T1** to **T4** instead of an AMS, each with its spool.
 
 A slot opens the picker: **In slot** shows the spool, **Empty slot** takes it out. Under **Load spool** matching
 spools come first (same material as the printer reports for the slot, then spools not loaded anywhere), with a search
@@ -98,7 +99,7 @@ amount right away. This needs the empty spool weight – if it is missing, enter
 
 **Edit** at the top right. Brand, product, material, colour name and colour apply to the filament, i.e. to all spools
 of this kind. The colour comes from the colour library (Standard, Matte, Silk, Galaxy, Transparent, Multicolor) or
-is set by hand; **+** adds colours for gradient and multicolour filament. Also remaining, empty spool, storage location, minimum stock, price (gross or net), VAT, shop, purchase
+is set by hand; **+** adds colours for gradient and multicolour filament. Also number, remaining, empty spool, storage location, minimum stock, price (gross or net), VAT, shop, purchase
 date, **Opened on**, batch and note. If the price of a spool that has already been printed with changes,
 **Recalculate costs of past prints with the new price** recalculates those as well.
 
@@ -111,7 +112,11 @@ date, **Opened on**, batch and note. If the price of a spool that has already be
 
 **+** at the top right. The search covers your existing filaments and the computer's catalog (brand, product,
 colour). **Custom filament** to enter it yourself (colour as when editing), below it the **Existing filaments** and
-the **Catalog**. Then fill, empty spool, price, purchase, location, EAN and count, then **Create**.
+the **Catalog**. Then fill, empty spool, price, purchase, location, EAN, number and count, then **Create**.
+
+**Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
+yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
+is taken. With several spools, the first gets the number you entered, the others the next free ones.
 
 The computer prints the label: its spool list shows **Missing labels** with all new spools.
 

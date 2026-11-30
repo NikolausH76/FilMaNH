@@ -51,6 +51,7 @@ Alle Drucker mit Bild, Verbindung und laufendem Druck mit Schicht und Restzeit. 
 Spule in ihrer Farbe im Fenster, der geladene Slot markiert, ein Slot mit Filament, aber ohne zugeordnete Spule
 gestrichelt; unter jedem Fenster die Nummer der Spule bzw. das gemeldete Material. Dazu Feuchte und Temperatur (beim
 Trocknen die Restzeit), dann die externe Spule (bei zwei Düsen wie an H2D und H2C mit links/rechts).
+Beim Snapmaker U1 stehen statt eines AMS die vier **Köpfe** als Kacheln **T1** bis **T4**, jeder mit seiner Spule.
 
 Ein Slot öffnet die Auswahl: **Im Slot** zeigt die Spule, **Slot leeren** nimmt sie heraus. Unter **Spule
 einlegen** stehen passende Spulen oben (gleiches Material wie im Slot gemeldet, dann noch nirgends eingelegte), mit
@@ -99,7 +100,7 @@ Ohne Leergewicht geht das nicht – dann unter **Bearbeiten** bei **Leere Spule*
 
 **Bearbeiten** oben rechts. Hersteller, Bezeichnung, Material, Farbname und Farbe gelten für das Filament, also für
 alle Spulen dieser Sorte. Die Farbe kommt aus der Farbbibliothek (Standard, Matt, Seide, Galaxy, Transparent,
-Mehrfarbig) oder wird selbst eingestellt; **+** fügt Farben für Verlaufs- und mehrfarbiges Filament hinzu. Dazu Rest, leere Spule, Lagerort, Mindestbestand, Preis (brutto oder netto), MwSt.,
+Mehrfarbig) oder wird selbst eingestellt; **+** fügt Farben für Verlaufs- und mehrfarbiges Filament hinzu. Dazu Nummer, Rest, leere Spule, Lagerort, Mindestbestand, Preis (brutto oder netto), MwSt.,
 Händler, Kaufdatum, **Geöffnet am**, Charge und Notiz. Ändert sich der Preis einer Spule, mit der schon gedruckt
 wurde, rechnet **Kosten bisheriger Drucke mit dem neuen Preis rechnen** auch diese neu.
 
@@ -112,7 +113,12 @@ wurde, rechnet **Kosten bisheriger Drucke mit dem neuen Preis rechnen** auch die
 
 **+** oben rechts. Die Suche geht über deine vorhandenen Filamente und den Katalog des Rechners (Hersteller,
 Bezeichnung, Farbe). **Eigenes Filament** zum selbst Eintragen (Farbe wie beim Bearbeiten), darunter die **Vorhandenen
-Filamente** und der **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN und Anzahl, dann **Anlegen**.
+Filamente** und der **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl, dann **Anlegen**.
+
+**Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes
+Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivierten) Spule, deren altes Etikett mit ihr
+weggeht. Die Nummer einer Spule im Bestand ist vergeben. Bei mehreren Spulen bekommt die erste die eingetragene
+Nummer, die weiteren die nächsten freien.
 
 Das Etikett druckt der Rechner: Dort steht in der Spulenliste **Fehlende Etiketten** mit allen neuen Spulen.
 
