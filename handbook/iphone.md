@@ -3,18 +3,19 @@
 *[Deutsch](../handbuch/iphone.md) · English · [Handbook for the computer](README.md)*
 
 The iPhone app works together with FilMaNH on your computer: scan spools, put them in slots, weigh, photograph and
-edit them. The data stays on the computer. The iPhone only connects to it on your home network, encrypted. The app is
+edit them, view and deduct prints. The data stays on the computer. The iPhone only connects to it on your home network, encrypted. The app is
 coming soon to the App Store.
 
 1. [Requirements](#1-requirements)
 2. [Pairing](#2-pairing)
 3. [Printers](#3-printers)
-4. [Spools](#4-spools)
-5. [New spool](#5-new-spool)
-6. [Scan](#6-scan)
-7. [Settings](#7-settings)
-8. [Widget](#8-widget)
-9. [FAQ](#9-faq)
+4. [History](#4-history)
+5. [Spools](#5-spools)
+6. [New spool](#6-new-spool)
+7. [Scan](#7-scan)
+8. [Settings](#8-settings)
+9. [Widget](#9-widget)
+10. [FAQ](#10-faq)
 
 ---
 
@@ -44,6 +45,7 @@ The iPhone’s Camera app can read the code too; the link opens FilMaNH straight
 <p>
   <img src="images/iphone-drucker.png" width="240" alt="Printers">
   <img src="images/iphone-slot.png" width="240" alt="Slot">
+  <img src="images/iphone-live.png" width="240" alt="Live view">
   <img src="images/iphone-hinweis.png" width="240" alt="Notice">
 </p>
 
@@ -52,6 +54,10 @@ picture: every spool in its colour in its window, the loaded slot marked, a slot
 dashed; under each window the spool number or the reported material. Plus humidity and temperature (while drying, the
 time left), then the external spool (left/right with two nozzles, as on H2D and H2C).
 On the Snapmaker U1 the four **Heads** appear as tiles **T1** to **T4** instead of an AMS, each with its spool.
+
+When the printer is connected, the camera on its card opens the **Live view**; the bulb switches the chamber light,
+also in the live view. If prints are not deducted, **1 print not deducted** or **… prints not deducted** appears at the
+top – a tap opens the [History](#4-history).
 
 A slot opens the picker: **In slot** shows the spool, **Empty slot** takes it out. Under **Load spool** matching
 spools come first (same material as the printer reports for the slot, then spools not loaded anywhere), with a search
@@ -62,7 +68,24 @@ the computer (see [Matching with the printer](README.md#matching-with-the-printe
 there?** and shows what is assigned in FilMaNH and what the printer reports. The buttons are the answers: **#… is in
 there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Still in there**.
 
-## 4. Spools
+## 4. History
+
+<p>
+  <img src="images/iphone-verlauf.png" width="240" alt="History">
+  <img src="images/iphone-druck.png" width="240" alt="Print">
+</p>
+
+All prints, newest first, with preview, printer, start, duration, usage and costs. **Not deducted** shows only those whose
+usage has not yet been deducted from the spools; the number also appears on the tab.
+
+A print shows its picture, printer, start, duration, **Status**, **Usage**, costs, note and the **Filaments** with their
+spool. If it is not deducted, every filament without a known spool shows **Choose spool** – preselected only with the
+spool that was recorded during the print or was already in the slot when it ended. Then **Deduct**. If the outcome is
+unclear or the print file is missing, this is only possible on the computer or the Station.
+
+**Take photo** or **Choose photo** adds a photo to the print; tap it to see it large, there **Delete photo**.
+
+## 5. Spools
 
 <p>
   <img src="images/iphone-spulen.png" width="240" alt="Spools">
@@ -70,7 +93,8 @@ there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Stil
   <img src="images/iphone-spule-aktionen.png" width="240" alt="Spool: actions">
 </p>
 
-Search by number, brand, colour, material and product; filters **In stock**, **Almost empty** and **Archive**. The
+Search by number, brand, colour, material and product; filters **In stock**, **Almost empty**, **No label** and
+**Archive**; under **No label**, **Print labels (…)** prints them all at once. The
 arrows at the top left sort by number, remaining or brand.
 
 A spool shows remaining, fill, empty spool, location, when it was last weighed and dried, price, shop, purchase date,
@@ -82,6 +106,7 @@ rate the filament; tapping the same star again clears the rating. Below:
 - **Take photo** – the photo applies to all spools of this filament; **Remove photo** takes it away again.
 - **Dried today** – resets the humidity timer.
 - **Another spool like this** – new spool of the same filament.
+- **Print label** – on the label printer at the computer or the Station (Brother QL via USB).
 - **Scan EAN** – remember the spool's barcode; tap an EAN to remove it.
 - **Archive** – put the spool away; **Unarchive** brings an archived one back.
 - **Delete …** – remove a spool created by mistake; only works without deducted prints.
@@ -103,7 +128,16 @@ is set by hand; **+** adds colours for gradient and multicolour filament. Also n
 date, **Opened on**, batch and note. If the price of a spool that has already been printed with changes,
 **Recalculate costs of past prints with the new price** recalculates those as well.
 
-## 5. New spool
+### Shopping list
+
+<img src="images/iphone-einkauf.png" width="240" alt="Shopping list">
+
+The cart above the list shows how much there is to buy. **Reorder**: filaments below their minimum stock (how many are
+missing, how long the stock lasts at the usage so far, where you bought it last); **Running out soon**: lasts less than
+four weeks at the usage so far; **Almost empty**: spools below the threshold without a minimum stock. **Share** passes
+the list on as text. Without a connection it shows the last state.
+
+## 6. New spool
 
 <p>
   <img src="images/iphone-neue-spule.png" width="240" alt="New spool">
@@ -118,9 +152,10 @@ the **Catalog**. Then fill, empty spool, price, purchase, location, EAN, number 
 yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
 is taken. With several spools, the first gets the number you entered, the others the next free ones.
 
-The computer prints the label: its spool list shows **Missing labels** with all new spools.
+After **Create** the app offers **Print label**. Otherwise new spools appear here under **No label** and on the
+computer under **Missing labels**.
 
-## 6. Scan
+## 7. Scan
 
 The **Scan** tab recognises:
 
@@ -132,7 +167,7 @@ The **Scan** tab recognises:
   shop from the page.
 - **Pairing code** – pairs with the computer.
 
-## 7. Settings
+## 8. Settings
 
 <img src="images/iphone-einstellungen.png" width="240" alt="Settings">
 
@@ -143,10 +178,12 @@ Gear at the top right. The app version is shown at the top.
 - **Computer:** name, status, FilMaNH version and address. **Pair again** replaces the pairing, **Unpair** removes
   it. On the computer, an iPhone can also be removed under **Settings › Phone** (**Remove**). If the computer can’t be
   reached, **Allow “Local Network”** leads to the iOS setting.
+- **Notifications:** tells you when a print has finished or was cancelled; iOS asks for permission the first time.
+  If the app is closed, **Print expected to be finished** arrives at the expected end.
 - With sample data: **End sample data**.
 - **Manual** and **Report a problem**.
 
-## 8. Widget
+## 9. Widget
 
 The **Prints** widget (app version 1.2 and later) comes in small and medium for the home screen and for the lock
 screen. It shows the running prints with printer, progress, the expected end (“done at 5:54 PM”) and a dot in the
@@ -158,7 +195,7 @@ The widget fetches the status from the computer itself, only on your home networ
 updates it right away when it has new data. Without a connection it shows the last status with its time, for up to
 12 hours.
 
-## 9. FAQ
+## 10. FAQ
 
 **"Computer not reachable"?** FilMaNH must be running on the computer, and the iPhone must be on the same Wi-Fi. In the iOS settings under FilMaNH, **Local Network** must be allowed.
 Until then the app shows the last status with its time; changes only work again once the computer can be reached.
@@ -171,5 +208,8 @@ click **Allow** next to **Windows Firewall** and confirm the Windows prompt.
 
 **Does it work away from home?** No. The app only talks to the computer on your home network; nothing goes to the
 internet.
+
+**Why “expected to be finished”?** In the background the app may only ask the computer when iOS allows it. So the
+iPhone reports the expected end; while the app is open, **Print finished** or **Print cancelled** arrives.
 
 **Several iPhones?** Yes, each one is paired separately.

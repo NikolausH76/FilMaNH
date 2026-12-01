@@ -3,18 +3,19 @@
 *Deutsch · [English](../handbook/iphone.md) · [Handbuch für den Rechner](README.md)*
 
 Die iPhone-App arbeitet mit FilMaNH auf deinem Rechner zusammen: Spulen scannen, in Slots legen, wiegen,
-fotografieren und bearbeiten. Die Daten bleiben auf dem Rechner. Das iPhone verbindet sich nur im Heimnetz mit ihm,
+fotografieren und bearbeiten, Drucke ansehen und buchen. Die Daten bleiben auf dem Rechner. Das iPhone verbindet sich nur im Heimnetz mit ihm,
 verschlüsselt. Die App erscheint demnächst im App Store.
 
 1. [Voraussetzungen](#1-voraussetzungen)
 2. [Koppeln](#2-koppeln)
 3. [Drucker](#3-drucker)
-4. [Spulen](#4-spulen)
-5. [Neue Spule](#5-neue-spule)
-6. [Scannen](#6-scannen)
-7. [Einstellungen](#7-einstellungen)
-8. [Widget](#8-widget)
-9. [Häufige Fragen](#9-häufige-fragen)
+4. [Verlauf](#4-verlauf)
+5. [Spulen](#5-spulen)
+6. [Neue Spule](#6-neue-spule)
+7. [Scannen](#7-scannen)
+8. [Einstellungen](#8-einstellungen)
+9. [Widget](#9-widget)
+10. [Häufige Fragen](#10-häufige-fragen)
 
 ---
 
@@ -44,6 +45,7 @@ Den Code kann auch die Kamera-App des iPhones lesen; der Link öffnet FilMaNH di
 <p>
   <img src="bilder/iphone-drucker.png" width="240" alt="Drucker">
   <img src="bilder/iphone-slot.png" width="240" alt="Slot">
+  <img src="bilder/iphone-live.png" width="240" alt="Live-Bild">
   <img src="bilder/iphone-hinweis.png" width="240" alt="Hinweis">
 </p>
 
@@ -52,6 +54,10 @@ Spule in ihrer Farbe im Fenster, der geladene Slot markiert, ein Slot mit Filame
 gestrichelt; unter jedem Fenster die Nummer der Spule bzw. das gemeldete Material. Dazu Feuchte und Temperatur (beim
 Trocknen die Restzeit), dann die externe Spule (bei zwei Düsen wie an H2D und H2C mit links/rechts).
 Beim Snapmaker U1 stehen statt eines AMS die vier **Köpfe** als Kacheln **T1** bis **T4**, jeder mit seiner Spule.
+
+Ist der Drucker verbunden, öffnet die Kamera auf seiner Karte das **Live-Bild**; die Glühbirne schaltet das
+Innenlicht, auch im Live-Bild. Sind Drucke nicht gebucht, steht oben **1 Druck nicht gebucht** bzw. **… Drucke nicht
+gebucht** – ein Tipp öffnet den [Verlauf](#4-verlauf).
 
 Ein Slot öffnet die Auswahl: **Im Slot** zeigt die Spule, **Slot leeren** nimmt sie heraus. Unter **Spule
 einlegen** stehen passende Spulen oben (gleiches Material wie im Slot gemeldet, dann noch nirgends eingelegte), mit
@@ -63,7 +69,24 @@ Passt ein Slot nicht zur Meldung des Druckers, steht ein Hinweis auf der Karte d
 steckt drin?** und zeigt, was FilMaNH zugeordnet hat und was der Drucker meldet. Die Knöpfe sind die Antworten: **#…
 steckt drin**, **Andere Spule …**, **Spule wählen …**, **Ja, herausgenommen** oder **Steckt noch drin**.
 
-## 4. Spulen
+## 4. Verlauf
+
+<p>
+  <img src="bilder/iphone-verlauf.png" width="240" alt="Verlauf">
+  <img src="bilder/iphone-druck.png" width="240" alt="Druck">
+</p>
+
+Alle Drucke, neueste zuerst, mit Vorschaubild, Drucker, Start, Dauer, Verbrauch und Kosten. **Nicht gebucht** zeigt
+nur die, deren Verbrauch noch nicht von den Spulen abgezogen ist; die Zahl steht auch am Tab.
+
+Ein Druck zeigt Bild, Drucker, Start, Dauer, **Zustand**, **Verbrauch**, Kosten, Notiz und die **Filamente** mit ihrer
+Spule. Ist er nicht gebucht, steht bei jedem Filament ohne bekannte Spule **Spule wählen** – vorbelegt nur mit der
+Spule, die beim Druck festgehalten wurde oder schon zum Druckende im Slot steckte. Dann **Buchen**. Ist der Ausgang
+unklar oder fehlt die Druckdatei, geht das nur am Rechner bzw. an der Station.
+
+**Foto aufnehmen** oder **Foto auswählen** legt ein Foto zum Druck ab; antippen zeigt es groß, dort **Foto löschen**.
+
+## 5. Spulen
 
 <p>
   <img src="bilder/iphone-spulen.png" width="240" alt="Spulen">
@@ -71,8 +94,8 @@ steckt drin**, **Andere Spule …**, **Spule wählen …**, **Ja, herausgenommen
   <img src="bilder/iphone-spule-aktionen.png" width="240" alt="Spule: Aktionen">
 </p>
 
-Suche nach Nummer, Hersteller, Farbe, Material und Bezeichnung; Filter **Im Bestand**, **Fast leer** und
-**Archiv**. Die Pfeile oben links sortieren nach Nummer, Rest oder Hersteller.
+Suche nach Nummer, Hersteller, Farbe, Material und Bezeichnung; Filter **Im Bestand**, **Fast leer**, **Ohne
+Etikett** und **Archiv**; unter **Ohne Etikett** druckt **Etiketten drucken (…)** alle auf einmal. Die Pfeile oben links sortieren nach Nummer, Rest oder Hersteller.
 
 Eine Spule zeigt Rest, Füllung, leere Spule, Ort, wann sie zuletzt gewogen und getrocknet wurde, Preis, Händler,
 Kaufdatum, Öffnungsdatum, Charge und Notiz, dazu den **Verlauf** der Buchungen (die neuesten, **Ganzer Verlauf** zeigt
@@ -83,6 +106,7 @@ alle). Die Sterne bewerten das Filament; derselbe Stern noch einmal löscht die 
 - **Foto aufnehmen** – das Foto gilt für alle Spulen dieses Filaments; **Foto entfernen** nimmt es wieder weg.
 - **Heute getrocknet** – setzt die Feuchte-Zeit zurück.
 - **Weitere Spule wie diese** – neue Spule desselben Filaments.
+- **Etikett drucken** – auf dem Etikettendrucker am Rechner bzw. an der Station (Brother QL per USB).
 - **EAN scannen** – Strichcode der Spule merken; eine EAN antippen entfernt sie.
 - **Archivieren** – Spule ablegen; eine archivierte holt **Zurückholen** zurück.
 - **Löschen …** – versehentlich angelegte Spule entfernen; geht nur ohne gebuchte Drucke.
@@ -104,7 +128,16 @@ Mehrfarbig) oder wird selbst eingestellt; **+** fügt Farben für Verlaufs- und 
 Händler, Kaufdatum, **Geöffnet am**, Charge und Notiz. Ändert sich der Preis einer Spule, mit der schon gedruckt
 wurde, rechnet **Kosten bisheriger Drucke mit dem neuen Preis rechnen** auch diese neu.
 
-## 5. Neue Spule
+### Einkauf
+
+<img src="bilder/iphone-einkauf.png" width="240" alt="Einkauf">
+
+Der Einkaufswagen über der Liste zeigt, wie viel nachzukaufen ist. **Nachkaufen**: Filamente unter ihrem
+Mindestbestand (wie viele fehlen, Reichweite beim bisherigen Verbrauch, zuletzt gekauft bei); **Bald leer**: reicht
+beim bisherigen Verbrauch keine vier Wochen mehr; **Fast leer**: Spulen unter der Schwelle ohne Mindestbestand.
+**Teilen** gibt die Liste als Text weiter. Ohne Verbindung zeigt sie den letzten Stand.
+
+## 6. Neue Spule
 
 <p>
   <img src="bilder/iphone-neue-spule.png" width="240" alt="Neue Spule">
@@ -120,9 +153,10 @@ Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivie
 weggeht. Die Nummer einer Spule im Bestand ist vergeben. Bei mehreren Spulen bekommt die erste die eingetragene
 Nummer, die weiteren die nächsten freien.
 
-Das Etikett druckt der Rechner: Dort steht in der Spulenliste **Fehlende Etiketten** mit allen neuen Spulen.
+Nach **Anlegen** bietet die App **Etikett drucken** an. Sonst stehen neue Spulen hier unter **Ohne Etikett** und am
+Rechner unter **Fehlende Etiketten**.
 
-## 6. Scannen
+## 7. Scannen
 
 Der Tab **Scannen** erkennt:
 
@@ -134,7 +168,7 @@ Der Tab **Scannen** erkennt:
   Preis und Shop von der Seite.
 - **Kopplungs-Code** – koppelt mit dem Rechner.
 
-## 7. Einstellungen
+## 8. Einstellungen
 
 <img src="bilder/iphone-einstellungen.png" width="240" alt="Einstellungen">
 
@@ -146,10 +180,12 @@ Zahnrad oben rechts. Oben steht die Version der App.
 - **Rechner:** Name, Status, Version von FilMaNH und Adresse. **Neu koppeln** ersetzt die Kopplung, **Trennen** hebt
   sie auf. Am Rechner unter **Einstellungen › Handy** lässt sich ein iPhone ebenfalls **Entfernen**. Ist der Rechner
   nicht erreichbar, führt **„Lokales Netzwerk“ erlauben** zur Einstellung von iOS.
+- **Mitteilungen:** meldet, wenn ein Druck fertig oder abgebrochen ist; beim ersten Einschalten fragt iOS nach der
+  Erlaubnis. Ist die App geschlossen, kommt zum erwarteten Ende **Druck voraussichtlich fertig**.
 - Mit Beispieldaten: **Beispieldaten beenden**.
 - **Handbuch** und **Fehler melden**.
 
-## 8. Widget
+## 9. Widget
 
 Das Widget **Drucke** (ab App-Version 1.2) gibt es klein und mittel für den Home-Bildschirm und für den
 Sperrbildschirm. Es zeigt die laufenden Drucke mit Drucker, Fortschritt, dem voraussichtlichen Ende („fertig um
@@ -161,7 +197,7 @@ Prozent. Hinzufügen: lange auf den Home-Bildschirm tippen › **Bearbeiten** �
 Das Widget holt den Stand selbst vom Rechner, nur im Heimnetz. Wie oft, entscheidet iOS; die App aktualisiert es
 sofort, wenn sie neue Daten hat. Ohne Verbindung steht der letzte Stand mit Uhrzeit da, höchstens 12 Stunden lang.
 
-## 9. Häufige Fragen
+## 10. Häufige Fragen
 
 **„Rechner nicht erreichbar“?** FilMaNH muss am Rechner laufen, und das iPhone muss im selben WLAN sein. In den iOS-Einstellungen unter FilMaNH muss **Lokales Netzwerk** erlaubt sein.
 Bis dahin zeigt die App den letzten Stand mit Uhrzeit; Änderungen klappen erst wieder, wenn der Rechner erreichbar ist.
@@ -173,5 +209,8 @@ Läuft FilMaNH auf einem **Windows-PC**, blockiert oft die Windows-Firewall: am 
 bei **Windows-Firewall** auf **Freigeben** klicken und die Rückfrage von Windows bestätigen.
 
 **Geht das auch unterwegs?** Nein. Die App spricht nur im Heimnetz mit dem Rechner; ins Internet geht dabei nichts.
+
+**Warum „voraussichtlich fertig“?** Im Hintergrund darf die App den Rechner nur fragen, wenn iOS es zulässt. Deshalb
+meldet das iPhone das erwartete Ende; ist die App offen, kommt **Druck fertig** bzw. **Druck abgebrochen**.
 
 **Mehrere iPhones?** Ja, jedes wird einzeln gekoppelt.

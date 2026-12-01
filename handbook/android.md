@@ -3,17 +3,18 @@
 *[Deutsch](../handbuch/android.md) · English · [Handbook for the computer](README.md)*
 
 The Android app works together with FilMaNH on your computer: scan spools, put them in slots, weigh, photograph and
-edit them. The data stays on the computer. The phone only connects to it on your home network, encrypted.
+edit them, view and deduct prints. The data stays on the computer. The phone only connects to it on your home network, encrypted.
 
 1. [Installing](#1-installing)
 2. [Pairing](#2-pairing)
 3. [Printers](#3-printers)
-4. [Spools](#4-spools)
-5. [New spool](#5-new-spool)
-6. [Scan](#6-scan)
-7. [Settings](#7-settings)
-8. [Widget](#8-widget)
-9. [FAQ](#9-faq)
+4. [History](#4-history)
+5. [Spools](#5-spools)
+6. [New spool](#6-new-spool)
+7. [Scan](#7-scan)
+8. [Settings](#8-settings)
+9. [Widget](#9-widget)
+10. [FAQ](#10-faq)
 
 ---
 
@@ -48,6 +49,7 @@ The phone's camera app can read the code too; the link opens FilMaNH straight to
 <p>
   <img src="images/android-drucker.png" width="240" alt="Printers">
   <img src="images/android-slot.png" width="240" alt="Slot">
+  <img src="images/android-live.png" width="240" alt="Live view">
 </p>
 
 All printers with picture, connection and the current print with layer and time left. Below, each AMS as a
@@ -55,6 +57,10 @@ picture: every spool in its color in its window, the loaded slot marked, a slot 
 dashed; under each window the spool number or the reported material. Plus humidity and temperature (while drying, the
 time left), then the external spool (left/right with two nozzles, as on H2D and H2C).
 On the Snapmaker U1 the four **Heads** appear as tiles **T1** to **T4** instead of an AMS, each with its spool.
+
+When the printer is connected, the camera on its card opens the **Live view**; the bulb switches the chamber light,
+also in the live view. If prints are not deducted, **1 print not deducted** or **… prints not deducted** appears at the
+top – a tap opens the [History](#4-history).
 
 A slot opens the picker: **In slot** shows the spool, **Empty slot** takes it out. Under **Load spool** matching
 spools come first (same material as the printer reports for the slot, then spools not loaded anywhere), with a search
@@ -65,7 +71,24 @@ the computer (see [Matching with the printer](README.md#matching-with-the-printe
 there?** and shows what is assigned in FilMaNH and what the printer reports. The buttons are the answers: **#… is in
 there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Still in there**.
 
-## 4. Spools
+## 4. History
+
+<p>
+  <img src="images/android-verlauf.png" width="240" alt="History">
+  <img src="images/android-druck.png" width="240" alt="Print">
+</p>
+
+All prints, newest first, with preview, printer, start, duration, usage and costs. **Not deducted** shows only those whose
+usage has not yet been deducted from the spools; the number also appears on the tab.
+
+A print shows its picture, printer, start, duration, **Status**, **Usage**, costs, note and the **Filaments** with their
+spool. If it is not deducted, every filament without a known spool shows **Choose spool** – preselected only with the
+spool that was recorded during the print or was already in the slot when it ended. Then **Deduct**. If the outcome is
+unclear or the print file is missing, this is only possible on the computer or the Station.
+
+**Take photo** or **Choose photo** adds a photo to the print; tap it to see it large, there **Delete photo**.
+
+## 5. Spools
 
 <p>
   <img src="images/android-spulen.png" width="240" alt="Spools">
@@ -73,7 +96,8 @@ there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Stil
   <img src="images/android-spule-aktionen.png" width="240" alt="Spool: actions">
 </p>
 
-Search by number, brand, color, material and product; filters **In stock**, **Almost empty** and **Archive**. The
+Search by number, brand, color, material and product; filters **In stock**, **Almost empty**, **No label** and
+**Archive**; under **No label**, **Print labels (…)** prints them all at once. The
 icon to the right of **Spools** sorts by number, remaining or brand.
 
 A spool shows remaining, fill, empty spool, location, when it was last weighed and dried, price, shop, purchase date,
@@ -85,6 +109,7 @@ star again clears the rating. Below:
 - **Take photo** – the photo applies to all spools of this filament; **Remove photo** takes it away again.
 - **Dried today** – resets the humidity timer.
 - **Another spool like this** – new spool of the same filament.
+- **Print label** – on the label printer at the computer or the Station (Brother QL via USB).
 - **Scan EAN** – remember the spool's barcode; tapping an EAN removes it.
 - **Archive** – put the spool away; **Restore** brings an archived one back.
 - **Delete …** – remove a spool created by mistake; only works without deducted prints.
@@ -107,7 +132,16 @@ empty spool, location, minimum stock, price (gross or net), VAT, shop, purchase 
 If the price of a spool that has already been printed with changes, **Recalculate costs of past prints with the new
 price** recalculates those as well.
 
-## 5. New spool
+### Shopping list
+
+<img src="images/android-einkauf.png" width="240" alt="Shopping list">
+
+The cart above the list shows how much there is to buy. **Reorder**: filaments below their minimum stock (how many are
+missing, how long the stock lasts at the usage so far, where you bought it last); **Running out soon**: lasts less than
+four weeks at the usage so far; **Almost empty**: spools below the threshold without a minimum stock. **Share** passes
+the list on as text. Without a connection it shows the last state.
+
+## 6. New spool
 
 <p>
   <img src="images/android-neue-spule.png" width="240" alt="New spool">
@@ -122,9 +156,10 @@ filaments** and the **Catalog**. Then fill, empty spool, price, purchase, locati
 yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
 is taken. With several spools, the first gets the number you entered, the others the next free ones.
 
-The computer prints the label: its spool list shows **Missing labels** with all new spools.
+After **Create** the app offers **Print label**. Otherwise new spools appear here under **No label** and on the
+computer under **Missing labels**.
 
-## 6. Scan
+## 7. Scan
 
 The **Scan** section recognises:
 
@@ -136,7 +171,7 @@ The **Scan** section recognises:
   shop from the page.
 - **Pairing code** – pairs with the computer.
 
-## 7. Settings
+## 8. Settings
 
 <img src="images/android-einstellungen.png" width="240" alt="Settings">
 
@@ -148,10 +183,12 @@ Gear at the top right. The app version is shown at the top.
   FilMaNH.
 - **Computer:** name, status, FilMaNH version and address. **Pair again** replaces the pairing, **Unpair** removes
   it. On the computer, the phone can also be removed under **Settings › Phone** (**Remove**).
+- **Notifications:** while a print is running, Android shows a notification with its progress and expected end;
+  when it ends, **Print finished** or **Print cancelled** arrives. Android asks for permission the first time.
 - With sample data: **End sample data**.
 - **Manual** and **Report a problem**.
 
-## 8. Widget
+## 9. Widget
 
 The **Prints** widget shows up to three running prints on the home screen: name,
 printer, progress, the expected end (“done at 5:54 PM”) and a dot in the colour of the spool currently printing. To
@@ -162,7 +199,7 @@ The widget fetches the status from the computer itself, only on your home networ
 30 minutes, the app right away when it has new data. Without a connection it shows the last status with its time,
 for up to 12 hours.
 
-## 9. FAQ
+## 10. FAQ
 
 **"Computer not reachable"?** FilMaNH must be running on the computer, and the phone must be on the same Wi-Fi.
 Until then the app shows the last status with its time; changes only work again once the computer can be reached.
@@ -177,5 +214,8 @@ click **Allow** next to **Windows Firewall** and confirm the Windows prompt.
 internet.
 
 **Why not from Google Play?** The app comes as a file to install first. Google Play is planned.
+
+**No “Print finished” notification?** Android stops the notification during a print after at most six hours a day, and
+also when it closes the app. The notification then only comes again once the app is open.
 
 **Several phones?** Yes, each one is paired separately.
