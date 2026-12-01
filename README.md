@@ -169,8 +169,9 @@ jedem Druck etwas eintragen musst.
   <img src="handbuch/bilder/android-bearbeiten.png" width="220" alt="Handy: Spule bearbeiten">
 </p>
 
-Spulen scannen, in Slots legen, wiegen, fotografieren und bearbeiten, Drucker und AMS als Bild – zusammen mit
-FilMaNH auf deinem Rechner, im Heimnetz und verschlüsselt, dazu ein Widget mit den laufenden Drucken. Die App für **Android** gibt es unten zum Download, die für das **iPhone** erscheint
+Spulen scannen, in Slots legen, wiegen, fotografieren und bearbeiten, Drucker und AMS als Bild, Live-Bild und Licht,
+Verlauf mit Buchen, Etiketten und Einkaufsliste – zusammen mit FilMaNH auf deinem Rechner, im Heimnetz und verschlüsselt,
+dazu ein Widget mit den laufenden Drucken und eine Mitteilung, wenn ein Druck fertig ist. Die App für **Android** gibt es unten zum Download, die für das **iPhone** erscheint
 demnächst im App Store. Anleitungen: [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
 
 ## Neben dem Drucker: FilMaNH Station

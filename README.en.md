@@ -170,8 +170,9 @@ anything after each print.
   <img src="handbook/images/android-bearbeiten.png" width="220" alt="Phone: edit spool">
 </p>
 
-Scan spools, put them in slots, weigh, photograph and edit them, printers and AMS as pictures – together with FilMaNH
-on your computer, on your home network and encrypted, plus a widget with the running prints. The **Android** app is available for download below; the **iPhone** app is coming soon to the
+Scan spools, put them in slots, weigh, photograph and edit them, printers and AMS as pictures, live view and light,
+history with deducting, labels and shopping list – together with FilMaNH on your computer, on your home network and
+encrypted, plus a widget with the running prints and a notification when a print is finished. The **Android** app is available for download below; the **iPhone** app is coming soon to the
 App Store. Guides: [Android](handbook/android.md) · [iPhone](handbook/iphone.md)
 
 ## Next to the printer: FilMaNH Station
