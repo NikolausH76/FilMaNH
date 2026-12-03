@@ -565,7 +565,8 @@ right there.
 **General:** **Appearance** (System, Light, Dark), **Background image**, **Language** (as the system, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; if the system uses none of them, English), **Keep running
 when closed**, **Launch at login** (recommended), **Notifications** (print finished, spool will run out, new spool
-detected).
+detected), **Sounds** (print finished, cancelled or printer error; **Finished** and **Error** play them as
+a preview).
 
 **Printers:** connected printers with model, address and status; **Remove** takes one out. **Search network** finds
 more printers, also in another subnet if you like (**also in subnet**); **Use new address** takes over a printer that

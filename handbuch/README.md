@@ -571,7 +571,8 @@ sich gleich eintragen.
 **Allgemein:** **Darstellung** (System, Hell, Dunkel), **Hintergrundbild**, **Sprache** (wie das System, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; spricht das System keine davon, Englisch), **Beim Schließen
 weiterlaufen**, **Mit dem Rechner starten** (empfohlen), **Mitteilungen** (Druck fertig, Spule reicht nicht, neue
-Spule erkannt).
+Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker; **Fertig** und **Fehler**
+spielen sie zur Probe).
 
 **Drucker:** verbundene Drucker mit Modell, Adresse und Zustand; **Entfernen** nimmt einen heraus. **Im Netzwerk
 suchen** findet weitere Drucker, auf Wunsch auch in einem anderen Netz (**auch in Netz**); einen schon eingerichteten
