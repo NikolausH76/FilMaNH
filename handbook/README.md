@@ -74,7 +74,7 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
   automatically when loaded. For any other spool FilMaNH asks once which spool it is.
 - **When a print ends**, FilMaNH reads from the print file how much filament each slot used and deducts it from
   the spool, including the flushing for colour changes. If a print is cancelled, only the layers actually printed
-  are deducted.
+  are deducted. If the printer reports no layer, FilMaNH estimates the share from the print time. If two filaments of the file are in the same slot, the printer skips the change between them including the flushing; FilMaNH does not deduct that flushing (a prime tower is printed anyway and counts).
 - **If your computer was off or asleep**, FilMaNH catches up when it wakes up or starts next with whatever the printer
   did in the meantime. If the printer cannot be reached then, FilMaNH decides from the start and the planned duration:
   once the expected end is well past, it deducts; if the printer later reports otherwise, it corrects that.
@@ -206,7 +206,7 @@ with the new price**.
 Weigh the spool including the reel and enter the weight. FilMaNH subtracts the empty spool weight and takes over
 the rest. This needs the empty spool weight – if it is missing, enter it under **Edit** at **Empty spool**. If the
 result differs clearly from the calculated amount, FilMaNH tells you (is a print missing? is the empty spool weight
-right?).
+right?). If you correct the empty spool weight later, FilMaNH recalculates the rest from the last weighing with the new value.
 
 **With a USB scale:** If a scale is connected to the computer (e.g. Dymo M5), FilMaNH fills in its weight itself.
 Below it you see **Scale · stable** or **Scale · settling**; **Apply** only works once the value is stable. Typing
@@ -377,7 +377,7 @@ click – automatically only Bambu spools with RFID, as only their ID is unique.
 ![Maintenance](images/10b-wartung.png)
 
 The printer page shows the maintenance plan: each task with its interval in print hours or in days, weeks or months,
-and what is left until the next one. FilMaNH counts the print hours from the prints it has recorded. The first time,
+and what is left until the next one. FilMaNH counts the print hours from the prints it has recorded, without pauses. The first time,
 it creates suggestions for the model:
 
 - **Check nozzle, clean hotend:** every 200 print hours
@@ -398,7 +398,7 @@ and drop it onto the FilMaNH window or choose it via **Check print file**. FilMa
 spools are enough and estimates the cost (material, electricity, machine). If no single spool is enough but two
 identical ones are, it shows **enough together** with both numbers. If the filament is abrasive and the nozzle is
 stainless steel or brass, a warning is shown. **Selling price** (expand) calculates a price from the costs, as in
-[projects](#9-projects).
+[projects](#9-projects). If the file contains several plates, choose the plate at the top.
 
 ## 8. History
 
@@ -483,12 +483,18 @@ one. Prints are added with **Add prints** or in the print under **Project**.
 
 - **Name**, **Customer** and **Note**.
 - **Prints** with date, printer, amount and cost; cancelled prints and waste are marked. **×** takes a print out again.
+- **Purchased parts:** whatever is added without being printed – e.g. LED strip, screws, shipping. **Add purchased part**
+  with **Name**, **Quantity** and **Unit price (gross)** or **(net)**, depending on how amounts are currently shown.
+  A click on the row changes it, **×** removes it. **Total costs** adds up prints and purchased parts.
+  **Add photo …** (camera icon) attaches photos, e.g. of the part or the receipt; images can also be dragged onto the
+  row. They also appear under **Photos**; a removed purchased part leaves its photos in the project.
 - **Selling price:** the print costs (material, electricity, machine) plus **Labour** at the hourly rate from
   Settings › Costs, on top of that the **Failed-print surcharge** and then the **Markup** – net, gross and per
-  **piece**. The markup applies per project; left empty, the default from the settings applies.
+  **piece**. The markup applies per project; left empty, the default from the settings applies. If failed prints (cancelled or waste) belong to the project, they are already in the print costs; the surcharge shrinks by them. Purchased parts are added without the failed-print surcharge; they only get the markup with **Markup** ticked
+  (leave it unticked e.g. for shipping).
 - **Photos:** the project’s own photos and those of its prints, with a link to the print. **Add photo …** or drag
   images into the window; a click opens the large view.
-- **CSV** exports the prints, **Print …** an overview as an A4 page with total and selling price (also as PDF in the
+- **CSV** exports the prints, **Print …** an overview as an A4 page with purchased parts, total and selling price (also as PDF in the
   print dialog).
 - **Close** marks the project as closed, **Reopen** undoes that. **Delete project** deletes only the project and its
   photos; the prints stay.
@@ -585,15 +591,15 @@ begins. Both only while FilMaNH is running and connected to the printer.
 
 **Costs:** currency, VAT and whether prices are shown **Gross** or **Net**. All amounts on this page are shown and
 entered that way; internally FilMaNH calculates net. The VAT applies to electricity, printer purchase, selling
-price and new spools; each spool keeps its own rate. On a new installation, currency and VAT are preset for the
+price and new spools; each spool keeps its own rate. Booked prints keep the rate and currency from booking for their electricity. On a new installation, currency and VAT are preset for the
 system’s country (USA and Canada 0 %, since sales tax there varies by state or province; for a country FilMaNH
 doesn’t know, euro and 0 %; with no country at all, euro and 19 %).
 
 - **Electricity:** **Electricity price** per kWh and the power of each printer. Without your own value FilMaNH uses
   Bambu’s measured average for the model and the print’s material (e.g. A1 mini with PLA 80 W, P2S 200 W) – not the
-  maximum power, which the printer only needs briefly while heating up.
+  maximum power, which the printer only needs briefly while heating up. Without a measured value (e.g. Snapmaker U1), **Power missing** appears next to the printer and in the cost of its prints. Electricity counts the whole duration of a print, pauses included.
 - **Printer purchase:** **Purchase price** and **Service life** per printer (default 5,000 print hours); next to them
-  is what that comes to **per print hour** (e.g. €799 over 5,000 h = €0.16). This amount times the print time is added to every booked print, older ones too, always with the current purchase price. With **Include in costs** off, the purchase
+  is what that comes to **per print hour** (e.g. €799 over 5,000 h = €0.16). This amount times the print time (without pauses) is added to every booked print, older ones too, always with the current purchase price. With **Include in costs** off, the purchase
   counts nowhere.
 - **Selling price:** **Hourly rate for your work**, default **Markup** (can be changed per project) and **Failed-print
   surcharge** – for the price calculator in projects, prints and Check print file. The hourly rate only applies to the

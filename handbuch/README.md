@@ -74,7 +74,7 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
   FilMaNH beim Einlegen selbst an. Bei allen anderen fragt es einmal, welche Spule das ist.
 - **Am Ende jedes Drucks** liest FilMaNH aus der Druckdatei, wie viel Filament aus welchem Slot verbraucht wurde,
   und bucht es von der Spule ab, das Spülen beim Farbwechsel eingeschlossen. Bei einem Abbruch wird nur bis zur
-  erreichten Schicht gebucht.
+  erreichten Schicht gebucht. Meldet der Drucker keine Schicht, schätzt FilMaNH den Anteil nach der Druckzeit. Liegen zwei Filamente der Datei im selben Slot, lässt der Drucker den Wechsel zwischen ihnen samt Spülen aus; FilMaNH bucht dieses Spülen nicht (ein Spülturm wird trotzdem gedruckt und zählt).
 - **War der Rechner aus oder im Ruhezustand**, holt FilMaNH beim Aufwachen bzw. nächsten Start nach, was der Drucker in
   der Zwischenzeit gedruckt hat. Ist der Drucker dann nicht erreichbar, entscheidet FilMaNH aus Beginn und geplanter
   Dauer: Ist das erwartete Ende deutlich vorbei, wird gebucht; meldet der Drucker später anderes, wird korrigiert.
@@ -206,7 +206,7 @@ dem neuen Preis rechnen**.
 
 Spule samt Rolle wiegen und das Gewicht eintragen. FilMaNH zieht das Leergewicht ab und übernimmt den Rest. Ohne
 Leergewicht geht das nicht – dann unter **Bearbeiten** bei **Leere Spule** eintragen. Weicht das Ergebnis deutlich
-vom gerechneten Rest ab, sagt FilMaNH das (fehlt ein Druck? stimmt das Leergewicht?).
+vom gerechneten Rest ab, sagt FilMaNH das (fehlt ein Druck? stimmt das Leergewicht?). Korrigierst du das Leergewicht später, rechnet FilMaNH den Rest ab der letzten Wiegung mit dem neuen Wert neu.
 
 **Mit USB-Waage:** Steckt eine Waage am Rechner (z. B. Dymo M5), trägt FilMaNH ihr Gewicht selbst ein. Darunter steht
 **Waage · steht** oder **Waage · schwankt**; **Übernehmen** geht erst, wenn der Wert steht. Selbst Getipptes hat
@@ -378,7 +378,7 @@ Eine Antwort gilt, bis der Drucker etwas anderes meldet; ebenso eine Zuordnung v
 ![Wartung](bilder/10b-wartung.png)
 
 Auf der Druckerseite steht der Wartungsplan: jede Aufgabe mit ihrem Abstand in Druckstunden oder Tagen, Wochen bzw.
-Monaten und dem, was bis zur nächsten bleibt. Die Druckstunden zählt FilMaNH aus den erfassten Drucken. Beim ersten
+Monaten und dem, was bis zur nächsten bleibt. Die Druckstunden zählt FilMaNH aus den erfassten Drucken, ohne Pausen. Beim ersten
 Mal legt es Vorschläge für das Modell an:
 
 - **Düse prüfen, Hotend reinigen:** alle 200 Druckstunden
@@ -399,7 +399,7 @@ auf das FilMaNH-Fenster ziehen oder über **Druckdatei prüfen** auswählen. Fil
 Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Reicht keine Spule allein, aber zwei gleiche
 zusammen, steht **reicht zusammen** mit beiden Nummern. Ist das Filament abrasiv und die Düse aus Edelstahl oder
 Messing, steht eine Warnung dabei. **Verkaufspreis** (aufklappen) rechnet aus den Kosten einen Preis wie bei den
-[Projekten](#9-projekte).
+[Projekten](#9-projekte). Hat die Datei mehrere Platten, lässt sich oben die Platte wählen.
 
 ## 8. Verlauf
 
@@ -488,12 +488,18 @@ Ein Projekt fasst Drucke für einen Auftrag oder Kunden zusammen, mit Summen fü
 - **Name**, **Kunde** und **Notiz**.
 - **Drucke** mit Datum, Drucker, Menge und Kosten; abgebrochene und Ausschuss sind markiert. **×** nimmt einen Druck
   wieder heraus.
+- **Zukaufteile:** was dazukommt, ohne gedruckt zu sein – z.B. LED-Leiste, Schrauben, Versand. **Zukaufteil hinzufügen**
+  mit **Name**, **Menge** und **Stückpreis brutto** oder **netto**, je nachdem, wie die Beträge gerade angezeigt
+  werden. Ein Klick auf die Zeile ändert sie, **×** entfernt sie. **Gesamtkosten** zählt Drucke und Zukaufteile zusammen.
+  **Foto hinzufügen …** (Kamerasymbol) hängt Fotos an, z.B. vom Teil oder vom Beleg; Bilder lassen sich auch auf die
+  Zeile ziehen. Sie stehen zusätzlich unter **Fotos**; ein entferntes Zukaufteil lässt seine Fotos im Projekt.
 - **Verkaufspreis:** die Druckkosten (Material, Strom, Maschine) plus **Arbeitszeit** zum Stundensatz aus
   Einstellungen › Kosten, darauf der **Zuschlag für Fehldrucke** und darauf der **Aufschlag** – netto, brutto und je
-  **Stück**. Der Aufschlag gilt je Projekt; leer bleibt die Vorgabe aus den Einstellungen.
+  **Stück**. Der Aufschlag gilt je Projekt; leer bleibt die Vorgabe aus den Einstellungen. Gehören Fehldrucke (abgebrochen oder Ausschuss) zum Projekt, stecken sie schon in den Druckkosten; der Zuschlag wird um sie kleiner. Zukaufteile kommen ohne Zuschlag für Fehldrucke dazu; den Aufschlag bekommen sie nur mit Häkchen bei
+  **Aufschlag** (ohne z.B. für den Versand).
 - **Fotos:** eigene Fotos des Projekts und die seiner Drucke, mit Link zum Druck. **Foto hinzufügen …** oder Bilder
   ins Fenster ziehen; ein Klick öffnet die große Ansicht.
-- **CSV** exportiert die Drucke, **Drucken …** eine Übersicht als A4-Seite mit Summe und Verkaufspreis (im Druckdialog
+- **CSV** exportiert die Drucke, **Drucken …** eine Übersicht als A4-Seite mit Zukaufteilen, Summe und Verkaufspreis (im Druckdialog
   auch als PDF).
 - **Abschließen** markiert das Projekt als abgeschlossen, **Wieder öffnen** hebt das auf. **Projekt löschen** löscht
   nur das Projekt und seine Fotos; die Drucke bleiben.
@@ -591,15 +597,15 @@ Drucks ein. Beides nur, solange FilMaNH läuft und mit dem Drucker verbunden ist
 
 **Kosten:** Währung, Mehrwertsteuer und ob Preise **Brutto** oder **Netto** angezeigt werden. Alle Beträge auf dieser
 Seite werden so angezeigt und eingegeben; intern rechnet FilMaNH netto. Die Mehrwertsteuer gilt für Strom,
-Anschaffung, Verkaufspreis und neue Spulen; jede Spule behält ihren Satz. Bei einer neuen Installation sind Währung
+Anschaffung, Verkaufspreis und neue Spulen; jede Spule behält ihren Satz. Gebuchte Drucke behalten für den Strom Satz und Währung vom Buchen. Bei einer neuen Installation sind Währung
 und Mehrwertsteuer nach dem Land des Systems vorbelegt (USA und Kanada 0 %, weil die Umsatzsteuer dort je nach Staat
 bzw. Provinz verschieden ist; für ein Land, das FilMaNH nicht kennt, Euro und 0 %; ganz ohne Land Euro und 19 %).
 
 - **Strom:** **Strompreis** je kWh und die Leistung jedes Druckers. Ohne eigene Leistung nimmt FilMaNH Bambus
   gemessenen Durchschnitt für das Modell und das Material des Drucks (z.B. A1 mini mit PLA 80 W, P2S 200 W) – nicht
-  die Höchstleistung, die der Drucker nur kurz beim Aufheizen braucht.
+  die Höchstleistung, die der Drucker nur kurz beim Aufheizen braucht. Gibt es keinen Messwert (z.B. Snapmaker U1), steht **Leistung fehlt** beim Drucker und in den Kosten seiner Drucke. Strom zählt die ganze Dauer eines Drucks, auch Pausen.
 - **Anschaffung der Drucker:** je Drucker **Kaufpreis** und **Nutzungsdauer** (Vorgabe 5.000 Druckstunden); daneben
-  steht, was das **je Druckstunde** ausmacht (z.B. 799 € über 5.000 h = 0,16 €). Dieser Betrag mal der Druckzeit kommt zu jedem gebuchten Druck, auch zu älteren, immer mit dem aktuellen Kaufpreis. Ist **In die Kosten einrechnen** aus, zählt die
+  steht, was das **je Druckstunde** ausmacht (z.B. 799 € über 5.000 h = 0,16 €). Dieser Betrag mal der Druckzeit (ohne Pausen) kommt zu jedem gebuchten Druck, auch zu älteren, immer mit dem aktuellen Kaufpreis. Ist **In die Kosten einrechnen** aus, zählt die
   Anschaffung nirgends mit.
 - **Verkaufspreis:** **Stundensatz für deine Arbeit**, Vorgabe für den **Aufschlag** (je Projekt änderbar) und
   **Zuschlag für Fehldrucke** – für den Preisrechner in Projekten, Drucken und Druckdatei prüfen. Der Stundensatz
