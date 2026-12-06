@@ -658,9 +658,10 @@ station** finds it on your home network, **Pair** shows a code that you allow on
 
 - **Transfer …** sends all data of this computer to the station: inventory, prints with their print folders (without
   timelapse videos), photos, filament catalog and access codes. Only once the station confirms the takeover does
-  FilMaNH restart and show **… is the main device – view only here.** at the top. Changes are then made on the station
-  only; you pair phones there. Live view and notifications then come through the station, and costs and “almost empty”
-  are as set there; if the station can’t be reached or has a different version, it says so at the top.
+  FilMaNH restart and show **FilMaNH Station is the main device.** at the top. This computer can still do everything:
+  whatever you change here, the station carries out. You pair phones here or on the station; they connect to the
+  station. Live view and notifications then come through the station, and costs and “almost empty” are as set there;
+  if the station can’t be reached or has a different version, it says so at the top.
 - **Bring back …** makes this computer the main device again: all of the station's data comes here, timelapse videos
   included, FilMaNH restarts, and the station works with this computer again, without pairing anew.
 - **Bring back and unpair …** does the same, but the station is no longer used afterwards: it is unpaired and records
@@ -683,6 +684,9 @@ Settings such as language, timelapse or autostart stay with each device; prices 
   every backup to a second place – another drive, a USB stick or a cloud folder; the last 14 versions are kept there
   too. If the folder can’t be reached, FilMaNH tells you and copies the missing backups later. Versions that exist
   only there appear in the list as well and can be restored – after a reinstall, for example.
+- If a station is the main device, **Backup** shows its backups on the SD card and on a plugged-in USB stick. **Back
+  up now** and **Restore …** act there, and the station restarts to restore; **Import** also replaces its data.
+  **Copies on this computer** are this computer's daily backups of the station's data.
 - **Import from Spoolman** reads spools from a Spoolman server (enter the address, **Check**) or a Spoolman export
   file (**File …**). First it shows what was found, then a second click imports the new spools. Archived spools and
   spools with a diameter other than 1.75 mm are left out; importing again creates no duplicates.

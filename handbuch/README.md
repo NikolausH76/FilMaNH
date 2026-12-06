@@ -664,9 +664,10 @@ suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Sta
 
 - **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
   Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet
-  FilMaNH neu und zeigt oben **Hauptgerät ist … – hier nur ansehen.** Ändern geht dann nur an der Station; Handys
-  koppelst du dort. Live-Bild und Mitteilungen kommen dann über die Station, Kosten und „fast leer“ gelten wie dort;
-  ist die Station nicht erreichbar oder hat sie eine andere Version, steht das oben.
+  FilMaNH neu und zeigt oben **Hauptgerät ist FilMaNH Station.** Dieser Rechner kann danach alles wie vorher: Was du
+  hier änderst, führt die Station aus. Handys koppelst du hier oder an der Station, sie verbinden sich mit der
+  Station. Live-Bild und Mitteilungen kommen dann über die Station, Kosten und „fast leer“ gelten wie dort; ist die
+  Station nicht erreichbar oder hat sie eine andere Version, steht das oben.
 - **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät: Alle Daten der Station kommen hierher, auch die
   Zeitraffer-Videos, FilMaNH startet neu, und die Station arbeitet wieder mit diesem Rechner, ohne neues Koppeln.
 - **Zurückholen und entkoppeln …** macht dasselbe, die Station wird danach aber nicht mehr verwendet: Sie ist entkoppelt
@@ -691,6 +692,10 @@ Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; P
   Cloud-Ordner; auch dort bleiben die letzten 14 Stände. Ist der Ordner gerade nicht erreichbar, meldet FilMaNH das
   und holt die Kopien später nach. Stände, die es nur dort gibt, stehen mit in der Liste und lassen sich
   wiederherstellen – etwa nach einer Neuinstallation.
+- Ist eine Station Hauptgerät, zeigt **Sicherung** ihre Sicherungen auf der SD-Karte und einem gesteckten USB-Stick.
+  **Jetzt sichern** und **Wiederherstellen …** wirken dort, zum Wiederherstellen startet die Station neu; auch
+  **Import** ersetzt ihre Daten. **Kopien an diesem Rechner** sind die täglichen Sicherungen ihres Stands auf diesem
+  Rechner.
 - **Aus Spoolman übernehmen** liest Spulen aus einem Spoolman-Server (Adresse eingeben, **Prüfen**) oder einer
   Spoolman-Exportdatei (**Datei …**). Erst steht da, was gefunden wurde, dann übernimmt ein zweiter Klick die neuen
   Spulen. Archivierte und Spulen mit anderem Durchmesser als 1,75 mm bleiben außen vor; ein erneuter Import legt
