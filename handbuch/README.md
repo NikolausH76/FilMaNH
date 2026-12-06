@@ -575,10 +575,9 @@ sich gleich eintragen.
 
 ## 13. Einstellungen
 
-**Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,). Hell oder dunkel
-richtet sich nach dem System.
+**Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,).
 
-**Allgemein:** **Sprache** (wie das System, Deutsch,
+**Allgemein:** **Darstellung** (System, Hell, Dunkel), **Sprache** (wie das System, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; spricht das System keine davon, Englisch), **Beim Schließen
 weiterlaufen**, **Mit dem Rechner starten** (empfohlen), **Mitteilungen** (Druck fertig, Spule reicht nicht, neue
 Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker; **Fertig** und **Fehler**

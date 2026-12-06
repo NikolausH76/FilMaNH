@@ -569,10 +569,9 @@ right there.
 
 ## 13. Settings
 
-**Settings** is in the sidebar below **Shopping list**, on the Mac also in the FilMaNH menu (⌘,). Light or dark
-follows the system.
+**Settings** is in the sidebar below **Shopping list**, on the Mac also in the FilMaNH menu (⌘,).
 
-**General:** **Language** (as the system, Deutsch,
+**General:** **Appearance** (System, Light, Dark), **Language** (as the system, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; if the system uses none of them, English), **Keep running
 when closed**, **Launch at login** (recommended), **Notifications** (print finished, spool will run out, new spool
 detected), **Sounds** (print finished, cancelled or printer error; **Finished** and **Error** play them as
