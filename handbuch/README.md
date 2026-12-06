@@ -90,12 +90,12 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
 
 ![Übersicht](bilder/01-uebersicht.png)
 
-- **Drucker** links, druckende zuerst: beim laufenden Druck Fortschritt mit Schicht, Restzeit, Ende und geschätzte
-  Kosten; Hinweise zu diesem Druck (falsches Material, andere Farbe, abrasives Filament, Spule reicht nicht) direkt
-  darunter. Dann Drucker und AMS als Bild: jede Spule in ihrer Farbe, der geladene Slot markiert, ein Slot mit
-  Filament, aber ohne zugeordnete Spule gestrichelt; daneben je Slot Nummer, Farbe und Rest, dazu Feuchte und
-  Temperatur des AMS und eine laufende Trocknung. Abgesetzt die externe Spule. Ein Klick auf den Drucker öffnet ihn.
-  Rechts im Kopf der Karte: die Druckstunden gesamt und **Live** (siehe [Drucker](#6-drucker)).
+- **Drucker** links, druckende zuerst: beim laufenden Druck Fortschrittsbalken mit Restzeit, Ende, Schicht und
+  geschätzten Kosten; Hinweise zu diesem Druck (falsches Material, andere Farbe, abrasives Filament, Spule reicht
+  nicht) direkt darunter. Dann je AMS die Slots: jede Spule als Ring in ihrer Farbe mit Nummer, Farbe und Rest, der
+  geladene Slot markiert, ein Slot mit Filament, aber ohne zugeordnete Spule gestrichelt; dazu Feuchte und Temperatur
+  des AMS und eine laufende Trocknung. Daneben die externe Spule. Ein Klick auf den Drucker öffnet ihn. Im Kopf der
+  Karte stehen Zustand und Druckstunden gesamt, rechts **Licht** und **Live** (siehe [Drucker](#6-drucker)).
 - **Zuletzt gedruckt** mit Menge und Kosten.
 - **Zu erledigen** rechts, jeweils mit der passenden Aktion:
   - Druck mit offenem Ende ([Ende offen](#ende-offen)): **Fertig gedruckt** bucht mit einem Klick, wenn alle Spulen
@@ -114,12 +114,13 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
 ![Spulen](bilder/05-spulen.png)
 
 Filter nach Zustand (Voll, Angebrochen, Fast leer, Leer, Archiv), Material, Hersteller und Lagerort; Suche, Ansicht
-als **Raster** oder **Liste**. Voll heißt: Von der Spule wurde noch nichts gedruckt. **Etiketten** druckt Etiketten
-für alle angezeigten Spulen. **Fehlende Etiketten** steht da, sobald neue Spulen noch kein Etikett haben (auch am
+als **Raster** oder **Liste**. Voll heißt: Von der Spule wurde noch nichts gedruckt. **Etiketten drucken** (Symbol oben)
+druckt Etiketten für alle angezeigten Spulen. **Fehlende Etiketten** steht da, sobald neue Spulen noch kein Etikett haben (auch am
 Handy angelegte), und druckt genau diese.
 
 Die **Sortierung** (Nummer, Füllstand in beide Richtungen, Name, Hersteller, Material, zuletzt benutzt, neueste
-zuerst) bleibt gespeichert. Filter und Suche bleiben, wenn du aus einer Spule zurückkommst.
+zuerst) bleibt gespeichert. Ein Klick auf eine Spule zeigt sie rechts neben der Liste; Filter, Suche und Bildlauf
+bleiben dabei stehen.
 
 ### Neue Spule
 
@@ -166,7 +167,7 @@ werden – einlegen genügt.
 ![Spule](bilder/06-spule.png)
 
 Restbestand, Ort (Slot oder Lagerort; ein Klick ändert ihn), Material, Preis, Feuchte, **Bewertung** und jede
-Buchung im Verlauf. Ist der Rest nur geschätzt, steht **Seit … nicht gewogen.** mit **Wiegen** dabei. **Mehr** zeigt
+Buchung im Verlauf. Ist der Rest nur geschätzt, steht **Seit … nicht gewogen.** dabei. **Mehr** zeigt
 Restwert und Preis je kg, Genauigkeit, Charge, wann die Spule angelegt, geöffnet und getrocknet wurde, Bambu-ID, EAN,
 die gelernte **Korrektur** (wirkt ab der zweiten Wiegung), Mindestbestand und Notiz.
 
@@ -178,8 +179,8 @@ schon gedruckt hast und für die der Rest noch reicht.
 
 ![Menü einer Spule](bilder/07-spule-mehr.png)
 
-**Wiegen** steht oben. Im Menü **…**: Bearbeiten, Rest korrigieren, Ort ändern, Weitere Spule wie diese, Etikett
-drucken, Foto hinzufügen (bzw. ändern und entfernen), Archivieren (bzw. **Zurückholen**) und Löschen. Ein **Foto**
+**Wiegen** und **Etikett drucken** stehen unter dem Rest, **Schließen** (×) blendet die Spule aus. Im Menü **…**:
+Bearbeiten, Rest korrigieren, Ort ändern, Weitere Spule wie diese, Foto hinzufügen (bzw. ändern und entfernen), Archivieren (bzw. **Zurückholen**) und Löschen. Ein **Foto**
 gilt für alle Spulen dieses Filaments und zeigt die echte Farbe in der Mitte des Rings; ohne Foto steht dort die
 Struktur des Filaments in seiner Farbe – glänzend bei Seide, mit Glitzer bei Galaxy.
 
@@ -574,7 +575,10 @@ sich gleich eintragen.
 
 ## 13. Einstellungen
 
-**Allgemein:** **Darstellung** (System, Hell, Dunkel), **Hintergrundbild**, **Sprache** (wie das System, Deutsch,
+**Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,). Hell oder dunkel
+richtet sich nach dem System.
+
+**Allgemein:** **Sprache** (wie das System, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; spricht das System keine davon, Englisch), **Beim Schließen
 weiterlaufen**, **Mit dem Rechner starten** (empfohlen), **Mitteilungen** (Druck fertig, Spule reicht nicht, neue
 Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker; **Fertig** und **Fehler**
@@ -695,8 +699,7 @@ Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; P
 ![Daten](bilder/25-einst-daten.png)
 
 **Über FilMaNH:** Version, Filament-Katalog mit Stand (**Aktualisieren** lädt den neuesten), Updates, **Diagnose ›
-Kopieren** (für die Hilfe, ohne Seriennummern, Adressen und Codes), Lizenzen. Die installierte Version steht auch
-oben in der Seitenleiste; ist ein Update da, wird sie rot.
+Kopieren** (für die Hilfe, ohne Seriennummern, Adressen und Codes), Lizenzen.
 **GitHub › Öffnen** führt zur Projektseite, **Weiterempfehlen › Link kopieren** legt ihren Link in die Zwischenablage – zum Teilen, wo du willst.
 
 ![Über FilMaNH](bilder/26-einst-ueber.png)

@@ -90,12 +90,12 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
 
 ![Overview](images/01-uebersicht.png)
 
-- **Printers** on the left, printing ones first: for the current print the progress with layer, time left, end and
-  estimated cost; notices about this print (wrong material, different colour, abrasive filament, spool won’t last)
-  right below. Then the printer and each AMS as a picture: every spool in its colour, the loaded slot marked, a slot
-  with filament but no assigned spool dashed; beside it number, colour and remaining amount per slot, plus the AMS
-  humidity and temperature and a running drying cycle. The external spool set apart. Click a printer to open it.
-  Top right of the card: total print hours and **Live** (see [Printers](#6-printers)).
+- **Printers** on the left, printing ones first: for the current print a progress bar with time left, end, layer
+  and estimated cost; notices about this print (wrong material, different colour, abrasive filament, spool won’t
+  last) right below. Then the slots of each AMS: every spool as a ring in its colour with number, colour and remaining
+  amount, the loaded slot marked, a slot with filament but no assigned spool dashed; plus the AMS humidity and
+  temperature and a running drying cycle. Next to it the external spool. Click a printer to open it. The card’s
+  header shows the state and total print hours, on the right **Light** and **Live** (see [Printers](#6-printers)).
 - **Recently printed** with amount and cost.
 - **To do** on the right, each with the matching action:
   - A print whose end is unknown ([End unknown](#end-unknown)): **Finished** deducts it with one click if all spools
@@ -114,12 +114,13 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
 ![Spools](images/05-spulen.png)
 
 Filter by state (Full, Opened, Almost empty, Empty, Archive), material, brand and location; search; view as **Grid**
-or **List**. Full means nothing has been printed from the spool yet. **Labels** prints labels for all spools shown.
+or **List**. Full means nothing has been printed from the spool yet. **Print labels** (icon at the top) prints labels for all spools shown.
 **Missing labels** appears as soon as new spools have no label yet (including spools created on a phone) and prints
 exactly those.
 
 The **sort order** (number, fill level in either direction, name, brand, material, last used, newest first) is
-remembered. Filters and search stay when you come back from a spool.
+remembered. Click a spool to show it to the right of the list; filters, search and scroll position stay as they
+are.
 
 ### New spool
 
@@ -165,7 +166,7 @@ load them.
 ![Spool](images/06-spule.png)
 
 Remaining amount, location (slot or shelf; click to change it), material, price, moisture, **Rating** and every
-deduction in the history. If the remaining amount is only estimated, **Not weighed since …** appears with **Weigh**.
+deduction in the history. If the remaining amount is only estimated, **Not weighed since …** appears.
 **More** shows the remaining value and price per kg, accuracy, batch, when the spool was added, opened and dried,
 Bambu ID, EAN, the learned **Correction** (applies from the second weighing), minimum stock and note.
 
@@ -177,8 +178,8 @@ you have printed before and that the remaining filament is still enough for.
 
 ![Spool menu](images/07-spule-mehr.png)
 
-**Weigh** is at the top. In the **…** menu: Edit, Correct remaining, Change location, Another spool like this, Print
-label, Add photo (or change and remove it), Archive (or **Unarchive**) and Delete. A **photo** applies to all spools of
+**Weigh** and **Print label** are below the remaining amount, **Close** (×) hides the spool. In the **…** menu: Edit,
+Correct remaining, Change location, Another spool like this, Add photo (or change and remove it), Archive (or **Unarchive**) and Delete. A **photo** applies to all spools of
 this filament and shows the real colour in the centre of the ring; without a photo, the centre shows the filament’s
 texture in its colour – glossy for silk, sparkling for galaxy.
 
@@ -568,7 +569,10 @@ right there.
 
 ## 13. Settings
 
-**General:** **Appearance** (System, Light, Dark), **Background image**, **Language** (as the system, Deutsch,
+**Settings** is in the sidebar below **Shopping list**, on the Mac also in the FilMaNH menu (⌘,). Light or dark
+follows the system.
+
+**General:** **Language** (as the system, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; if the system uses none of them, English), **Keep running
 when closed**, **Launch at login** (recommended), **Notifications** (print finished, spool will run out, new spool
 detected), **Sounds** (print finished, cancelled or printer error; **Finished** and **Error** play them as
@@ -686,8 +690,7 @@ Settings such as language, timelapse or autostart stay with each device; prices 
 ![Data](images/25-einst-daten.png)
 
 **About FilMaNH:** version, filament catalog with its date (**Update** loads the latest), updates, **Diagnostics ›
-Copy** (for support, without serial numbers, addresses and codes), licenses. The installed version is also shown at
-the top of the sidebar; it turns red when an update is available.
+Copy** (for support, without serial numbers, addresses and codes), licenses.
 **GitHub › Open** takes you to the project page; **Recommend › Copy link** puts its link on the clipboard – to share wherever you like.
 
 ![About FilMaNH](images/26-einst-ueber.png)
