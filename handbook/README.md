@@ -695,7 +695,7 @@ Settings such as language, timelapse or autostart stay with each device; prices 
 
 **About FilMaNH:** version, filament catalog with its date (**Update** loads the latest), updates, **Diagnostics ›
 Copy** (for support, without serial numbers, addresses and codes), licenses.
-**GitHub › Open** takes you to the project page; **Recommend › Copy link** puts its link on the clipboard – to share wherever you like.
+**GitHub › Open** takes you to the project page; **Recommend › Copy link** puts its link on the clipboard – to share wherever you like. **Support FilMaNH › Open** takes you to the Ko-fi page: FilMaNH stays free, and anyone who likes can buy a coffee.
 
 ![About FilMaNH](images/26-einst-ueber.png)
 

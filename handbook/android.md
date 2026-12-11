@@ -186,7 +186,7 @@ Gear at the top right. The app version is shown at the top.
 - **Notifications:** while a print is running, Android shows a notification with its progress and expected end;
   when it ends, **Print finished** or **Print cancelled** arrives. Android asks for permission the first time.
 - With sample data: **End sample data**.
-- **Manual** and **Report a problem**.
+- **Manual**, **Report a problem** and **Support FilMaNH** (Ko-fi page).
 
 ## 9. Widget
 

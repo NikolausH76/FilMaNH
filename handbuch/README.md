@@ -705,7 +705,7 @@ Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; P
 
 **Über FilMaNH:** Version, Filament-Katalog mit Stand (**Aktualisieren** lädt den neuesten), Updates, **Diagnose ›
 Kopieren** (für die Hilfe, ohne Seriennummern, Adressen und Codes), Lizenzen.
-**GitHub › Öffnen** führt zur Projektseite, **Weiterempfehlen › Link kopieren** legt ihren Link in die Zwischenablage – zum Teilen, wo du willst.
+**GitHub › Öffnen** führt zur Projektseite, **Weiterempfehlen › Link kopieren** legt ihren Link in die Zwischenablage – zum Teilen, wo du willst. **Unterstützen › Öffnen** führt zur Ko-fi-Seite: FilMaNH bleibt kostenlos, wer mag, spendiert einen Kaffee.
 
 ![Über FilMaNH](bilder/26-einst-ueber.png)
 

@@ -190,7 +190,7 @@ Zahnrad oben rechts. Oben steht die Version der App.
 - **Mitteilungen:** Während ein Druck läuft, zeigt Android eine Mitteilung mit Fortschritt und erwartetem Ende;
   endet er, kommt **Druck fertig** bzw. **Druck abgebrochen**. Beim ersten Einschalten fragt Android nach der Erlaubnis.
 - Mit Beispieldaten: **Beispieldaten beenden**.
-- **Handbuch** und **Fehler melden**.
+- **Handbuch**, **Fehler melden** und **FilMaNH unterstützen** (Ko-fi-Seite).
 
 ## 9. Widget
 
