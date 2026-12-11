@@ -181,7 +181,7 @@ schon gedruckt hast und für die der Rest noch reicht.
 
 **Wiegen** und **Etikett drucken** stehen unter dem Rest, **Schließen** (×) blendet die Spule aus. Im Menü **…**:
 Bearbeiten, Rest korrigieren, Ort ändern, Weitere Spule wie diese, Foto hinzufügen (bzw. ändern und entfernen), Archivieren (bzw. **Zurückholen**) und Löschen. Ein **Foto**
-gilt für alle Spulen dieses Filaments und zeigt die echte Farbe in der Mitte des Rings; ohne Foto steht dort die
+gilt für alle Spulen dieses Filaments und zeigt die echte Farbe im Kreis unten rechts an der Spule; ohne Foto steht dort die
 Struktur des Filaments in seiner Farbe – glänzend bei Seide, mit Glitzer bei Galaxy.
 
 **Löschen** entfernt eine Spule endgültig, etwa eine versehentlich angelegte oder eine leere, die nicht mehr gebraucht
@@ -580,8 +580,9 @@ sich gleich eintragen.
 **Allgemein:** **Darstellung** (System, Hell, Dunkel), **Sprache** (wie das System, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; spricht das System keine davon, Englisch), **Beim Schließen
 weiterlaufen**, **Mit dem Rechner starten** (empfohlen), **Mitteilungen** (Druck fertig, Spule reicht nicht, neue
-Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker; **Fertig** und **Fehler**
-spielen sie zur Probe).
+Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker) mit **Lautstärke**; für
+**Fertig** und **Fehler** lässt sich per **Datei wählen …** ein eigener Ton nehmen (MP3, WAV, AIFF, M4A, FLAC oder OGG,
+höchstens 15 Sekunden), **Standard** nimmt wieder den eingebauten, ▶ spielt zur Probe.
 
 **Drucker:** verbundene Drucker mit Modell, Adresse und Zustand; **Entfernen** nimmt einen heraus. **Im Netzwerk
 suchen** findet weitere Drucker, auf Wunsch auch in einem anderen Netz (**auch in Netz**); einen schon eingerichteten

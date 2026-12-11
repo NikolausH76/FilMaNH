@@ -180,7 +180,7 @@ you have printed before and that the remaining filament is still enough for.
 
 **Weigh** and **Print label** are below the remaining amount, **Close** (×) hides the spool. In the **…** menu: Edit,
 Correct remaining, Change location, Another spool like this, Add photo (or change and remove it), Archive (or **Unarchive**) and Delete. A **photo** applies to all spools of
-this filament and shows the real colour in the centre of the ring; without a photo, the centre shows the filament’s
+this filament and shows the real colour in the circle at the bottom right of the spool; without a photo, the circle shows the filament’s
 texture in its colour – glossy for silk, sparkling for galaxy.
 
 **Delete** removes a spool for good, e.g. one created by mistake or an empty one that’s no longer needed. This only
@@ -574,8 +574,9 @@ right there.
 **General:** **Appearance** (System, Light, Dark), **Language** (as the system, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; if the system uses none of them, English), **Keep running
 when closed**, **Launch at login** (recommended), **Notifications** (print finished, spool will run out, new spool
-detected), **Sounds** (print finished, cancelled or printer error; **Finished** and **Error** play them as
-a preview).
+detected), **Sounds** (print finished, cancelled or printer error) with **Volume**; **Choose file …** sets
+your own sound for **Finished** and **Error** (MP3, WAV, AIFF, M4A, FLAC or OGG, 15 seconds max), **Standard** goes back to
+the built-in one, ▶ plays it as a preview.
 
 **Printers:** connected printers with model, address and status; **Remove** takes one out. **Search network** finds
 more printers, also in another subnet if you like (**also in subnet**); **Use new address** takes over a printer that
