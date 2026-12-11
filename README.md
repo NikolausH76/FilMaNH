@@ -34,6 +34,10 @@
   <img src="https://img.shields.io/badge/iPhone-bald_im_App_Store-555?style=for-the-badge" alt="iPhone: bald im App Store">
 </p>
 
+<p align="center">
+  <a href="https://ko-fi.com/filmanh"><img src="https://img.shields.io/badge/FilMaNH_unterstützen-Ko--fi-FF5E5B?style=for-the-badge" alt="FilMaNH auf Ko-fi unterstützen"></a>
+</p>
+
 ## Worum es geht
 
 Mit mehreren Spulen und einem AMS verliert man schnell den Überblick: Was steckt wo? Wie viel ist noch drauf? Reicht
@@ -240,6 +244,11 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
   und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
   Original- und Extended Firmware.
 - **Spoolman am Snapmaker U1** (Extended Firmware): die Spule je Kopf aus Spoolman übernehmen
+
+## Unterstützen
+
+FilMaNH ist kostenlos und bleibt es. Wer mag, unterstützt die Entwicklung auf [Ko-fi](https://ko-fi.com/filmanh) mit einem
+Kaffee: als Erstes das Apple-Entwicklerkonto für Mac und iPhone, danach neue Drucker, damit weitere Marken dazukommen.
 
 ## Fragen und Fehler
 

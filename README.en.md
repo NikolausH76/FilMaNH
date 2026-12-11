@@ -34,6 +34,10 @@
   <img src="https://img.shields.io/badge/iPhone-soon_on_the_App_Store-555?style=for-the-badge" alt="iPhone: soon on the App Store">
 </p>
 
+<p align="center">
+  <a href="https://ko-fi.com/filmanh"><img src="https://img.shields.io/badge/Support_FilMaNH-Ko--fi-FF5E5B?style=for-the-badge" alt="Support FilMaNH on Ko-fi"></a>
+</p>
+
 ## What it's for
 
 With several spools and an AMS it's easy to lose track: What's loaded where? How much is left? Is it enough for the
@@ -241,6 +245,12 @@ helps.
   history, and the Extended firmware with login – checked in the simulator. Capturing and deducting prints works on
   the device, with the original and the Extended firmware.
 - **Spoolman on the Snapmaker U1** (Extended firmware): taking over the spool per toolhead from Spoolman
+
+## Support
+
+FilMaNH is free and will stay free. If you like, support its development with a coffee on
+[Ko-fi](https://ko-fi.com/filmanh): first the Apple developer account for Mac and iPhone, then new printers so more brands
+can be added.
 
 ## Questions and bugs
 
