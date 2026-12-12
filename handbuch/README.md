@@ -18,11 +18,12 @@ wenn du es bestätigst.
 10. [Modelle](#10-modelle)
 11. [Auswertung](#11-auswertung)
 12. [Einkauf](#12-einkauf)
-13. [Einstellungen](#13-einstellungen)
-14. [Im Hintergrund](#14-im-hintergrund)
-15. [Tastatur und Scanner](#15-tastatur-und-scanner)
-16. [Daten und Datenschutz](#16-daten-und-datenschutz)
-17. [Häufige Fragen](#17-häufige-fragen)
+13. [Verkauf](#13-verkauf)
+14. [Einstellungen](#14-einstellungen)
+15. [Im Hintergrund](#15-im-hintergrund)
+16. [Tastatur und Scanner](#16-tastatur-und-scanner)
+17. [Daten und Datenschutz](#17-daten-und-datenschutz)
+18. [Häufige Fragen](#18-häufige-fragen)
 
 ---
 
@@ -50,7 +51,7 @@ Beim ersten Start sucht FilMaNH die Drucker im Netzwerk und fragt für jeden ein
 
 - **Zugangscode:** Ist Bambu Studio auf dem Rechner eingerichtet, übernimmt FilMaNH den Code von dort. Sonst steht
   er am Drucker unter **Einstellungen › WLAN**.
-- **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#13-einstellungen).
+- **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#14-einstellungen).
 - **Kein Drucker gefunden:** Liegt der Drucker in einem anderen Netz (z.B. einem eigenen Netz für Smart-Home-Geräte),
   das Netz wie `192.168.2` oder die IP-Adresse des Druckers eingeben.
 
@@ -244,8 +245,9 @@ Die Vorschau zeigt alle Etiketten bzw. alle Bögen so, wie sie gedruckt werden.
 ![Etikettenbögen](bilder/09b-etiketten-bogen.png)
 
 Unter **Vorlage** stehen Etikettenrollen sowie A4-Bögen von Avery Zweckform und Herma und US-Letter-Bögen von Avery,
-jeweils mit Bestellnummer (gleichwertige zusammengefasst), Größe und Anzahl je Bogen. Passt keine, legt
-**Eigene Größe …** ein einzelnes Etikett oder einen Bogen mit Spalten, Zeilen, Rändern und Abständen an.
+jeweils mit Bestellnummer (gleichwertige zusammengefasst), Größe und Anzahl je Bogen. Passt keine, legt **Eigene
+Größe …** ein einzelnes Etikett oder einen Bogen mit Spalten, Zeilen, Rändern und Abständen an. Ein einzelnes Etikett
+ist immer quer gestaltet; führt der Druckertreiber es hochkant (etwa Dymo 36 × 89 mm), druckt FilMaNH quer darauf.
 
 **Anzahl je Spule** druckt mehrere gleiche Etiketten, **Beginnen bei Etikett** nutzt angefangene Bögen weiter.
 **Rahmen mitdrucken** druckt die Umrisse mit – zum Ausrichten erst auf Normalpapier. Im Druckdialog die Skalierung
@@ -334,7 +336,10 @@ Druckverlauf des U1 nach: Fertige Drucke werden gebucht, abgebrochene stehen unt
 
 Ist am U1 Spoolman eingerichtet (Extended Firmware, eigener Spoolman-Server), meldet er je Kopf die Spoolman-Spule.
 FilMaNH nimmt dann die aus Spoolman übernommene Spule in den Kopf; eine, die es noch nicht kennt, liest es über den
-Drucker aus Spoolman und legt sie an, wie Spulen mit Chip. In Spoolman ändert FilMaNH nichts.
+Drucker aus Spoolman und legt sie an, wie Spulen mit Chip. Ist FilMaNH mit demselben Spoolman verbunden
+(Einstellungen › Daten › **Spoolman**), meldet der U1 seinen Verbrauch selbst an Spoolman; FilMaNH bucht den Druck aus
+der Druckdatei und überträgt ihn nicht noch einmal. NFC-Aufkleber, die du in FilMaNH einer Spule zuordnest, stehen
+dann auch in Spoolman, wo die Extended Firmware sie sucht. Ohne Verbindung ändert FilMaNH in Spoolman nichts.
 
 **Live** zeigt mit der Extended Firmware das Video der Kamera flüssig (25 Bilder pro Sekunde); mit der Original-Firmware
 etwa ein Bild pro Sekunde, dafür fordert FilMaNH die Kamera an, solange das Bild offen ist. **Licht**
@@ -573,7 +578,213 @@ auch ohne Mindestbestand. Bei jedem Filament steht, wie lange der Bestand noch u
 **Fast leer, ohne Mindestbestand** listet fast leere Spulen, deren Filament keinen Mindestbestand hat; dort lässt er
 sich gleich eintragen.
 
-## 13. Einstellungen
+## 13. Verkauf
+
+Angebote, Auftragsbestätigungen, Lieferscheine, Rechnungen und Rechnungskorrekturen mit eigenem Briefkopf, für
+Firmen in Deutschland und Österreich. Jede Rechnung ist zugleich eine E-Rechnung (ZUGFeRD, Profil EN 16931): ein
+PDF/A mit eingebetteten Rechnungsdaten, das Menschen lesen und Buchhaltungsprogramme einlesen. FilMaNH erstellt die
+Belege; Buchführung und Steuererklärung bleiben bei dir.
+
+**Verkauf** erscheint in der Seitenleiste, sobald unter Einstellungen › **Firma** ein Name eingetragen ist. Ist die
+Station das Hauptgerät, liegen Kunden und Belege dort; der Rechner zeigt und bearbeitet sie wie gewohnt.
+
+### Firma
+
+![Firma](bilder/32-einst-firma.png)
+
+Einstellungen › **Firma:** Name, **Inhaber oder Geschäftsführung**, Anschrift (Deutschland oder Österreich),
+**Handelsregister** und **Kontakt**. Unter **Steuer** **Kleinunternehmer** oder **Mit Umsatzsteuer**, dazu
+**Steuernummer** und **USt-IdNr.** (Österreich: **UID-Nummer**). **Bank** mit IBAN und BIC steht auf jeder Rechnung,
+daneben ein GiroCode, den Banking-Apps einlesen.
+
+- **Briefkopf:** **Logo** (PNG, JPG oder SVG) und **Farbe** für Name, Titel und Linien; **Schwarz** setzt sie zurück.
+- **Gestaltung:** **Briefbogen gestalten …** öffnet den Editor ([Briefbogen](#briefbogen)).
+- **Nummern:** je Belegart die nächste Nummer; **Ändern …** legt den Aufbau fest: eine Vorlage wie RE-2026-0001 oder
+  RE-2612-001 oder eigener Text mit **Jahr**, **Jahr, zweistellig**, **Monat** und **Laufende Nummer**, dazu
+  **Stellen**, **Beginnt neu** (**Jedes Jahr**, **Jeden Monat** oder **Nie**) und **Nächste Nummer**. Wer vorher mit
+  einem anderen Programm geschrieben hat, trägt dort die nächste freie Nummer ein. Unter **Änderungen** steht, wann
+  Aufbau oder nächste Nummer geändert wurden – der Nachweis für einen Sprung in den Nummern.
+- **Vorgaben:** **Sprache der Belege**, **Zahlungsziel**, **Skonto** für neue Rechnungen (Satz und Frist in Tagen),
+  wie lange **Angebote gültig** sind, **Mahnfrist** und **Mahngebühr** (ab der 2. Mahnung).
+
+Rechts steht eine Beispielrechnung mit den aktuellen Angaben.
+
+### Briefbogen
+
+![Briefbogen](bilder/33-briefbogen.png)
+
+**Briefbogen gestalten …** zeigt die Seite so, wie sie gedruckt wird, mit Beispielpositionen und deinen Firmendaten.
+Jede Änderung wird sofort gespeichert und gilt für neue Belege; ausgestellte Belege behalten ihr Aussehen.
+
+- **Seite 1** und **Folgeseiten** wechseln die Seite. Das Menü daneben zeigt das Beispiel als andere Belegart oder in
+  einer anderen **Sprache des Belegs**.
+- **Einfügen:** **Text**, **Bild …** (PNG, JPG, WebP oder SVG), **Linie**, **Fläche**, **Fußzeile** und **Logo** (die
+  letzten beiden, solange sie fehlen).
+- Ziehen verschiebt, die Griffe am Rahmen ändern die Größe. Kanten und Mitten rasten an Rändern, Seitenmitte,
+  Anschriftfeld und anderen Elementen ein; mit gedrückter ⌘-Taste (Windows: Strg) frei, mit ⇧ nur waagrecht oder
+  senkrecht. Pfeiltasten schieben um 0,5 mm, mit ⇧ um 5 mm. **Raster** blendet ein 5-mm-Raster ein und rundet auf ganze
+  Millimeter.
+- Doppelklick auf einen Text oder Enter bearbeitet ihn direkt auf der Seite, Esc beendet.
+- **Feld einfügen** setzt Angaben aus den Firmendaten ein, z.B. Telefon oder IBAN; sie folgen jeder Änderung dort. Ein
+  Klick auf das Feld: **Mit Bezeichnung „Tel.“** oder **Entfernen**. Eine Zeile, deren Felder alle leer sind, entfällt.
+- **Ebenen** (links): Was oben steht, liegt vorn; Ziehen ändert die Reihenfolge. Elemente unter **Beleginhalt** liegen
+  hinter Text und Positionen. Das Auge blendet aus, das Schloss sperrt.
+- **Anschriftfeld**, **Infoblock** und **Text und Positionen** stehen fest nach DIN 5008, damit der Fensterumschlag
+  passt. Ein Element, das im Anschriftfeld liegt oder Infoblock oder Text verdeckt, ist rot umrandet.
+- Rechts stehen die Einstellungen des gewählten Elements: Schrift, Größe, Farbe, Ausrichtung, Lage in Millimetern und
+  **Erscheint auf**. Ohne Auswahl: **Anschriftfeld** (**Form A** oder **Form B**), **Falz- und Lochmarken**, Ränder,
+  **Briefpapier**, Schrift und **Akzentfarbe** des Belegs, Aussehen der Positionen.
+- **Vorlage:** **Klassisch**, **Modern**, **Kompakt** oder **Leer** als Ausgangspunkt; Akzentfarbe, Briefpapier und
+  geladene Schriften bleiben.
+- ⌘Z und ⇧⌘Z (Windows: Strg+Z, Strg+Y) nehmen zurück und wiederholen, ⌘D dupliziert, ⌫ bzw. Entf löscht; ⌘+, ⌘− und
+  ⌘0 oder ⌘ mit dem Mausrad zoomen.
+
+**Schriften:** Inter, Source Sans 3, Source Serif 4, IBM Plex Sans, IBM Plex Serif und Lora sind dabei. **Auf diesem
+Rechner** listet die installierten Schriften, die sich einbetten lassen; die gewählte übernimmt FilMaNH, damit jedes
+PDF gleich aussieht. **Schrift laden …** übernimmt TTF- oder OTF-Dateien, auch mehrere Schnitte auf einmal.
+
+**Briefpapier:** Unter **Briefpapier** › **Seite 1** das PDF der Druckerei oder ein Bild in A4 wählen. Seite 2 des PDFs
+gilt für die Folgeseiten, sonst **Wie Seite 1** oder ein eigenes. PDFs übernimmt FilMaNH als Bild mit 300 dpi, damit
+die E-Rechnung gültig bleibt.
+
+**Logo:** **Ersetzen …** beim Logo ändert es auch in den Firmendaten. Ein SVG bleibt Vektorgrafik. Ohne Logo steht der
+Firmenname an seiner Stelle.
+
+### Kunden
+
+![Kunden](bilder/34-kunden.png)
+
+**Kunden** listet Firmen und Privatkunden mit Nummer, Ort, **Letzter Beleg**, **Umsatz** und offenem Betrag, rot bei
+überfälligen Rechnungen; **Firmen**, **Privat** und **Archiv** grenzen ein. Ein Klick auf eine Spaltenüberschrift
+sortiert, ein zweiter kehrt die Reihenfolge um. Das Suchfeld (⌘F bzw. Strg+F) findet Kunden über alle Angaben, auch
+Kundennummer, E-Mail und USt-IdNr.; Pfeiltasten wählen, Enter öffnet zum Bearbeiten.
+
+**+** (⌘N bzw. Strg+N) legt einen Kunden an: **Firma oder Behörde** oder **Privat**, Name, **Ansprechpartner**,
+Anschrift, E-Mail, **USt-IdNr.**, für deutsche Behörden die **Leitweg-ID**, **Sprache der Belege** und
+**Zahlungsziel**. Die **Kundennummer** vergibt FilMaNH, wenn sie leer bleibt. E-Mail, USt-IdNr., PLZ und Leitweg-ID
+prüft FilMaNH beim Verlassen des Felds; gibt es schon einen Kunden mit gleichem Namen, gleicher E-Mail oder USt-IdNr.,
+steht ein Hinweis darunter.
+
+Rechts stehen die Angaben, **Angebot** und **Rechnung** für diesen Kunden und alle seine Belege. Der Rechtsklick auf
+einen Kunden bietet **Neues Angebot**, **Neue Rechnung**, **Bearbeiten …**, **E-Mail schreiben**,
+**Zusammenführen …**, **Archivieren** und **Löschen …**. **Zusammenführen …** räumt doppelt angelegte Kunden auf:
+Belege und Projekte wechseln zum gewählten Kunden, fehlende Angaben werden dort ergänzt, der doppelte wird gelöscht.
+Kunden mit Belegen lassen sich nur archivieren oder zusammenführen, nicht löschen.
+
+Im Projekt schlägt das Feld **Kunde** die Kunden vor. **Angebot** und **Rechnung** oben im Projekt legen einen Entwurf
+mit dem Verkaufspreis des Projekts an; unter **Belege** stehen alle Belege des Projekts.
+
+### Angebote und Rechnungen
+
+![Rechnungen](bilder/35-rechnungen.png)
+
+**Angebote** zeigt Angebote, Auftragsbestätigungen und Lieferscheine, **Rechnungen** die Rechnungen und
+Rechnungskorrekturen, jeweils mit Summen, Filter und Jahr. Spalten sortieren wie bei den Kunden; die Suche findet auch
+Beträge und Kundennummern, unter der Liste stehen Anzahl, Summe und offener Betrag der gezeigten Belege. Der
+Rechtsklick auf einen Beleg bietet **Öffnen**, **PDF sichern …**, **Per E-Mail senden …**, **Zahlung eintragen …**,
+**Mahnen …**, **Kopie als Entwurf**, bei Entwürfen **Entwurf löschen** und bei ausgestellten Belegen **Stornieren**.
+Neben dem Status einer gemahnten Rechnung steht die letzte Mahnstufe. **+** (⌘N bzw. Strg+N) beginnt einen neuen Beleg.
+
+Ein neuer Beleg ist ein **Entwurf** und wird beim Tippen gespeichert; rechts steht die Vorschau des PDFs.
+
+![Neue Rechnung](bilder/36-rechnung.png)
+
+- **Kunde:** Tippen sucht nach Name, Nummer, Ort oder E-Mail, ohne Eingabe stehen die zuletzt genutzten Kunden oben;
+  ein neuer Name lässt sich gleich als Kunde anlegen. **Ohne Kundendaten** trägt die Anschrift nur im Beleg ein, **Für
+  diesen Beleg ändern** passt sie nur hier an.
+- **Datum:** Rechnungen und Korrekturen tragen das Datum des Ausstellens; ein älterer Entwurf rückt auf heute, das
+  Zahlungsziel mit. Angebote, Auftragsbestätigungen und Lieferscheine lassen sich frei datieren. **Leistungsdatum**
+  als **Tag** oder **Zeitraum**, bei Angeboten **Gültig** in Tagen.
+- **Zahlung** (Rechnung): **Noch offen** mit **Zahlbar** in Tagen und bei Bedarf **Skonto** mit Satz und Frist; die
+  Rechnung nennt Datum und Betrag mit Abzug. Schon bezahlt, etwa beim Verkauf vor Ort: **Bar erhalten**, **Per Karte
+  erhalten**, **Online erhalten, z. B. PayPal** oder **Per Überweisung erhalten** – die Rechnung bestätigt dann den
+  Erhalt statt ein Zahlungsziel zu nennen und ist mit dem Ausstellen bezahlt.
+- **Betreff**, **Bestellnummer** des Kunden, **Steuer** (mit Umsatzsteuer, Kleinunternehmer, innergemeinschaftliche
+  Lieferung, Steuerschuldnerschaft des Leistungsempfängers oder Ausfuhr – der passende Hinweis kommt auf den Beleg),
+  **Sprache** und **Projekt**.
+- **Positionen** mit **Menge**, **Einheit**, **Einzelpreis netto** und bei Bedarf eigenem Steuersatz; **Rabatt** auf
+  alles; unter **Texte** **Einleitung** und **Schluss**. Beim Tippen der Bezeichnung schlägt FilMaNH Positionen
+  früherer Belege mit Einheit und Preis vor; ↓ und Enter übernehmen. Enter im Preis der letzten Position beginnt eine
+  neue. **Mehr** (…) neben einer Position oder der Rechtsklick: **Nach oben**, **Nach unten**, **Duplizieren**,
+  **Position darunter einfügen** und **Position entfernen**; eine entfernte Position holt **Widerrufen** zurück.
+
+**Vor dem Ausstellen** listet, was noch fehlt, z.B. die USt-IdNr. des Kunden bei einer Lieferung in die EU. Eine
+Kleinbetragsrechnung bis 250 € brutto (Österreich 400 €) braucht keinen Empfänger; ohne Empfänger trägt sie keine
+E-Rechnungsdaten. **Ausstellen** zeigt zur Kontrolle Nummer, Empfänger, Datum, Betrag und Zahlung, vergibt dann die
+Nummer und schreibt den Beleg fest: Danach lässt er sich weder ändern noch löschen. Eine falsche Rechnung korrigiert
+eine **Rechnungskorrektur**; deckt sie den ganzen Betrag, steht die Rechnung auf **Storniert** (siehe
+[Stornieren](#stornieren)).
+
+Ein ausgestellter Beleg:
+
+- **PDF** sichert das PDF.
+- **E-Mail** öffnet im Mailprogramm eine neue Mail an den Kunden mit Text in der Sprache des Belegs und dem PDF im
+  Anhang, bei Behörden zusätzlich mit der XRechnung, und markiert den Beleg als versendet. Abschicken musst du sie
+  selbst. Kann das Mailprogramm keinen Anhang übernehmen, öffnet sich eine leere Mail und der Ordner mit der Datei.
+- **Bezahlt …** trägt eine Zahlung mit Datum und Betrag ein, auch Teilzahlungen; in der Skontofrist schlägt **Mit
+  Skonto: …** den Betrag mit Abzug vor. Geht er bis zur Frist ein, ist die Rechnung bezahlt. Ist nach dem Zahlungsziel
+  noch etwas offen, steht die Rechnung auf **Überfällig**; ein Angebot nach seinem Ablauf auf **Abgelaufen**.
+- **Mahnen …** erscheint, sobald eine Rechnung überfällig ist (siehe [Mahnungen](#mahnungen)).
+- Unter **Mehr** (…): aus einem Angebot **Auftragsbestätigung erstellen**, **Lieferschein erstellen** oder **Rechnung
+  erstellen**, aus einer Rechnung **Rechnungskorrektur erstellen**; außerdem **Kopie als Entwurf**, **XRechnung
+  sichern …**, bei Angeboten **Angenommen**, **Abgelehnt** und **Wieder offen**, **Als versendet markieren**,
+  **Mahnen …** und zuletzt **Stornieren**.
+- **Verlauf:** wann der Beleg ausgestellt, versendet, bezahlt, gemahnt oder storniert wurde und welche Folgebelege
+  daraus entstanden sind. Er lässt sich nicht ändern.
+- **Notiz:** nur für dich, nicht auf dem Beleg.
+
+### Stornieren
+
+Ausgestellte Belege werden nie gelöscht, ihre Nummern bleiben lückenlos. **Stornieren** unter **Mehr** (…) oder im
+Rechtsklick:
+
+- **Rechnung:** **Stornieren …** zeigt Nummer der Korrektur, Kunde und Betrag; **Grund** ist freiwillig und steht auf
+  der Korrektur. **Rechnung stornieren** stellt sofort eine Rechnungskorrektur über den ganzen Betrag mit Bezug auf die
+  Rechnung aus; die Rechnung steht danach auf **Storniert**. Schon Gezahltes steht auf der Korrektur als Erstattung,
+  **Erstattet …** trägt die Rückzahlung ein. Gibt es zur Rechnung schon eine Korrektur über einen Teil, wird der Rest
+  ebenfalls als **Rechnungskorrektur** erfasst. Zusammen dürfen die Korrekturen den Rechnungsbetrag nicht übersteigen.
+- **Angebot, Auftragsbestätigung, Lieferschein:** stehen danach auf **Storniert**. **Widerrufen** in der Meldung stellt
+  den Stand davor wieder her, **Wieder offen** unter **Mehr** setzt den Beleg auf offen.
+
+### Mahnungen
+
+![Mahnen](bilder/37-mahnen.png)
+
+**Mahnen …** öffnet links die Angaben und rechts das Schreiben, wie es gedruckt wird:
+
+- **Stufe:** **Zahlungserinnerung**, **1. Mahnung**, **2. Mahnung** oder **Letzte Mahnung**; vorgeschlagen ist die
+  nächste. Einleitung und Schluss wechseln mit, solange sie nicht geändert sind.
+- **Zahlbar bis:** neue Frist, vorgeschlagen mit der **Mahnfrist** aus **Einstellungen › Firma**.
+- **Mahngebühr:** ab der 2. Mahnung die Vorgabe aus den Firmendaten. Gebühr und Pauschale gibt es erst, wenn der
+  Kunde im Verzug ist; die erste Mahnung, die den Verzug erst auslöst, darf nichts kosten.
+- **Verzugszinsen** mit dem gesetzlichen Satz: in Deutschland 9 Prozentpunkte über dem Basiszinssatz zwischen
+  Unternehmen, 5 bei Privatkunden (§ 288 BGB); in Österreich 9,2 Punkte über dem Basiszinssatz vom 1.1. bzw. 1.7.
+  des Halbjahres zwischen Unternehmen (§ 456 UGB), 4 % bei Privatkunden. FilMaNH rechnet je Zeitraum, mit jeder
+  Änderung des Basiszinssatzes und nach jeder Teilzahlung; Rechnungskorrekturen mindern den Betrag von Anfang an.
+  Vorgeschlagen ab: in Deutschland 30 Tage nach der Fälligkeit (nur zwischen Unternehmen), in Österreich der Tag nach
+  der Fälligkeit; nach einer Mahnung der Tag nach ihrer Frist, wenn das früher ist. Bei Privatkunden in Deutschland
+  erst nach einer Mahnung. **ab** lässt sich ändern. Fehlt ein neuer Basiszinssatz, weist der Dialog darauf hin; ein Update von FilMaNH bringt ihn mit.
+- **Pauschale 40,00 €:** nur zwischen Unternehmen; die Mahngebühr wird darauf angerechnet (§ 288 Abs. 5 BGB,
+  § 458 UGB).
+
+Darunter stehen Rechnungsbetrag, schon Bezahltes, Zinsen, Gebühren und **Zu zahlen**; das Schreiben trägt dazu einen
+GiroCode. **Erstellen** legt die Mahnung unveränderlich ab. Sie steht dann unter **Mahnungen** im Beleg, mit PDF und
+E-Mail; mit dem Anhang im Mailprogramm gilt sie als versendet. Eine Mahnung ist ein Schreiben, keine Rechnung: ohne
+Umsatzsteuer und ohne E-Rechnung.
+
+### Für das Steuerbüro
+
+**Für das Steuerbüro …** (Knopf oben in **Rechnungen**): **Letztes Quartal**, dieses oder letztes Jahr oder ein
+Zeitraum mit **Von** und **Bis**. **Sichern …** schreibt eine ZIP-Datei mit allen ausgestellten Belegen des Zeitraums
+als PDF, nach Belegart in Ordnern, den Mahnungen im Ordner `Mahnungen` und zwei Listen:
+
+- `Belege.csv`: Art, Nummer, Datum, Leistungszeitraum, Fälligkeit, Kunde mit Nummer, Land und USt-IdNr., Steuerfall,
+  Bezug (z.B. die Rechnung einer Korrektur), Beträge, Bezahlt, Status, Datei und Prüfsumme. Mahnungen stehen dort mit
+  der Rechnung als Bezug, ohne Beträge.
+- `Umsatzsteuer.csv`: Netto und Umsatzsteuer je Steuersatz aus Rechnungen und Rechnungskorrekturen, Korrekturen
+  negativ.
+
+## 14. Einstellungen
 
 **Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,).
 
@@ -616,6 +827,8 @@ bzw. Provinz verschieden ist; für ein Land, das FilMaNH nicht kennt, Euro und 0
   zählt nur für die **Arbeitszeit**, die du dort einträgst, nie für die Druckzeit.
 
 ![Kosten](bilder/23-einst-kosten.png)
+
+**Firma:** Absender, Briefkopf, Nummern und Vorgaben für Angebote und Rechnungen, siehe [Verkauf](#13-verkauf).
 
 **Erfassung:** Grenze für „fast leer“, Korrektur aus Wiegungen lernen, Feuchte in der Auswertung, Bambu-Spulen mit RFID automatisch anlegen,
 Druckdateien aufbewahren (Datei und Bild, oder nur Bild), Zeitraffer herunterladen und wie viel Platz Druckdateien
@@ -696,6 +909,17 @@ Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; P
   **Jetzt sichern** und **Wiederherstellen …** wirken dort, zum Wiederherstellen startet die Station neu; auch
   **Import** ersetzt ihre Daten. **Kopien an diesem Rechner** sind die täglichen Sicherungen ihres Stands auf diesem
   Rechner.
+- **Spoolman** verbindet FilMaNH dauerhaft mit einem Spoolman-Server: Adresse eingeben, **Prüfen** zeigt, was in
+  welche Richtung dazukommt, **Verbinden** sichert und gleicht ab. Danach gleicht das Hauptgerät jede Minute ab, auf
+  Klick mit **Jetzt abgleichen** sofort:
+  - Neue Spulen kommen auf die andere Seite, mit Filament und Hersteller. In Spoolman steht die Nummer aus FilMaNH im
+    Feld **FilMaNH**.
+  - Verbrauch geht in beide Richtungen: Drucke aus FilMaNH nach Spoolman, was andere Drucker oder Programme in Spoolman
+    abbuchen, nach FilMaNH (im Verlauf der Spule **Aus Spoolman**).
+  - Lagerort, Charge, Notiz, aufgebraucht und NFC-Aufkleber gleichen sich ebenso ab. Ändern sich beide Seiten
+    zugleich, gilt FilMaNH.
+  - Gelöschte Spulen bleiben auf der anderen Seite. Spulen mit anderem Durchmesser als 1,75 mm bleiben in Spoolman.
+  - **Trennen** beendet den Abgleich; was bis zum erneuten Verbinden geschieht, kommt dann nach.
 - **Aus Spoolman übernehmen** liest Spulen aus einem Spoolman-Server (Adresse eingeben, **Prüfen**) oder einer
   Spoolman-Exportdatei (**Datei …**). Erst steht da, was gefunden wurde, dann übernimmt ein zweiter Klick die neuen
   Spulen. Archivierte und Spulen mit anderem Durchmesser als 1,75 mm bleiben außen vor; ein erneuter Import legt
@@ -717,7 +941,7 @@ nichts installiert.
 **Hilfe:** dieses Handbuch in der Sprache der App, dazu die Handbücher der Handy-Apps, mit Suche über alle Kapitel.
 **F1** öffnet es von überall.
 
-## 14. Im Hintergrund
+## 15. Im Hintergrund
 
 Das Fenster zu schließen beendet FilMaNH nicht – Drucke werden weiter verfolgt (Einstellungen › Allgemein ›
 **Beim Schließen weiterlaufen**, ab Werk an).
@@ -731,12 +955,15 @@ Das Fenster zu schließen beendet FilMaNH nicht – Drucke werden weiter verfolg
 
 Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nach dem Hochfahren gleich im Hintergrund.
 
-## 15. Tastatur und Scanner
+## 16. Tastatur und Scanner
 
 ![Befehle](bilder/27-befehle.png)
 
-- **⌘K** (Mac) bzw. **Strg+K** (Windows): Suche nach Spulen, Druckern, Drucken, Modellen und Befehlen.
-- **F1**: [Hilfe](#13-einstellungen).
+- **⌘K** (Mac) bzw. **Strg+K** (Windows): Suche nach Spulen, Druckern, Drucken, Modellen, Kunden, Belegen und
+  Befehlen.
+- In **Kunden**, **Angebote** und **Rechnungen**: **⌘F** bzw. **Strg+F** sucht, **⌘N** bzw. **Strg+N** legt neu an,
+  Pfeiltasten wählen, Enter öffnet, der Rechtsklick zeigt das Kontextmenü.
+- **F1**: [Hilfe](#14-einstellungen).
 - **⌘[** oder **⌘←** (Mac) bzw. **Alt+←** (Windows), die Zurück-Taste der Maus oder der Pfeil vor dem Titel: einen
   Schritt zurück auf dem Weg, den man gekommen ist; **⌘]** bzw. **Alt+→** oder die Vor-Taste der Maus wieder vor.
 - Eine `.gcode.3mf` auf das Fenster ziehen: Druckdatei prüfen. Bilder auf einen Druck oder ein Projekt ziehen: als
@@ -745,7 +972,7 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - Scannt er die EAN einer Spule oder ihres Kartons, öffnet sich **Neue Spule** – bei einer bekannten EAN mit dem
   Filament schon gewählt.
 
-## 16. Daten und Datenschutz
+## 17. Daten und Datenschutz
 
 - Alle Daten liegen auf deinem Rechner, auch Druckdateien, Fotos und Zeitraffer, im Datenordner der App
   (Einstellungen › Daten › **Datenordner** › **Öffnen**).
@@ -763,12 +990,13 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - Ist eine Station Hauptgerät, gehen die Daten samt Zugangscodes über die gekoppelte, verschlüsselte Verbindung auf
   sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand.
 - Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung (auf Klick), einen
-  Spoolman-Import, wenn du einen startest, und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy
+  Spoolman-Import, wenn du einen startest, die Spoolman-Verbindung, wenn du eine einrichtest (nur zur eingegebenen
+  Adresse), und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy
   scannst (dann ruft FilMaNH genau diese Seite ab – nie eine Adresse im eigenen Netzwerk).
 
 Die vollständige Datenschutzerklärung für Programm und Apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md).
 
-## 17. Häufige Fragen
+## 18. Häufige Fragen
 
 **Der Drucker wird nicht gefunden.** Drucker eingeschaltet und im selben Netzwerk? Liegt er in einem anderen Netz,
 unter Einstellungen › Drucker das Netz („auch in Netz“) oder die IP-Adresse eingeben. Ist schon ein Drucker aus

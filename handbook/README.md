@@ -18,11 +18,12 @@ confirm.
 10. [Models](#10-models)
 11. [Statistics](#11-statistics)
 12. [Shopping list](#12-shopping-list)
-13. [Settings](#13-settings)
-14. [Running in the background](#14-running-in-the-background)
-15. [Keyboard and scanner](#15-keyboard-and-scanner)
-16. [Data and privacy](#16-data-and-privacy)
-17. [FAQ](#17-faq)
+13. [Sales](#13-sales)
+14. [Settings](#14-settings)
+15. [Running in the background](#15-running-in-the-background)
+16. [Keyboard and scanner](#16-keyboard-and-scanner)
+17. [Data and privacy](#17-data-and-privacy)
+18. [FAQ](#18-faq)
 
 ---
 
@@ -50,7 +51,7 @@ On first launch FilMaNH searches your network for printers and asks for each one
 
 - **Access code:** If Bambu Studio is set up on the computer, FilMaNH takes the code from there. Otherwise you find
   it on the printer under **Settings › WLAN**.
-- **Purchase price** (optional): for the machine costs, see [Settings](#13-settings).
+- **Purchase price** (optional): for the machine costs, see [Settings](#14-settings).
 - **No printer found:** If the printer is on a different subnet (e.g. a separate network for smart-home devices),
   enter that subnet like `192.168.2` or the printer’s IP address.
 
@@ -243,9 +244,10 @@ The preview shows all labels or all sheets exactly as they are printed.
 
 ![Label sheets](images/09b-etiketten-bogen.png)
 
-**Template** lists label rolls plus A4 sheets from Avery Zweckform and Herma and US Letter sheets from Avery, each with
-its product number (equivalent ones combined), size and labels per sheet. If none fits, **Custom size …** sets up a
-single label or a sheet with columns, rows, margins and gaps.
+**Template** lists label rolls plus A4 sheets from Avery Zweckform and Herma and US Letter sheets from Avery, each
+with its product number (equivalent ones combined), size and labels per sheet. If none fits, **Custom size …** sets up
+a single label or a sheet with columns, rows, margins and gaps. A single label is always laid out in landscape; if the
+printer driver lists it in portrait (such as Dymo 36 × 89 mm), FilMaNH prints across it.
 
 **Copies per spool** prints several identical labels, **Start at label** reuses partly used sheets. **Print
 outlines** adds the outlines – to align on plain paper first. Keep the scale at 100 % in the print dialog. FilMaNH
@@ -333,7 +335,10 @@ the U1's print history: finished prints are deducted, cancelled ones appear as *
 
 If Spoolman is set up on the U1 (Extended firmware, your own Spoolman server), it reports the Spoolman spool in each
 head. FilMaNH then puts the spool imported from Spoolman into that head; one it doesn’t know yet is read from Spoolman
-via the printer and created, like spools with a chip. FilMaNH changes nothing in Spoolman.
+via the printer and created, like spools with a chip. If FilMaNH is connected to the same Spoolman (Settings › Data ›
+**Spoolman**), the U1 reports its consumption to Spoolman itself; FilMaNH deducts the print from the print file and
+doesn’t send it again. NFC stickers you assign to a spool in FilMaNH then also appear in Spoolman, where the Extended
+firmware looks for them. Without a connection FilMaNH changes nothing in Spoolman.
 
 **Live** shows the camera video smoothly with the Extended firmware (25 frames per second); with the original firmware
 about one frame per second, for which FilMaNH requests the camera only while the image is open. **Light**
@@ -567,7 +572,207 @@ even without a minimum stock. Each filament shows roughly how long the stock wil
 **Almost empty, no minimum stock** lists almost empty spools whose filament has no minimum stock; you can enter one
 right there.
 
-## 13. Settings
+## 13. Sales
+
+Quotes, order confirmations, delivery notes, invoices and credit notes with your own letterhead, for businesses in
+Germany and Austria. Every invoice is also an e-invoice (ZUGFeRD, profile EN 16931): a PDF/A with embedded invoice
+data that people can read and accounting software can import. FilMaNH creates the documents; bookkeeping and tax
+returns stay with you.
+
+**Sales** appears in the sidebar as soon as a name is entered under Settings › **Company**. If a station is the main
+device, customers and documents are kept there; this computer shows and edits them as usual.
+
+### Company
+
+![Company](images/32-einst-firma.png)
+
+Settings › **Company:** name, **Owner or managing director**, address (Germany or Austria), **Commercial register**
+and **Contact**. Under **Tax**, **Small business** or **With VAT**, plus **Tax number** and **VAT ID** (Austria:
+**VAT ID (UID)**). **Bank** with IBAN and BIC is on every invoice, next to a GiroCode that banking apps can scan.
+
+- **Letterhead:** **Logo** (PNG, JPG or SVG) and **Color** for name, title and lines; **Black** resets it.
+- **Design:** **Design letterhead …** opens the designer ([Letterhead designer](#letterhead-designer)).
+- **Numbers:** the next number per document type; **Change …** sets the format: a template such as RE-2026-0001 or
+  RE-2612-001, or your own text with **Year**, **Year, two digits**, **Month** and **Sequential number**, plus
+  **Digits**, **Restarts** (**Every year**, **Every month** or **Never**) and **Next number**. If you wrote documents
+  with another program before, enter the next free number there. **Changes** lists when the format or the next number
+  was changed – the record behind a jump in the numbers.
+- **Defaults:** **Language of documents**, **Payment term**, **Early payment discount** for new invoices (rate and
+  period in days), **Quotes valid** in days, **Reminder deadline** and **Reminder fee** (from the second reminder).
+
+On the right is a sample invoice with the current details.
+
+### Letterhead designer
+
+![Letterhead](images/33-briefbogen.png)
+
+**Design letterhead …** shows the page exactly as it will print, with sample items and your company details. Every
+change is saved straight away and applies to new documents; issued documents keep their look.
+
+- **Page 1** and **Following pages** switch the page. The menu next to them shows the sample as another document type
+  or in another **Document language**.
+- **Insert:** **Text**, **Image …** (PNG, JPG, WebP or SVG), **Line**, **Shape**, **Footer** and **Logo** (the last
+  two while they are missing).
+- Drag to move; the handles on the frame resize. Edges and centres snap to margins, page centre, address field and
+  other elements; hold ⌘ (Windows: Ctrl) to move freely, ⇧ to keep to one direction. Arrow keys move by 0.5 mm, with ⇧
+  by 5 mm. **Grid** shows a 5 mm grid and rounds to whole millimetres.
+- Double-click a text or press Enter to edit it right on the page; Esc ends.
+- **Insert field** adds details from the company data, e.g. phone or IBAN; they follow every change there. Click the
+  field for **With label “Phone”** or **Remove**. A line whose fields are all empty is left out.
+- **Layers** (left): what is at the top lies in front; drag to change the order. Elements below **Document content** lie
+  behind text and items. The eye hides, the lock locks.
+- **Address field**, **Info block** and **Text and items** stay fixed per DIN 5008 so the window envelope fits. An
+  element inside the address field or covering the info block or text has a red outline.
+- On the right are the settings of the selected element: font, size, colour, alignment, position in millimetres and
+  **Appears on**. With nothing selected: **Address field** (**Form A** or **Form B**), **Fold and punch marks**,
+  margins, **Stationery**, font and **Accent color** of the document, look of the items.
+- **Template:** **Classic**, **Modern**, **Compact** or **Empty** as a starting point; accent colour, stationery and
+  loaded fonts stay.
+- ⌘Z and ⇧⌘Z (Windows: Ctrl+Z, Ctrl+Y) undo and redo, ⌘D duplicates, ⌫ or Del deletes; ⌘+, ⌘− and ⌘0 or ⌘ with the
+  scroll wheel zoom.
+
+**Fonts:** Inter, Source Sans 3, Source Serif 4, IBM Plex Sans, IBM Plex Serif and Lora are included. **On this
+computer** lists the installed fonts that allow embedding; FilMaNH copies the one you choose so every PDF looks the
+same. **Load font …** adds TTF or OTF files, several styles at once if you like.
+
+**Stationery:** under **Stationery** › **Page 1**, choose your printer's PDF or an A4 image. Page 2 of the PDF is used
+for the following pages, otherwise **Same as page 1** or a separate one. FilMaNH takes PDFs over as an image at 300 dpi
+so the e-invoice stays valid.
+
+**Logo:** **Replace …** on the logo also changes it in the company details. An SVG stays a vector graphic. Without a
+logo, the company name takes its place.
+
+### Customers
+
+![Customers](images/34-kunden.png)
+
+**Customers** lists businesses and private customers with number, town, **Last document**, **Revenue** and amount
+outstanding, in red for overdue invoices; **Businesses**, **Private** and **Archive** narrow the list. Clicking a
+column header sorts, clicking again reverses the order. The search field (⌘F or Ctrl+F) finds customers by any detail,
+including customer number, email and VAT ID; arrow keys select, Enter opens for editing.
+
+**+** (⌘N or Ctrl+N) adds a customer: **Business or authority** or **Private**, name, **Contact person**, address,
+email, **VAT ID**, for German public authorities the **Leitweg ID**, **Language of documents** and **Payment term**.
+FilMaNH assigns the **Customer no.** if you leave it empty. Email, VAT ID, postcode and Leitweg ID are checked when
+you leave the field; if a customer with the same name, email or VAT ID already exists, a note appears below.
+
+On the right are the details, **Quote** and **Invoice** for this customer and all their documents. Right-clicking a
+customer offers **New quote**, **New invoice**, **Edit …**, **Write email**, **Merge …**, **Archive** and
+**Delete …**. **Merge …** cleans up customers entered twice: documents and projects move to the chosen customer,
+missing details are filled in there, and the duplicate is deleted. Customers with documents can only be archived or
+merged, not deleted.
+
+In a project, the **Customer** field suggests your customers. **Quote** and **Invoice** at the top of the project
+create a draft with the project’s selling price; **Documents** lists all documents of the project.
+
+### Quotes and invoices
+
+![Invoices](images/35-rechnungen.png)
+
+**Quotes** shows quotes, order confirmations and delivery notes, **Invoices** shows invoices and credit notes, each
+with totals, filter and year. Columns sort as for customers; the search also finds amounts and customer numbers, and
+below the list are the count, total and amount outstanding of the documents shown. Right-clicking a document offers
+**Open**, **Save PDF …**, **Send by email …**, **Record payment …**, **Send reminder …**, **Copy as draft**, for drafts
+**Delete draft** and for issued documents **Cancel**. An invoice that has been reminded shows the last reminder level
+next to its status. **+** (⌘N or Ctrl+N) starts a new document.
+
+A new document is a **Draft** and is saved as you type; on the right is a preview of the PDF.
+
+![New invoice](images/36-rechnung.png)
+
+- **Customer:** typing searches by name, number, town or email; with nothing typed, the most recently used customers
+  come first, and a new name can be added as a customer right away. **Without customer record** enters the address in
+  this document only; **Change for this document** changes it for this document only.
+- **Date:** invoices and credit notes carry the date they are issued; an older draft moves to today, the payment term
+  with it. Quotes, order confirmations and delivery notes can be dated freely. **Date of supply** as a **Day** or
+  **Period**, for quotes **Valid** in days.
+- **Payment** (invoice): **Not yet paid** with **Payable** in days and, if needed, an **Early payment discount** with
+  rate and period; the invoice states the date and the reduced amount. Already paid, for example when selling in
+  person: **Received in cash**, **Received by card**, **Received online, e.g. PayPal** or **Received by bank
+  transfer** – the invoice then confirms receipt instead of stating a payment term, and it is paid as soon as it is
+  issued.
+- **Subject**, the customer’s **Order number**, **Tax** (with VAT, small business, intra-Community supply, reverse
+  charge or export – the matching note goes on the document), **Language** and **Project**.
+- **Items** with **Quantity**, **Unit**, **Unit price (net)** and, if needed, their own tax rate; **Discount** on
+  everything; under **Texts**, **Introduction** and **Closing**. While you type a name, FilMaNH suggests items from
+  earlier documents with unit and price; ↓ and Enter take one over. Enter in the price of the last item starts a new
+  one. **More** (…) next to an item, or a right-click: **Move up**, **Move down**, **Duplicate**, **Insert item
+  below** and **Remove item**; **Undo** brings a removed item back.
+
+**Before issuing** lists what is still missing, e.g. the customer’s VAT ID for a supply within the EU. A small-amount
+invoice up to €250 gross (Austria €400) needs no recipient; without one it carries no e-invoice data. **Issue** shows
+the number, recipient, date, amount and payment for a final check, then assigns the number and locks the document:
+after that it can be neither changed nor deleted. A wrong invoice is corrected with a **Credit note**; if it covers
+the whole amount, the invoice is marked **Cancelled** (see [Cancelling](#cancelling)).
+
+An issued document:
+
+- **PDF** saves the PDF.
+- **Email** opens a new message to the customer in your mail program, with text in the document’s language and the
+  PDF attached (for public authorities also the XRechnung), and marks the document as sent. You send it yourself. If
+  the mail program can’t take an attachment, an empty message opens along with the folder containing the file.
+- **Paid …** records a payment with date and amount, partial payments too; within the discount period, **With
+  discount: …** suggests the reduced amount. If it arrives by the deadline, the invoice is paid. If something is still
+  open after the payment term, the invoice is marked **Overdue**; a quote past its validity is marked **Expired**.
+- **Send reminder …** appears as soon as an invoice is overdue (see [Payment reminders](#payment-reminders)).
+- Under **More** (…): from a quote **Create order confirmation**, **Create delivery note** or **Create invoice**, from
+  an invoice **Create credit note**; also **Copy as draft**, **Save XRechnung …**, for quotes **Accepted**,
+  **Declined** and **Open again**, **Mark as sent**, **Send reminder …** and, last, **Cancel**.
+- **History:** when the document was issued, sent, paid, reminded or cancelled, and which follow-up documents came
+  from it. It cannot be changed.
+- **Note:** only for you, not on the document.
+
+### Cancelling
+
+Issued documents are never deleted, and their numbers stay gap-free. **Cancel** under **More** (…) or on a right-click:
+
+- **Invoice:** **Cancel …** shows the credit note number, customer and amount; **Reason** is optional and is printed on
+  the credit note. **Cancel invoice** immediately issues a credit note for the whole amount that refers to the
+  invoice; the invoice is then marked **Cancelled**. Anything already paid appears on the credit note as a refund, and
+  **Refunded …** records the repayment. If the invoice already has a credit note for part of it, record the rest as a
+  **Credit note** as well. Together, the credit notes must not exceed the invoice amount.
+- **Quote, order confirmation, delivery note:** marked **Cancelled** afterwards. **Undo** in the message restores the
+  previous status, **Open again** under **More** sets the document to open.
+
+### Payment reminders
+
+![Send reminder](images/37-mahnen.png)
+
+**Send reminder …** shows the details on the left and the letter on the right, as it will print:
+
+- **Level:** **Payment reminder**, **First reminder**, **Second reminder** or **Final reminder**; the next one is
+  suggested. Introduction and closing change with it as long as you haven’t edited them.
+- **Payable by:** the new deadline, suggested from the **Reminder deadline** under **Settings › Company**.
+- **Reminder fee:** from the second reminder, the default from the company details. Fees and the flat-rate
+  compensation are only possible once the customer is in default; the first reminder, which only puts the customer in
+  default, must not cost anything.
+- **Default interest** at the statutory rate: in Germany 9 percentage points above the base rate between businesses,
+  5 for consumers (§ 288 BGB); in Austria 9.2 points above the base rate of 1 January or 1 July of the half-year
+  between businesses (§ 456 UGB), 4% for consumers. FilMaNH calculates per period, with every change of the base rate
+  and after every part payment; credit notes reduce the amount from the start. Suggested start: in Germany 30 days
+  after the due date (between businesses only), in Austria the day after the due date; after a reminder, the day after
+  its deadline if that is earlier. For consumers in Germany only after a reminder. **from** can be changed. If a new base rate
+  is missing, the dialog says so; an update of FilMaNH brings it.
+- **Flat-rate compensation €40.00:** between businesses only; the reminder fee is offset against it (§ 288 (5) BGB,
+  § 458 UGB).
+
+Below are the invoice amount, anything already paid, interest, fees and **Amount due**; the letter adds a GiroCode.
+**Create** files the reminder so it can no longer be changed. It then appears under **Reminders** in the document,
+with PDF and email; once attached in the mail program, it counts as sent. A reminder is a letter, not an invoice: no
+VAT and no e-invoice.
+
+### For the accountant
+
+**For the accountant …** (button at the top of **Invoices**): **Last quarter**, this or last year, or a period with
+**From** and **To**. **Save …** writes a ZIP file with all issued documents of the period as PDFs, in folders by
+document type, the reminders in the folder `Mahnungen` and two lists (column names in German):
+
+- `Belege.csv`: type, number, date, period of supply, due date, customer with number, country and VAT ID, tax case,
+  reference (e.g. the invoice of a credit note), amounts, paid, status, file and checksum. Reminders are listed there
+  with the invoice as reference, without amounts.
+- `Umsatzsteuer.csv`: net amount and VAT per tax rate from invoices and credit notes, credit notes negative.
+
+## 14. Settings
 
 **Settings** is in the sidebar below **Shopping list**, on the Mac also in the FilMaNH menu (⌘,).
 
@@ -610,6 +815,8 @@ doesn’t know, euro and 0 %; with no country at all, euro and 19 %).
   **Labour** time you enter there, never to the print time.
 
 ![Costs](images/23-einst-kosten.png)
+
+**Company:** sender, letterhead, numbers and defaults for quotes and invoices, see [Sales](#13-sales).
 
 **Tracking:** threshold for “almost empty”, learn correction from weighings, humidity in statistics, create Bambu spools with RFID
 automatically, keep print files (file and image, or image only), download timelapses and the maximum space print
@@ -687,6 +894,16 @@ Settings such as language, timelapse or autostart stay with each device; prices 
 - If a station is the main device, **Backup** shows its backups on the SD card and on a plugged-in USB stick. **Back
   up now** and **Restore …** act there, and the station restarts to restore; **Import** also replaces its data.
   **Copies on this computer** are this computer's daily backups of the station's data.
+- **Spoolman** connects FilMaNH to a Spoolman server for good: enter the address, **Check** shows what will be added
+  in which direction, **Connect** backs up and syncs. From then on the main device syncs every minute, or right away
+  with **Sync now**:
+  - New spools go to the other side, with filament and manufacturer. In Spoolman the FilMaNH number is in the field
+    **FilMaNH**.
+  - Consumption goes both ways: prints from FilMaNH to Spoolman, and what other printers or programs deduct in Spoolman
+    to FilMaNH (shown as **From Spoolman** in the spool’s history).
+  - Location, lot, note, used up and NFC stickers are synced too. If both sides change at the same time, FilMaNH wins.
+  - Deleted spools stay on the other side. Spools with a diameter other than 1.75 mm stay in Spoolman.
+  - **Disconnect** stops syncing; whatever happens until you connect again is caught up then.
 - **Import from Spoolman** reads spools from a Spoolman server (enter the address, **Check**) or a Spoolman export
   file (**File …**). First it shows what was found, then a second click imports the new spools. Archived spools and
   spools with a diameter other than 1.75 mm are left out; importing again creates no duplicates.
@@ -707,7 +924,7 @@ click.
 **Help:** this handbook in the app’s language, plus the handbooks of the phone apps, with search across all chapters.
 **F1** opens it from anywhere.
 
-## 14. Running in the background
+## 15. Running in the background
 
 Closing the window doesn’t quit FilMaNH – prints keep being tracked (Settings › General › **Keep running when
 closed**, on by default).
@@ -721,12 +938,14 @@ closed**, on by default).
 
 With **Launch at login** (Settings › General) FilMaNH starts in the background right after you log in.
 
-## 15. Keyboard and scanner
+## 16. Keyboard and scanner
 
 ![Commands](images/27-befehle.png)
 
-- **⌘K** (Mac) or **Ctrl+K** (Windows): search spools, printers, prints, models and commands.
-- **F1**: [help](#13-settings).
+- **⌘K** (Mac) or **Ctrl+K** (Windows): search spools, printers, prints, models, customers, documents and commands.
+- In **Customers**, **Quotes** and **Invoices**: **⌘F** or **Ctrl+F** searches, **⌘N** or **Ctrl+N** adds, arrow keys
+  select, Enter opens, a right-click shows the context menu.
+- **F1**: [help](#14-settings).
 - **⌘[** or **⌘←** (Mac) or **Alt+←** (Windows), the back button of the mouse or the arrow before the page title: one
   step back along the way you came; **⌘]** or **Alt+→** or the forward button of the mouse goes forward again.
 - Drop a `.gcode.3mf` onto the window: check print file. Drop images onto a print or project: add them as photos.
@@ -734,7 +953,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - A barcode scanner reading the QR code of a FilMaNH label opens that spool directly.
 - Scanning the EAN of a spool or its box opens **New spool** – for a known EAN with the filament already selected.
 
-## 16. Data and privacy
+## 17. Data and privacy
 
 - All data stays on your computer, including print files, photos and timelapses, in the app’s data folder
   (Settings › Data › **Data folder** › **Open**).
@@ -752,12 +971,12 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - If a station is the main device, the data including access codes go to it over the paired, encrypted connection,
   and this computer fetches its inventory every 30 seconds.
 - FilMaNH only goes online to check for updates, to update the catalog (when you click), for a Spoolman import if
-  you start one, and for a shop link when you paste one or scan it with your phone (then FilMaNH fetches exactly that
+  you start one, for the Spoolman connection if you set one up (only to the address you entered), and for a shop link when you paste one or scan it with your phone (then FilMaNH fetches exactly that
   page – never an address on your own network).
 
 The full privacy statement for the program and the apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md) (German and English).
 
-## 17. FAQ
+## 18. FAQ
 
 **The printer isn’t found.** Is it switched on and on the same network? If it is on a different subnet, enter the
 subnet (“also in subnet”) or the IP address under Settings › Printers. If a printer from that subnet is already set
