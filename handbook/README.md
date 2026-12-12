@@ -581,6 +581,7 @@ returns stay with you.
 
 **Sales** appears in the sidebar as soon as a name is entered under Settings › **Company**. If a station is the main
 device, customers and documents are kept there; this computer shows and edits them as usual.
+Viewing invoices and recording payments also works in the phone apps and on the station.
 
 ### Company
 
@@ -589,6 +590,8 @@ device, customers and documents are kept there; this computer shows and edits th
 Settings › **Company:** name, **Owner or managing director**, address (Germany or Austria), **Commercial register**
 and **Contact**. Under **Tax**, **Small business** or **With VAT**, plus **Tax number** and **VAT ID** (Austria:
 **VAT ID (UID)**). **Bank** with IBAN and BIC is on every invoice, next to a GiroCode that banking apps can scan.
+**PayPal** (email address or paypal.me link) appears on invoices and reminders as a further way to pay, or as the only
+one without a bank account.
 
 - **Letterhead:** **Logo** (PNG, JPG or SVG) and **Color** for name, title and lines; **Black** resets it.
 - **Design:** **Design letterhead …** opens the designer ([Letterhead designer](#letterhead-designer)).
@@ -599,6 +602,9 @@ and **Contact**. Under **Tax**, **Small business** or **With VAT**, plus **Tax n
   was changed – the record behind a jump in the numbers.
 - **Defaults:** **Language of documents**, **Payment term**, **Early payment discount** for new invoices (rate and
   period in days), **Quotes valid** in days, **Reminder deadline** and **Reminder fee** (from the second reminder).
+- **Gross prices for consumers:** new documents for private customers start with prices including VAT.
+- **Default notice for consumers** (Germany only): invoices to private customers carry the notice under § 286 (3) BGB.
+  This puts private customers in default 30 days after the due date even without a reminder.
 
 On the right is a sample invoice with the current details.
 
@@ -656,6 +662,17 @@ email, **VAT ID**, for German public authorities the **Leitweg ID**, **Language 
 FilMaNH assigns the **Customer no.** if you leave it empty. Email, VAT ID, postcode and Leitweg ID are checked when
 you leave the field; if a customer with the same name, email or VAT ID already exists, a note appears below.
 
+**Check** next to the VAT ID asks the EU (VIES) whether the number is valid – only when you click; the number and, if
+entered, your own VAT ID are sent to the EU. The result is shown with its date at the customer; the tooltip shows name
+and address from the register and, with your own VAT ID, the **Confirmation number** as proof. If the number changes,
+the check no longer applies.
+
+**More** (…) at the top: **Import …** reads customers from a CSV file (from Lexware Office, sevdesk or Excel, for
+example) or a vCard from your address book. FilMaNH detects separator and character set and assigns the columns by
+their headings; **Columns** lets you change that. The **Preview** shows what will be imported and marks customers that
+**already exist** (same name, email or VAT ID) – they are left out unless you include them explicitly. **Export as
+CSV …** and **Export as vCard …** save the customers shown.
+
 On the right are the details, **Quote** and **Invoice** for this customer and all their documents. Right-clicking a
 customer offers **New quote**, **New invoice**, **Edit …**, **Write email**, **Merge …**, **Archive** and
 **Delete …**. **Merge …** cleans up customers entered twice: documents and projects move to the chosen customer,
@@ -674,7 +691,8 @@ with totals, filter and year. Columns sort as for customers; the search also fin
 below the list are the count, total and amount outstanding of the documents shown. Right-clicking a document offers
 **Open**, **Save PDF …**, **Send by email …**, **Record payment …**, **Send reminder …**, **Copy as draft**, for drafts
 **Delete draft** and for issued documents **Cancel**. An invoice that has been reminded shows the last reminder level
-next to its status. **+** (⌘N or Ctrl+N) starts a new document.
+next to its status; **To remind** shows overdue invoices whose last reminder deadline has passed. **+** (⌘N or
+Ctrl+N) starts a new document.
 
 A new document is a **Draft** and is saved as you type; on the right is a preview of the PDF.
 
@@ -691,9 +709,14 @@ A new document is a **Draft** and is saved as you type; on the right is a previe
   person: **Received in cash**, **Received by card**, **Received online, e.g. PayPal** or **Received by bank
   transfer** – the invoice then confirms receipt instead of stating a payment term, and it is paid as soon as it is
   issued.
+- **Default notice** (invoice to a private customer in Germany): the notice under § 286 (3) BGB, preset from the
+  company details and switchable off here for this invoice.
 - **Subject**, the customer’s **Order number**, **Tax** (with VAT, small business, intra-Community supply, reverse
-  charge or export – the matching note goes on the document), **Language** and **Project**.
-- **Items** with **Quantity**, **Unit**, **Unit price (net)** and, if needed, their own tax rate; **Discount** on
+  charge, export or **Service outside the EU, not subject to VAT**, such as design work for a company in Switzerland –
+  the matching note goes on the document), **Language** and **Project**.
+- **Prices:** **Net** or **Gross**. With Gross you enter prices including VAT; the amount stays exact to the cent, and
+  the document shows the net amount and the VAT included below it. Switching converts the prices.
+- **Items** with **Quantity**, **Unit**, **Unit price (net)** (or **Unit price (gross)**) and, if needed, their own tax rate; **Discount** on
   everything; under **Texts**, **Introduction** and **Closing**. While you type a name, FilMaNH suggests items from
   earlier documents with unit and price; ↓ and Enter take one over. Enter in the price of the last item starts a new
   one. **More** (…) next to an item, or a right-click: **Move up**, **Move down**, **Duplicate**, **Insert item
@@ -721,6 +744,9 @@ An issued document:
 - **History:** when the document was issued, sent, paid, reminded or cancelled, and which follow-up documents came
   from it. It cannot be changed.
 - **Note:** only for you, not on the document.
+- **Keep until:** the end of the statutory retention period – in Germany 8 years for invoices and credit notes, 6 years
+  for quotes and order confirmations, in Austria 7 years, each from the end of the year. Issued documents can’t be
+  deleted anyway.
 
 ### Cancelling
 
@@ -756,10 +782,23 @@ Issued documents are never deleted, and their numbers stay gap-free. **Cancel** 
 - **Flat-rate compensation €40.00:** between businesses only; the reminder fee is offset against it (§ 288 (5) BGB,
   § 458 UGB).
 
+If the customer has other overdue invoices, they are listed under **Other overdue invoices**. Ticked, they go into the
+same letter (a combined reminder): each with its own interest from its statutory start and, between businesses, its
+own flat-rate compensation; the reminder fee is charged once. Every invoice records the reminder in its history.
+
 Below are the invoice amount, anything already paid, interest, fees and **Amount due**; the letter adds a GiroCode.
 **Create** files the reminder so it can no longer be changed. It then appears under **Reminders** in the document,
 with PDF and email; once attached in the mail program, it counts as sent. A reminder is a letter, not an invoice: no
 VAT and no e-invoice.
+
+### Revenue
+
+![Revenue](images/38-umsatz.png)
+
+**Revenue** in the sidebar shows per **Year** the **Net revenue** from issued invoices less credit notes, the **VAT**
+(small businesses: progress towards the **Small business threshold**), **Received** by payment date and **Open** with
+the overdue part. Below are the revenue per month as a chart and table, and **Per customer** with **Share** and the
+amount outstanding; clicking a customer opens it.
 
 ### For the accountant
 
@@ -771,6 +810,24 @@ document type, the reminders in the folder `Mahnungen` and two lists (column nam
   reference (e.g. the invoice of a credit note), amounts, paid, status, file and checksum. Reminders are listed there
   with the invoice as reference, without amounts.
 - `Umsatzsteuer.csv`: net amount and VAT per tax rate from invoices and credit notes, credit notes negative.
+
+Companies in Germany add the folder `DATEV` for import into DATEV with **DATEV booking batch**. The details come from
+the tax office and are kept:
+
+- **Adviser number**, **Client number**, **Chart of accounts** (SKR 03 or SKR 04), **Financial year starts**.
+- **Debtors**: **One collective account** for all customers (default 10000) or **One account per customer**. The
+  account is then the number under **Account + customer number** plus the digits at the end of the customer number
+  (K-1001 → 11001); documents without a customer number go to the number itself. `EXTF_Debitoren.csv` with name,
+  address and VAT ID is added.
+- **Accounts**: **G/L account length** and different accounts. Empty means the account of the chart of accounts (grey
+  in the field); there is no default for 0% VAT.
+
+`EXTF_Buchungsstapel_….csv` contains one booking per invoice and tax rate, gross to the revenue account (DATEV works out
+the VAT): debtor on the debit side, on the credit side for credit notes, cash payments to **Cash**. Intra-Community
+supplies and services to businesses in the EU carry the customer's VAT ID. Payments are not included; the tax office
+books them from the bank statements. The batch is not finalised; the tax office does that after checking it. If the
+period spans two financial years, there is one file per year. Documents in a currency other than euros cannot be
+transferred.
 
 ## 14. Settings
 
@@ -883,6 +940,9 @@ Settings such as language, timelapse or autostart stay with each device; prices 
 - **Backup:** daily and automatic, the last 14; **Back up now** creates one right away, **Open folder** shows them.
   **Restore …** brings a backup back, and FilMaNH then restarts.
 - **Export** of all data as JSON; **Import** replaces the current data, which is kept as a backup.
+- If a backup or import lacks documents that have already been issued (because the backup is older, for example),
+  FilMaNH lists them under **Issued documents missing**. **Restore anyway** goes back to that state; the numbers of
+  the missing documents won’t be assigned again, and the number ranges record the gap.
 - **Print history** as CSV with all costs, net and gross; **Data folder** › **Open** shows the app’s folder.
 - Backup and export contain the database: spools, bookings, prints and settings – not photos, print files, 3D views,
   timelapses and source files. Those are in the data folder (`drucke`, `fotos`, `modelle`); copy it along when moving

@@ -12,9 +12,10 @@ edit them, view and deduct prints. The data stays on the computer. The phone onl
 5. [Spools](#5-spools)
 6. [New spool](#6-new-spool)
 7. [Scan](#7-scan)
-8. [Settings](#8-settings)
-9. [Widget](#9-widget)
-10. [FAQ](#10-faq)
+8. [Sales](#8-sales)
+9. [Settings](#9-settings)
+10. [Widget](#10-widget)
+11. [FAQ](#11-faq)
 
 ---
 
@@ -171,7 +172,23 @@ The **Scan** section recognises:
   shop from the page.
 - **Pairing code** – pairs with the computer.
 
-## 8. Settings
+## 8. Sales
+
+<p>
+  <img src="images/android-verkauf.png" width="240" alt="Sales">
+  <img src="images/android-rechnung.png" width="240" alt="Invoice">
+</p>
+
+The **Sales** tab appears once sales are set up on the computer (**Settings › Company**). At the top is the open
+amount, below it what is overdue and due for a reminder. **Open**, **To remind** and **All** filter the issued
+invoices.
+
+An invoice shows the PDF – swipe to turn pages, pinch to zoom – along with the amount, payments and what is still open.
+**Share …** passes the PDF on, e.g. by email; for invoices it contains the e-invoice. **Record payment** suggests the
+open amount, within the discount period also the amount with discount; date (up to today) and note can be changed.
+Issuing, reminders and cancelling only work on the computer.
+
+## 9. Settings
 
 <img src="images/android-einstellungen.png" width="240" alt="Settings">
 
@@ -188,7 +205,7 @@ Gear at the top right. The app version is shown at the top.
 - With sample data: **End sample data**.
 - **Manual**, **Report a problem** and **Support FilMaNH** (Ko-fi page).
 
-## 9. Widget
+## 10. Widget
 
 The **Prints** widget shows up to three running prints on the home screen: name,
 printer, progress, the expected end (“done at 5:54 PM”) and a dot in the colour of the spool currently printing. To
@@ -199,7 +216,7 @@ The widget fetches the status from the computer itself, only on your home networ
 30 minutes, the app right away when it has new data. Without a connection it shows the last status with its time,
 for up to 12 hours.
 
-## 10. FAQ
+## 11. FAQ
 
 **"Computer not reachable"?** FilMaNH must be running on the computer, and the phone must be on the same Wi-Fi.
 Until then the app shows the last status with its time; changes only work again once the computer can be reached.

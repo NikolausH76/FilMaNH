@@ -587,6 +587,7 @@ Belege; Buchführung und Steuererklärung bleiben bei dir.
 
 **Verkauf** erscheint in der Seitenleiste, sobald unter Einstellungen › **Firma** ein Name eingetragen ist. Ist die
 Station das Hauptgerät, liegen Kunden und Belege dort; der Rechner zeigt und bearbeitet sie wie gewohnt.
+Rechnungen ansehen und Zahlungen eintragen geht auch in den Handy-Apps und an der Station.
 
 ### Firma
 
@@ -595,7 +596,8 @@ Station das Hauptgerät, liegen Kunden und Belege dort; der Rechner zeigt und be
 Einstellungen › **Firma:** Name, **Inhaber oder Geschäftsführung**, Anschrift (Deutschland oder Österreich),
 **Handelsregister** und **Kontakt**. Unter **Steuer** **Kleinunternehmer** oder **Mit Umsatzsteuer**, dazu
 **Steuernummer** und **USt-IdNr.** (Österreich: **UID-Nummer**). **Bank** mit IBAN und BIC steht auf jeder Rechnung,
-daneben ein GiroCode, den Banking-Apps einlesen.
+daneben ein GiroCode, den Banking-Apps einlesen. **PayPal** (E-Mail-Adresse oder paypal.me-Link) nennen Rechnungen und
+Mahnungen als weiteren Zahlungsweg, ohne Konto als einzigen.
 
 - **Briefkopf:** **Logo** (PNG, JPG oder SVG) und **Farbe** für Name, Titel und Linien; **Schwarz** setzt sie zurück.
 - **Gestaltung:** **Briefbogen gestalten …** öffnet den Editor ([Briefbogen](#briefbogen)).
@@ -606,6 +608,9 @@ daneben ein GiroCode, den Banking-Apps einlesen.
   Aufbau oder nächste Nummer geändert wurden – der Nachweis für einen Sprung in den Nummern.
 - **Vorgaben:** **Sprache der Belege**, **Zahlungsziel**, **Skonto** für neue Rechnungen (Satz und Frist in Tagen),
   wie lange **Angebote gültig** sind, **Mahnfrist** und **Mahngebühr** (ab der 2. Mahnung).
+- **Bruttopreise für Privatkunden:** Neue Belege an Privatkunden beginnen mit Preisen inklusive Umsatzsteuer.
+- **Verzugshinweis für Privatkunden** (nur Deutschland): Rechnungen an Privatkunden tragen den Hinweis nach § 286
+  Abs. 3 BGB. Damit sind auch Privatkunden 30 Tage nach Fälligkeit ohne Mahnung im Verzug.
 
 Rechts steht eine Beispielrechnung mit den aktuellen Angaben.
 
@@ -665,6 +670,17 @@ Anschrift, E-Mail, **USt-IdNr.**, für deutsche Behörden die **Leitweg-ID**, **
 prüft FilMaNH beim Verlassen des Felds; gibt es schon einen Kunden mit gleichem Namen, gleicher E-Mail oder USt-IdNr.,
 steht ein Hinweis darunter.
 
+**Prüfen** neben der USt-IdNr. fragt die EU (VIES), ob die Nummer gültig ist – nur auf Klick, dabei gehen die Nummer
+und, wenn eingetragen, die eigene USt-IdNr. an die EU. Das Ergebnis steht mit Datum beim Kunden; der Tooltip zeigt
+Name und Anschrift laut Register und, mit eigener USt-IdNr., die **Bestätigungsnummer** als Nachweis. Ändert sich die
+Nummer, gilt die Prüfung nicht mehr.
+
+**Mehr** (…) oben: **Importieren …** liest Kunden aus einer CSV-Datei (etwa aus Lexware Office, sevdesk oder Excel)
+oder einer vCard aus dem Adressbuch. Trennzeichen und Zeichensatz erkennt FilMaNH, die Spalten ordnet es nach ihren
+Überschriften zu; unter **Spalten** lässt sich das ändern. Die **Vorschau** zeigt, was übernommen wird, und markiert
+Kunden, die **schon vorhanden** sind (gleicher Name, gleiche E-Mail oder USt-IdNr.) – sie bleiben weg, außer man nimmt
+sie ausdrücklich mit. **Als CSV exportieren …** und **Als vCard exportieren …** sichern die gezeigten Kunden.
+
 Rechts stehen die Angaben, **Angebot** und **Rechnung** für diesen Kunden und alle seine Belege. Der Rechtsklick auf
 einen Kunden bietet **Neues Angebot**, **Neue Rechnung**, **Bearbeiten …**, **E-Mail schreiben**,
 **Zusammenführen …**, **Archivieren** und **Löschen …**. **Zusammenführen …** räumt doppelt angelegte Kunden auf:
@@ -683,7 +699,8 @@ Rechnungskorrekturen, jeweils mit Summen, Filter und Jahr. Spalten sortieren wie
 Beträge und Kundennummern, unter der Liste stehen Anzahl, Summe und offener Betrag der gezeigten Belege. Der
 Rechtsklick auf einen Beleg bietet **Öffnen**, **PDF sichern …**, **Per E-Mail senden …**, **Zahlung eintragen …**,
 **Mahnen …**, **Kopie als Entwurf**, bei Entwürfen **Entwurf löschen** und bei ausgestellten Belegen **Stornieren**.
-Neben dem Status einer gemahnten Rechnung steht die letzte Mahnstufe. **+** (⌘N bzw. Strg+N) beginnt einen neuen Beleg.
+Neben dem Status einer gemahnten Rechnung steht die letzte Mahnstufe; **Zu mahnen** zeigt überfällige Rechnungen,
+deren letzte Mahnfrist verstrichen ist. **+** (⌘N bzw. Strg+N) beginnt einen neuen Beleg.
 
 Ein neuer Beleg ist ein **Entwurf** und wird beim Tippen gespeichert; rechts steht die Vorschau des PDFs.
 
@@ -699,10 +716,16 @@ Ein neuer Beleg ist ein **Entwurf** und wird beim Tippen gespeichert; rechts ste
   Rechnung nennt Datum und Betrag mit Abzug. Schon bezahlt, etwa beim Verkauf vor Ort: **Bar erhalten**, **Per Karte
   erhalten**, **Online erhalten, z. B. PayPal** oder **Per Überweisung erhalten** – die Rechnung bestätigt dann den
   Erhalt statt ein Zahlungsziel zu nennen und ist mit dem Ausstellen bezahlt.
+- **Verzugshinweis** (Rechnung an Privatkunden in Deutschland): der Hinweis nach § 286 Abs. 3 BGB, vorgegeben aus den
+  Firmendaten, hier für diese Rechnung abschaltbar.
 - **Betreff**, **Bestellnummer** des Kunden, **Steuer** (mit Umsatzsteuer, Kleinunternehmer, innergemeinschaftliche
-  Lieferung, Steuerschuldnerschaft des Leistungsempfängers oder Ausfuhr – der passende Hinweis kommt auf den Beleg),
-  **Sprache** und **Projekt**.
-- **Positionen** mit **Menge**, **Einheit**, **Einzelpreis netto** und bei Bedarf eigenem Steuersatz; **Rabatt** auf
+  Lieferung, Steuerschuldnerschaft des Leistungsempfängers, Ausfuhr oder **Leistung außerhalb der EU, nicht steuerbar**,
+  etwa eine Konstruktion für eine Firma in der Schweiz – der passende Hinweis kommt auf den Beleg), **Sprache** und
+  **Projekt**.
+- **Preise:** **Netto** oder **Brutto**. Mit Brutto gibt man Preise inklusive Umsatzsteuer ein; der Betrag bleibt auf
+  den Cent stehen, der Beleg zeigt darunter Netto und enthaltene Umsatzsteuer. Beim Umschalten rechnet FilMaNH die
+  Preise um.
+- **Positionen** mit **Menge**, **Einheit**, **Einzelpreis netto** (bzw. **Einzelpreis brutto**) und bei Bedarf eigenem Steuersatz; **Rabatt** auf
   alles; unter **Texte** **Einleitung** und **Schluss**. Beim Tippen der Bezeichnung schlägt FilMaNH Positionen
   früherer Belege mit Einheit und Preis vor; ↓ und Enter übernehmen. Enter im Preis der letzten Position beginnt eine
   neue. **Mehr** (…) neben einer Position oder der Rechtsklick: **Nach oben**, **Nach unten**, **Duplizieren**,
@@ -732,6 +755,9 @@ Ein ausgestellter Beleg:
 - **Verlauf:** wann der Beleg ausgestellt, versendet, bezahlt, gemahnt oder storniert wurde und welche Folgebelege
   daraus entstanden sind. Er lässt sich nicht ändern.
 - **Notiz:** nur für dich, nicht auf dem Beleg.
+- **Aufbewahren bis:** Ende der gesetzlichen Frist – in Deutschland 8 Jahre für Rechnungen und Korrekturen, 6 Jahre
+  für Angebote und Auftragsbestätigungen, in Österreich 7 Jahre, jeweils ab Ende des Jahres. Löschen lassen sich
+  ausgestellte Belege ohnehin nicht.
 
 ### Stornieren
 
@@ -767,10 +793,23 @@ Rechtsklick:
 - **Pauschale 40,00 €:** nur zwischen Unternehmen; die Mahngebühr wird darauf angerechnet (§ 288 Abs. 5 BGB,
   § 458 UGB).
 
+Hat der Kunde weitere überfällige Rechnungen, stehen sie unter **Weitere überfällige Rechnungen**. Angehakt kommen sie
+ins selbe Schreiben (Sammelmahnung): jede mit eigenen Zinsen ab ihrem gesetzlichen Beginn und, zwischen Unternehmen,
+eigener Pauschale; die Mahngebühr gibt es einmal. Jede Rechnung führt die Mahnung in ihrem Verlauf.
+
 Darunter stehen Rechnungsbetrag, schon Bezahltes, Zinsen, Gebühren und **Zu zahlen**; das Schreiben trägt dazu einen
 GiroCode. **Erstellen** legt die Mahnung unveränderlich ab. Sie steht dann unter **Mahnungen** im Beleg, mit PDF und
 E-Mail; mit dem Anhang im Mailprogramm gilt sie als versendet. Eine Mahnung ist ein Schreiben, keine Rechnung: ohne
 Umsatzsteuer und ohne E-Rechnung.
+
+### Umsatz
+
+![Umsatz](bilder/38-umsatz.png)
+
+**Umsatz** in der Seitenleiste zeigt je **Jahr** den **Umsatz netto** aus ausgestellten Rechnungen abzüglich
+Rechnungskorrekturen, die **Umsatzsteuer** (Kleinunternehmer: den Stand zur **Kleinunternehmergrenze**),
+**Eingegangen** nach Zahlungsdatum und **Offen** mit dem überfälligen Teil. Darunter der Umsatz je Monat als Diagramm und
+Tabelle sowie **Je Kunde** mit **Anteil** und offenem Betrag; ein Klick auf den Kunden öffnet ihn.
 
 ### Für das Steuerbüro
 
@@ -783,6 +822,23 @@ als PDF, nach Belegart in Ordnern, den Mahnungen im Ordner `Mahnungen` und zwei 
   der Rechnung als Bezug, ohne Beträge.
 - `Umsatzsteuer.csv`: Netto und Umsatzsteuer je Steuersatz aus Rechnungen und Rechnungskorrekturen, Korrekturen
   negativ.
+
+Firmen in Deutschland legen mit **DATEV-Buchungsstapel** den Ordner `DATEV` zum Einlesen in DATEV bei. Die Angaben
+kommen vom Steuerbüro und bleiben gespeichert:
+
+- **Beraternummer**, **Mandantennummer**, **Kontenrahmen** (SKR 03 oder SKR 04), **Wirtschaftsjahr beginnt**.
+- **Debitoren**: **Ein Sammelkonto** für alle Kunden (Vorgabe 10000) oder **Ein Konto je Kunde**. Dann ist das Konto
+  die Zahl unter **Konto + Kundennummer** plus die Ziffern am Ende der Kundennummer (K-1001 → 11001); Belege ohne
+  Kundennummer gehen auf die Zahl selbst. Dazu kommt `EXTF_Debitoren.csv` mit Namen, Anschrift und USt-IdNr.
+- **Konten**: **Sachkontenlänge** und abweichende Konten. Leer gilt das Konto des Kontenrahmens (grau im Feld); für
+  0 % Umsatzsteuer gibt es keine Vorgabe.
+
+`EXTF_Buchungsstapel_….csv` enthält je Rechnung und Steuersatz eine Buchung, brutto auf das Erlöskonto (DATEV rechnet
+die Umsatzsteuer heraus): Debitor im Soll, bei Korrekturen im Haben, bar Bezahltes auf **Kasse**. Innergemeinschaftliche
+Lieferungen und Leistungen an Unternehmen in der EU tragen die USt-IdNr. des Kunden. Zahlungen sind nicht dabei, die
+bucht das Steuerbüro aus den Kontoauszügen. Der Stapel ist nicht festgeschrieben; das übernimmt die Kanzlei nach der
+Prüfung. Reicht der Zeitraum über zwei Wirtschaftsjahre, gibt es je Jahr eine Datei. Belege in anderer Währung als Euro
+lassen sich nicht übergeben.
 
 ## 14. Einstellungen
 
@@ -896,6 +952,9 @@ Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; P
 - **Sicherung:** täglich automatisch, die letzten 14 Stände; **Jetzt sichern** legt sofort eine an, **Ordner öffnen**
   zeigt sie. **Wiederherstellen …** holt einen Stand zurück, FilMaNH startet dann neu.
 - **Export** aller Daten als JSON; **Import** ersetzt die aktuellen Daten, sie bleiben als Sicherung erhalten.
+- Fehlen in einer Sicherung oder einem Import Belege, die schon ausgestellt sind (etwa weil die Sicherung älter ist),
+  nennt FilMaNH sie unter **Ausgestellte Belege fehlen**. **Trotzdem zurückspielen** setzt den Stand zurück; die
+  Nummern der fehlenden Belege werden danach nicht noch einmal vergeben, und die Nummernkreise vermerken die Lücke.
 - **Druckverlauf** als CSV mit allen Kosten, netto und brutto; **Datenordner** › **Öffnen** zeigt den Ordner der App.
 - Sicherung und Export enthalten die Datenbank: Spulen, Buchungen, Drucke und Einstellungen – nicht Fotos,
   Druckdateien, 3D-Ansichten, Zeitraffer und Quelldateien. Die liegen im Datenordner (`drucke`, `fotos`, `modelle`);

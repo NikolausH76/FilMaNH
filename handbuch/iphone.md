@@ -13,9 +13,10 @@ verschlüsselt. Die App erscheint demnächst im App Store.
 5. [Spulen](#5-spulen)
 6. [Neue Spule](#6-neue-spule)
 7. [Scannen](#7-scannen)
-8. [Einstellungen](#8-einstellungen)
-9. [Widget](#9-widget)
-10. [Häufige Fragen](#10-häufige-fragen)
+8. [Verkauf](#8-verkauf)
+9. [Einstellungen](#9-einstellungen)
+10. [Widget](#10-widget)
+11. [Häufige Fragen](#11-häufige-fragen)
 
 ---
 
@@ -168,7 +169,23 @@ Der Tab **Scannen** erkennt:
   Preis und Shop von der Seite.
 - **Kopplungs-Code** – koppelt mit dem Rechner.
 
-## 8. Einstellungen
+## 8. Verkauf
+
+<p>
+  <img src="bilder/iphone-verkauf.png" width="240" alt="Verkauf">
+  <img src="bilder/iphone-rechnung.png" width="240" alt="Rechnung">
+</p>
+
+Der Bereich **Verkauf** erscheint, sobald am Rechner der Verkauf eingerichtet ist (**Einstellungen › Firma**). Oben
+steht der offene Betrag, darunter, was überfällig und zu mahnen ist. **Offen**, **Zu mahnen** und **Alle** filtern
+die ausgestellten Rechnungen.
+
+Eine Rechnung zeigt das PDF – wischen blättert, zwei Finger zoomen –, dazu Betrag, Zahlungen und was noch offen ist.
+**Teilen …** gibt das PDF weiter, etwa per Mail; Rechnungen enthalten darin die E-Rechnung. **Zahlung eintragen**
+schlägt den offenen Betrag vor, in der Skontofrist auch den Betrag mit Skonto; Datum (bis heute) und Notiz lassen sich
+ändern. Ausstellen, Mahnen und Stornieren gehen nur am Rechner.
+
+## 9. Einstellungen
 
 <img src="bilder/iphone-einstellungen.png" width="240" alt="Einstellungen">
 
@@ -185,7 +202,7 @@ Zahnrad oben rechts. Oben steht die Version der App.
 - Mit Beispieldaten: **Beispieldaten beenden**.
 - **Handbuch** und **Fehler melden**.
 
-## 9. Widget
+## 10. Widget
 
 Das Widget **Drucke** (ab App-Version 1.2) gibt es klein und mittel für den Home-Bildschirm und für den
 Sperrbildschirm. Es zeigt die laufenden Drucke mit Drucker, Fortschritt, dem voraussichtlichen Ende („fertig um
@@ -197,7 +214,7 @@ Prozent. Hinzufügen: lange auf den Home-Bildschirm tippen › **Bearbeiten** �
 Das Widget holt den Stand selbst vom Rechner, nur im Heimnetz. Wie oft, entscheidet iOS; die App aktualisiert es
 sofort, wenn sie neue Daten hat. Ohne Verbindung steht der letzte Stand mit Uhrzeit da, höchstens 12 Stunden lang.
 
-## 10. Häufige Fragen
+## 11. Häufige Fragen
 
 **„Rechner nicht erreichbar“?** FilMaNH muss am Rechner laufen, und das iPhone muss im selben WLAN sein. In den iOS-Einstellungen unter FilMaNH muss **Lokales Netzwerk** erlaubt sein.
 Bis dahin zeigt die App den letzten Stand mit Uhrzeit; Änderungen klappen erst wieder, wenn der Rechner erreichbar ist.
