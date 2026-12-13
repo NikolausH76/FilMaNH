@@ -45,7 +45,13 @@ connects to the printer's ports 8883 (status) and 990 (print files), and for the
 
 ## 2. First setup
 
-On first launch FilMaNH searches your network for printers and asks for each one whether to add it.
+On first launch FilMaNH welcomes you and offers a **tour**. It accompanies the setup and then shows step by step what
+to enter where – printer, costs and VAT, business, your first spools – and every area of the app. The part being shown
+gets a frame, with a voice-over in German and English (the speaker turns it off). **Continue** or → goes to the next
+step, **Back** or ← to the previous one, Esc ends the tour. If you already use FilMaNH, it is offered once after the
+update.
+
+Then FilMaNH searches your network for printers and asks for each one whether to add it.
 
 ![Printer found](images/02-setup-suche.png)
 
@@ -1007,7 +1013,8 @@ what changes; **Install version …** downloads, verifies, installs and restarts
 click.
 
 **Help:** this handbook in the app’s language, plus the handbooks of the phone apps, with search across all chapters.
-**F1** opens it from anywhere.
+**F1** opens it from anywhere. Under **Tour**, **Whole tour** starts the tour from the beginning and a chapter next to
+it starts in the middle; **Start tour** in the command palette does the same.
 
 ## 15. Running in the background
 

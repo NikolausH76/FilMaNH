@@ -45,7 +45,13 @@ bzw. 6000 (Einzelbilder) – liegt eine Firewall dazwischen, müssen sie offen s
 
 ## 2. Ersteinrichtung
 
-Beim ersten Start sucht FilMaNH die Drucker im Netzwerk und fragt für jeden einzeln, ob er hinzugefügt werden soll.
+Beim ersten Start begrüßt dich FilMaNH und bietet eine **Tour** an. Sie begleitet die Einrichtung und zeigt danach
+Schritt für Schritt, was du wo einträgst – Drucker, Kosten und Mehrwertsteuer, Firma, die ersten Spulen – und alle
+Bereiche der App. Die gezeigte Stelle bekommt einen Rahmen, dazu gibt es eine Ansage auf Deutsch und Englisch (der
+Lautsprecher schaltet sie ab). **Weiter** bzw. → geht zum nächsten Schritt, **Zurück** bzw. ← zum vorigen, Esc beendet
+die Tour. Wer FilMaNH schon nutzt, bekommt sie nach dem Update einmal angeboten.
+
+Dann sucht FilMaNH die Drucker im Netzwerk und fragt für jeden einzeln, ob er hinzugefügt werden soll.
 
 ![Drucker gefunden](bilder/02-setup-suche.png)
 
@@ -1025,7 +1031,8 @@ was sich ändert; ein Klick auf **Version … installieren** lädt, prüft, inst
 nichts installiert.
 
 **Hilfe:** dieses Handbuch in der Sprache der App, dazu die Handbücher der Handy-Apps, mit Suche über alle Kapitel.
-**F1** öffnet es von überall.
+**F1** öffnet es von überall. Unter **Tour** startet **Ganze Tour** die Tour von vorn, ein Kapitel daneben mitten
+darin; ebenso **Tour starten** in der Befehlspalette.
 
 ## 15. Im Hintergrund
 
