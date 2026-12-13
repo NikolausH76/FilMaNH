@@ -3,7 +3,7 @@
 *Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md)*
 
 FilMaNH verwaltet deine Filamentspulen und bucht den Verbrauch jedes Drucks automatisch ab. Das Programm läuft
-lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1); auf einem Drucker löscht es nur Dateien,
+lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1, experimentell auch Klipper, Creality und Prusa); auf einem Drucker löscht es nur Dateien,
 wenn du es bestätigst.
 
 1. [Installation](#1-installation)
@@ -51,6 +51,8 @@ Beim ersten Start sucht FilMaNH die Drucker im Netzwerk und fragt für jeden ein
 
 - **Zugangscode:** Ist Bambu Studio auf dem Rechner eingerichtet, übernimmt FilMaNH den Code von dort. Sonst steht
   er am Drucker unter **Einstellungen › WLAN**.
+- **Passwort** (Prusa): steht am Drucker unter **Einstellungen › Netzwerk › PrusaLink**, siehe [Weitere
+  Drucker](#weitere-drucker-experimentell).
 - **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#14-einstellungen).
 - **Kein Drucker gefunden:** Liegt der Drucker in einem anderen Netz (z.B. einem eigenen Netz für Smart-Home-Geräte),
   das Netz wie `192.168.2` oder die IP-Adresse des Druckers eingeben.
@@ -345,6 +347,31 @@ dann auch in Spoolman, wo die Extended Firmware sie sucht. Ohne Verbindung ände
 etwa ein Bild pro Sekunde, dafür fordert FilMaNH die Kamera an, solange das Bild offen ist. **Licht**
 schaltet die Kammerbeleuchtung, **Speicher** zeigt die Druckdateien auf dem U1 und löscht sie auf Wunsch. Zeitraffer
 holt FilMaNH vom U1 nicht.
+
+### Weitere Drucker (experimentell)
+
+FilMaNH liest auch Klipper-Drucker, Creality und Prusa. Diese Anbindungen sind nach den Quellen offener Projekte gebaut
+und im Simulator geprüft, aber noch an keinem echten Gerät erprobt; solche Drucker tragen den Hinweis **experimentell**.
+Eine kurze [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
+
+- **Klipper** (Moonraker, z.B. Qidi, Sovol, Elegoo Neptune 4, Voron): Die Suche findet ihn über Port 7125, einen
+  Zugangscode braucht er nicht. Nach einem **API-Schlüssel** fragt FilMaNH nur, wenn der Drucker eine Anmeldung
+  verlangt. Als Name schlägt es den Rechnernamen des Druckers vor. Ein Extruder ist die externe Spule, mehrere stehen
+  unter **Köpfe**; Mehrfarbsysteme erscheinen als **MMU** (Happy Hare), **AFC** oder **QIDI Box**. **Licht** gibt es,
+  wenn am Drucker ein Ausgang oder eine LED als Licht benannt ist (z.B. `caselight`); **Live** zeigt die erste Kamera,
+  die Moonraker kennt. Spoolman am Drucker gilt wie beim U1.
+- **Creality** (K1-Familie, K2-Familie mit CFS, Hi, Ender-3 V3, K3): über den WebSocket des Druckers, ohne Anmeldung und
+  ohne Einstellung am Drucker. Die Plätze im CFS heißen **A** bis **D** wie am Drucker. Den Verbrauch nimmt FilMaNH aus
+  der Dateiliste des Druckers, den G-Code selbst gibt er nicht heraus; abgebrochene Drucke schätzt es über den
+  Fortschritt. **Live** gibt es nur mit älterer Firmware (Standbilder), neuere hat nur WebRTC.
+- **Prusa** (MK3.5, MK3.9, MK4/MK4S, MINI, XL, CORE One) über PrusaLink: FilMaNH fragt nach dem **Passwort**, es steht
+  am Drucker unter **Einstellungen › Netzwerk › PrusaLink**. Die Seriennummer kennt FilMaNH erst danach. Der MMU3
+  erscheint als **MMU**, der XL unter **Köpfe**. PrusaLink hat weder Kamera noch Licht; abgebrochene Drucke bucht
+  FilMaNH nach der Druckzeit.
+
+Bei allen dreien zeigt **Speicher** die Druckdateien und löscht sie auf Wunsch, nie während eines Drucks. Was lief,
+während FilMaNH aus war, holt es bei Klipper und Creality aus dem Druckverlauf des Druckers nach; PrusaLink führt
+keinen.
 
 ### Spule zuordnen
 

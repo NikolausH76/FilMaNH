@@ -5,7 +5,7 @@
 <h1 align="center">FilMaNH</h1>
 
 <p align="center">
-  <b>Filament and spool manager for Bambu Lab printers and the Snapmaker U1</b><br>
+  <b>Filament and spool manager for Bambu Lab printers and the Snapmaker U1 – experimental support for Klipper, Creality and Prusa</b><br>
   What's in the AMS, how much is left on the spool, what did the print cost?<br>
   Runs locally on your computer, no cloud, no printer settings to change.<br>
   Plus the <a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><b>FilMaNH Station</b></a>: a Raspberry Pi with touch display, scale and label printer right at the printer.
@@ -91,6 +91,8 @@ anything after each print.
   left
 - **Snapmaker U1 with Extended firmware (paxx12):** smooth live view, Spoolman spool per toolhead, assign spools to
   the toolheads via NFC tags
+- **Experimental:** Klipper printers via Moonraker (e.g. Qidi, Sovol, Voron – also with Happy Hare, AFC or QIDI Box),
+  Creality (K1, K2 with CFS, Hi, Ender-3 V3, K3) and Prusa via PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE One)
 - Live view: video on H2, X1 and P2S, continuous still images on P1 and A1; smooth on the Snapmaker U1 with Extended
   firmware, otherwise still images
 - Pop out the live view: its own window without a title bar, freely resizable, optionally always on top
@@ -209,7 +211,8 @@ The program on your computer announces new versions itself and installs them wit
 
 **Requirements:** Bambu Lab printers or a Snapmaker U1 on the same network as the computer (tested with A1 mini, P2S,
 H2C and Snapmaker U1). FilMaNH takes the access code from Bambu Studio; otherwise you find it on the printer under
-**Settings › WLAN**. The Snapmaker U1 needs none.
+**Settings › WLAN**. The Snapmaker U1 needs none. Experimentally also Klipper, Creality and Prusa printers; Prusa needs
+the PrusaLink password (on the printer under **Settings › Network › PrusaLink**).
 
 ## User guide
 
@@ -233,7 +236,8 @@ helps.
 - **Live view on X1, P1 and P2S** (tested with H2C, A1 mini and Snapmaker U1)
 - **Labels on Windows** printed directly to a system printer
 - **USB scale on Windows** (tested on the Mac)
-- **NFC tags** assigned on the Snapmaker U1 and with the iPhone app (checked with the Android app on a real tag)
+- **NFC tags with the iPhone app** (checked with the Android app on a real tag, as well as assigning them on the
+  Snapmaker U1)
 - **Drying in the AMS 2 Pro and AMS HT:** the loaded spools count as dried afterwards – not if drying was stopped
   before half the time
 - **Spool change during a print:** AMS backup spool or swapped by hand – usage is split between both spools at that
@@ -244,6 +248,8 @@ helps.
   history, and the Extended firmware with login – checked in the simulator. Capturing and deducting prints works on
   the device, with the original and the Extended firmware.
 - **Spoolman on the Snapmaker U1** (Extended firmware): taking over the spool per toolhead from Spoolman
+- **Klipper, Creality and Prusa printers:** built from the sources of open projects and checked in the simulator, not
+  yet on a real device
 
 ## Support
 
@@ -260,6 +266,6 @@ Please open an [issue](https://github.com/NikolausH76/FilMaNH/issues).
 © 2026 N. Hass. Kostenlos nutzbar, alle Rechte vorbehalten; der Quellcode ist nicht öffentlich.
 *Free to use, all rights reserved; the source code is not public.* ([Lizenz / License](LICENSE.txt))
 
-FilMaNH ist ein unabhängiges Projekt und nicht mit Bambu Lab oder Snapmaker verbunden. Es nutzt das inoffizielle
-lokale Protokoll der Drucker. *FilMaNH is an independent project and not affiliated with Bambu Lab or Snapmaker. It
-uses the printers’ unofficial local protocol.*
+FilMaNH ist ein unabhängiges Projekt und mit keinem Druckerhersteller verbunden. Es nutzt die lokalen Schnittstellen
+der Drucker, bei Bambu Lab das inoffizielle lokale Protokoll. *FilMaNH is an independent project and not affiliated
+with any printer manufacturer. It uses the printers’ local interfaces, for Bambu Lab the unofficial local protocol.*

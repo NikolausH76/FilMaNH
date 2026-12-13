@@ -3,7 +3,7 @@
 *[Deutsch](../handbuch/README.md) · English · [iPhone app](iphone.md) · [Android app](android.md)*
 
 FilMaNH keeps track of your filament spools and deducts what every print uses, automatically. It runs locally on
-your computer and reads from the printers on your network (Bambu Lab, Snapmaker U1); on a printer it only deletes files you
+your computer and reads from the printers on your network (Bambu Lab, Snapmaker U1, experimentally also Klipper, Creality and Prusa); on a printer it only deletes files you
 confirm.
 
 1. [Installation](#1-installation)
@@ -51,6 +51,8 @@ On first launch FilMaNH searches your network for printers and asks for each one
 
 - **Access code:** If Bambu Studio is set up on the computer, FilMaNH takes the code from there. Otherwise you find
   it on the printer under **Settings › WLAN**.
+- **Password** (Prusa): on the printer under **Settings › Network › PrusaLink**, see [Other
+  printers](#other-printers-experimental).
 - **Purchase price** (optional): for the machine costs, see [Settings](#14-settings).
 - **No printer found:** If the printer is on a different subnet (e.g. a separate network for smart-home devices),
   enter that subnet like `192.168.2` or the printer’s IP address.
@@ -344,6 +346,29 @@ firmware looks for them. Without a connection FilMaNH changes nothing in Spoolma
 about one frame per second, for which FilMaNH requests the camera only while the image is open. **Light**
 switches the chamber light, **Storage** lists the print files on the U1 and deletes them on request. FilMaNH does not
 fetch timelapses from the U1.
+
+### Other printers (experimental)
+
+FilMaNH also reads Klipper printers, Creality and Prusa. These connections are built from the sources of open projects
+and checked in the simulator, but not yet tried on a real device; such printers are marked **experimental**. A short
+[report](https://github.com/NikolausH76/FilMaNH/issues) helps.
+
+- **Klipper** (Moonraker, e.g. Qidi, Sovol, Elegoo Neptune 4, Voron): the search finds it on port 7125; it needs no
+  access code. FilMaNH only asks for an **API key** if the printer requires a login. It suggests the printer’s host name
+  as the name. A single extruder is the external spool, several are listed under **Heads**; multi-material systems
+  appear as **MMU** (Happy Hare), **AFC** or **QIDI Box**. **Light** is there if an output or LED on the printer is
+  named as a light (e.g. `caselight`); **Live** shows the first camera Moonraker knows. Spoolman on the printer works as
+  with the U1.
+- **Creality** (K1 family, K2 family with CFS, Hi, Ender-3 V3, K3): through the printer’s WebSocket, without login and
+  without any setting on the printer. The CFS slots are called **A** to **D**, as on the printer. FilMaNH takes the
+  usage from the printer’s file list, since the printer does not hand out the G-code itself; cancelled prints are
+  estimated from the progress. **Live** only with older firmware (still images); newer firmware only has WebRTC.
+- **Prusa** (MK3.5, MK3.9, MK4/MK4S, MINI, XL, CORE One) via PrusaLink: FilMaNH asks for the **Password**, found on the
+  printer under **Settings › Network › PrusaLink**. Only then does FilMaNH know the serial number. The MMU3 appears as
+  **MMU**, the XL under **Heads**. PrusaLink has neither camera nor light; FilMaNH books cancelled prints by print time.
+
+For all three, **Storage** shows the print files and deletes them on request, never during a print. What ran while
+FilMaNH was off is caught up from the printer’s print history for Klipper and Creality; PrusaLink keeps none.
 
 ### Assign a spool
 

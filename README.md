@@ -5,7 +5,7 @@
 <h1 align="center">FilMaNH</h1>
 
 <p align="center">
-  <b>Filament- und Spulenverwaltung für Bambu-Lab-Drucker und den Snapmaker U1</b><br>
+  <b>Filament- und Spulenverwaltung für Bambu-Lab-Drucker und den Snapmaker U1 – experimentell auch Klipper, Creality und Prusa</b><br>
   Was steckt im AMS, wie viel ist noch auf der Spule, was hat der Druck gekostet?<br>
   Lokal auf deinem Rechner, ohne Cloud und ohne Einstellungen am Drucker.<br>
   Dazu die <a href="https://github.com/NikolausH76/FilMaNH-Station"><b>FilMaNH Station</b></a>: Raspberry Pi mit Touch-Display, Waage und Etikettendrucker direkt am Drucker.
@@ -90,6 +90,9 @@ jedem Druck etwas eintragen musst.
 - AMS, AMS 2 Pro und AMS HT als Bild: Spulen in echter Farbe, Material, Feuchte, Temperatur, Trocknung mit Restzeit
 - **Snapmaker U1 mit Extended Firmware (paxx12):** flüssiges Live-Bild, Spoolman-Spule je Kopf, Spulen per
   NFC-Aufkleber den Köpfen zuordnen
+- **Experimentell:** Klipper-Drucker über Moonraker (z.B. Qidi, Sovol, Voron – auch mit Happy Hare, AFC oder QIDI
+  Box), Creality (K1, K2 mit CFS, Hi, Ender-3 V3, K3) und Prusa über PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE
+  One)
 - Live-Bild: Video bei H2, X1 und P2S, laufende Einzelbilder bei P1 und A1; beim Snapmaker U1 flüssig mit Extended
   Firmware, sonst Einzelbilder
 - Live-Bild auskoppeln: eigenes Fenster ohne Titelleiste, frei in der Größe, auf Wunsch immer im Vordergrund
@@ -208,7 +211,8 @@ Neue Versionen meldet das Programm auf dem Rechner selbst und installiert sie au
 
 **Voraussetzungen:** Bambu-Lab-Drucker oder Snapmaker U1 im selben Netzwerk wie der Rechner (geprüft mit A1 mini, P2S,
 H2C und Snapmaker U1). Den Zugangscode übernimmt FilMaNH aus Bambu Studio, sonst steht er am Drucker unter
-**Einstellungen › WLAN**; der Snapmaker U1 braucht keinen.
+**Einstellungen › WLAN**; der Snapmaker U1 braucht keinen. Experimentell auch Klipper-, Creality- und Prusa-Drucker; Prusa
+braucht das Passwort von PrusaLink (am Drucker unter **Einstellungen › Netzwerk › PrusaLink**).
 
 ## Handbuch
 
@@ -232,8 +236,8 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 - **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C, A1 mini und Snapmaker U1)
 - **Etiketten unter Windows** direkt auf einen Drucker des Systems
 - **USB-Waage unter Windows** (am Mac geprüft)
-- **NFC-Aufkleber** am Snapmaker U1 zuordnen und mit der iPhone-App (mit der Android-App an einem echten Aufkleber
-  geprüft)
+- **NFC-Aufkleber mit der iPhone-App** (mit der Android-App an einem echten Aufkleber geprüft, ebenso das Zuordnen am
+  Snapmaker U1)
 - **Trocknen im AMS 2 Pro und AMS HT:** Die eingelegten Spulen gelten danach als getrocknet – nicht, wenn die
   Trocknung vor der Hälfte der Zeit abgebrochen wurde
 - **Spulenwechsel im Druck:** Ersatzspule im AMS oder von Hand getauscht – der Verbrauch wird an dieser Schicht auf
@@ -243,6 +247,8 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
   und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
   Original- und Extended Firmware.
 - **Spoolman am Snapmaker U1** (Extended Firmware): die Spule je Kopf aus Spoolman übernehmen
+- **Klipper-, Creality- und Prusa-Drucker:** nach den Quellen offener Projekte gebaut und im Simulator geprüft, noch
+  an keinem echten Gerät
 
 ## Unterstützen
 
@@ -258,6 +264,6 @@ Bitte als [Issue](https://github.com/NikolausH76/FilMaNH/issues) melden.
 © 2026 N. Hass. Kostenlos nutzbar, alle Rechte vorbehalten; der Quellcode ist nicht öffentlich.
 *Free to use, all rights reserved; the source code is not public.* ([Lizenz / License](LICENSE.txt))
 
-FilMaNH ist ein unabhängiges Projekt und nicht mit Bambu Lab oder Snapmaker verbunden. Es nutzt das inoffizielle
-lokale Protokoll der Drucker. *FilMaNH is an independent project and not affiliated with Bambu Lab or Snapmaker. It
-uses the printers’ unofficial local protocol.*
+FilMaNH ist ein unabhängiges Projekt und mit keinem Druckerhersteller verbunden. Es nutzt die lokalen Schnittstellen
+der Drucker, bei Bambu Lab das inoffizielle lokale Protokoll. *FilMaNH is an independent project and not affiliated
+with any printer manufacturer. It uses the printers’ local interfaces, for Bambu Lab the unofficial local protocol.*
