@@ -142,6 +142,24 @@ missing, how long the stock lasts at the usage so far, where you bought it last)
 four weeks at the usage so far; **Almost empty**: spools below the threshold without a minimum stock. **Share** passes
 the list on as text. Without a connection it shows the last state.
 
+### NFC tags
+
+<img src="images/android-aufkleber.png" width="240" alt="Write tag">
+
+With an NFC tag on the spool, holding the phone to it is enough. The antenna is usually in the middle of the back. If
+NFC is off on the phone, the dialog offers **Turn on**.
+
+- **Write:** In the spool, under **NFC tags**, tap **Write tag** and hold the tag to the phone until **Tag written**
+  appears. FilMaNH writes the spool onto it in the OpenSpool format, which other programs can read too. You need an
+  NTAG215 or larger. A spool can have several tags.
+- **Read:** In the **Scan** section, hold the tag to the phone – the spool opens. A written tag also opens the app when
+  it is closed; the phone has to be unlocked for that.
+- **Unknown tag:** The app shows what is on it and, under **Which spool is this?**, the matching spools in stock; tap
+  one to assign the tag. Otherwise **Assign to a spool** or **Choose another spool**.
+- **Remove:** In the spool, tap the tag's ID, then **Remove**.
+
+The assignment is stored on the computer or the Station and applies to all paired phones.
+
 ## 6. New spool
 
 <p>
@@ -170,6 +188,7 @@ The **Scan** section recognises:
   computer**: there, **New spool** opens with the EAN.
 - **Link** (e.g. a product page) – **Send to computer** opens **New spool** there, and FilMaNH reads name, price and
   shop from the page.
+- **NFC tag** – holding it to the phone opens the spool, see [NFC tags](#nfc-tags).
 - **Pairing code** – pairs with the computer.
 
 ## 8. Sales

@@ -144,6 +144,25 @@ Mindestbestand (wie viele fehlen, Reichweite beim bisherigen Verbrauch, zuletzt 
 beim bisherigen Verbrauch keine vier Wochen mehr; **Fast leer**: Spulen unter der Schwelle ohne Mindestbestand.
 **Teilen** gibt die Liste als Text weiter. Ohne Verbindung zeigt sie den letzten Stand.
 
+### NFC-Aufkleber
+
+<img src="bilder/android-aufkleber.png" width="240" alt="Aufkleber beschreiben">
+
+Mit einem NFC-Aufkleber auf der Spule genügt es, das Handy dranzuhalten. Die Antenne sitzt meist mitten auf der
+Rückseite. Ist NFC am Handy aus, bietet der Dialog **Einschalten** an.
+
+- **Beschreiben:** In der Spule unter **NFC-Aufkleber** auf **Aufkleber beschreiben** tippen und den Aufkleber ans
+  Handy halten, bis **Aufkleber beschrieben** erscheint. FilMaNH schreibt die Spule im Format OpenSpool darauf, das
+  auch andere Programme lesen. Nötig ist ein NTAG215 oder größer. Eine Spule kann mehrere Aufkleber haben.
+- **Lesen:** Im Bereich **Scannen** den Aufkleber ans Handy halten – die Spule öffnet sich. Ein beschriebener
+  Aufkleber öffnet die App auch, wenn sie geschlossen ist; das Handy muss dafür entsperrt sein.
+- **Unbekannter Aufkleber:** Die App zeigt, was darauf steht, und unter **Welche Spule ist das?** die passenden
+  Spulen im Bestand; eine antippen ordnet den Aufkleber zu. Sonst **Einer Spule zuordnen** bzw. **Andere Spule
+  wählen**.
+- **Entfernen:** In der Spule die Kennung des Aufklebers antippen, dann **Entfernen**.
+
+Die Zuordnung liegt am Rechner bzw. an der Station und gilt für alle gekoppelten Handys.
+
 ## 6. Neue Spule
 
 <p>
@@ -174,6 +193,7 @@ Der Bereich **Scannen** erkennt:
   oder **Am Rechner weitermachen**: Dort öffnet sich **Neue Spule** mit der EAN.
 - **Link** (z.B. Produktseite) – **An den Rechner schicken** öffnet dort **Neue Spule**, und FilMaNH liest Name,
   Preis und Shop von der Seite.
+- **NFC-Aufkleber** – ans Handy halten öffnet die Spule, siehe [NFC-Aufkleber](#nfc-aufkleber).
 - **Kopplungs-Code** – koppelt mit dem Rechner.
 
 ## 8. Verkauf
