@@ -233,8 +233,7 @@ helps.
 - **Live view on X1, P1 and P2S** (tested with H2C, A1 mini and Snapmaker U1)
 - **Labels on Windows** printed directly to a system printer
 - **USB scale on Windows** (tested on the Mac)
-- **Android app widget** on a real phone (checked in the emulator)
-- **NFC tags:** writing and reading with the Android app, assigning on the Snapmaker U1 – not yet with a real tag
+- **NFC tags** assigned on the Snapmaker U1 and with the iPhone app (checked with the Android app on a real tag)
 - **Drying in the AMS 2 Pro and AMS HT:** the loaded spools count as dried afterwards – not if drying was stopped
   before half the time
 - **Spool change during a print:** AMS backup spool or swapped by hand – usage is split between both spools at that

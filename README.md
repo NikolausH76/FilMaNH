@@ -232,9 +232,8 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 - **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C, A1 mini und Snapmaker U1)
 - **Etiketten unter Windows** direkt auf einen Drucker des Systems
 - **USB-Waage unter Windows** (am Mac geprüft)
-- **Widget der Android-App** auf einem echten Handy (im Emulator geprüft)
-- **NFC-Aufkleber:** Beschreiben und Lesen mit der Android-App, Zuordnen am Snapmaker U1 – noch nicht mit einem
-  echten Aufkleber
+- **NFC-Aufkleber** am Snapmaker U1 zuordnen und mit der iPhone-App (mit der Android-App an einem echten Aufkleber
+  geprüft)
 - **Trocknen im AMS 2 Pro und AMS HT:** Die eingelegten Spulen gelten danach als getrocknet – nicht, wenn die
   Trocknung vor der Hälfte der Zeit abgebrochen wurde
 - **Spulenwechsel im Druck:** Ersatzspule im AMS oder von Hand getauscht – der Verbrauch wird an dieser Schicht auf
