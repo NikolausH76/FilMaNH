@@ -1134,4 +1134,4 @@ ohne Seriennummern, Adressen und Namen von Drucken. Das Protokoll selbst liegt a
 
 ---
 
-© 2026 N. Hass. FilMaNH ist ein unabhängiges Projekt und nicht mit Bambu Lab verbunden.
+© 2026 N. Hass. FilMaNH ist ein unabhängiges Projekt und mit keinem Druckerhersteller verbunden.

@@ -1112,4 +1112,4 @@ without serial numbers, addresses or print names. The log itself is `fehlerproto
 
 ---
 
-© 2026 N. Hass. FilMaNH is an independent project and not affiliated with Bambu Lab.
+© 2026 N. Hass. FilMaNH is an independent project and not affiliated with any printer manufacturer.
