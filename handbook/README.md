@@ -1,6 +1,6 @@
 # FilMaNH – User guide
 
-*[Deutsch](../handbuch/README.md) · English · [iPhone app](iphone.md) · [Android app](android.md)*
+*[Deutsch](../handbuch/README.md) · English · [iPhone app](iphone.md) · [Android app](android.md) · [Station](station.md)*
 
 FilMaNH keeps track of your filament spools and deducts what every print uses, automatically. It runs locally on
 your computer and reads from the printers on your network (Bambu Lab, Snapmaker U1, experimentally also Klipper, Creality and Prusa); on a printer it only deletes files you
@@ -941,7 +941,7 @@ What the apps can do is described in the handbooks for [iPhone](iphone.md) and [
 six-digit code; if it matches, click **Allow** in the **Pair station** window. Paired stations are listed under
 **Paired stations** and can be removed there with **Remove**. The station needs no phone and is allowed independently
 of it. On Windows, the **Windows Firewall** row shows whether the station can find the computer; otherwise **Allow**
-sets that up.
+sets that up. What the station can do is described in the [handbook for the station](station.md).
 
 ![Station](images/30-einst-station.png)
 

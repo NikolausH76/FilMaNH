@@ -1,6 +1,6 @@
 # FilMaNH – Handbuch
 
-*Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md)*
+*Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md) · [Station](station.md)*
 
 FilMaNH verwaltet deine Filamentspulen und bucht den Verbrauch jedes Drucks automatisch ab. Das Programm läuft
 lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1, experimentell auch Klipper, Creality und Prusa); auf einem Drucker löscht es nur Dateien,
@@ -954,7 +954,7 @@ Was die Apps können, steht in den Handbüchern für [iPhone](iphone.md) und [An
 zeigen denselben sechsstelligen Code; stimmt er, im Fenster **Station koppeln** auf **Erlauben** klicken. Gekoppelte
 Stationen stehen unter **Gekoppelte Stationen** und lassen sich dort **Entfernen**. Die Station braucht kein Handy und
 wird unabhängig davon erlaubt. Unter Windows zeigt die Zeile **Windows-Firewall**, ob die Station den Rechner findet;
-sonst richtet **Freigeben** das ein.
+sonst richtet **Freigeben** das ein. Was die Station kann, steht im [Handbuch für die Station](station.md).
 
 ![Station](bilder/30-einst-station.png)
 
