@@ -233,6 +233,7 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
 
 - **AMS HT** als eigene Einheit
+- **Bambu H3C und P3C** mit AMS 3H und AMS 3P (gebaut nach Mitschnitten von H3C-Nutzern)
 - **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C, A1 mini und Snapmaker U1)
 - **Etiketten unter Windows** direkt auf einen Drucker des Systems
 - **USB-Waage unter Windows** (am Mac geprüft)

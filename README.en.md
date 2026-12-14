@@ -233,6 +233,7 @@ missing or the situation hasn't come up. If you use them, a short [report](https
 helps.
 
 - **AMS HT** as a unit of its own
+- **Bambu H3C and P3C** with AMS 3H and AMS 3P (built from data recorded by H3C users)
 - **Live view on X1, P1 and P2S** (tested with H2C, A1 mini and Snapmaker U1)
 - **Labels on Windows** printed directly to a system printer
 - **USB scale on Windows** (tested on the Mac)
