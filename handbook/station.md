@@ -43,8 +43,9 @@ The clock is in the top right corner of every page. After three minutes without 
 running prints large, otherwise clock and weather (place under **Display and weather**). Behind them the weather is
 shown as a moving picture – sun, clouds, fog, rain, snow, thunderstorms – above a landscape that changes with the
 seasons; before Christmas it gets more festive every day, and there are fireworks on New Year's Eve and New Year's
-Day. Without a running print it goes dark after an hour (**Screen off** under **Display and weather**); a tap wakes
-the station.
+Day. With a place chosen, a line below the date shows how many metres of filament are left to print to HQ 49504;
+everything ever printed counts, and after that it's back home. Without a running print it goes dark after an hour
+(**Screen off** under **Display and weather**); a tap wakes the station.
 
 ## 3. Weighing and spools
 

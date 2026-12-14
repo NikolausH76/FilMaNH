@@ -40,10 +40,12 @@ Punkt zeigt, ob der gekoppelte Rechner verbunden ist (grün) oder nicht (rot). R
 Wartung und Filament, das getrocknet werden sollte.
 
 Die Uhr steht oben rechts auf jeder Seite. Nach drei Minuten ohne Berührung erscheint die Ruhe-Anzeige: laufende
-Drucke groß, sonst Uhr und Wetter (Ort unter **Anzeige und Wetter**). Dahinter zeigt sie das Wetter als bewegtes
-Bild – Sonne, Wolken, Nebel, Regen, Schnee, Gewitter – über einer Landschaft, die sich mit den Jahreszeiten ändert;
-vor Weihnachten wird sie jeden Tag festlicher, an Silvester und Neujahr gibt es Feuerwerk. Ohne laufenden Druck wird
-sie nach einer Stunde dunkel (**Bildschirm aus** unter **Anzeige und Wetter**); Antippen weckt die Station.
+Drucke groß, sonst Uhr und Wetter (Ort unter **Anzeige und Wetter**). Dahinter zeigt sie das Wetter als bewegtes Bild
+– Sonne, Wolken, Nebel, Regen, Schnee, Gewitter – über einer Landschaft, die sich mit den Jahreszeiten ändert; vor
+Weihnachten wird sie jeden Tag festlicher, an Silvester und Neujahr gibt es Feuerwerk. Mit gewähltem Ort steht unter
+dem Datum, wie viele Meter Filament noch zu drucken sind bis zum Headquarter 49504; es zählt alles, was je gedruckt
+wurde, danach geht es zurück nach Hause. Ohne laufenden Druck wird sie nach einer Stunde dunkel (**Bildschirm aus**
+unter **Anzeige und Wetter**); Antippen weckt die Station.
 
 ## 3. Wiegen und Spulen
 
