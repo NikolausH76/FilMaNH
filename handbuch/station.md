@@ -33,10 +33,16 @@ Läuft die Station allein, kann FilMaNH am Rechner sie trotzdem anzeigen: Dann i
 
 ## 2. Start
 
-Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Projekte** und –
-wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen Waage, Etikettendrucker und Verbindung, rechts geht es
-zu den Einstellungen. **… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke, Spulen ohne Preis, Abweichungen
-im AMS, fällige Wartung und Filament, das getrocknet werden sollte.
+Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Projekte** und
+– wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen die Verbindung und, wenn angeschlossen, Waage und
+Etikettendrucker; rechts geht es zu den Einstellungen. **… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke,
+Spulen ohne Preis, Abweichungen im AMS, fällige Wartung und Filament, das getrocknet werden sollte.
+
+Die Uhr steht oben rechts auf jeder Seite. Nach drei Minuten ohne Berührung erscheint die Ruhe-Anzeige: laufende
+Drucke groß, sonst Uhr und Wetter (Ort unter **Töne und Darstellung**). Dahinter zeigt sie das Wetter als bewegtes
+Bild – Sonne, Wolken, Nebel, Regen, Schnee, Gewitter – über einer Landschaft, die sich mit den Jahreszeiten ändert;
+vor Weihnachten wird sie jeden Tag festlicher, an Silvester und Neujahr gibt es Feuerwerk. Ohne laufenden Druck wird
+sie nach einer Stunde dunkel (**Bildschirm aus** unter **Töne und Darstellung**); Antippen weckt die Station.
 
 ## 3. Wiegen und Spulen
 
@@ -50,10 +56,11 @@ im AMS, fällige Wartung und Filament, das getrocknet werden sollte.
 
 ## 4. Drucker
 
-Jede Kachel zeigt Zustand, Fortschritt und Restzeit. Im Drucker: AMS-Slots mit Spulen, Live-Bild, Innenlicht, Speicher
-des Druckers, Wartung und Einstellungen des Druckers. **Alle Drucker anzeigen** zeigt alle Live-Bilder auf einmal.
-**Druckdatei prüfen** sagt vor dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio am
-Rechner oder vom USB-Stick.
+Links steht der gewählte Drucker groß: Bild, laufender Druck mit Fortschritt und Restzeit, Spulen im AMS. Rechts
+stehen alle Drucker, druckende zuerst; Antippen wählt einen anderen. **Details** führt zu AMS-Slots mit Spulen,
+Innenlicht, Speicher des Druckers, Wartung und Einstellungen des Druckers. **Live-Bild** zeigt die Kamera, mit
+derselben Auswahl am Rand. **Alle Drucker anzeigen** zeigt alle Live-Bilder auf einmal. **Druckdatei prüfen** sagt vor
+dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio am Rechner oder vom USB-Stick.
 
 Der Verbrauch eines Drucks wird von selbst gebucht. Nur wenn keine Spule in Frage kommt, steht er unter **Offen** im
 Verlauf und wartet auf die Wahl der Spule.
@@ -79,7 +86,8 @@ Verlauf und wartet auf die Wahl der Spule.
 - **Druckdateien vom Rechner** (allein): FilMaNH am Rechner bringt der Station die Druckdateien aus Bambu Studio.
 - **Sicherungen** (SD-Karte und USB-Stick), **Export und Import**, **Spoolman**, **Handys und Rechner**.
 - **Töne und Darstellung:** Töne bei „fertig“ und „Fehler“ an oder aus, Lautstärke, eigene Töne vom USB-Stick; hell
-  oder dunkel.
+  oder dunkel; **Wetter** (Ort für die Ruhe-Anzeige, Daten von Open-Meteo.com) und **Animation** passend zum Wetter;
+  **Bildschirm aus** nach 15 Minuten bis 2 Stunden oder **Nie**.
 - **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im
   Netz) mit Etikettenrolle oder A4-/US-Letter-Bogen wie am Rechner; bei Bögen **Beginnen bei Etikett**.
 - **Katalog** der Filamente aktualisieren, **Drucker** hinzufügen und einstellen.

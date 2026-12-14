@@ -34,9 +34,16 @@ If the station runs standalone, FilMaNH on the computer can still show it: the s
 ## 2. Home
 
 The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Projects** and – when
-invoices are set up – **Sales**. The top bar shows the scale, the label printer and the connection; the settings are on
-the right. **… to do** collects what is pending: prints not yet booked, spools without a price, differences in the AMS,
-maintenance that is due and filament that should be dried.
+invoices are set up – **Sales**. The top bar shows the connection and, when connected, the scale and the label
+printer; the settings are on the right. **… to do** collects what is pending: prints not yet booked, spools without a
+price, differences in the AMS, maintenance that is due and filament that should be dried.
+
+The clock is in the top right corner of every page. After three minutes without a touch the idle screen appears:
+running prints large, otherwise clock and weather (place under **Sounds and appearance**). Behind them the weather is
+shown as a moving picture – sun, clouds, fog, rain, snow, thunderstorms – above a landscape that changes with the
+seasons; before Christmas it gets more festive every day, and there are fireworks on New Year's Eve and New Year's
+Day. Without a running print it goes dark after an hour (**Screen off** under **Sounds and appearance**); a tap wakes
+the station.
 
 ## 3. Weighing and spools
 
@@ -49,10 +56,12 @@ maintenance that is due and filament that should be dried.
 
 ## 4. Printers
 
-Each tile shows state, progress and remaining time. Inside a printer: AMS slots with spools, live view, chamber light,
-printer storage, maintenance and printer settings. **Show all printers** shows all live views at once. **Check print
-file** tells you before printing whether the spools are enough and what it costs – with files from Bambu Studio on the
-computer or from a USB stick.
+On the left, the selected printer is shown large: picture, the current print with progress and remaining time, spools
+in the AMS. On the right are all printers, printing ones first; tap one to select it. **Details** leads to AMS slots
+with spools, chamber light, printer storage, maintenance and printer settings. **Live view** shows the camera, with
+the same selection at the side. **Show all printers** shows all live views at once. **Check print file** tells you
+before printing whether the spools are enough and what it costs – with files from Bambu Studio on the computer or from
+a USB stick.
 
 The usage of a print is booked automatically. Only when no spool fits does it stay under **Open** in the history and
 wait for you to choose the spool.
@@ -79,7 +88,8 @@ wait for you to choose the spool.
   the station.
 - **Backups** (SD card and USB stick), **Export and import**, **Spoolman**, **Phones and computers**.
 - **Sounds and appearance:** sounds for “done” and “error” on or off, volume, your own sounds from a USB stick; light
-  or dark.
+  or dark; **Weather** (place for the idle screen, data from Open-Meteo.com) and **Animation** matching the weather;
+  **Screen off** after 15 minutes to 2 hours or **Never**.
 - **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)
   with a label roll or an A4/US Letter sheet, as on the computer; for sheets **Start at label**.
 - Update the filament **Catalog**, add and set up **Printers**.
