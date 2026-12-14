@@ -20,29 +20,30 @@ zusammen mit FilMaNH am Rechner und kann in beiden Fällen dasselbe. Image, Geh�
 
 ## 1. Betriebsarten
 
-Gewählt wird oben in den **Einstellungen**:
+Gewählt wird bei der Einrichtung oben, später in den **Einstellungen** unter **Rechner und Handys** › **Hauptgerät**:
 
-- **Allein:** Die Station verbindet sich selbst mit den Druckern, erfasst die Drucke und führt den Bestand. Ein Rechner
-  ist nicht nötig. Handys koppeln sich mit der Station.
-- **Mit Rechner:** FilMaNH am Rechner ist das Hauptgerät, die Station zeigt und bearbeitet dessen Bestand. Am Rechner
+- **Diese Station:** Die Station verbindet sich selbst mit den Druckern, erfasst die Drucke und führt den Bestand. Ein
+  Rechner ist nicht nötig. Handys koppeln sich mit der Station.
+- **Rechner:** FilMaNH am Rechner ist das Hauptgerät, die Station zeigt und bearbeitet dessen Bestand. Am Rechner
   unter Einstellungen › Station **Station erlauben** einschalten, an der Station den Rechner wählen und den Code
   bestätigen.
 
-Läuft die Station allein, kann FilMaNH am Rechner sie trotzdem anzeigen: Dann ist die Station das Hauptgerät (siehe
+Ist die Station das Hauptgerät, kann FilMaNH am Rechner sie trotzdem anzeigen (siehe
 [Einstellungen › Station](README.md#14-einstellungen) im Handbuch für den Rechner).
 
 ## 2. Start
 
 Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Projekte** und
-– wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen die Verbindung und, wenn angeschlossen, Waage und
-Etikettendrucker; rechts geht es zu den Einstellungen. **… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke,
-Spulen ohne Preis, Abweichungen im AMS, fällige Wartung und Filament, das getrocknet werden sollte.
+– wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen, wenn angeschlossen, Waage und Etikettendrucker; ein
+Punkt zeigt, ob der gekoppelte Rechner verbunden ist (grün) oder nicht (rot). Rechts geht es zu den Einstellungen.
+**… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke, Spulen ohne Preis, Abweichungen im AMS, fällige
+Wartung und Filament, das getrocknet werden sollte.
 
 Die Uhr steht oben rechts auf jeder Seite. Nach drei Minuten ohne Berührung erscheint die Ruhe-Anzeige: laufende
-Drucke groß, sonst Uhr und Wetter (Ort unter **Töne und Darstellung**). Dahinter zeigt sie das Wetter als bewegtes
+Drucke groß, sonst Uhr und Wetter (Ort unter **Anzeige und Wetter**). Dahinter zeigt sie das Wetter als bewegtes
 Bild – Sonne, Wolken, Nebel, Regen, Schnee, Gewitter – über einer Landschaft, die sich mit den Jahreszeiten ändert;
 vor Weihnachten wird sie jeden Tag festlicher, an Silvester und Neujahr gibt es Feuerwerk. Ohne laufenden Druck wird
-sie nach einer Stunde dunkel (**Bildschirm aus** unter **Töne und Darstellung**); Antippen weckt die Station.
+sie nach einer Stunde dunkel (**Bildschirm aus** unter **Anzeige und Wetter**); Antippen weckt die Station.
 
 ## 3. Wiegen und Spulen
 
@@ -82,21 +83,27 @@ Verlauf und wartet auf die Wahl der Spule.
 
 ## 7. Einstellungen
 
+Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
+
+- **Drucker** hinzufügen und einstellen.
+- **Anzeige und Wetter:** hell oder dunkel, **Bild um 180° drehen**; für die Ruhe-Anzeige **Wetter** (Ort, Daten von
+  Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach 15 Minuten bis 2 Stunden oder **Nie**.
+- **Töne** bei „fertig“ und „Fehler“ an oder aus, Lautstärke, Ausgabe, eigene Töne vom USB-Stick.
 - **Kosten** und **Erfassung** gelten am Hauptgerät.
-- **Druckdateien vom Rechner** (allein): FilMaNH am Rechner bringt der Station die Druckdateien aus Bambu Studio.
-- **Sicherungen** (SD-Karte und USB-Stick), **Export und Import**, **Spoolman**, **Handys und Rechner**.
-- **Töne und Darstellung:** Töne bei „fertig“ und „Fehler“ an oder aus, Lautstärke, eigene Töne vom USB-Stick; hell
-  oder dunkel; **Wetter** (Ort für die Ruhe-Anzeige, Daten von Open-Meteo.com) und **Animation** passend zum Wetter;
-  **Bildschirm aus** nach 15 Minuten bis 2 Stunden oder **Nie**.
 - **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im
   Netz) mit Etikettenrolle oder A4-/US-Letter-Bogen wie am Rechner; bei Bögen **Beginnen bei Etikett**.
-- **Katalog** der Filamente aktualisieren, **Drucker** hinzufügen und einstellen.
-- Unten: WLAN, Land und Zeitzone, Bild drehen, Version und Updates, **Neu starten** und **Ausschalten**.
+- **Rechner und Handys:** **Hauptgerät** umstellen, gekoppelte Geräte, **Handy koppeln**. Nutzt FilMaNH am Rechner die
+  Station als Hauptgerät, bringt es ihr die Druckdateien aus Bambu Studio von selbst; sonst lässt sich dafür unter
+  **Druckdateien vom Rechner** ein Rechner koppeln.
+- **Daten:** **Sicherungen** (SD-Karte und USB-Stick, wenn die Station das Hauptgerät ist), **Export und Import**,
+  **Spoolman**, **Katalog** der Filamente aktualisieren.
+- **System:** WLAN, Land und Zeit, Sprache, Updates, **Neu starten** und **Ausschalten**.
 
 ## 8. USB-Stick
 
 Was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export (JSON), Verlauf
-(CSV), Belege (PDF). Lesen kann sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (nur allein) und eigene Töne.
+(CSV), Belege (PDF). Lesen kann sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (wenn die Station das
+Hauptgerät ist) und eigene Töne.
 
 ## 9. Nur am Rechner
 

@@ -20,29 +20,30 @@ together with FilMaNH on your computer and can do the same in both cases. Image,
 
 ## 1. Modes
 
-Choose at the top of the **Settings**:
+Choose at the top during setup, later in the **Settings** under **Computers and phones** › **Main device**:
 
-- **Standalone:** The station connects to the printers itself, tracks the prints and keeps the inventory. No computer
-  is needed. Phones pair with the station.
-- **With computer:** FilMaNH on the computer is the main device; the station shows and edits its inventory. On the
-  computer, turn on **Allow station** under Settings › Station, then choose the computer on the station and confirm the
-  code.
+- **This station:** The station connects to the printers itself, tracks the prints and keeps the inventory. No
+  computer is needed. Phones pair with the station.
+- **Computer:** FilMaNH on the computer is the main device; the station shows and edits its inventory. On the
+  computer, turn on **Allow station** under Settings › Station, then choose the computer on the station and confirm
+  the code.
 
-If the station runs standalone, FilMaNH on the computer can still show it: the station is then the main device (see
+If the station is the main device, FilMaNH on the computer can still show it (see
 [Settings › Station](README.md#14-settings) in the handbook for the computer).
 
 ## 2. Home
 
 The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Projects** and – when
-invoices are set up – **Sales**. The top bar shows the connection and, when connected, the scale and the label
-printer; the settings are on the right. **… to do** collects what is pending: prints not yet booked, spools without a
-price, differences in the AMS, maintenance that is due and filament that should be dried.
+invoices are set up – **Sales**. The top bar shows the scale and the label printer when connected; a dot shows whether
+the paired computer is connected (green) or not (red). The settings are on the right. **… to do** collects what is
+pending: prints not yet booked, spools without a price, differences in the AMS, maintenance that is due and filament
+that should be dried.
 
 The clock is in the top right corner of every page. After three minutes without a touch the idle screen appears:
-running prints large, otherwise clock and weather (place under **Sounds and appearance**). Behind them the weather is
+running prints large, otherwise clock and weather (place under **Display and weather**). Behind them the weather is
 shown as a moving picture – sun, clouds, fog, rain, snow, thunderstorms – above a landscape that changes with the
 seasons; before Christmas it gets more festive every day, and there are fireworks on New Year's Eve and New Year's
-Day. Without a running print it goes dark after an hour (**Screen off** under **Sounds and appearance**); a tap wakes
+Day. Without a running print it goes dark after an hour (**Screen off** under **Display and weather**); a tap wakes
 the station.
 
 ## 3. Weighing and spools
@@ -83,22 +84,27 @@ wait for you to choose the spool.
 
 ## 7. Settings
 
+The sections are on the left with their current state; they are used right there on the right:
+
+- Add and set up **Printers**.
+- **Display and weather:** light or dark, **Rotate screen 180°**; for the idle screen **Weather** (place, data from
+  Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes to 2 hours or **Never**.
+- **Sounds** for “done” and “error” on or off, volume, output, your own sounds from a USB stick.
 - **Costs** and **Tracking** apply on the main device.
-- **Print files from the computer** (standalone): FilMaNH on the computer brings the print files from Bambu Studio to
-  the station.
-- **Backups** (SD card and USB stick), **Export and import**, **Spoolman**, **Phones and computers**.
-- **Sounds and appearance:** sounds for “done” and “error” on or off, volume, your own sounds from a USB stick; light
-  or dark; **Weather** (place for the idle screen, data from Open-Meteo.com) and **Animation** matching the weather;
-  **Screen off** after 15 minutes to 2 hours or **Never**.
 - **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)
   with a label roll or an A4/US Letter sheet, as on the computer; for sheets **Start at label**.
-- Update the filament **Catalog**, add and set up **Printers**.
-- At the bottom: Wi-Fi, country and time zone, rotate the screen, version and updates, **Restart** and **Shut down**.
+- **Computers and phones:** switch the **Main device**, paired devices, **Pair phone**. If FilMaNH on the computer
+  uses the station as its main device, it brings the print files from Bambu Studio by itself; otherwise a computer can
+  be paired for this under **Print files from the computer**.
+- **Data:** **Backups** (SD card and USB stick, when the station is the main device), **Export and import**,
+  **Spoolman**, update the filament **Catalog**.
+- **System:** Wi-Fi, country and time, language, updates, **Restart** and **Shut down**.
 
 ## 8. USB stick
 
 What the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export (JSON), history (CSV),
-documents (PDF). It reads print files to check, JSON exports to import (standalone only) and your own sounds.
+documents (PDF). It reads print files to check, JSON exports to import (when the station is the main device) and your
+own sounds.
 
 ## 9. Computer only
 
