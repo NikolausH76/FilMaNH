@@ -65,10 +65,10 @@ Ist der Drucker verbunden, öffnet die Kamera auf seiner Karte das **Live-Bild**
 Innenlicht, auch im Live-Bild. Sind Drucke nicht gebucht, steht oben **1 Druck nicht gebucht** bzw. **… Drucke nicht
 gebucht** – ein Tipp öffnet den [Verlauf](#4-verlauf).
 
-Ein Slot öffnet die Auswahl: **Im Slot** zeigt die Spule, **Slot leeren** nimmt sie heraus. Unter **Spule
-einlegen** stehen passende Spulen oben (gleiches Material wie im Slot gemeldet, dann noch nirgends eingelegte), mit
-Suche – oder **Etikett scannen** und die Spule über ihren QR-Code wählen (auch eine EAN, wenn sie zu genau einer Spule
-gehört).
+Ein Slot öffnet **Welche Spule steckt in diesem Slot?** mit der zugeordneten Spule; **Slot ist leer** nimmt sie
+heraus. Unter **Spule einlegen** stehen passende Spulen oben (gleiches Material wie im Slot gemeldet, dann noch
+nirgends eingelegte), mit Suche – oder **Etikett scannen** und die Spule über ihren QR-Code wählen (auch eine EAN,
+wenn sie zu genau einer Spule gehört).
 
 Passt ein Slot nicht zur Meldung des Druckers, steht ein Hinweis auf der Karte des Druckers, solange er verbunden ist
 – wie am Rechner (siehe [Abgleich mit dem Drucker](README.md#abgleich-mit-dem-drucker)): Er fragt **Welche Spule
@@ -171,8 +171,8 @@ Die Zuordnung liegt am Rechner bzw. an der Station und gilt für alle gekoppelte
 </p>
 
 **+** unten rechts in der Spulenliste. Die Suche geht über deine vorhandenen Filamente und den Katalog des Rechners
-(Hersteller, Bezeichnung, Farbe). **Eigenes Filament** zum selbst Eintragen (Farbe wie beim Bearbeiten), darunter die
-**Vorhandenen Filamente** und der **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl,
+(Hersteller, Bezeichnung, Farbe). **Eigenes Filament** zum selbst Eintragen (Farbe wie beim Bearbeiten), darunter
+**Vorhandene Filamente** und **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl,
 dann **Anlegen**.
 
 **Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes

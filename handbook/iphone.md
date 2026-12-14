@@ -60,9 +60,10 @@ When the printer is connected, the camera on its card opens the **Live view**; t
 also in the live view. If prints are not deducted, **1 print not deducted** or **… prints not deducted** appears at the
 top – a tap opens the [History](#4-history).
 
-A slot opens the picker: **In slot** shows the spool, **Empty slot** takes it out. Under **Load spool** matching
-spools come first (same material as the printer reports for the slot, then spools not loaded anywhere), with a search
-– or **Scan label** and pick the spool by its QR code (an EAN works too if it belongs to exactly one spool).
+A slot opens **Which spool is in this slot?** with the assigned spool; **Slot is empty** takes it out. Under **Load
+spool** matching spools come first (same material as the printer reports for the slot, then spools not loaded
+anywhere), with a search – or **Scan label** and pick the spool by its QR code (an EAN works too if it belongs to
+exactly one spool).
 
 If a slot doesn’t match what the printer reports, a notice appears on the printer’s card while it is connected – as on
 the computer (see [Matching with the printer](README.md#matching-with-the-printer)): it asks **Which spool is in
