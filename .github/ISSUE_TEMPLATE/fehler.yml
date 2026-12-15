@@ -10,7 +10,7 @@ body:
     attributes:
       label: FilMaNH-Version / FilMaNH version
       description: Einstellungen › Über FilMaNH / Settings › About FilMaNH
-      placeholder: "1.0.8"
+      placeholder: "2.1.0"
     validations:
       required: true
   - type: dropdown
@@ -29,7 +29,7 @@ body:
     id: printer
     attributes:
       label: Drucker und Firmware / Printer and firmware
-      placeholder: "z.B. / e.g. A1 mini 01.08.01.00 mit AMS lite / with AMS lite, Snapmaker U1 2.1.2"
+      placeholder: "z.B. / e.g. A1 mini 01.08.01.00 mit AMS lite / with AMS lite, Snapmaker U1 2.1.2, Anycubic Kobra S1"
   - type: textarea
     id: what
     attributes:

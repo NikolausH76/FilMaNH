@@ -12,7 +12,7 @@ FilMaNH enthält Bausteine Dritter unter eigenen Lizenzen (Open Source). Deren
 Hinweise und Lizenztexte stehen in der App unter „Einstellungen“ ›
 „Über FilMaNH“ › „Fremde Bausteine“.
 
-FilMaNH ist ein unabhängiges Projekt und nicht mit Bambu Lab verbunden.
+FilMaNH ist ein unabhängiges Projekt und mit keinem Druckerhersteller verbunden.
 
 --------------------------------------------------------------------------------
 English translation (the German version above prevails)
@@ -31,4 +31,4 @@ FilMaNH contains third-party components under their own (open-source)
 licenses. Their notices and license texts are shown in the app under
 “Settings” › “About FilMaNH” › “Third-party components”.
 
-FilMaNH is an independent project and not affiliated with Bambu Lab.
+FilMaNH is an independent project and not affiliated with any printer manufacturer.

@@ -6,3 +6,6 @@ contact_links:
   - name: User guide (English)
     url: https://github.com/NikolausH76/FilMaNH/blob/main/handbook/README.md
     about: Many questions are answered in the user guide and its FAQ.
+  - name: FilMaNH Station (Raspberry Pi)
+    url: https://github.com/NikolausH76/FilMaNH-Station/issues/new/choose
+    about: Fehler an der Station bitte dort melden. / Please report problems with the station there.

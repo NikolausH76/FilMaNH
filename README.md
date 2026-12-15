@@ -5,9 +5,9 @@
 <h1 align="center">FilMaNH</h1>
 
 <p align="center">
-  <b>Filament- und Spulenverwaltung für Bambu-Lab-Drucker und den Snapmaker U1 – experimentell auch Klipper, Creality und Prusa</b><br>
+  <b>Filament- und Spulenverwaltung für Bambu-Lab-Drucker und den Snapmaker U1 – experimentell auch Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge</b><br>
   Was steckt im AMS, wie viel ist noch auf der Spule, was hat der Druck gekostet?<br>
-  Lokal auf deinem Rechner, ohne Cloud und ohne Einstellungen am Drucker.<br>
+  Lokal auf deinem Rechner, ohne Cloud.<br>
   Dazu die <a href="https://github.com/NikolausH76/FilMaNH-Station"><b>FilMaNH Station</b></a>: Raspberry Pi mit Touch-Display, Waage und Etikettendrucker direkt am Drucker.
 </p>
 
@@ -57,9 +57,10 @@ jedem Druck etwas eintragen musst.
    falschem Material oder zu lange offenem Filament, Auswertung und eine Einkaufsliste.
 
 > [!NOTE]
-> FilMaNH liest die Drucker aus und braucht weder LAN-Modus noch Entwicklermodus. Am Drucker schaltet es nur das
-> Innenlicht, auf Klick oder nach deiner Einstellung, beim Snapmaker U1 dazu die Kamera, solange das Live-Bild offen
-> ist. Dateien auf dem Druckerspeicher löscht es nur, wenn du es bestätigst.
+> FilMaNH liest die Drucker aus. Bei Bambu Lab und am Snapmaker U1 braucht es weder LAN-Modus noch Entwicklermodus;
+> Anycubic, der Elegoo Centauri Carbon 2 und meist auch Flashforge gehen nur im LAN-Modus. Am Drucker schaltet es nur
+> das Innenlicht, auf Klick oder nach deiner Einstellung, und bei manchen Druckern die Kamera für das Live-Bild. Dateien
+> auf dem Druckerspeicher löscht es nur, wenn du es bestätigst.
 
 ## Funktionen
 
@@ -84,15 +85,16 @@ jedem Druck etwas eintragen musst.
 
 ### Drucker und AMS
 
-- Drucker im Netz finden, Zugangscode aus Bambu Studio übernehmen
+- Drucker im Netz finden, Zugangscode aus Bambu Studio oder OrcaSlicer übernehmen
 - **Snapmaker U1:** die vier Köpfe mit ihren Spulen, ohne Zugangscode; wechselt der U1 bei leerer Spule von
   selbst auf einen anderen Kopf, wird der Verbrauch auf beide Spulen gebucht
 - AMS, AMS 2 Pro und AMS HT als Bild: Spulen in echter Farbe, Material, Feuchte, Temperatur, Trocknung mit Restzeit
 - **Snapmaker U1 mit Extended Firmware (paxx12):** flüssiges Live-Bild, Spoolman-Spule je Kopf, Spulen per
   NFC-Aufkleber den Köpfen zuordnen
 - **Experimentell:** Klipper-Drucker über Moonraker (z.B. Qidi, Sovol, Voron – auch mit Happy Hare, AFC oder QIDI
-  Box), Creality (K1, K2 mit CFS, Hi, Ender-3 V3, K3) und Prusa über PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE
-  One)
+  Box), Creality (K1, K2 mit CFS, Hi, Ender-3 V3, K3), Prusa über PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE
+  One), Anycubic (Kobra 3, 4, S1 und X mit ACE), Elegoo (Centauri Carbon und Centauri Carbon 2 mit Canvas) und
+  Flashforge (Adventurer 5M, AD5X, Creator 5, Guider 4)
 - Live-Bild: Video bei H2, X1 und P2S, laufende Einzelbilder bei P1 und A1; beim Snapmaker U1 flüssig mit Extended
   Firmware, sonst Einzelbilder
 - Live-Bild auskoppeln: eigenes Fenster ohne Titelleiste, frei in der Größe, auf Wunsch immer im Vordergrund
@@ -117,7 +119,7 @@ jedem Druck etwas eintragen musst.
 - **USB-Waage** am Rechner (z. B. Dymo M5): Das Gewicht steht beim Wiegen und bei neuen Spulen gleich drin
 - Hinweis, wenn Filament zu lange offen liegt (PETG nach 30 Tagen, TPU nach 14, PA und PC nach 7)
 - Filter nach Zustand, Material, Hersteller und Lagerort; sortieren nach Füllstand, Name, Hersteller und mehr
-- Katalog mit den neuesten Bambu-Studio-Profilen und deinen eigenen Filamentprofilen aus Bambu Studio
+- Katalog mit den neuesten Bambu-Studio-Profilen und deinen eigenen Filamentprofilen aus Bambu Studio und OrcaSlicer
 - Über 80 Filamentfarben zur Wahl, auch mehrfarbig und mit Verlauf
 
 </td>
@@ -133,7 +135,7 @@ jedem Druck etwas eintragen musst.
   12 Währungen, Mehrwertsteuer je Land vorbelegt
 - Projekte: Drucke je Auftrag bündeln, mit Verkaufspreis aus Kosten, Arbeitszeit und Aufschlag
 - Verlauf mit Bild, 3D-Ansicht, Zeitraffer und eigenen Fotos – auch je Projekt
-- Druckdatei aufbewahren und in Bambu Studio öffnen; Modelle mit allen Drucken, Kosten und Erfolgsquote
+- Druckdatei aufbewahren und im Slicer öffnen; Modelle mit allen Drucken, Kosten und Erfolgsquote
 
 </td>
 </tr>
@@ -166,6 +168,35 @@ jedem Druck etwas eintragen musst.
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="handbuch/bilder/43-auftraege.png" alt="Aufträge">
+
+### Aufträge und Rechnungen
+
+- Für alle, die ihre Drucke verkaufen, mit Firma in Deutschland oder Österreich; erscheint erst, wenn eine Firma
+  eingetragen ist
+- Aufträge mit Liefertermin, Fertigung je Projekt und Lieferstand; Kunden mit Akte und Wiedervorlagen
+- Angebote, Auftragsbestätigungen, Lieferscheine und Rechnungen auf eigenem Briefbogen, dazu Serienrechnungen
+- Jede Rechnung ist zugleich eine **E-Rechnung** (ZUGFeRD)
+
+</td>
+<td width="50%" valign="top">
+
+<img src="handbuch/bilder/54-steuer.png" alt="Steuer">
+
+### Zahlungen, Ausgaben und Steuer
+
+- Kontoauszug einlesen (CAMT, MT940, CSV) und den Rechnungen zuordnen; offene Posten, Skonto, Mahnungen mit
+  Verzugszinsen
+- Eingangsrechnungen mit Fristen, Umsatz und Deckungsbeitrag
+- Werte für Voranmeldung, Zusammenfassende Meldung und OSS; übermittelt wird nichts, das machst du in ELSTER bzw.
+  FinanzOnline
+- Export für das Steuerbüro (auch DATEV) und Archiv für die Betriebsprüfung
+
+</td>
+</tr>
 </table>
 
 ## Am Handy
@@ -177,7 +208,8 @@ jedem Druck etwas eintragen musst.
 </p>
 
 Spulen scannen, in Slots legen, wiegen, fotografieren und bearbeiten, Drucker und AMS als Bild, Live-Bild und Licht,
-Verlauf mit Buchen, Etiketten und Einkaufsliste – zusammen mit FilMaNH auf deinem Rechner, im Heimnetz und verschlüsselt,
+Verlauf mit Buchen, Projekte, Etiketten und Einkaufsliste, dazu Rechnungen, Aufträge und Kunden ansehen und Zahlungen
+eintragen – zusammen mit FilMaNH auf deinem Rechner oder der Station, im Heimnetz und verschlüsselt,
 dazu ein Widget mit den laufenden Drucken und eine Mitteilung, wenn ein Druck fertig ist. Die App für **Android** gibt es unten zum Download, die für das **iPhone** erscheint
 demnächst im App Store. Anleitungen: [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
 
@@ -210,9 +242,10 @@ Neue Versionen meldet das Programm auf dem Rechner selbst und installiert sie au
 **Sprachen:** Deutsch, English, Español, Français, Italiano, Nederlands, Polski – am Rechner und am Handy.
 
 **Voraussetzungen:** Bambu-Lab-Drucker oder Snapmaker U1 im selben Netzwerk wie der Rechner (geprüft mit A1 mini, P2S,
-H2C und Snapmaker U1). Den Zugangscode übernimmt FilMaNH aus Bambu Studio, sonst steht er am Drucker unter
-**Einstellungen › WLAN**; der Snapmaker U1 braucht keinen. Experimentell auch Klipper-, Creality- und Prusa-Drucker; Prusa
-braucht das Passwort von PrusaLink (am Drucker unter **Einstellungen › Netzwerk › PrusaLink**).
+H2C und Snapmaker U1). Den Zugangscode übernimmt FilMaNH aus Bambu Studio oder OrcaSlicer, sonst steht er am Drucker
+unter **Einstellungen › WLAN**; der Snapmaker U1 braucht keinen. Experimentell auch Drucker mit Klipper und von
+Creality, Prusa, Anycubic, Elegoo und Flashforge. Was dort einzustellen ist, zum Beispiel der LAN-Modus, steht im Handbuch
+unter [Weitere Drucker](handbuch/README.md#weitere-drucker-experimentell).
 
 ## Handbuch
 
@@ -223,8 +256,9 @@ Für die Handys: [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
 ## Datenschutz
 
 Alle Daten bleiben auf deinem Rechner – kein Konto, keine Werbung, keine Analyse. Ins Internet geht FilMaNH nur für
-Updates und den Filament-Katalog (beides auf GitHub), für einen eingefügten oder mit dem Handy gescannten Shop-Link
-und für die Übernahme aus Spoolman. Mehr dazu: [Datenschutzerklärung](DATENSCHUTZ.md)
+Updates und den Filament-Katalog (beides auf GitHub), für einen eingefügten oder mit dem Handy gescannten Shop-Link und,
+auf Klick, für die Prüfung einer USt-IdNr. bei der EU. Mit Spoolman verbindet es sich nur, wenn du das einrichtest. Mehr
+dazu: [Datenschutzerklärung](DATENSCHUTZ.md)
 
 ## Eingebaut, aber noch nicht getestet
 
@@ -248,8 +282,10 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
   und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
   Original- und Extended Firmware.
 - **Spoolman am Snapmaker U1** (Extended Firmware): die Spule je Kopf aus Spoolman übernehmen
-- **Klipper-, Creality- und Prusa-Drucker:** nach den Quellen offener Projekte gebaut und im Simulator geprüft, noch
-  an keinem echten Gerät
+- **Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge:** nach den Quellen offener Projekte gebaut und im
+  Simulator geprüft, noch an keinem echten Gerät
+- **OrcaSlicer:** Zugangscodes, Druckdateien, Filamentprofile und zuletzt geöffnete Projekte übernehmen
+- **Projekte in den Handy-Apps:** im Simulator und Emulator geprüft, noch auf keinem echten Handy
 
 ## Unterstützen
 

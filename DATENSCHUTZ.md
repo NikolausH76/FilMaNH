@@ -1,17 +1,22 @@
 # FilMaNH – Datenschutz
 
-*Stand: 9. November 2026 · English below*
+*Stand: 15. Dezember 2026 · English below*
 
-FilMaNH besteht aus einem Programm für Mac und Windows und Apps für iPhone und Android. Sie erheben keine Daten für
+FilMaNH besteht aus einem Programm für Mac und Windows, Apps für iPhone und Android und der FilMaNH Station. Sie erheben keine Daten für
 den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analyse und kein Tracking.
 
 ## Apps für iPhone und Android
 
-- Die App verbindet sich ausschließlich mit FilMaNH auf deinem eigenen Rechner in deinem Heimnetz. Die Verbindung
-  ist verschlüsselt und wird einmalig per QR-Code gekoppelt.
-- Spulen, Drucke und Fotos liegen auf deinem Rechner. Das Handy speichert die Kopplung, deine Einstellungen
-  (z.B. Darstellung) und eine Kopie des letzten Stands samt Spulenfotos, damit die App auch ohne Verbindung etwas zeigt. **Trennen**
-  löscht Kopplung und Kopie.
+- Die App verbindet sich ausschließlich mit FilMaNH auf deinem eigenen Rechner oder mit deiner FilMaNH Station in deinem
+  Heimnetz. Die Verbindung ist verschlüsselt und wird einmalig per QR-Code gekoppelt. „Rechner“ meint in diesem
+  Abschnitt beide.
+- Spulen, Drucke, Fotos, Kunden und Rechnungen liegen auf deinem Rechner. Das Handy speichert die Kopplung, deine Einstellungen
+  (z.B. Darstellung) und eine Kopie des letzten Stands samt Spulenfotos, damit die App auch ohne Verbindung etwas zeigt. Eine
+  geöffnete Rechnung legt die App als PDF auf dem Handy ab, damit du sie teilen kannst. **Trennen** löscht Kopplung und
+  Kopie, ab App-Version 1.8.1 auch diese PDF; bei älteren Versionen entfernt sie erst das
+  System oder das Löschen der App.
+- **Anrufen**, **E-Mail**, **Karte** und **Webseite** bei einem Kunden übergeben die Angabe an die App, die sich dafür
+  öffnet; dort gilt deren Datenschutzerklärung.
 - **Kamera:** zum Scannen von QR-Codes und Strichcodes und für Fotos deiner Spulen. Fotos gehen nur an deinen
   Rechner. Unter Android erkennt ML Kit von Google die Codes direkt auf dem Handy; die App sendet dabei nichts an
   Google (ab Android-App 1.0.1).
@@ -21,20 +26,36 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
 ## Programm auf dem Rechner
 
 - Es liest deine 3D-Drucker im Heimnetz aus und speichert alle Daten lokal auf deinem Rechner.
-- Auf Klick zeigt es das Live-Bild der Druckerkamera. Das Bild geht nur vom Drucker an deinen Rechner und wird nicht
-  gespeichert.
+- Auf Klick zeigt es das Live-Bild der Druckerkamera. Das Bild geht vom Drucker an deinen Rechner und, wenn du es dort
+  öffnest, an dein gekoppeltes Handy oder deine Station. Das Live-Bild wird nicht gespeichert.
 - Solange ein Handy gekoppelt ist, nimmt es im Heimnetz verschlüsselte Verbindungen an; Daten bekommen nur gekoppelte
   Handys.
 - Ist unter Einstellungen › Station **Station erlauben** an, nimmt es außerdem Verbindungen einer FilMaNH Station an
   und antwortet im Heimnetz auf deren Suche; Daten bekommen nur gekoppelte Stationen.
-- Es liest auf deinem Rechner Zugangscodes und Filamentprofile aus Bambu Studio. Sie bleiben auf dem Rechner.
+- Es liest auf deinem Rechner Zugangscodes, Druckdateien und Filamentprofile aus Bambu Studio und OrcaSlicer. Sie bleiben auf dem Rechner.
 - Ins Internet verbindet es sich nur
   - zur Suche nach Updates und für den Filament-Katalog (beides auf GitHub),
   - wenn du einen Shop-Link einfügst oder mit dem Handy scannst: zur Seite dieses Shops (nie zu einer Adresse im
     eigenen Netzwerk),
-  - wenn du Spulen aus einem Spoolman-Server übernimmst: zu diesem Server.
+  - wenn du Spulen aus einem Spoolman-Server übernimmst oder FilMaNH mit Spoolman verbindest: zu diesem Server. Bei der
+    Verbindung gehen deine Spulen und ihr Verbrauch dorthin,
+  - wenn du bei einem Kunden die USt-IdNr. prüfst: zum Dienst VIES der Europäischen Kommission. Übertragen werden die
+    Nummer des Kunden und, wenn eingetragen, deine eigene.
+- Rechnungen und Mahnungen verschickt es nicht selbst: Es öffnet dein Mailprogramm. Auch ans Finanzamt übermittelt es
+  nichts.
 - Der Installer für Windows lädt bei Bedarf Microsoft WebView2 nach (die Anzeige-Komponente von Windows), wenn sie auf
   dem Rechner fehlt.
+
+## FilMaNH Station
+
+- Sie läuft auf deinem eigenen Raspberry Pi und speichert Spulen, Drucke und Zugangscodes dort oder zeigt den Bestand
+  deines Rechners. Mit Rechner und Handys verbindet sie sich nur im Heimnetz, gekoppelt und verschlüsselt.
+- Ins Internet verbindet sie sich nur
+  - zur Suche nach Updates und für den Filament-Katalog (beides auf GitHub), für Sicherheitsupdates von Raspberry Pi OS
+    und für die Uhrzeit,
+  - wenn du für die Ruhe-Anzeige einen Ort wählst: zum Wetterdienst Open-Meteo. Übertragen werden beim Suchen der
+    eingegebene Ort und das Land, danach die auf etwa einen Kilometer gerundete Lage,
+  - für einen Shop-Link und für Spoolman wie das Programm auf dem Rechner.
 
 ## Kontakt
 
@@ -44,18 +65,22 @@ Fragen zum Datenschutz über [Fehler melden](https://github.com/NikolausH76/FilM
 
 # FilMaNH – Privacy
 
-*As of 9 November 2026*
+*As of 15 December 2026*
 
-FilMaNH consists of a program for Mac and Windows and apps for iPhone and Android. None of them collects any data for the developer
+FilMaNH consists of a program for Mac and Windows, apps for iPhone and Android and the FilMaNH Station. None of them collects any data for the developer
 or for third parties. There is no account, no advertising, no analytics and no tracking.
 
 ## Apps for iPhone and Android
 
-- The app connects only to FilMaNH on your own computer on your home network. The connection is encrypted and paired
-  once by QR code.
-- Spools, prints and photos are stored on your computer. The phone keeps the pairing, your settings (e.g.
-  appearance) and a copy of the last state including spool photos, so the app can show something without a connection. **Unpair** deletes
-  the pairing and the copy.
+- The app connects only to FilMaNH on your own computer or to your FilMaNH Station on your home network. The connection
+  is encrypted and paired once by QR code. In this section, “computer” means either of them.
+- Spools, prints, photos, customers and invoices are stored on your computer. The phone keeps the pairing, your settings (e.g.
+  appearance) and a copy of the last state including spool photos, so the app can show something without a connection. When you open
+  an invoice, the app stores it as a PDF on the phone so you can share it. **Unpair** deletes the pairing and the copy,
+  from app version 1.8.1 also these PDFs; with older versions they are only removed by the system or when
+  you delete the app.
+- **Call**, **Email**, **Map** and **Website** on a customer hand that detail to the app that opens; its privacy statement
+  applies there.
 - **Camera:** to scan QR codes and barcodes and to take photos of your spools. Photos go only to your computer. On
   Android, Google's ML Kit reads the codes on the phone itself; the app sends nothing to Google (Android app 1.0.1 or
   later).
@@ -65,18 +90,34 @@ or for third parties. There is no account, no advertising, no analytics and no t
 ## Program on the computer
 
 - It reads your 3D printers on your home network and stores all data locally on your computer.
-- On click it shows the live image of the printer camera. The image only goes from the printer to your computer and is
-  not stored.
+- On click it shows the live image of the printer camera. The image goes from the printer to your computer and, if you
+  open it there, to your paired phone or station. The live image is not stored.
 - While a phone is paired, it accepts encrypted connections on your home network; only paired phones get data.
 - While **Allow station** (Settings › Station) is on, it also accepts connections from a FilMaNH Station and answers
   its search on your home network; only paired stations get data.
-- It reads access codes and filament profiles from Bambu Studio on your computer. They stay on your computer.
+- It reads access codes, print files and filament profiles from Bambu Studio and OrcaSlicer on your computer. They stay on your computer.
 - It only connects to the internet
   - to check for updates and for the filament catalog (both on GitHub),
   - when you paste a shop link or scan one with your phone: to that shop's page (never to an address on your own
     network),
-  - when you import spools from a Spoolman server: to that server.
+  - when you import spools from a Spoolman server or connect FilMaNH to Spoolman: to that server. With the connection,
+    your spools and their usage are sent there,
+  - when you check a customer's VAT ID: to the VIES service of the European Commission. The customer's number and, if
+    entered, your own are sent.
+- It doesn't send invoices or reminders itself: it opens your mail program. It doesn't submit anything to the tax office
+  either.
 - The Windows installer downloads Microsoft WebView2 (the Windows display component) if it is missing on the computer.
+
+## FilMaNH Station
+
+- It runs on your own Raspberry Pi and stores spools, prints and access codes there, or shows the inventory of your
+  computer. It connects to computers and phones only on your home network, paired and encrypted.
+- It only connects to the internet
+  - to check for updates and for the filament catalog (both on GitHub), for Raspberry Pi OS security updates and for the
+    time,
+  - when you choose a place for the idle screen: to the weather service Open-Meteo. The place you enter and the country
+    are sent when searching, after that the location rounded to about one kilometre,
+  - for a shop link and for Spoolman, like the program on the computer.
 
 ## Contact
 

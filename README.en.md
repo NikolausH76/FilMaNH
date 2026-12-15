@@ -5,9 +5,9 @@
 <h1 align="center">FilMaNH</h1>
 
 <p align="center">
-  <b>Filament and spool manager for Bambu Lab printers and the Snapmaker U1 – experimental support for Klipper, Creality and Prusa</b><br>
+  <b>Filament and spool manager for Bambu Lab printers and the Snapmaker U1 – experimental support for Klipper, Creality, Prusa, Anycubic, Elegoo and Flashforge</b><br>
   What's in the AMS, how much is left on the spool, what did the print cost?<br>
-  Runs locally on your computer, no cloud, no printer settings to change.<br>
+  Runs locally on your computer, no cloud.<br>
   Plus the <a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><b>FilMaNH Station</b></a>: a Raspberry Pi with touch display, scale and label printer right at the printer.
 </p>
 
@@ -57,9 +57,10 @@ anything after each print.
    wrong material or filament left open too long, statistics and a shopping list.
 
 > [!NOTE]
-> FilMaNH reads from the printers and needs neither LAN-only mode nor developer mode. On the printer it only switches
-> the chamber light, on click or as you set it, and on the Snapmaker U1 the camera while the live view is open. It
-> deletes files on the printer's storage only when you confirm.
+> FilMaNH reads from the printers. Bambu Lab and the Snapmaker U1 need neither LAN-only mode nor developer mode;
+> Anycubic, the Elegoo Centauri Carbon 2 and usually Flashforge only work in LAN mode. On the printer it only switches
+> the chamber light, on click or as you set it, and on some printers the camera for the live view. It deletes files on
+> the printer's storage only when you confirm.
 
 ## Features
 
@@ -84,7 +85,7 @@ anything after each print.
 
 ### Printers and AMS
 
-- Find printers on the network, take the access code from Bambu Studio
+- Find printers on the network, take the access code from Bambu Studio or OrcaSlicer
 - **Snapmaker U1:** the four toolheads with their spools, no access code needed; if the U1 switches to another head by
   itself when a spool runs out, the usage is deducted from both spools
 - AMS, AMS 2 Pro and AMS HT as a picture: spools in their real colour, material, humidity, temperature, drying with time
@@ -92,7 +93,9 @@ anything after each print.
 - **Snapmaker U1 with Extended firmware (paxx12):** smooth live view, Spoolman spool per toolhead, assign spools to
   the toolheads via NFC tags
 - **Experimental:** Klipper printers via Moonraker (e.g. Qidi, Sovol, Voron – also with Happy Hare, AFC or QIDI Box),
-  Creality (K1, K2 with CFS, Hi, Ender-3 V3, K3) and Prusa via PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE One)
+  Creality (K1, K2 with CFS, Hi, Ender-3 V3, K3), Prusa via PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE One),
+  Anycubic (Kobra 3, 4, S1 and X with ACE), Elegoo (Centauri Carbon and Centauri Carbon 2 with Canvas) and Flashforge
+  (Adventurer 5M, AD5X, Creator 5, Guider 4)
 - Live view: video on H2, X1 and P2S, continuous still images on P1 and A1; smooth on the Snapmaker U1 with Extended
   firmware, otherwise still images
 - Pop out the live view: its own window without a title bar, freely resizable, optionally always on top
@@ -117,7 +120,7 @@ anything after each print.
 - **USB scale** on the computer (e.g. Dymo M5): the weight is filled in when weighing and for new spools
 - Notice when filament has been open too long (PETG after 30 days, TPU after 14, PA and PC after 7)
 - Filter by state, material, brand and location; sort by fill level, name, brand and more
-- Catalog with the newest Bambu Studio profiles and your own filament presets from Bambu Studio
+- Catalog with the newest Bambu Studio profiles and your own filament presets from Bambu Studio and OrcaSlicer
 - More than 80 filament colours to choose from, also multicolour and gradient
 
 </td>
@@ -133,7 +136,7 @@ anything after each print.
   12 currencies, VAT preset per country
 - Projects: group prints per job, with a selling price from costs, labour and markup
 - History with image, 3D view, timelapse and your own photos – also per project
-- Keep the print file and open it in Bambu Studio; models with all prints, cost and success rate
+- Keep the print file and open it in the slicer; models with all prints, cost and success rate
 
 </td>
 </tr>
@@ -166,6 +169,33 @@ anything after each print.
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="handbook/images/43-auftraege.png" alt="Orders">
+
+### Orders and invoices
+
+- For anyone who sells prints, with a business in Germany or Austria; only appears once a company is entered
+- Orders with delivery date, production per project and delivery status; customers with their own file and follow-ups
+- Quotes, order confirmations, delivery notes and invoices on your own letterhead, plus recurring invoices
+- Every invoice is also an **e-invoice** (ZUGFeRD)
+
+</td>
+<td width="50%" valign="top">
+
+<img src="handbook/images/54-steuer.png" alt="Tax">
+
+### Payments, expenses and tax
+
+- Import bank statements (CAMT, MT940, CSV) and match them to invoices; open items, early payment discount, reminders
+  with default interest
+- Incoming invoices with due dates, revenue and contribution margin
+- Figures for the VAT return, EC sales list and OSS; nothing is submitted, you do that in ELSTER or FinanzOnline
+- Export for your accountant (DATEV too) and archive for tax audits
+
+</td>
+</tr>
 </table>
 
 ## On your phone
@@ -177,8 +207,8 @@ anything after each print.
 </p>
 
 Scan spools, put them in slots, weigh, photograph and edit them, printers and AMS as pictures, live view and light,
-history with deducting, labels and shopping list – together with FilMaNH on your computer, on your home network and
-encrypted, plus a widget with the running prints and a notification when a print is finished. The **Android** app is available for download below; the **iPhone** app is coming soon to the
+history with deducting, projects, labels and shopping list, plus viewing invoices, orders and customers and recording
+payments – together with FilMaNH on your computer or the station, on your home network and encrypted, plus a widget with the running prints and a notification when a print is finished. The **Android** app is available for download below; the **iPhone** app is coming soon to the
 App Store. Guides: [Android](handbook/android.md) · [iPhone](handbook/iphone.md)
 
 ## Next to the printer: FilMaNH Station
@@ -210,9 +240,10 @@ The program on your computer announces new versions itself and installs them wit
 **Languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Polski – on the computer and on the phone.
 
 **Requirements:** Bambu Lab printers or a Snapmaker U1 on the same network as the computer (tested with A1 mini, P2S,
-H2C and Snapmaker U1). FilMaNH takes the access code from Bambu Studio; otherwise you find it on the printer under
-**Settings › WLAN**. The Snapmaker U1 needs none. Experimentally also Klipper, Creality and Prusa printers; Prusa needs
-the PrusaLink password (on the printer under **Settings › Network › PrusaLink**).
+H2C and Snapmaker U1). FilMaNH takes the access code from Bambu Studio or OrcaSlicer; otherwise you find it on the
+printer under **Settings › WLAN**. The Snapmaker U1 needs none. Experimentally also printers with Klipper and from
+Creality, Prusa, Anycubic, Elegoo and Flashforge. What to set on them, for example LAN mode, is in the user guide under
+[Other printers](handbook/README.md#other-printers-experimental).
 
 ## User guide
 
@@ -223,7 +254,8 @@ For the phones: [Android](handbook/android.md) · [iPhone](handbook/iphone.md)
 ## Privacy
 
 All data stays on your computer – no account, no ads, no analytics. FilMaNH only goes online for updates and the
-filament catalog (both on GitHub), for a shop link you paste or scan with your phone and for importing from Spoolman. More:
+filament catalog (both on GitHub), for a shop link you paste or scan with your phone and, on click, for
+checking a VAT ID with the EU. It only connects to Spoolman if you set that up. More:
 [privacy statement](DATENSCHUTZ.md)
 
 ## Built in, but not yet tested
@@ -249,8 +281,10 @@ helps.
   history, and the Extended firmware with login – checked in the simulator. Capturing and deducting prints works on
   the device, with the original and the Extended firmware.
 - **Spoolman on the Snapmaker U1** (Extended firmware): taking over the spool per toolhead from Spoolman
-- **Klipper, Creality and Prusa printers:** built from the sources of open projects and checked in the simulator, not
-  yet on a real device
+- **Klipper, Creality, Prusa, Anycubic, Elegoo and Flashforge:** built from the sources of open projects and checked in
+  the simulator, not yet on a real device
+- **OrcaSlicer:** taking over access codes, print files, filament presets and recently opened projects
+- **Projects in the phone apps:** checked in the simulator and emulator, not yet on a real phone
 
 ## Support
 
