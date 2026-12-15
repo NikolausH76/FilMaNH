@@ -43,6 +43,8 @@ WLAN.
 2. Auf dem Handy **Mit Rechner koppeln** antippen, den Code scannen und **Koppeln** bestätigen. Beim ersten Mal fragt
    Android nach der Kamera: erlauben.
 
+Ist die Station das Hauptgerät, steht der QR-Code dort: **Einstellungen › Rechner und Handys › Handy koppeln**.
+
 Den Code kann auch die Kamera-App des Handys lesen; der Link öffnet FilMaNH direkt zum Bestätigen.
 
 **Beispieldaten ansehen** zeigt die App ohne Rechner mit erfundenen Spulen; Änderungen werden nicht gespeichert.

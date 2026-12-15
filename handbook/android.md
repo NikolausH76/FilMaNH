@@ -41,6 +41,8 @@ On the computer: FilMaNH is running (the window may be closed). Phone and comput
 2. On the phone, tap **Pair with computer**, scan the code and confirm with **Pair**. The first time, Android asks for
    camera access: allow it.
 
+If the station is the main device, the QR code is there: **Settings › Computers and phones › Pair phone**.
+
 The phone's camera app can read the code too; the link opens FilMaNH straight to the confirmation.
 
 **Try with sample data** shows the app without a computer, with made-up spools; changes are not saved.

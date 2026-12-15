@@ -37,6 +37,8 @@ coming soon to the App Store.
 3. The first time, iOS asks about the camera and the **local network**: allow both. Without the local network the
    iPhone cannot find the computer.
 
+If the station is the main device, the QR code is there: **Settings › Computers and phones › Pair phone**.
+
 The iPhone’s Camera app can read the code too; the link opens FilMaNH straight at the confirmation.
 
 **Try with sample data** shows the app without a computer, with made-up spools; changes are not saved.

@@ -39,9 +39,11 @@ run it directly from the DMG – updates can’t be installed there. If FilMaNH 
 **Windows 10/11** (64-bit): run `FilMaNH_…_x64-setup.exe`. If you see “Windows protected your PC”:
 **More info › Run anyway**. No administrator rights needed.
 
-Your computer and printers need to be on the same network. Nothing has to be changed on the printer. FilMaNH
-connects to the printer's ports 8883 (status) and 990 (print files), and for the camera image to 322 (video) or 6000
-(still images) – if there is a firewall in between, they must be open.
+Your computer and printers need to be on the same network. With Bambu Lab and the Snapmaker U1, nothing has
+to be changed on the printer; Anycubic, the Elegoo Centauri Carbon 2 and usually Flashforge need LAN mode (see [Other
+printers](#other-printers-experimental)). FilMaNH connects to Bambu printers on ports 8883 (status) and 990 (print
+files), and for the camera image on 322 (video) or 6000 (still images) – if there is a firewall in between, they must
+be open.
 
 ## 2. First setup
 
@@ -56,7 +58,8 @@ Then FilMaNH searches your network for printers and asks for each one whether to
 ![Printer found](images/02-setup-suche.png)
 
 - **Access code:** If Bambu Studio or OrcaSlicer is set up on the computer, FilMaNH takes the code from there.
-  Otherwise you find it on the printer under **Settings › WLAN**.
+  Otherwise you find it on the printer under **Settings › WLAN**. For Flashforge and the Elegoo Centauri Carbon 2 see
+  [Other printers](#other-printers-experimental).
 - **Password** (Prusa): on the printer under **Settings › Network › PrusaLink**, see [Other
   printers](#other-printers-experimental).
 - **Purchase price** (optional): for the machine costs, see [Settings](#14-settings).
@@ -315,7 +318,8 @@ shown. Drag a spool from **Spools on the shelf** onto a slot to assign it. Also 
 On the Overview, **Live** on the printer card opens the page with the image right away. X1, H2D, H2S, H2C and P2S
 deliver video, A1, A1 mini, P1P and P1S still images. For video, **LAN Mode Liveview** must be on at the printer
 (printer settings; often off by default). If it is off, the printer page says so and the Overview shows no **Live**.
-If the image stops, **Try again** reconnects. FilMaNH only watches and changes nothing on the printer.
+If the image stops, **Try again** reconnects. With Bambu printers, FilMaNH only watches; on some
+others it turns the camera on for the image.
 
 Clicking the running image pops it out: it then runs only in its own window without a title bar. Drag to move the
 window, drag its edges to resize; a click on the image opens the menu with **Always on top** and **Close**. **Back
@@ -334,7 +338,7 @@ computer.
 
 **Light** at the top right turns the printer’s chamber light on or off (on the H2C both chamber lights); in the
 Overview, the bulb icon on the printer card does the same. It only appears while the printer is connected and reports
-a chamber light. The chamber light is the only thing FilMaNH switches on the printer.
+a chamber light. Apart from the chamber light, FilMaNH only switches the camera for **Live** on some brands.
 
 ### Snapmaker U1
 
@@ -2206,8 +2210,8 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
   (Settings › Data › **Data folder** › **Open**).
 - With **Take print files from the slicer**, FilMaNH reads the print files Bambu Studio and OrcaSlicer store while
   printing on this computer – nothing else.
-- No account, no cloud. FilMaNH reads from the printers and never controls them – except the chamber light, which it
-  switches only when you click or as you set it. On a printer's storage it only deletes files you select under
+- No account, no cloud. FilMaNH reads from the printers. It only switches the chamber light, when you click or as you
+  set it, and on some printers the camera for **Live**. On a printer's storage it only deletes files you select under
   **Storage** and confirm. Access codes are stored in the system keychain.
 - The camera image (**Live**) only comes on a click, directly from the printer into the window, and is not saved.
 - As long as a phone is paired or the pairing QR code is open, FilMaNH accepts encrypted connections on your local
@@ -2218,8 +2222,10 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - If a station is the main device, the data including access codes go to it over the paired, encrypted connection,
   and this computer fetches its inventory every 30 seconds.
 - FilMaNH only goes online to check for updates, to update the catalog (when you click), for a Spoolman import if
-  you start one, for the Spoolman connection if you set one up (only to the address you entered), and for a shop link when you paste one or scan it with your phone (then FilMaNH fetches exactly that
-  page – never an address on your own network).
+  you start one, for the Spoolman connection if you set one up (only to the address you entered),
+  for a customer’s VAT ID when you click **Check** (it and your own go to the EU service VIES), and for a shop link when
+  you paste one or scan it with your phone (then FilMaNH fetches exactly that page – never an address on your own
+  network).
 
 The full privacy statement for the program and the apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md) (German and English).
 

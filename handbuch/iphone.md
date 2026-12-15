@@ -37,6 +37,8 @@ verschlüsselt. Die App erscheint demnächst im App Store.
 3. Beim ersten Mal fragt iOS nach der Kamera und dem **lokalen Netzwerk**: beides erlauben. Ohne das lokale Netzwerk
    findet das iPhone den Rechner nicht.
 
+Ist die Station das Hauptgerät, steht der QR-Code dort: **Einstellungen › Rechner und Handys › Handy koppeln**.
+
 Den Code kann auch die Kamera-App des iPhones lesen; der Link öffnet FilMaNH direkt zum Bestätigen.
 
 **Beispieldaten ansehen** zeigt die App ohne Rechner mit erfundenen Spulen; Änderungen werden nicht gespeichert.

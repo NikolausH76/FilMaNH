@@ -39,9 +39,11 @@ Läuft FilMaNH doch einmal aus dem DMG, bietet die Übersicht **In Programme ver
 **Windows 10/11** (64 Bit): `FilMaNH_…_x64-setup.exe` starten. Bei „Der Computer wurde durch Windows geschützt“:
 **Weitere Informationen › Trotzdem ausführen**. Administratorrechte sind nicht nötig.
 
-Rechner und Drucker müssen im selben Netzwerk erreichbar sein. Am Drucker muss nichts umgestellt werden. FilMaNH
-verbindet sich mit den Ports 8883 (Zustand) und 990 (Druckdateien) des Druckers, für das Kamerabild mit 322 (Video)
-bzw. 6000 (Einzelbilder) – liegt eine Firewall dazwischen, müssen sie offen sein.
+Rechner und Drucker müssen im selben Netzwerk erreichbar sein. Bei Bambu Lab und am Snapmaker U1
+muss am Drucker nichts umgestellt werden; Anycubic, der Elegoo Centauri Carbon 2 und meist auch Flashforge brauchen den
+LAN-Modus (siehe [Weitere Drucker](#weitere-drucker-experimentell)). Mit Bambu-Druckern verbindet sich FilMaNH über die
+Ports 8883 (Zustand) und 990 (Druckdateien), für das Kamerabild über 322 (Video) bzw. 6000 (Einzelbilder) – liegt eine
+Firewall dazwischen, müssen sie offen sein.
 
 ## 2. Ersteinrichtung
 
@@ -56,7 +58,8 @@ Dann sucht FilMaNH die Drucker im Netzwerk und fragt für jeden einzeln, ob er h
 ![Drucker gefunden](bilder/02-setup-suche.png)
 
 - **Zugangscode:** Ist Bambu Studio oder OrcaSlicer auf dem Rechner eingerichtet, übernimmt FilMaNH den Code von dort.
-  Sonst steht er am Drucker unter **Einstellungen › WLAN**.
+  Sonst steht er am Drucker unter **Einstellungen › WLAN**. Für Flashforge und den Elegoo Centauri Carbon 2 siehe
+  [Weitere Drucker](#weitere-drucker-experimentell).
 - **Passwort** (Prusa): steht am Drucker unter **Einstellungen › Netzwerk › PrusaLink**, siehe [Weitere
   Drucker](#weitere-drucker-experimentell).
 - **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#14-einstellungen).
@@ -314,8 +317,8 @@ Druckereinstellungen.
 der Übersicht öffnet **Live** an der Druckerkarte die Seite gleich mit Bild. X1, H2D, H2S, H2C und P2S
 liefern Video, A1, A1 mini, P1P und P1S Einzelbilder. Für Video muss am Drucker **LAN Mode Liveview** eingeschaltet
 sein (Einstellungen am Drucker, oft ab Werk aus). Ist es aus, steht das auf der Druckerseite, und die Übersicht zeigt
-kein **Live**. Bricht das Bild ab, verbindet **Erneut versuchen** neu. FilMaNH sieht nur zu und ändert am Drucker
-nichts.
+kein **Live**. Bricht das Bild ab, verbindet **Erneut versuchen** neu. Bei Bambu-Druckern sieht FilMaNH nur zu;
+bei manchen anderen schaltet es für das Bild die Kamera ein.
 
 Ein Klick aufs laufende Bild koppelt es aus: Es läuft dann nur noch in einem eigenen Fenster ohne Titelleiste. Ziehen
 verschiebt das Fenster, an den Rändern ändert sich die Größe; ein Klick ins Bild öffnet das Menü mit **Immer im
@@ -333,8 +336,8 @@ sichert es vorher im Druckordner, Druckdateien bei **Druckdateien aufbewahren** 
 reicht. **in FilMaNH gesichert** heißt: Die Datei liegt schon auf dem Rechner.
 
 **Licht** oben rechts schaltet das Innenlicht des Druckers an oder aus (beim H2C beide Innenlichter), in der Übersicht
-das Lampensymbol an der Druckerkarte. Es erscheint nur, wenn der Drucker verbunden ist und ein Innenlicht meldet. Das
-Innenlicht ist das Einzige, was FilMaNH am Drucker schaltet.
+das Lampensymbol an der Druckerkarte. Es erscheint nur, wenn der Drucker verbunden ist und ein Innenlicht meldet. Außer
+dem Innenlicht schaltet FilMaNH am Drucker nur bei manchen Marken die Kamera für **Live**.
 
 ### Snapmaker U1
 
@@ -2252,8 +2255,8 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
   (Einstellungen › Daten › **Datenordner** › **Öffnen**).
 - Mit **Druckdateien aus dem Slicer übernehmen** liest FilMaNH die Druckdateien, die Bambu Studio und OrcaSlicer beim
   Drucken auf diesem Rechner ablegen – nichts sonst.
-- Kein Konto, keine Cloud. FilMaNH liest die Drucker aus und steuert sie nicht – bis auf das Innenlicht, das es nur
-  auf Klick oder nach deiner Einstellung schaltet. Auf dem Speicher eines Druckers löscht es nur Dateien, die du
+- Kein Konto, keine Cloud. FilMaNH liest die Drucker aus. Es schaltet nur das Innenlicht, auf Klick oder nach deiner
+  Einstellung, und bei manchen Druckern die Kamera für **Live**. Auf dem Speicher eines Druckers löscht es nur Dateien, die du
   unter **Speicher** auswählst und bestätigst. Zugangscodes liegen im Schlüsselbund des Systems.
 - Das Kamerabild (**Live**) kommt nur auf Klick direkt vom Drucker ins Fenster und wird nicht gespeichert.
 - Solange ein Handy gekoppelt ist oder der QR-Code zum Koppeln offen ist, nimmt FilMaNH im lokalen Netzwerk
@@ -2265,8 +2268,9 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
   sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand.
 - Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung (auf Klick), einen
   Spoolman-Import, wenn du einen startest, die Spoolman-Verbindung, wenn du eine einrichtest (nur zur eingegebenen
-  Adresse), und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy
-  scannst (dann ruft FilMaNH genau diese Seite ab – nie eine Adresse im eigenen Netzwerk).
+  Adresse), für die USt-IdNr. eines Kunden, wenn du auf **Prüfen** klickst (sie und deine eigene gehen an den
+  EU-Dienst VIES), und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy scannst (dann ruft FilMaNH genau
+  diese Seite ab – nie eine Adresse im eigenen Netzwerk).
 
 Die vollständige Datenschutzerklärung für Programm und Apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md).
 

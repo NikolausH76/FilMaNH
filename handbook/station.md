@@ -65,6 +65,10 @@ the same selection at the side. **Show all printers** shows all live views at on
 before printing whether the spools are enough and what it costs – with files from Bambu Studio or OrcaSlicer on the
 computer or from a USB stick.
 
+Which printers work and what to set on them is in the computer manual under [Snapmaker U1](README.md#snapmaker-u1) and
+[Other printers](README.md#other-printers-experimental). On some brands the station turns the camera on for the live
+view and off again afterwards.
+
 The usage of a print is booked automatically. Only when no spool fits does it stay under **Open** in the history and
 wait for you to choose the spool.
 

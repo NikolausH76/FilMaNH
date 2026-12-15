@@ -66,6 +66,10 @@ derselben Auswahl am Rand. **Alle Drucker anzeigen** zeigt alle Live-Bilder auf 
 dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio oder OrcaSlicer am Rechner oder vom
 USB-Stick.
 
+Welche Drucker gehen und was am Drucker einzustellen ist, steht im Handbuch für den Rechner unter
+[Snapmaker U1](README.md#snapmaker-u1) und [Weitere Drucker](README.md#weitere-drucker-experimentell). Bei manchen Marken
+schaltet die Station für das Live-Bild die Kamera ein und danach wieder aus.
+
 Der Verbrauch eines Drucks wird von selbst gebucht. Nur wenn keine Spule in Frage kommt, steht er unter **Offen** im
 Verlauf und wartet auf die Wahl der Spule.
 
