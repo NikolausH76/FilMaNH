@@ -116,6 +116,15 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
   - Spulen im Drucker ohne Preis mit **Preis eintragen** – erst, sobald irgendeine Spule einen Preis hat.
   - Bambu-Spulen, deren Rest laut RFID um 15 Prozentpunkte oder mehr vom berechneten abweicht: **Wiegen** oder
     **Ignorieren**. In den letzten 7 Tagen gewogene Spulen bleiben außen vor.
+  - Fällige Steuermeldungen ([Steuer](#steuer)), höchstens drei, mit **Öffnen**; rot, sobald die Frist verstrichen
+    ist.
+  - Eingangsrechnungen, die zu zahlen sind oder deren Skonto ausläuft: **Zahlen** ([Ausgaben](#ausgaben)).
+  - Rechnungen zu mahnen – überfällig, letzte Mahnfrist verstrichen, noch ohne **Letzte Mahnung**, ohne Mahnsperre:
+    **Mahnlauf**.
+  - Aufträge, deren Liefertermin in den nächsten 7 Tagen liegt oder schon verstrichen ist und die noch nicht geliefert
+    sind: **Ansehen**.
+  - Serienrechnungen, die angehalten sind oder zuletzt nicht ausgestellt wurden, mit **Ansehen**; Entwürfe aus Serienrechnungen mit **Prüfen**.
+  - Fällige Wiedervorlagen bei Kunden, höchstens drei, mit **Anzeigen**.
   - Fast leere Spulen; **Anzeigen** öffnet sie in der Spulenliste.
 
 ## 5. Spulen
@@ -535,7 +544,10 @@ Ein Projekt fasst Drucke für einen Auftrag oder Kunden zusammen, mit Summen fü
 - **Verkaufspreis:** die Druckkosten (Material, Strom, Maschine) plus **Arbeitszeit** zum Stundensatz aus
   Einstellungen › Kosten, darauf der **Zuschlag für Fehldrucke** und darauf der **Aufschlag** – netto, brutto und je
   **Stück**. Der Aufschlag gilt je Projekt; leer bleibt die Vorgabe aus den Einstellungen. Gehören Fehldrucke (abgebrochen oder Ausschuss) zum Projekt, stecken sie schon in den Druckkosten; der Zuschlag wird um sie kleiner. Zukaufteile kommen ohne Zuschlag für Fehldrucke dazu; den Aufschlag bekommen sie nur mit Häkchen bei
-  **Aufschlag** (ohne z.B. für den Versand).
+  **Aufschlag** (ohne z.B. für den Versand). **Als Artikel anlegen …** macht daraus einen [Artikel](#artikel) für
+  Angebote und Rechnungen; die Artikel des Projekts stehen darunter mit Preis.
+- **Angebot** und **Rechnung** oben legen einen Entwurf mit dem Verkaufspreis an. Rechts stehen der **Auftrag**, zu dem
+  das Projekt gehört ([Aufträge](#aufträge)), und die **Belege** des Projekts.
 - **Fotos:** eigene Fotos des Projekts und die seiner Drucke, mit Link zum Druck. **Foto hinzufügen …** oder Bilder
   ins Fenster ziehen; ein Klick öffnet die große Ansicht.
 - **CSV** exportiert die Drucke, **Drucken …** eine Übersicht als A4-Seite mit Zukaufteilen, Summe und Verkaufspreis (im Druckdialog
@@ -613,14 +625,17 @@ sich gleich eintragen.
 
 ## 13. Verkauf
 
-Angebote, Auftragsbestätigungen, Lieferscheine, Rechnungen und Rechnungskorrekturen mit eigenem Briefkopf, für
-Firmen in Deutschland und Österreich. Jede Rechnung ist zugleich eine E-Rechnung (ZUGFeRD, Profil EN 16931): ein
-PDF/A mit eingebetteten Rechnungsdaten, das Menschen lesen und Buchhaltungsprogramme einlesen. FilMaNH erstellt die
-Belege; Buchführung und Steuererklärung bleiben bei dir.
+Kunden, Artikel und Aufträge, dazu Angebote, Auftragsbestätigungen, Lieferscheine, Proformarechnungen, Rechnungen und
+Rechnungskorrekturen mit eigenem Briefkopf, für Firmen in Deutschland und Österreich. Jede Rechnung ist zugleich eine
+E-Rechnung (ZUGFeRD, Profil EN 16931): ein PDF/A mit eingebetteten Rechnungsdaten, das Menschen lesen und
+Buchhaltungsprogramme einlesen. Dazu Zahlungen und Kontoauszüge, Mahnungen, Ausgaben, Umsatz, die Meldungen zur
+Umsatzsteuer und das Archiv für die Betriebsprüfung. FilMaNH erstellt die Belege und bereitet die Zahlen auf;
+Buchführung und Steuererklärung bleiben bei dir oder deinem Steuerbüro.
 
 **Verkauf** erscheint in der Seitenleiste, sobald unter Einstellungen › **Firma** ein Name eingetragen ist. Ist die
-Station das Hauptgerät, liegen Kunden und Belege dort; der Rechner zeigt und bearbeitet sie wie gewohnt.
-Rechnungen ansehen und Zahlungen eintragen geht auch in den Handy-Apps und an der Station.
+Station das Hauptgerät, liegen Kunden, Aufträge und Belege dort; der Rechner zeigt und bearbeitet sie wie gewohnt.
+Rechnungen ansehen, Zahlungen eintragen, Aufträge und Kunden ansehen und Wiedervorlagen erledigen geht auch in den
+Handy-Apps ([iPhone](iphone.md), [Android](android.md)) und an der [Station](station.md).
 
 ### Firma
 
@@ -632,13 +647,44 @@ Einstellungen › **Firma:** Name, **Inhaber oder Geschäftsführung**, Anschrif
 daneben ein GiroCode, den Banking-Apps einlesen. **PayPal** (E-Mail-Adresse oder paypal.me-Link) nennen Rechnungen und
 Mahnungen als weiteren Zahlungsweg, ohne Konto als einzigen.
 
+Mit Umsatzsteuer stehen unter **Steuer** außerdem die Angaben für Voranmeldung und Meldungen:
+
+- **Versteuerung:** **Soll** (nach vereinbarten Entgelten) oder **Ist** (nach Zahlungseingang, § 20 UStG).
+- **Voranmeldung:** **monatlich**, **vierteljährlich** oder **keine, nur jährlich**.
+- **Dauerfristverlängerung** (nur Deutschland): Die Voranmeldung ist einen Monat später fällig. Bei monatlicher
+  Voranmeldung dazu die festgesetzte **Sondervorauszahlung**; sie wird in der Voranmeldung für Dezember abgezogen
+  (Kz 39).
+- **Zusammenfassende Meldung** (nur Deutschland, mit eigener USt-IdNr.): **monatlich** oder **vierteljährlich**. In
+  Österreich folgt sie dem Zeitraum der Voranmeldung.
+- **Fernverkauf in der EU:** Neue Belege an Kunden ohne USt-IdNr. in anderen EU-Ländern bekommen den Steuerfall
+  **Fernverkauf EU, Steuer des Bestimmungslands** mit den Steuersätzen dieses Landes; gemeldet wird über den
+  One-Stop-Shop (OSS).
+
+Passt eine Angabe nicht mehr zum Umsatz, etwa **Ist** bei mehr als 800.000 € Umsatz im Vorjahr (Österreich
+110.000 €), steht ein Hinweis unter **Steuer** › **Fristen**. Die **EORI-Nummer** (für Ausfuhren) übernimmt jeder
+Beleg, dem du **Versand und Zoll** hinzufügst.
+
+Unter **Zahlung** neben Bank und PayPal:
+
+- **Gläubiger-ID:** für SEPA-Lastschriften; FilMaNH prüft die Prüfziffer. Dazu **Vorlauf der Lastschrift** (2 bis 30
+  Tage, Vorgabe 14): So viele Tage später setzt eine neue Rechnung mit Lastschrift den Tag der Belastung an. Die
+  Rechnung ist zugleich die Vorabankündigung.
+- **Weitere Konten:** **Konto hinzufügen** mit Name und **IBAN (optional)**, z.B. ein Tagesgeldkonto. Neben
+  **Bankkonto**, PayPal und **Kasse** stehen sie zur Wahl, wenn du eine Zahlung einträgst oder einen Kontoauszug
+  einliest; Zahlungen aus einem Kontoauszug mit ihrer IBAN zählen zu diesem Konto.
+
+Weiter unten:
+
 - **Briefkopf:** **Logo** (PNG, JPG oder SVG) und **Farbe** für Name, Titel und Linien; **Schwarz** setzt sie zurück.
 - **Gestaltung:** **Briefbogen gestalten …** öffnet den Editor ([Briefbogen](#briefbogen)).
-- **Nummern:** je Belegart die nächste Nummer; **Ändern …** legt den Aufbau fest: eine Vorlage wie RE-2026-0001 oder
-  RE-2612-001 oder eigener Text mit **Jahr**, **Jahr, zweistellig**, **Monat** und **Laufende Nummer**, dazu
-  **Stellen**, **Beginnt neu** (**Jedes Jahr**, **Jeden Monat** oder **Nie**) und **Nächste Nummer**. Wer vorher mit
-  einem anderen Programm geschrieben hat, trägt dort die nächste freie Nummer ein. Unter **Änderungen** steht, wann
-  Aufbau oder nächste Nummer geändert wurden – der Nachweis für einen Sprung in den Nummern.
+- **Texte:** **Textvorlagen** › **Bearbeiten …** öffnet die [Textvorlagen](#textvorlagen); darunter steht, wie viele
+  eigene es gibt.
+- **Nummern:** je Belegart, für Aufträge und für Eingangsrechnungen die nächste Nummer; **Ändern …** legt den Aufbau
+  fest: eine Vorlage wie RE-2026-0001 oder RE-2612-001 oder eigener Text mit **Jahr**, **Jahr, zweistellig**,
+  **Monat** und **Laufende Nummer**, dazu **Stellen**, **Beginnt neu** (**Jedes Jahr**, **Jeden Monat** oder **Nie**)
+  und **Nächste Nummer**. Wer vorher mit einem anderen Programm geschrieben hat, trägt dort die nächste freie Nummer
+  ein. Unter **Änderungen** steht, wann Aufbau oder nächste Nummer geändert wurden – der Nachweis für einen Sprung in
+  den Nummern.
 - **Vorgaben:** **Sprache der Belege**, **Zahlungsziel**, **Skonto** für neue Rechnungen (Satz und Frist in Tagen),
   wie lange **Angebote gültig** sind, **Mahnfrist** und **Mahngebühr** (ab der 2. Mahnung).
 - **Bruttopreise für Privatkunden:** Neue Belege an Privatkunden beginnen mit Preisen inklusive Umsatzsteuer.
@@ -688,109 +734,657 @@ die E-Rechnung gültig bleibt.
 **Logo:** **Ersetzen …** beim Logo ändert es auch in den Firmendaten. Ein SVG bleibt Vektorgrafik. Ohne Logo steht der
 Firmenname an seiner Stelle.
 
+### Textvorlagen
+
+![Textvorlagen](bilder/40-textvorlagen.png)
+
+Einstellungen › **Firma** › **Textvorlagen** › **Bearbeiten …**: eigene Texte für **Einleitung** und **Schluss** der
+Belege und für **Betreff** und **Text** der E-Mail. Links stehen die Zwecke: jede Belegart, bei Rechnungen auch
+Anzahlungs-, Teil- und Schlussrechnung, die vier Mahnstufen von **Zahlungserinnerung** bis **Letzte Mahnung** sowie
+**Offene Posten** und **Kontoauszug** (siehe [Kundenakte](#kundenakte)). Unter jedem Zweck stehen die eigenen Vorlagen
+und **Eingebaut**, die Texte, die FilMaNH mitbringt. Das Menü oben wählt die Sprache.
+
+- **+** (**Neue Vorlage**) und **Als eigene Vorlage anlegen** beginnen mit den eingebauten Texten des Zwecks;
+  **Duplizieren** kopiert eine eigene.
+- **Name**, **Gilt für** (der Zweck) und **Sprache**.
+- **Vorgabe für neue Belege:** höchstens eine je Zweck und Sprache; eine neue Vorgabe löst die bisherige ab. Ohne
+  eigene Vorgabe gilt **Eingebaut**.
+- **Beleg:** **Einleitung** und **Schluss**.
+- **E-Mail:** **Betreff** und **Text**. Leer bleiben die eingebauten, deren Text mit der Briefanrede des Kunden
+  beginnt.
+- **Sichern** (bei neuen **Anlegen**), **Verwerfen** und **Löschen …**.
+
+Rechts die **Vorschau** mit den Werten des jüngsten passenden Belegs, dessen Nummer darüber steht; gibt es keinen, mit
+Beispielwerten.
+
+Neue Belege beginnen mit Einleitung und Schluss der Vorgabe ihres Zwecks in der Sprache des Belegs. Im Beleg und unter
+**Mahnen …** wählt das Menü neben **Texte** eine andere Vorlage, sobald es für Zweck und Sprache eigene gibt;
+**Vorgabe** holt die Vorgabe zurück. Die Texte lassen sich danach weiter ändern. **E-Mail** am Beleg nimmt Betreff und
+Text der gewählten Vorlage, sonst der Vorgabe. Mahnungen per E-Mail nehmen die unter **Mahnen …** gewählte Vorlage,
+sonst die Vorgabe ihrer Stufe; Kontoauszüge die Vorgabe ihrer Art.
+
+**Platzhalter:** **{ }** (**Platzhalter einfügen**) setzt einen Platzhalter an die Schreibmarke des zuletzt benutzten
+Felds, in den Textvorlagen ebenso wie im Beleg und unter **Mahnen …**; das Menü zeigt nur, was zum Zweck passt. In der
+Vorschau und beim Ausstellen füllt FilMaNH die Platzhalter mit den Werten des Belegs, danach stehen die Werte fest.
+Eine **Kopie als Entwurf** bekommt wieder die Platzhalter. Ein Platzhalter ohne Wert bleibt leer, ein unbekannter
+steht unverändert da. Groß- und Kleinschreibung zählen nicht, die englischen Namen (`{customer}`, `{due}` …) gehen
+ebenso.
+
+- **Kunde:** `{Anrede}` (Briefanrede ohne Komma, z.B. „Sehr geehrte Frau Dr. Muster“), `{Kunde}`, `{Kundennummer}`,
+  `{Ansprechpartner}` (nur bei Firmen).
+- **Beleg:** `{Nummer}`, `{Datum}`, `{Fällig}` (Rechnungen mit Zahlungsziel; in Mahnungen die Fälligkeit der
+  Rechnung), `{Gültig bis}` (Angebote), `{Betreff}`, `{Bestellnummer}` des Kunden, `{Auftrag}` und `{Projekt}` (aus
+  **Unsere Auftragsnummer** und **Projekt** unter **Bezüge**), `{Leistungszeitraum}`, `{Monat}`, `{Quartal}` und
+  `{Jahr}` der Leistung (ohne Leistungsdatum des Belegdatums), `{Liefertermin}` (Angebot, Auftragsbestätigung,
+  Lieferschein).
+- **Beträge:** `{Betrag}` (zu zahlen; in Mahnungen der offene Rechnungsbetrag), `{Netto}`, `{Offen}` (bei einer
+  ausgestellten Rechnung der offene Rest, in Mahnungen mit Zinsen und Gebühren, im Kontoauszug die Summe),
+  `{Skonto}` (Satz), `{Skontobetrag}` (Betrag nach Abzug), `{Skontodatum}`.
+- **Druck:** `{Material}`, `{Gewicht}` und `{Druckzeit}` der fertigen Drucke ohne Fehldrucke aus dem Projekt des
+  Belegs.
+- **Mahnung:** `{Mahnstufe}`, `{Rechnungen}` (Nummern), `{Mahngebühr}` (mit Pauschale), `{Zinsen}`, `{Frist}` und
+  `{Mehrere}` (nur bei einer Sammelmahnung gesetzt).
+- **Kontoauszug:** `{Zeitraum}`.
+- **Firma:** `{Firma}`, `{Absender}` (Inhaber oder Geschäftsführung, sonst der Firmenname).
+
+Auf dem Beleg steht die Briefanrede ohnehin über der Einleitung; `{Anrede}` ist für den E-Mail-Text gedacht.
+
+**Bedingter Text:** `{wenn Skonto}…{sonst}…{/wenn}` zeigt den ersten Teil, wenn der Platzhalter einen Wert hat, sonst
+den Teil nach `{sonst}`; der darf fehlen. `{wenn nicht Bestellnummer}` kehrt die Bedingung um, Bedingungen lassen sich
+verschachteln. Fällt ein Absatz weg, bleibt keine doppelte Leerzeile. Beispiel: `{wenn Skonto}Bei Zahlung bis
+{Skontodatum} ziehen Sie {Skonto} ab.{sonst}Zahlbar bis {Fällig} ohne Abzug.{/wenn}`. Eine eigene Mahnvorlage gilt für
+einzelne Mahnungen und Sammelmahnungen; `{wenn Mehrere}` unterscheidet sie.
+
 ### Kunden
 
 ![Kunden](bilder/34-kunden.png)
 
 **Kunden** listet Firmen und Privatkunden mit Nummer, Ort, **Letzter Beleg**, **Umsatz** und offenem Betrag, rot bei
-überfälligen Rechnungen; **Firmen**, **Privat** und **Archiv** grenzen ein. Ein Klick auf eine Spaltenüberschrift
-sortiert, ein zweiter kehrt die Reihenfolge um. Das Suchfeld (⌘F bzw. Strg+F) findet Kunden über alle Angaben, auch
-Kundennummer, E-Mail und USt-IdNr.; Pfeiltasten wählen, Enter öffnet zum Bearbeiten.
+überfälligen Rechnungen; **Firmen**, **Privat** und **Archiv** grenzen ein, ebenso die Schlagworte daneben (ein
+zweiter Klick hebt den Filter auf). Rechtsklick auf ein Schlagwort: **Bearbeiten …** ändert Name und Farbe,
+**Löschen …** entfernt es – beides bei allen Kunden und Aufträgen. Ein Klick auf eine Spaltenüberschrift sortiert, ein zweiter kehrt die Reihenfolge
+um. Das Suchfeld (⌘F bzw. Strg+F) findet Kunden über alle Angaben, auch Kundennummer, E-Mail, USt-IdNr.,
+Ansprechpartner und Schlagworte; Pfeiltasten wählen, Enter öffnet zum Bearbeiten. Oben steht, wie viele Kunden offene
+Rechnungen haben und wie viele Wiedervorlagen fällig sind.
 
-**+** (⌘N bzw. Strg+N) legt einen Kunden an: **Firma oder Behörde** oder **Privat**, Name, **Ansprechpartner**,
-Anschrift, E-Mail, **USt-IdNr.**, für deutsche Behörden die **Leitweg-ID**, **Sprache der Belege** und
-**Zahlungsziel**. Die **Kundennummer** vergibt FilMaNH, wenn sie leer bleibt. E-Mail, USt-IdNr., PLZ und Leitweg-ID
-prüft FilMaNH beim Verlassen des Felds; gibt es schon einen Kunden mit gleichem Namen, gleicher E-Mail oder USt-IdNr.,
-steht ein Hinweis darunter.
+**+** (⌘N bzw. Strg+N) legt einen Kunden an, ein Doppelklick bearbeitet ihn. Die Angaben sind auf Reiter verteilt:
+
+![Kunde bearbeiten](bilder/41-kunde-bearbeiten.png)
+
+- **Kunde:** **Firma oder Behörde** mit **Name** oder **Privat** mit **Anrede** (**Frau**, **Herr** oder **ohne**),
+  **Titel**, **Vorname** und **Nachname**; dazu Anschrift, **E-Mail**, **Telefon**, **Mobil**, **Website**, bei Firmen
+  die **USt-IdNr.** und für deutsche Behörden die **Leitweg-ID**. **Schlagworte:** Enter übernimmt eines, bekannte
+  werden vorgeschlagen, die Farbe vergibt FilMaNH. Die **Kundennummer** vergibt FilMaNH, wenn sie leer bleibt.
+- **Ansprechpartner** (nur Firmen): beliebig viele mit Anrede, Titel, Vor- und Nachname, **Funktion oder Abteilung**,
+  E-Mail, Telefon und Mobil. Der **Hauptkontakt** steht in neuen Belegen unter dem Firmennamen, in der Briefanrede und
+  in der E-Rechnung; im Beleg wählt das Feld **Ansprechpartner** einen anderen.
+- **Lieferanschriften:** abweichende Anschriften mit **Bezeichnung** (z.B. Lager) und **Empfänger**. Die mit
+  **Vorgabe für neue Belege** kommt von selbst in neue Belege (außer Rechnungskorrekturen) und steht dort als
+  „Lieferanschrift“; im Beleg wählt **Lieferanschrift** eine andere.
+- **Konditionen:** gelten für neue Belege an diesen Kunden (Liste unten).
+- **Notiz:** nur für dich.
+
+Unter **Konditionen**:
+
+- **Sprache der Belege** und **Zahlungsziel:** **wie Firma** bzw. leer gilt die Vorgabe aus Einstellungen › **Firma**.
+- **Skonto:** **wie Firma**, **kein Skonto** oder **eigenes** mit **Satz** und **Frist**. Nur für Rechnungen und nur,
+  wenn die Frist ins Zahlungsziel passt.
+- **Rabatt** in Prozent auf den ganzen Beleg, außer auf Lieferscheinen.
+- **Preise:** **wie Firma**, **netto** oder **brutto**.
+- **Steuerfall:** **automatisch** (nach Land und USt-IdNr.) oder immer derselbe, z.B. Steuerschuldnerschaft des
+  Leistungsempfängers.
+- **Zahlungsart:** **Überweisung** oder **Lastschrift**. Mit Lastschrift trägt eine neue Rechnung das aktive
+  SEPA-Mandat des Kunden ein (siehe [Kundenakte](#kundenakte)), ohne Skonto. Dafür braucht es die **Gläubiger-ID** in
+  den Firmendaten; fehlt sie, steht ein Hinweis darunter.
+- **Versand:** **E-Mail mit XRechnung** legt beim Senden per E-Mail die XRechnung bei. Im ausgestellten, noch nicht
+  versendeten Beleg ist der passende Knopf hervorgehoben: **E-Mail** bei **E-Mail** und **E-Mail mit XRechnung**, **PDF**
+  bei **Post**; bei Post bietet FilMaNH nach dem Sichern des PDF **Als versendet markieren** an.
+- **Rechnungs-E-Mail** und **Kopie an** (mehrere mit Komma): Rechnungen, Rechnungskorrekturen, Mahnungen und
+  Kontoauszüge gehen an diese Adresse statt an die allgemeine, in Kopie an die weiteren. Andere Belege gehen an den
+  Ansprechpartner des Belegs, wenn er eine E-Mail-Adresse hat.
+- **Briefanrede:** Leer bildet FilMaNH sie in der Sprache des Belegs aus Anrede, Titel und Nachname des Privatkunden
+  bzw. des Hauptkontakts, z.B. „Sehr geehrte Frau Dr. Muster,“; ohne Anrede „Guten Tag Erika Muster,“, bei Firmen ohne
+  Ansprechpartner „Sehr geehrte Damen und Herren,“. Das Feld zeigt sie grau. Sie steht über der Einleitung jedes
+  Belegs und am Anfang der eingebauten E-Mail-Texte.
+- **Mahnsperre** mit **Grund** und auf Wunsch **Bis**: Solange sie gilt, lassen sich Rechnungen des Kunden nicht
+  mahnen; unter **Zahlungen** › **Mahnlauf** sind sie mit **Mahnsperre** markiert und nicht wählbar.
+
+E-Mail-Adressen, USt-IdNr., PLZ und Leitweg-ID prüft FilMaNH beim Verlassen des Felds; gibt es schon einen Kunden mit
+gleichem Namen, gleicher E-Mail oder USt-IdNr., steht ein Hinweis darunter.
 
 **Prüfen** neben der USt-IdNr. fragt die EU (VIES), ob die Nummer gültig ist – nur auf Klick, dabei gehen die Nummer
 und, wenn eingetragen, die eigene USt-IdNr. an die EU. Das Ergebnis steht mit Datum beim Kunden; der Tooltip zeigt
 Name und Anschrift laut Register und, mit eigener USt-IdNr., die **Bestätigungsnummer** als Nachweis. Ändert sich die
 Nummer, gilt die Prüfung nicht mehr.
 
-**Mehr** (…) oben: **Importieren …** liest Kunden aus einer CSV-Datei (etwa aus Lexware Office, sevdesk oder Excel)
-oder einer vCard aus dem Adressbuch. Trennzeichen und Zeichensatz erkennt FilMaNH, die Spalten ordnet es nach ihren
-Überschriften zu; unter **Spalten** lässt sich das ändern. Die **Vorschau** zeigt, was übernommen wird, und markiert
-Kunden, die **schon vorhanden** sind (gleicher Name, gleiche E-Mail oder USt-IdNr.) – sie bleiben weg, außer man nimmt
-sie ausdrücklich mit. **Als CSV exportieren …** und **Als vCard exportieren …** sichern die gezeigten Kunden.
+**Importieren und exportieren** (…) oben: **Importieren …** liest Kunden aus einer CSV-Datei (etwa aus Lexware Office,
+sevdesk oder Excel) oder einer vCard aus dem Adressbuch. Trennzeichen und Zeichensatz erkennt FilMaNH, die Spalten
+ordnet es nach ihren Überschriften zu, auch Anrede, Titel, Vor- und Nachname (bei Firmen als Hauptkontakt),
+Rechnungs-E-Mail, Mobil, Website, Zahlungsziel und Schlagworte; unter **Spalten** lässt sich das ändern. Die
+**Vorschau** zeigt, was übernommen wird, und markiert Kunden, die **schon vorhanden** sind (gleicher Name, gleiche
+E-Mail oder USt-IdNr.) – sie bleiben weg, außer man nimmt sie ausdrücklich mit. **Als CSV exportieren …** und **Als
+vCard exportieren …** sichern die gezeigten Kunden mit denselben Angaben; die vCard trägt Kundennummer, USt-IdNr.,
+Leitweg-ID und Rechnungs-E-Mail als eigene Felder.
 
-Rechts stehen die Angaben, **Angebot** und **Rechnung** für diesen Kunden und alle seine Belege. Der Rechtsklick auf
-einen Kunden bietet **Neues Angebot**, **Neue Rechnung**, **Bearbeiten …**, **E-Mail schreiben**,
-**Zusammenführen …**, **Archivieren** und **Löschen …**. **Zusammenführen …** räumt doppelt angelegte Kunden auf:
-Belege und Projekte wechseln zum gewählten Kunden, fehlende Angaben werden dort ergänzt, der doppelte wird gelöscht.
-Kunden mit Belegen lassen sich nur archivieren oder zusammenführen, nicht löschen.
+Rechts steht die [Kundenakte](#kundenakte) mit **Angebot** und **Rechnung** für diesen Kunden. **Mehr** (…) daneben
+und der Rechtsklick auf einen Kunden bieten **Bearbeiten …**, **E-Mail schreiben**, **Kontoauszug …**, bei offenen
+Rechnungen **Forderungsaufstellung …**, **Zusammenführen …**, **Archivieren** bzw. **Aus dem Archiv holen**,
+**Datenauskunft exportieren …** und je nach Stand **Sperren (Datenschutz) …**, **Anonymisieren …** oder **Löschen …**;
+der Rechtsklick außerdem **Neues Angebot** und **Neue Rechnung**. **Zusammenführen …** räumt doppelt angelegte Kunden
+auf: Belege, Aufträge, Projekte, Aktivitäten, SEPA-Mandate und bekannte Konten wechseln zum gewählten Kunden, fehlende Angaben, Ansprechpartner,
+Lieferanschriften und Schlagworte werden dort ergänzt, der doppelte wird gelöscht. Kunden mit Belegen lassen sich nur
+archivieren oder zusammenführen, nicht löschen.
 
 Im Projekt schlägt das Feld **Kunde** die Kunden vor. **Angebot** und **Rechnung** oben im Projekt legen einen Entwurf
 mit dem Verkaufspreis des Projekts an; unter **Belege** stehen alle Belege des Projekts.
+
+### Kundenakte
+
+![Kundenakte](bilder/39-kundenakte.png)
+
+Rechts neben der Kundenliste steht die Akte des gewählten Kunden. Oben die Schlagworte und, wenn gesetzt,
+**Mahnsperre** (der Tooltip nennt den Grund) oder **Gesperrt bis …**. Darunter die Kennzahlen aus Belegen in der
+Währung der Einstellungen:
+
+- **Umsatz** im laufenden Jahr und **Umsatz gesamt:** netto aus Rechnungen abzüglich Rechnungskorrekturen.
+- **Offen** und **Überfällig** (rot).
+- **Ø Zahlungsdauer:** Tage vom Rechnungsdatum bis zur letzten Zahlung, im Schnitt über die bezahlten Rechnungen.
+- **Letzte Zahlung** und, nach einer Überzahlung, **Guthaben**.
+
+Es folgen die Angaben mit **Rechnungs-E-Mail**, dem Ergebnis der letzten Prüfung der USt-IdNr. und **Konditionen**;
+E-Mail-Adressen und Telefonnummern lassen sich anklicken. Dann **Ansprechpartner** mit **Hauptkontakt**,
+**Lieferanschriften** mit **Vorgabe**, **SEPA-Mandate**, **Bekannte Konten**, **Aktivitäten**, **Aufträge**,
+**Belege** mit Entwürfen und Stand, **Zahlungen** (die letzten fünf, **Alle … anzeigen** zeigt alle) und das
+**Änderungsprotokoll**. Ein Klick auf einen Auftrag, Beleg oder eine Zahlung öffnet sie.
+
+- **SEPA-Mandate:** erscheinen mit Zahlungsart Lastschrift. **+** (**SEPA-Mandat hinzufügen**): **Mandatsreferenz**
+  (vorgeschlagen aus Kundennummer und laufender Nummer, z.B. K-1001-01; bis 35 Zeichen ohne Leerzeichen, eindeutig),
+  **Unterschrieben am**, **Kontoinhaber**, **IBAN**, **BIC**, **Basislastschrift** oder **Firmenlastschrift** und
+  **Wiederkehrend** (aus: einmalig). Stand: **aktiv**, **verbraucht** (ein einmaliges nach seiner Lastschrift),
+  **verfallen** (36 Monate ohne Lastschrift) oder **widerrufen**. Neue Rechnungen nehmen das neueste aktive Mandat;
+  mit einem Mandat, das nicht mehr aktiv ist, lässt sich keine Rechnung ausstellen. Ein unbenutztes Mandat lässt sich
+  mit **Bearbeiten …** ändern oder **Löschen**, ein benutztes nur **Widerrufen**; für neue Angaben legst du ein neues
+  an.
+- **Bekannte Konten:** IBANs, von denen der Kunde gezahlt hat. FilMaNH merkt sie sich beim Zuordnen eines
+  Kontoauszugs und erkennt den Kunden daran wieder; **Vergessen** entfernt eine.
+- **Aktivitäten:** **+** (**Aktivität erfassen**) hält eine **Notiz**, einen **Anruf**, eine **E-Mail**, ein
+  **Treffen** oder eine **Wiedervorlage** mit Datum und Text fest. Eine Wiedervorlage hat dazu den Tag, an dem sie
+  fällig ist, und ein Kästchen zum Abhaken; fällige stehen rot. Ein Klick auf den Text ändert einen Eintrag, ×
+  löscht ihn. Fällige Wiedervorlagen aller
+  Kunden stehen außerdem in der Übersicht unter **Zu erledigen** (die ersten drei; **Anzeigen** öffnet den Kunden),
+  oben in **Kunden** und unter **Umsatz** › **Kennzahlen**.
+- **Änderungsprotokoll:** klappt auf und zeigt, wann welches Feld von welchem auf welchen Wert geändert wurde, dazu
+  Anlegen, Archivieren, Zusammenführen, Mandate und Sperren. Es lässt sich nicht ändern.
+
+**Kontoauszug …** (unter **Mehr** oder im Rechtsklick) stellt die Rechnungen eines Kunden mit deinem Briefbogen und in
+seiner Sprache zusammen, links die Auswahl, rechts das PDF:
+
+- **Offene Posten:** alle offenen Rechnungen bis heute mit Fälligkeit, Betrag und offenem Rest, überfällige mit der
+  Zahl der Tage; Guthaben aus Überzahlungen werden abgezogen. Darunter die Summe, bei Euro und eingetragener IBAN mit
+  GiroCode.
+- **Zeitraum** mit **Von** und **Bis** (vorgegeben 1. Januar bis heute): Rechnungen, Korrekturen, Zahlungen und
+  Ausgleiche mit Soll, Haben und Saldo, beginnend mit dem Saldo am ersten Tag.
+
+**Als PDF sichern …** oder **Per E-Mail senden**: eine neue Mail an die Rechnungs-E-Mail mit Kopie und dem PDF im
+Anhang. Einleitung, Schluss und E-Mail kommen aus den [Textvorlagen](#textvorlagen) **Offene Posten** bzw.
+**Kontoauszug**. Belege in anderer Währung als der aus den Einstellungen sind nicht dabei.
+
+**Datenschutz:**
+
+- **Datenauskunft exportieren …** (Art. 15 DSGVO): eine ZIP-Datei mit `Stammdaten.json` (Stammdaten mit
+  Ansprechpartnern und Lieferanschriften, Mandate, Aktivitäten, Änderungsprotokoll), `Stammdaten.csv`, allen
+  ausgestellten Belegen und Mahnungen als PDF und `Auskunft.txt` mit Verantwortlichem, Zwecken, Rechtsgrundlagen,
+  Empfängern, Speicherdauer und Rechten. Für Kunden mit anderer Sprache als Deutsch ist der Text englisch.
+- **Sperren (Datenschutz) …** (Art. 18 DSGVO, § 35 Abs. 3 BDSG): für Kunden, deren Belege noch aufzubewahren sind.
+  Telefon, Mobil, E-Mail-Adressen, Website, Notiz, Briefanrede, Ansprechpartner, Lieferanschriften, Schlagworte,
+  Mahnsperre und Aktivitäten werden sofort gelöscht. Name, Anschrift und Belege bleiben bis zum Ende der längsten
+  Aufbewahrungsfrist; so lange steht der Kunde gesperrt im **Archiv**, nur lesbar und in keiner Auswahl. **Sperre
+  aufheben** hebt das auf; Gelöschtes bleibt gelöscht.
+- **Anonymisieren …:** erst, wenn alle Aufbewahrungsfristen abgelaufen sind. Löscht endgültig alle Belege des Kunden
+  mit Zahlungen, Mahnungen und Dateien, seine Aktivitäten, Mandate und das Änderungsprotokoll; vom Kunden bleibt nur
+  die Kundennummer.
+- **Löschen …:** nur für Kunden ohne ausgestellte Belege; Entwürfe bleiben ohne Kunden erhalten.
+
+Die Fristen sind dieselben wie bei **Aufbewahren bis** im Beleg: in Deutschland 8 Jahre für Rechnungen und
+Korrekturen, 6 Jahre für Angebote, Auftragsbestätigungen und Proformarechnungen, in Österreich 7 Jahre, jeweils ab
+Ende des Jahres.
+
+### Artikel
+
+![Artikel](bilder/42-artikel.png)
+
+**Artikel** in der Seitenleiste führt Waren und Leistungen, die immer wieder auf Belegen stehen, mit **Nummer**,
+**Kategorie**, **Preis** je Einheit, **Marge** und wie oft sie in Belegen stehen (**Verwendet**, der Tooltip nennt das
+Datum der letzten Verwendung); Artikel mit Staffelpreisen tragen **Staffel**, solche aus einem Projekt **Projekt**.
+**Aktiv** und **Archiv** wechseln die Liste, die Kategorien daneben grenzen ein; oben steht die Zahl der Artikel und
+der Preis-Checks. Spalten sortieren wie bei den Kunden. Das Suchfeld (⌘F bzw. Strg+F)
+findet Artikel auch über Beschreibung, EAN/GTIN, Warennummer und Notiz; Pfeiltasten wählen, Enter oder Doppelklick
+öffnet zum Bearbeiten.
+
+**+** (⌘N bzw. Strg+N) legt einen Artikel an:
+
+- **Name**, **Artikelnummer**, **Kategorie** (schlägt vorhandene vor) und **Beschreibung**. Bleibt die Nummer leer,
+  vergibt FilMaNH die nächste freie (höchste vorhandene plus eins, anfangs A-1001); jede Nummer gibt es nur einmal.
+- **Preis** mit **netto** oder **brutto**, **Einheit** und **Umsatzsteuer**.
+- **Staffelpreise:** **Staffel hinzufügen** legt fest, ab welcher Menge ein anderer Preis je Einheit gilt, in
+  derselben Preisangabe wie **Preis**. Es gilt die größte erreichte Staffel.
+- **Kosten je Einheit (netto):** daraus die **Marge** vom Nettopreis.
+- **EAN/GTIN** (FilMaNH prüft die Prüfziffer), **Warennummer** (Zolltarifnummer, nur Ziffern, z.B. 3926 90 97) und
+  **Ursprungsland** für E-Rechnung, Proformarechnung und Zoll.
+- **Notiz:** nur für dich, nicht auf Belegen.
+
+**Preis-Check:** Liegt der Preis oder ein Staffelpreis unter den Kosten, steht **unter Kosten** an der Marge, in der
+Liste ist sie rot. Deckt er die Kosten plus den **Aufschlag** aus Einstellungen › Kosten nicht, steht **Preis-Check**
+daneben, in der Liste ist die Marge orange.
+
+Der Rechtsklick auf einen Artikel bietet **Bearbeiten …**, **Duplizieren …** (Kopie mit neuer Nummer),
+**Projekt öffnen** (bei Artikeln aus einem Projekt), **Archivieren** bzw. **Aus dem Archiv holen** und **Löschen …**.
+Löschen lassen sich nur Artikel, die in keinem Beleg stehen; die übrigen archiviert man. Archivierte Artikel schlägt
+FilMaNH nicht mehr vor.
+
+**Importieren und exportieren** (…) oben: **Importieren …** liest Artikel aus einer CSV-Datei (etwa aus Lexware
+Office, sevdesk oder Excel).
+Trennzeichen und Zeichensatz erkennt FilMaNH, die Spalten ordnet es nach ihren Überschriften zu; unter **Spalten**
+lässt sich das ändern, eine Spalte muss **Name** sein. Einheiten dürfen als Wort dastehen („Stück“, „Std.“, „pcs“),
+Steuersätze als „19“ oder „19 %“. Die **Vorschau** zeigt, was übernommen wird. Zeilen ohne Name oder mit unbekannter
+Einheit, unbekanntem Steuersatz, ungültigem Preis oder unbekanntem Land bleiben weg, ebenso Artikel, die **schon
+vorhanden** sind (gleiche Nummer oder gleicher Name) – außer man nimmt sie ausdrücklich mit, dann mit neuer Nummer.
+Staffelpreise stehen in einer Spalte **Staffelpreise** als „Menge: Preis“, mehrere mit „|“ getrennt (z. B.
+„10: 11,50 | 50: 10“). **Als CSV exportieren …** sichert die gezeigten Artikel samt Staffelpreisen.
+
+**Aus einem Projekt:** Im Projekt unter **Verkaufspreis** legt **Als Artikel anlegen …** einen Artikel mit dem Namen
+des Projekts an. Preis ist der Verkaufspreis netto je **Stück**, Kosten sind die Selbstkosten je Stück ohne Aufschlag
+– sofern alle Drucke gebucht sind und alle Spulen einen Preis haben. Danach folgen die Kosten des Artikels dem
+Projekt (neue Drucke, Preise, Arbeitszeit). Das Projekt listet seine Artikel mit Preis und
+Preis-Check nach dem Aufschlag des Projekts; **Projekt öffnen** im Rechtsklick auf den Artikel führt zurück.
+
+**In Belegen:** Beim Tippen der Bezeichnung einer Position stehen passende Artikel oben (gesucht in Name, Nummer,
+EAN/GTIN, Kategorie und Beschreibung), darunter Positionen früherer Belege; ↓ und Enter oder ein Klick übernehmen.
+Ein Artikel bringt Bezeichnung, Beschreibung (wenn noch leer), Einheit, Steuersatz, Preis, Artikelnummer, EAN/GTIN,
+Warennummer und Ursprungsland mit. Den Preis rechnet FilMaNH auf die Preisangabe des Belegs (netto oder brutto) um;
+bei Staffelpreisen folgt er der Menge, solange du ihn nicht von Hand änderst. Für eine Position ohne Artikel legt
+**Mehr** (…) neben ihr oder der Rechtsklick mit **Als Artikel anlegen …** einen an, vorbelegt mit ihren Angaben;
+danach gehört die Position zu ihm. Die Positionen eines Auftrags schlagen Artikel ebenso vor, dort mit Nettopreisen.
+
+Die Befehlspalette (⌘K bzw. Strg+K) findet Artikel nach Name, Nummer, Kategorie und EAN/GTIN und bietet
+**Neuer Artikel**.
+
+### Aufträge
+
+![Aufträge](bilder/43-auftraege.png)
+
+Ein Auftrag hält zusammen, was zu einer Bestellung gehört: Angebote, Auftragsbestätigung, Lieferscheine, Rechnungen,
+Projekte mit ihren Drucken, Zeiten und Dateien. **Aufträge** in der Seitenleiste zählt die offenen, rot, sobald einer
+seinen Liefertermin überschritten hat.
+
+Oben stehen **Auftragsbestand** (was beauftragte Aufträge noch zu berechnen haben), **In Aussicht** (Wert der
+Anfragen und Angebote), **Offene Forderungen** (unbezahlte Rechnungen aller Aufträge) und **Termin überschritten**.
+**Offen** zeigt alle laufenden Aufträge, daneben jeder vorkommende Status mit Anzahl, **Abgeschlossen** die
+bezahlten, stornierten und verlorenen; die Schlagworte darunter grenzen ein.
+
+Die Liste zeigt **Nummer**, **Auftrag** mit Priorität (! hoch, !! dringend), Schlagworten und einer Uhr, solange eine
+Zeit läuft, **Kunde**, **Termin** (rot, wenn überschritten), **Wert** netto, **Zu berechnen** und **Status**, bei
+Teillieferungen mit **teilgeliefert**. Vorgabe ist die Sortierung nach Termin; Spalten sortieren wie bei den Kunden.
+Das Suchfeld (⌘F bzw. Strg+F) findet Aufträge auch über Bestellnummer, Notiz, Schlagworte und Positionen;
+Pfeiltasten wählen, Enter oder Doppelklick öffnet. Der Rechtsklick bietet **Öffnen**, **Als storniert markieren**,
+**Als verloren markieren** (bei Anfragen und Angeboten), **Status aus den Belegen** (nach einer Änderung von Hand)
+und **Löschen …**. Löschen geht nur ohne ausgestellte Belege; Entwürfe und Projekte bleiben, nur ohne Auftrag.
+
+**+** (⌘N bzw. Strg+N) legt einen Auftrag an: **Titel**, **Kunde** (ein neuer Name lässt sich gleich als Kunde
+anlegen) und **Liefertermin**; **Anlegen** öffnet ihn. Die Nummer vergibt FilMaNH sofort aus einem eigenen
+Nummernkreis, Vorgabe AU-2026-0001, einstellbar unter Einstellungen › **Firma** › **Nummern** (**Auftrag**).
+
+Aus einem ausgestellten Angebot oder einer Auftragsbestätigung entsteht ein Auftrag mit **Auftrag anlegen** unter
+**Mehr** (…) im Beleg oder im Rechtsklick in der Liste. Er übernimmt den Betreff als Titel, Kunde, Ansprechpartner,
+Bestellnummer, Lieferanschrift, Projekt- und Vertragsnummer, das Leistungsdatum als Liefertermin und die Positionen
+mit Nettopreisen, ohne Bedarfs- und Alternativpositionen; der Beleg gehört danach zum Auftrag. Gehört ein Beleg
+schon zu einem Auftrag, steht dort **Auftrag öffnen**.
+
+Aufträge stehen außerdem in der Kundenakte (mit Status), im Projekt rechts unter **Auftrag** und im Beleg unter
+**Auftrag**. Die Befehlspalette (⌘K bzw. Strg+K) bietet **Neuer Auftrag** und findet Aufträge nach Nummer, Titel,
+Kunde, Bestellnummer und Schlagwort. Die Übersicht meldet Aufträge, die in den nächsten 7 Tagen fällig oder schon
+überfällig und noch nicht geliefert sind.
+
+#### Im Auftrag
+
+![Auftrag](bilder/44-auftrag.png)
+
+Jede Änderung wird sofort gesichert.
+
+- **Titel**, **Kunde**, **Ansprechpartner** (einer des Kunden oder **Vorgabe des Kunden**), **Bestellnummer des
+  Kunden**, **Eingang**, **Liefertermin** und **Priorität** (**Normal**, **Hoch**, **Dringend**).
+- **Schlagworte:** eintippen und Enter; Aufträge und Kunden teilen sich die Schlagworte, neue bekommen eine Farbe.
+- **Notiz:** nur für dich.
+- **Weitere Angaben:** **Lieferanschrift** (wenn der Kunde welche hat), **Stundensatz für Zeiten** (leer gilt der
+  **Stundensatz für deine Arbeit** aus Einstellungen › Kosten), **Projektnummer (für E-Rechnungen)** und
+  **Vertragsnummer**.
+
+Darunter **Auftragswert** (die Positionen netto; ohne Positionen die Auftragsbestätigung, sonst das jüngste nicht
+abgelehnte Angebot), **Berechnet** (Rechnungen samt Anzahlungen abzüglich Korrekturen, netto), **Bezahlt** mit dem
+offenen Betrag und **Noch zu berechnen**.
+
+**Status:** Er folgt den Belegen, Drucken und Zeiten des Auftrags:
+
+- **Anfrage:** noch kein Beleg ausgestellt.
+- **Angeboten:** ein Angebot ist ausgestellt.
+- **Beauftragt:** Auftragsbestätigung ausgestellt, Angebot angenommen oder eine Rechnung ausgestellt, auch eine
+  Anzahlungsrechnung.
+- **In Arbeit:** ein Druck in einem Projekt des Auftrags, eine erfasste Zeit, eine Teillieferung oder eine Rechnung
+  außer der Anzahlung.
+- **Fertig:** Die Projekte haben Drucke, keiner läuft, und alle Projekte sind abgeschlossen.
+- **Geliefert:** Alle Positionen sind geliefert.
+- **Berechnet:** Alle Positionen sind berechnet.
+- **Bezahlt:** Alles ist berechnet und keine Rechnung mehr offen.
+- **Verloren:** Alle Angebote sind abgelehnt.
+
+Ein Klick auf den Status oben setzt ihn von Hand, auch auf **Storniert** oder **Verloren**; ein Punkt hinter dem
+Status zeigt das an. Er bleibt dann stehen, bis **Status aus den Belegen (…)** ihn wieder folgen lässt. Jeder Wechsel
+steht im Verlauf.
+
+**Positionen** mit **Bezeichnung**, Beschreibung, **Menge**, **Einheit**, **Einzelpreis netto**, **USt** und
+**Gesamt**; die Bezeichnung schlägt Artikel und frühere Positionen vor wie im Beleg. **Position hinzufügen** fügt eine
+an. Unter **Stand** zeigen zwei Balken, wie viel geliefert (ausgestellte Lieferscheine) und wie viel berechnet ist
+(Rechnungen abzüglich Korrekturen; nach einer Schlussrechnung zählt nur sie). Gelieferte oder berechnete Positionen
+lassen sich nicht mehr entfernen. Den Stand je Position führen die Belege, die im Auftrag über **Beleg** entstehen,
+und ihre Folgebelege.
+
+**Mehr** (…) oben: **Projekt anlegen**, **Belege zuordnen …** und, solange kein Beleg ausgestellt ist,
+**Auftrag löschen …**.
+
+#### Belege aus dem Auftrag
+
+**Beleg** (oben oder unter **Belege**) legt einen Entwurf an und öffnet ihn:
+
+- **Angebot** und **Auftragsbestätigung:** alle Positionen, der Liefertermin als Leistungsdatum.
+- **Lieferschein:** was noch nicht geliefert ist.
+- **Rechnung über das Offene:** was noch nicht berechnet ist.
+- **Anzahlungsrechnung …:** **Anteil** vom Auftragswert (Vorgabe 30 %) oder **Betrag netto**; **Entwurf anlegen**
+  schreibt „Anzahlung zu Auftrag …“ als Position, aufgeteilt nach den Steuersätzen der Positionen.
+- **Teilrechnung …:** Die offenen Positionen sind angehakt, mit **Summe netto**; **Entwurf anlegen** berechnet, was
+  von den gewählten noch offen ist.
+- **Schlussrechnung** (sobald eine Anzahlungsrechnung ausgestellt ist): alle Positionen, die ausgestellten
+  Anzahlungsrechnungen des Auftrags abgesetzt (§ 14 Abs. 5 UStG, siehe
+  [Angebote und Rechnungen](#angebote-und-rechnungen)).
+- **Proformarechnung:** was noch nicht berechnet ist.
+
+Jeder Beleg übernimmt Kunde, Ansprechpartner, Lieferanschrift, den Titel als Betreff, Bestellnummer, Auftragsnummer,
+Projekt- und Vertragsnummer und das erste Projekt des Auftrags. Ist schon alles geliefert bzw. berechnet, meldet
+FilMaNH das, statt einen leeren Beleg anzulegen. Folgebelege aus einem Beleg des Auftrags, etwa die Rechnung aus der
+Auftragsbestätigung, gehören ebenfalls dazu.
+
+**Belege** listet alle Belege des Auftrags mit Status und Betrag und nennt die Entwürfe; eine Sammelrechnung über
+mehrere Aufträge trägt **Sammelrechnung**. Der Rechtsklick bietet **Öffnen**, bei einem Lieferschein im Entwurf
+**Materialnachweis anhängen** und **Aus dem Auftrag nehmen**. **Belege zuordnen …** nimmt vorhandene Belege ohne
+Auftrag auf, die zum selben Kunden gehören; sie zählen in den Summen, den Stand je Position ändern sie nicht.
+**Eingangsrechnung erfassen** legt eine Ausgabe für diesen Auftrag an; Eingangsrechnungen stehen dann unter
+**Eingangsrechnungen** und zählen in der Nachkalkulation.
+
+#### Fertigung und Zeiten
+
+**Fertigung** zeigt die Projekte des Auftrags mit dem Stand ihrer Drucke (etwa „2 von 3 fertig · 1 läuft“) und oben
+die Zahl der Drucke. **Projekt anlegen** legt ein Projekt mit Titel und Kunde des Auftrags an und öffnet es;
+**Projekt zuordnen …** nimmt ein offenes Projekt auf, das noch zu keinem Auftrag gehört. Ein Projekt gehört zu
+höchstens einem Auftrag; **×** nimmt es heraus. Sind schon Drucke fertig, andere noch nicht, und ist noch nicht alles
+geliefert, steht **Teillieferung möglich** daneben.
+
+**Zeiten:** **Tätigkeit** eintippen und **Starten**. Die Stoppuhr zählt weiter, auch wenn du die Seite verlässt oder
+FilMaNH beendest; **Stoppen** rundet auf volle Minuten auf. Je Auftrag läuft höchstens eine. **Zeit erfassen** trägt
+nachträglich ein: Datum, **Tätigkeit**, **Dauer** (1:30, 1,5 h oder Minuten), **abrechenbar** und **Stundensatz**,
+vorgegeben aus dem Auftrag bzw. den Einstellungen. Ein Doppelklick ändert einen Eintrag, **×** entfernt ihn.
+
+**Abrechnen (…)** macht aus allen offenen abrechenbaren Zeiten eine Rechnung im Entwurf: je Tätigkeit und Stundensatz
+eine Position in Stunden (ohne Tätigkeit „Arbeitszeit“), als Leistungszeitraum der erste bis letzte Tag. Abgerechnete
+Zeiten zeigen ihre Rechnung und lassen sich nicht mehr ändern; wird der Entwurf gelöscht, sind sie wieder offen.
+
+#### Nachkalkulation
+
+![Nachkalkulation](bilder/45-nachkalkulation.png)
+
+**Nachkalkulation** stellt **Plan** und **Tatsächlich** gegenüber:
+
+- **Erlös netto:** geplant der Auftragswert, tatsächlich das Berechnete.
+- Abzüglich **Material** (samt Fehldrucken) und **Strom und Maschine** aus den Drucken der Projekte, **Zukaufteile**
+  der Projekte und **Eingangsrechnungen** zum Auftrag (netto, für Kleinunternehmer brutto): **Deckungsbeitrag I**.
+- Abzüglich **Arbeit in Projekten** und **Zeiten am Auftrag**: **Deckungsbeitrag II**.
+- **Kosten:** im Plan aus den Kosten der Artikel in den Positionen – nur, wenn jede Position einen Artikel mit Kosten
+  hat.
+- **Marge:** Deckungsbeitrag geteilt durch den Erlös.
+
+Arbeit und Zeiten kosten den **Stundensatz für deine Arbeit** aus den Einstellungen, auch nicht abrechenbare Zeiten;
+ohne Stundensatz zählt Arbeitszeit nicht als Kosten. **Kosten über Plan** erscheint, wenn die Kosten den Plan um mehr
+als 10 % übersteigen, **Verlust**, wenn der tatsächliche Deckungsbeitrag unter null liegt. Sind nicht alle Drucke
+gebucht oder haben nicht alle Spulen einen Preis, steht „Unvollständig“ darunter. Den Deckungsbeitrag aller Aufträge
+zeigt [Umsatz](#umsatz).
+
+#### Dateien und Verlauf
+
+**Dateien:** **Datei hinzufügen …** hängt Zeichnungen, 3D-Dateien, Fotos oder die Bestellung des Kunden an, bis 25 MB
+je Datei. Sie liegen in der Datenbank und damit in jeder Sicherung. **Sichern …** legt eine Kopie ab, **×** entfernt
+die Datei.
+
+**Verlauf:** wann der Auftrag angelegt wurde, jeder Statuswechsel (automatisch oder von Hand), Belege, Projekte und
+Dateien, die dazukamen oder herausgenommen wurden, und abgerechnete Zeiten. Er lässt sich nicht ändern.
+
+#### Sammelrechnung
+
+Mehrere Lieferscheine eines Kunden, auch aus verschiedenen Aufträgen, lassen sich in einer Rechnung berechnen. In
+**Angebote** bietet der Rechtsklick auf einen ausgestellten, noch nicht berechneten Lieferschein **Sammelrechnung …**:
+Der Dialog zeigt alle noch nicht berechneten Lieferscheine dieses Kunden, der gewählte ist angehakt.
+**Rechnung anlegen** macht daraus eine Rechnung im Entwurf: je Lieferschein eine Überschrift „Lieferschein … vom …“
+mit seinen Positionen und, bei mehreren Positionen, einer Zwischensumme. Leistungszeitraum ist der Tag des ersten bis
+zum Tag des letzten Lieferscheins; Bestellnummer und Lieferanschrift kommen vom ersten. Jeder beteiligte Auftrag
+zählt seinen Anteil.
+
+Berechnete Lieferscheine tragen in der Liste **berechnet**, auch nach **Rechnung erstellen** aus einem Lieferschein.
+Wird die Rechnung gelöscht oder storniert, sind sie wieder offen.
+
+#### Materialnachweis
+
+Zu einem Lieferschein, der zu einem Auftrag oder Projekt gehört, zeigt der Materialnachweis, womit gedruckt wurde: je
+fertigem Druck der Projekte (ohne Fehldrucke) Teil, Datum, Drucker, Hersteller, Material und Farbe, Spule, **Charge**
+und Verbrauch in Gramm, am Ende die Summe je Material. Das PDF trägt den Briefbogen, die Nummer des Lieferscheins und
+den Auftrag; die Charge kommt aus den Angaben der Spule.
+
+Im Lieferschein-Entwurf unter **Materialnachweis**: **Anhängen** legt ihn als Anlage an den Lieferschein (ein älterer
+Nachweis wird ersetzt), **Sichern …** speichert ihn als PDF. Bei einem ausgestellten Lieferschein:
+**Mehr** (…) › **Materialnachweis sichern …**.
 
 ### Angebote und Rechnungen
 
 ![Rechnungen](bilder/35-rechnungen.png)
 
-**Angebote** zeigt Angebote, Auftragsbestätigungen und Lieferscheine, **Rechnungen** die Rechnungen und
-Rechnungskorrekturen, jeweils mit Summen, Filter und Jahr. Spalten sortieren wie bei den Kunden; die Suche findet auch
-Beträge und Kundennummern, unter der Liste stehen Anzahl, Summe und offener Betrag der gezeigten Belege. Der
-Rechtsklick auf einen Beleg bietet **Öffnen**, **PDF sichern …**, **Per E-Mail senden …**, **Zahlung eintragen …**,
-**Mahnen …**, **Kopie als Entwurf**, bei Entwürfen **Entwurf löschen** und bei ausgestellten Belegen **Stornieren**.
-Neben dem Status einer gemahnten Rechnung steht die letzte Mahnstufe; **Zu mahnen** zeigt überfällige Rechnungen,
-deren letzte Mahnfrist verstrichen ist. **+** (⌘N bzw. Strg+N) beginnt einen neuen Beleg.
+**Angebote** zeigt Angebote, Auftragsbestätigungen, Lieferscheine und Proformarechnungen, **Rechnungen** die
+Rechnungen und Rechnungskorrekturen, jeweils mit Summen, Filter und Jahr. Filter in **Rechnungen**: **Alle**,
+**Offen**, **Überfällig**, **Zu mahnen**, **Bezahlt**, **Entwürfe** und **Serien** (siehe
+[Serienrechnungen](#serienrechnungen)); in **Angebote**: **Alle**, **Offen**, **Angenommen** und **Entwürfe**.
+Spalten: **Nummer**, **Kunde**, **Datum**, **Fällig** bzw. **Gültig bis**, **Betrag** und **Status**. Neben dem Kunden
+stehen die Belegart (etwa Lieferschein oder Schlussrechnung), der Betreff und bei Lieferscheinen, die schon in einer
+Rechnung stehen, „berechnet“. Spalten sortieren wie bei den Kunden; die Suche findet auch Beträge und Kundennummern,
+unter der Liste stehen Anzahl, Summe und offener Betrag der gezeigten Belege.
 
-Ein neuer Beleg ist ein **Entwurf** und wird beim Tippen gespeichert; rechts steht die Vorschau des PDFs.
+Der Rechtsklick auf einen Beleg bietet **Öffnen**, **PDF sichern …**, **Per E-Mail senden …**,
+**Zahlung eintragen …**, **Mahnen …**, **Kopie als Entwurf**, **Auftrag öffnen** bzw. **Auftrag anlegen** (siehe
+[Aufträge](#aufträge)), bei Entwürfen **Entwurf löschen** und bei ausgestellten Belegen **Stornieren**. Bei einem
+Lieferschein fasst **Sammelrechnung …** ihn mit weiteren offenen Lieferscheinen desselben Kunden zu einer Rechnung
+zusammen (**Rechnung anlegen**): je Lieferschein eine Überschrift, bei mehreren Positionen eine Zwischensumme, als
+Leistungszeitraum der erste bis letzte Lieferschein. Die Lieferscheine gelten dann als berechnet, bis die Rechnung
+gelöscht oder storniert ist.
+
+Neben dem Status einer gemahnten Rechnung steht die letzte Mahnstufe, bei einer Überzahlung „Guthaben“; **Zu mahnen**
+zeigt überfällige Rechnungen, deren letzte Mahnfrist verstrichen ist. **+** wählt die Belegart: in **Angebote**
+**Neues Angebot**, **Neue Auftragsbestätigung**, **Neuer Lieferschein** oder **Neue Proformarechnung**, in
+**Rechnungen** **Neue Rechnung** oder **Neue Serie …**. ⌘N bzw. Strg+N beginnt gleich ein Angebot bzw. eine Rechnung.
+Rechnungskorrekturen entstehen aus einer Rechnung.
+
+#### Entwurf
 
 ![Neue Rechnung](bilder/36-rechnung.png)
 
+Ein neuer Beleg ist ein **Entwurf** und wird beim Tippen gespeichert; rechts steht die Vorschau des PDFs.
+
 - **Kunde:** Tippen sucht nach Name, Nummer, Ort oder E-Mail, ohne Eingabe stehen die zuletzt genutzten Kunden oben;
   ein neuer Name lässt sich gleich als Kunde anlegen. **Ohne Kundendaten** trägt die Anschrift nur im Beleg ein, **Für
-  diesen Beleg ändern** passt sie nur hier an.
+  diesen Beleg ändern** passt sie nur hier an. Der Beleg übernimmt Anschrift, Steuerfall, Sprache und Zahlungsziel des
+  Kunden und seine Konditionen: Skonto, Rabatt, Netto- oder Bruttopreise, die Lieferanschrift mit **Vorgabe für neue
+  Belege** und bei Zahlung per Lastschrift das gültige Mandat. Ein anderer Kunde setzt sie neu.
+- **Ansprechpartner** (Firmen mit Ansprechpartnern): einer davon oder **ohne**. Er steht in der Anschrift und in der
+  E-Rechnung; die E-Mail zu Angeboten, Auftragsbestätigungen, Lieferscheinen und Proformarechnungen geht an seine
+  Adresse.
 - **Datum:** Rechnungen und Korrekturen tragen das Datum des Ausstellens; ein älterer Entwurf rückt auf heute, das
-  Zahlungsziel mit. Angebote, Auftragsbestätigungen und Lieferscheine lassen sich frei datieren. **Leistungsdatum**
-  als **Tag** oder **Zeitraum**, bei Angeboten **Gültig** in Tagen.
+  Zahlungsziel und der Tag der Lastschrift mit. Angebote, Auftragsbestätigungen, Lieferscheine und Proformarechnungen lassen sich frei datieren.
+  **Leistungsdatum** als **Tag** oder **Zeitraum** (beim Lieferschein **Lieferdatum**), bei Angeboten **Gültig** in
+  Tagen.
+- **Art** (Rechnung): **Rechnung**, **Anzahlungsrechnung**, **Teilrechnung** oder **Schlussrechnung** (siehe
+  [Anzahlung und Schlussrechnung](#anzahlung-und-schlussrechnung)).
 - **Zahlung** (Rechnung): **Noch offen** mit **Zahlbar** in Tagen und bei Bedarf **Skonto** mit Satz und Frist; die
-  Rechnung nennt Datum und Betrag mit Abzug. Schon bezahlt, etwa beim Verkauf vor Ort: **Bar erhalten**, **Per Karte
+  Rechnung nennt Datum und Betrag mit Abzug. Schon bezahlt: **Bar erhalten, in der Kasse erfasst**, **Per Karte
   erhalten**, **Online erhalten, z. B. PayPal** oder **Per Überweisung erhalten** – die Rechnung bestätigt dann den
-  Erhalt statt ein Zahlungsziel zu nennen und ist mit dem Ausstellen bezahlt.
+  Erhalt statt ein Zahlungsziel zu nennen und ist mit dem Ausstellen bezahlt. Bar steht die Zahlung danach mit dem
+  Konto **Kasse** an der Rechnung. FilMaNH ist keine Kasse und führt kein Kassenbuch: Bareinnahmen erfasst du in
+  deiner Kasse, die Rechnung hält nur fest, dass das Geld dort angekommen ist.
 - **Verzugshinweis** (Rechnung an Privatkunden in Deutschland): der Hinweis nach § 286 Abs. 3 BGB, vorgegeben aus den
   Firmendaten, hier für diese Rechnung abschaltbar.
 - **Betreff**, **Bestellnummer** des Kunden, **Steuer** (mit Umsatzsteuer, Kleinunternehmer, innergemeinschaftliche
-  Lieferung, Steuerschuldnerschaft des Leistungsempfängers, Ausfuhr oder **Leistung außerhalb der EU, nicht steuerbar**,
-  etwa eine Konstruktion für eine Firma in der Schweiz – der passende Hinweis kommt auf den Beleg), **Sprache** und
-  **Projekt**.
+  Lieferung, Steuerschuldnerschaft des Leistungsempfängers, Ausfuhr oder **Leistung außerhalb der EU, nicht
+  steuerbar**, etwa eine Konstruktion für eine Firma in der Schweiz, oder **Fernverkauf EU, Steuer des
+  Bestimmungslands** – der passende Hinweis kommt auf den Beleg), **Sprache** und **Projekt**.
 - **Preise:** **Netto** oder **Brutto**. Mit Brutto gibt man Preise inklusive Umsatzsteuer ein; der Betrag bleibt auf
   den Cent stehen, der Beleg zeigt darunter Netto und enthaltene Umsatzsteuer. Beim Umschalten rechnet FilMaNH die
   Preise um.
-- **Positionen** mit **Menge**, **Einheit**, **Einzelpreis netto** (bzw. **Einzelpreis brutto**) und bei Bedarf eigenem Steuersatz; **Rabatt** auf
-  alles; unter **Texte** **Einleitung** und **Schluss**. Beim Tippen der Bezeichnung schlägt FilMaNH Positionen
-  früherer Belege mit Einheit und Preis vor; ↓ und Enter übernehmen. Enter im Preis der letzten Position beginnt eine
+
+**Fernverkauf in der EU (OSS):** Ist unter Einstellungen › **Firma** der Schalter **Fernverkauf in der EU** an (nur
+mit Umsatzsteuer), gibt es den Steuerfall **Fernverkauf EU, Steuer des Bestimmungslands**; neue Belege an Kunden ohne
+USt-IdNr. in einem anderen EU-Land beginnen damit. Die Positionen nehmen die Steuersätze des Bestimmungslands, ein
+Satz, den es dort nicht gibt, wird zu dessen Regelsatz. Firmen mit USt-IdNr. bekommen stattdessen eine
+innergemeinschaftliche Lieferung. Lieferschwelle und Meldung stehen unter **Steuer** › **OSS**.
+
+#### Positionen
+
+![Angebot mit Überschrift und Bedarfsposition](bilder/46-angebot-positionen.png)
+
+- **Positionen** mit **Menge**, **Einheit**, **Einzelpreis netto** (bzw. **Einzelpreis brutto**) und bei Bedarf
+  eigenem Steuersatz; **Rabatt** unter den Summen gilt für alles. Enter im Preis der letzten Position beginnt eine
   neue. **Mehr** (…) neben einer Position oder der Rechtsklick: **Nach oben**, **Nach unten**, **Duplizieren**,
   **Position darunter einfügen** und **Position entfernen**; eine entfernte Position holt **Widerrufen** zurück.
+- **Vorschläge:** Beim Tippen der Bezeichnung schlägt FilMaNH zuerst Artikel vor (Name, Nummer oder EAN), dann
+  Positionen früherer Belege mit Einheit und Preis; ↓ und Enter übernehmen. Ein Artikel bringt Preis, Einheit,
+  Steuersatz, Artikelnummer, GTIN, Warennummer und Ursprung mit; bei Staffelpreisen folgt der Preis der Menge, solange
+  er nicht von Hand geändert ist. **Als Artikel anlegen …** im Menü macht aus der Position einen Artikel (siehe
+  [Artikel](#artikel)).
+- **Weitere Zeilen** (⌄ neben **Position hinzufügen**) oder **Überschrift darunter einfügen**, **Text darunter
+  einfügen**, **Zwischensumme darunter einfügen** und **Seitenumbruch darunter einfügen** im Menü: Eine
+  **Überschrift** gliedert die Positionen, ein **Text** steht als Absatz ohne Preis, eine **Zwischensumme** addiert
+  die Positionen seit der letzten Überschrift oder Zwischensumme, ein **Seitenumbruch** beginnt im PDF eine neue
+  Seite. Nummern bekommen nur Positionen. **Zeile entfernen** löscht eine solche Zeile.
+- **Rabatt, Artikelnummer …** im Menü einer Position öffnet **Rabatt** in Prozent nur für diese Position,
+  **Artikelnummer**, **GTIN**, **Warennummer** (Zolltarifnummer) und **Ursprung** (Land). Rabatt, Artikelnummer,
+  Warennummer und Ursprung stehen auf dem Beleg unter der Bezeichnung, alles zusammen in der E-Rechnung. **Weitere
+  Angaben entfernen** löscht diese Angaben wieder.
+- **Bedarfsposition** (auf Wunsch zusätzlich) und **Alternativposition** (statt einer anderen) gibt es nur im Angebot,
+  im Menü einer Position; **Feste Position** nimmt das zurück. Sie zählen nicht zur Summe: Der Beleg zeigt sie mit
+  „(optional)“ bzw. „(Alternative)“ und grauem Betrag, darunter den Hinweis, dass sie nicht in der Summe enthalten
+  sind. Wird aus dem Angebot eine Auftragsbestätigung, ein Lieferschein, eine Rechnung oder eine Proformarechnung,
+  fragt FilMaNH **Welche Bedarfs- und Alternativpositionen übernehmen?**: Die angehakten werden feste Positionen, die
+  übrigen fallen weg. **Kopie als Entwurf** behält sie.
+- **Texte:** **Einleitung** und **Schluss**. Gibt es unter Einstellungen › **Firma** › **Textvorlagen** eigene
+  Vorlagen für diese Belegart und Sprache, wählt das Menü daneben eine davon oder die **Vorgabe**; sie gilt auch für
+  die E-Mail. **{ }** fügt einen Platzhalter ein, etwa `{Anrede}` oder `{Fällig}`; gefüllt wird er beim Ausstellen.
+
+#### Weitere Angaben
+
+**Angabe hinzufügen** unter den Texten ergänzt den Entwurf; × entfernt eine Angabe wieder.
+
+- **Lieferanschrift:** abweichende Anschrift, auf Wunsch über **Anschrift des Kunden wählen …** aus den
+  Lieferanschriften des Kunden. Sie steht auf dem Beleg unter dem Titel und in der E-Rechnung.
+- **Bezüge:** **Unsere Auftragsnummer**, **Projekt**, **Vertrag** und bei Rechnungen und Korrekturen **Lieferschein**;
+  sie stehen im Infoblock und in der E-Rechnung.
+- **Fremdwährung:** **Währung** (etwa CHF, USD oder GBP) und **Kurs** als „1 EUR = …“ mit **Quelle**. Rechnungen,
+  Korrekturen und Proformarechnungen mit Umsatzsteuer brauchen den Kurs; der Beleg nennt ihn und die Umsatzsteuer
+  zusätzlich in Euro (§ 16 Abs. 6 UStG). GiroCode, Lastschrift und Kleinbetragsrechnung gibt es nur in Euro.
+- **SEPA-Lastschrift** (Rechnung mit **Noch offen**): **Mandatsreferenz**, **Mandat vom**, **Kontoinhaber**, IBAN,
+  BIC, **Einzug am** (vorgeschlagen: Belegdatum plus **Vorlauf der Lastschrift** aus Einstellungen › **Firma**),
+  **Firmenlastschrift** und **Gläubiger-ID** aus den Firmendaten. Die Rechnung kündigt den Einzug mit Betrag, Tag,
+  gekürzter IBAN, Mandatsreferenz und Gläubiger-ID an, ohne GiroCode. Zahlt der Kunde per Lastschrift und hat ein
+  gültiges Mandat, steht es in neuen Rechnungen für ihn schon drin (mit Gläubiger-ID in den Firmendaten). Die Datei
+  für die Bank entsteht unter [Zahlungen](#zahlungen).
+- **Versand und Zoll:** **Versandart**, **Sendungsnummer**, **Packstücke**, **Gewicht** netto und brutto in kg,
+  **Incoterms** mit Ort, **Grund der Ausfuhr** und **EORI-Nummer** (aus den Firmendaten). Sie stehen in einer Zeile
+  unter den Positionen. Ein Lieferschein übernimmt sie aus dem Beleg, aus dem er entsteht, und gibt sie an die
+  Rechnung daraus weiter.
+- **Anlagen:** **Datei anhängen …** nimmt PDF, PNG, JPEG, CSV, XLSX oder ODS, höchstens 20 Dateien, je Datei bis
+  10 MB, zusammen bis 20 MB. Der Beleg nennt sie unter den Positionen; beim Ausstellen bettet FilMaNH sie ins PDF ein,
+  bei Rechnungen und Korrekturen auch in die E-Rechnung.
+
+#### Anzahlung und Schlussrechnung
+
+**Art** im Entwurf einer Rechnung; Einleitung und Schluss wechseln mit, solange sie nicht geändert sind. Anzahlungs-,
+Teil- und Schlussrechnungen teilen sich den Nummernkreis der Rechnungen. Aus einem Auftrag entstehen sie direkt (siehe
+[Aufträge](#aufträge)).
+
+- **Anzahlungsrechnung:** vor der Leistung; der Beleg vermerkt, dass mit der Schlussrechnung abgerechnet wird.
+- **Teilrechnung:** für einen fertigen Teil der Leistung; sie wird in der Schlussrechnung nicht abgezogen.
+- **Schlussrechnung:** **Anzahlung absetzen …** unter den Summen wählt ausgestellte Anzahlungsrechnungen desselben
+  Kunden in derselben Währung. Der Beleg zieht jede mit Nummer, Datum, Netto und Umsatzsteuer ab und nennt
+  **Noch zu zahlen**; Skonto, GiroCode, Lastschrift und E-Rechnung beziehen sich auf diesen Rest. Eine
+  Schlussrechnung wird als **Noch offen** ausgestellt.
+
+#### Proformarechnung und Lieferschein
+
+- **Proformarechnung:** steht in **Angebote**, mit eigenem Nummernkreis (Vorgabe PF-2026-0001). Sie trägt den Hinweis
+  „keine Rechnung im Sinne des Umsatzsteuergesetzes, nur für Zollzwecke, nicht zahlbar“, hat kein Zahlungsziel und
+  keine E-Rechnung. Angaben für den Zoll: **Versand und Zoll** unter **Angabe hinzufügen** und je Position Warennummer
+  und Ursprung. Aus einem Angebot oder einer Auftragsbestätigung **Proformarechnung erstellen**, aus ihr **Rechnung
+  erstellen** oder **Lieferschein erstellen**.
+- **Lieferschein:** Positionen und Mengen ohne Preise, Rabatte, Zwischensummen und Summen, dazu **Lieferdatum** und,
+  wenn eingetragen, **Versand und Zoll**. Die Preise im Entwurf gehen in die Rechnung daraus über. Gehört der
+  Lieferschein zu einem Auftrag oder Projekt, hängt **Anhängen** in der Zeile **Materialnachweis** den Nachweis an
+  (Hersteller, Material, Farbe, Charge und Spule je gedrucktem Teil), **Sichern …** speichert ihn als PDF.
+
+#### Ausstellen
 
 **Vor dem Ausstellen** listet, was noch fehlt, z.B. die USt-IdNr. des Kunden bei einer Lieferung in die EU. Eine
 Kleinbetragsrechnung bis 250 € brutto (Österreich 400 €) braucht keinen Empfänger; ohne Empfänger trägt sie keine
-E-Rechnungsdaten. **Ausstellen** zeigt zur Kontrolle Nummer, Empfänger, Datum, Betrag und Zahlung, vergibt dann die
-Nummer und schreibt den Beleg fest: Danach lässt er sich weder ändern noch löschen. Eine falsche Rechnung korrigiert
-eine **Rechnungskorrektur**; deckt sie den ganzen Betrag, steht die Rechnung auf **Storniert** (siehe
-[Stornieren](#stornieren)).
+E-Rechnungsdaten. Das gilt nur in Euro und mit **Mit Umsatzsteuer** oder **Kleinunternehmer, ohne Umsatzsteuer**,
+nicht für Schlussrechnungen, Lastschriften und Fernverkäufe (OSS, § 33 S. 3 UStDV).
 
-Ein ausgestellter Beleg:
+**Ausstellen** zeigt zur Kontrolle Nummer, Empfänger, Datum, Betrag und Zahlung, vergibt dann die Nummer und schreibt
+den Beleg fest: Danach lässt er sich weder ändern noch löschen. Dabei füllt FilMaNH die Platzhalter in Einleitung und
+Schluss und legt das PDF im Briefbogen von heute ab, bei Rechnungen und Korrekturen mit E-Rechnung; Anlagen sind
+eingebettet. Eine schon bezahlte Rechnung bekommt ihre Zahlung gleich dazu. Ein Lastschriftmandat aus der Kundenakte
+muss noch gültig sein. Wird aus einem Angebot eine Auftragsbestätigung oder Rechnung ausgestellt, steht das Angebot
+auf **Angenommen**. Eine falsche Rechnung korrigiert eine **Rechnungskorrektur**; deckt sie den ganzen Betrag, steht
+die Rechnung auf **Storniert** (siehe [Stornieren](#stornieren)).
+
+#### Ausgestellte Belege
 
 - **PDF** sichert das PDF.
-- **E-Mail** öffnet im Mailprogramm eine neue Mail an den Kunden mit Text in der Sprache des Belegs und dem PDF im
-  Anhang, bei Behörden zusätzlich mit der XRechnung, und markiert den Beleg als versendet. Abschicken musst du sie
-  selbst. Kann das Mailprogramm keinen Anhang übernehmen, öffnet sich eine leere Mail und der Ordner mit der Datei.
-- **Bezahlt …** trägt eine Zahlung mit Datum und Betrag ein, auch Teilzahlungen; in der Skontofrist schlägt **Mit
-  Skonto: …** den Betrag mit Abzug vor. Geht er bis zur Frist ein, ist die Rechnung bezahlt. Ist nach dem Zahlungsziel
-  noch etwas offen, steht die Rechnung auf **Überfällig**; ein Angebot nach seinem Ablauf auf **Abgelaufen**.
+- **E-Mail** öffnet im Mailprogramm eine neue Mail mit Betreff und Text aus der Textvorlage in der Sprache des Belegs
+  und dem PDF im Anhang und markiert den Beleg als versendet. Rechnungen und Korrekturen gehen an die Rechnungs-E-Mail
+  des Kunden mit ihren Kopie-Empfängern, andere Belege an den gewählten Ansprechpartner, sonst an die E-Mail des
+  Kunden. Behörden und Kunden mit Versand **E-Mail mit XRechnung** bekommen zusätzlich die XRechnung. Abschicken musst
+  du sie selbst. Kann das Mailprogramm keinen Anhang übernehmen, öffnet sich eine leere Mail und der Ordner mit der
+  Datei.
+- **Bezahlt …** trägt eine Zahlung mit Datum, Betrag, **Zahlungsweg** und **Konto** ein, auch Teilzahlungen; in der
+  Skontofrist schlägt **Mit Skonto: …** den Betrag mit Abzug vor. Geht er bis zur Frist ein, ist die Rechnung bezahlt.
+  Ist nach dem Zahlungsziel noch etwas offen, steht die Rechnung auf **Überfällig**; ein Angebot nach seinem Ablauf
+  auf **Abgelaufen**.
 - **Mahnen …** erscheint, sobald eine Rechnung überfällig ist (siehe [Mahnungen](#mahnungen)).
-- Unter **Mehr** (…): aus einem Angebot **Auftragsbestätigung erstellen**, **Lieferschein erstellen** oder **Rechnung
-  erstellen**, aus einer Rechnung **Rechnungskorrektur erstellen**; außerdem **Kopie als Entwurf**, **XRechnung
-  sichern …**, bei Angeboten **Angenommen**, **Abgelehnt** und **Wieder offen**, **Als versendet markieren**,
-  **Mahnen …** und zuletzt **Stornieren**.
+- Unter **Mehr** (…): aus einem Angebot **Auftragsbestätigung erstellen**, **Lieferschein erstellen**, **Rechnung
+  erstellen** oder **Proformarechnung erstellen** (aus einer Auftragsbestätigung die letzten drei), aus einem
+  Lieferschein **Rechnung erstellen**, aus einer Rechnung **Rechnungskorrektur erstellen** oder **Lieferschein
+  erstellen**; außerdem **Kopie als Entwurf**, bei Rechnungen der Art **Rechnung** **Als Serie anlegen …** (siehe
+  [Serienrechnungen](#serienrechnungen)), bei Rechnungen und Korrekturen **XRechnung sichern …**, bei Lieferscheinen
+  **Materialnachweis sichern …**, bei Angeboten und Auftragsbestätigungen **Auftrag anlegen**, bei Angeboten
+  **Angenommen**, **Abgelehnt** und **Wieder offen**, **Als versendet markieren**, **Mahnen …**, **Ausgleich ohne
+  Zahlung …**, bei einem Guthaben **Guthaben erstatten …** und **Mit anderer Rechnung verrechnen …** (siehe
+  [Zahlungen](#zahlungen)) und zuletzt **Stornieren**.
 - **Verlauf:** wann der Beleg ausgestellt, versendet, bezahlt, gemahnt oder storniert wurde und welche Folgebelege
-  daraus entstanden sind. Er lässt sich nicht ändern.
+  daraus entstanden sind, dazu Serie, Auftrag und eingereichte Lastschriften. Er lässt sich nicht ändern.
 - **Notiz:** nur für dich, nicht auf dem Beleg.
 - **Aufbewahren bis:** Ende der gesetzlichen Frist – in Deutschland 8 Jahre für Rechnungen und Korrekturen, 6 Jahre
-  für Angebote und Auftragsbestätigungen, in Österreich 7 Jahre, jeweils ab Ende des Jahres. Löschen lassen sich
-  ausgestellte Belege ohnehin nicht.
+  für Angebote, Auftragsbestätigungen und Proformarechnungen, in Österreich 7 Jahre, jeweils ab Ende des Jahres.
+  Lieferscheine müssen in Deutschland nur bis zur Rechnung aufbewahrt werden und haben keine Angabe. Löschen lassen
+  sich ausgestellte Belege ohnehin nicht.
 
 ### Stornieren
 
@@ -802,8 +1396,193 @@ Rechtsklick:
   Rechnung aus; die Rechnung steht danach auf **Storniert**. Schon Gezahltes steht auf der Korrektur als Erstattung,
   **Erstattet …** trägt die Rückzahlung ein. Gibt es zur Rechnung schon eine Korrektur über einen Teil, wird der Rest
   ebenfalls als **Rechnungskorrektur** erfasst. Zusammen dürfen die Korrekturen den Rechnungsbetrag nicht übersteigen.
-- **Angebot, Auftragsbestätigung, Lieferschein:** stehen danach auf **Storniert**. **Widerrufen** in der Meldung stellt
-  den Stand davor wieder her, **Wieder offen** unter **Mehr** setzt den Beleg auf offen.
+- **Angebot, Auftragsbestätigung, Lieferschein, Proformarechnung:** stehen danach auf **Storniert**. **Widerrufen** in
+  der Meldung stellt den Stand davor wieder her, **Wieder offen** unter **Mehr** setzt den Beleg auf offen.
+
+### Serienrechnungen
+
+![Serie](bilder/47-serien.png)
+
+Wiederkehrende Rechnungen, etwa für einen Wartungsvertrag, legt FilMaNH nach Plan an. **Rechnungen** › **Serien**
+listet sie mit **Kunde**, **Rhythmus**, **Nächste** (Termin), **Betrag** je Rechnung und **Status** (**läuft**,
+**pausiert**, **beendet**), darunter die laufenden Serien netto im Monat. Daneben stehen Entwürfe, die noch zu prüfen
+sind, und **Problem**, wenn die letzte Rechnung nicht ausgestellt werden konnte.
+
+Eine Serie entsteht aus einer ausgestellten Rechnung mit **Mehr** (…) › **Als Serie anlegen …** – eine Kopie der
+Rechnung mit ihren Anlagen wird zur Vorlage – oder leer über **+** › **Neue Serie …** in **Rechnungen** (auch in der
+Befehlspalette, ⌘K) mit **Kunde**; die Positionen kommen dann über **Vorlage bearbeiten** hinein:
+
+- **Name**, vorgeschlagen aus Betreff oder Kunde.
+- **Rhythmus:** **Wöchentlich**, **Alle 2 Wochen**, **Alle 4 Wochen**, **Monatlich**, **Alle 2 Monate**,
+  **Vierteljährlich**, **Halbjährlich** oder **Jährlich**. Beginnt die Serie am Monatsletzten, bleibt jeder Termin am
+  Monatsletzten.
+- **Erster Termin:** vorgeschlagen der nächste Monatserste. Liegt er zurück, entsteht nur die Rechnung für den
+  laufenden Zeitraum, nicht für alle vergangenen.
+- **Ende:** **Offen**, **Am Datum** mit **Letzter Termin** oder **Nach Anzahl** mit der Zahl der **Rechnungen**.
+- **Leistungszeitraum:** **Ab dem Termin (im Voraus)** – vom Termin bis vor den nächsten –, **Bis zum Termin
+  (nachträglich)** – vom vorigen Termin bis vor diesen – oder **Am Rechnungsdatum**.
+- **Fällige Rechnungen:** **Als Entwurf prüfen** oder **Gleich ausstellen**.
+- **Notiz:** nur für dich.
+
+Rechts stehen unter **Nächste Termine** die nächsten fünf Termine mit Leistungszeitraum; liegt der erste heute oder
+davor, steht dort „Die erste Rechnung entsteht sofort.“ `{Leistungszeitraum}`, `{Monat}`, `{Quartal}` und `{Jahr}` in
+Betreff und Positionen der Vorlage füllt FilMaNH mit dem Zeitraum der jeweiligen Rechnung: „Wartung {Monat}“ wird zu
+„Wartung Dezember 2026“, `{Quartal}` zu „4. Quartal 2026“. Monat, Quartal und Jahr richten sich nach dem Beginn des
+Leistungszeitraums. Platzhalter in Einleitung und Schluss füllt das Ausstellen.
+
+Fällige Termine legt FilMaNH 90 Sekunden nach dem Start und dann stündlich an, je Termin eine Rechnung. Sie trägt das
+Datum des Tages, an dem sie entsteht, und ein Zahlungsziel mit so vielen Tagen wie in der Vorlage. Anschrift und
+Lastschriftmandat kommen jedes Mal frisch aus den Kundendaten, Ansprechpartner, Lieferanschrift und Anlagen aus der
+Vorlage. War FilMaNH aus, holt es verpasste Termine nach, je Serie bis zu 24 auf einmal, den Rest eine Stunde später.
+Scheitert mit **Gleich ausstellen** das Ausstellen, bleibt die Rechnung als Entwurf und die Serie zeigt **Zuletzt
+nicht ausgestellt** mit dem Grund. Lässt sich aus der Vorlage keine Rechnung anlegen, etwa weil der Kunde gesperrt
+ist, hält FilMaNH die Serie an (**Angehalten**).
+
+Die Seite einer Serie zeigt **Nächste Rechnung**, Betrag je Rechnung, **Angelegt** und **Ausgestellt**, darunter die
+**Rechnungen** der Serie, **Nächste Termine**, **Einstellungen** (**Ändern …**) und den **Verlauf**.
+
+- **Vorlage bearbeiten** öffnet die Vorlage wie einen Entwurf, ohne Datum und Leistungsdatum; sie wird nie
+  ausgestellt.
+- **Jetzt anlegen** zieht den nächsten Termin vor; der übernächste rückt nach.
+- **Pausieren** überspringt die Termine bis **Fortsetzen**; fortgesetzt wird ab heute.
+- **Mehr** (…): **Einstellungen …**, **Beenden** und **Serie löschen …**. Löschen entfernt die Vorlage; angelegte
+  Rechnungen bleiben, offene Entwürfe als gewöhnliche Entwürfe.
+- Ändern sich **Erster Termin** (dann **Termine ab**) oder **Rhythmus** einer Serie mit Rechnungen, geht es ab heute
+  im neuen Takt weiter. Ein späteres **Ende** setzt eine beendete Serie fort.
+
+Entwürfe aus Serien zählen am Menüpunkt **Rechnungen** mit. Die Übersicht meldet Serienrechnungen zum Prüfen
+(**Prüfen**) und angehaltene Serien (**Ansehen**); der Menüpunkt wird dann rot. Mit **Mitteilungen** (Einstellungen ›
+**Allgemein**) kommt eine Mitteilung, wenn Rechnungen angelegt wurden oder eine Serie angehalten ist. Ist die Station
+das Hauptgerät, legt sie die fälligen Rechnungen an und meldet sie an der Station und in den Handy-Apps; der Rechner
+zeigt und bearbeitet die Serien wie gewohnt.
+
+### Zahlungen
+
+![Zahlungen](bilder/48-zahlungen.png)
+
+**Zahlungen** in der Seitenleiste hat die Reiter **Kontoauszug**, **Offene Posten**, **Mahnlauf** (siehe
+[Mahnungen](#mahnungen)) und **Lastschriften**. Die Zahl daneben nennt überfällige Rechnungen, für die keine Mahnfrist
+mehr läuft.
+
+#### Kontoauszug
+
+**Kontoauszug einlesen …** übernimmt die Umsätze aus einer Datei des Onlinebankings (bis 60 MB):
+
+- **camt.052, camt.053, camt.054:** als XML oder als ZIP mit mehreren Auszügen. Vorgemerkte Umsätze werden übergangen;
+  Sammelbuchungen mit Einzelposten (z.B. eingezogene Lastschriften) zerlegt FilMaNH in die einzelnen Umsätze.
+- **MT940** (.sta, .mt940, .txt).
+- **CSV** jeder Bank und von PayPal: Trennzeichen, Zeichensatz, Kopfzeile und Spalten erkennt FilMaNH selbst. Im
+  Dialog **Kontoauszug einlesen** lässt sich alles ändern: **Trennzeichen**, **Kopfzeile**, **Konto** (für PayPal
+  **PayPal**), **Währung** und je Feld die Spalte, etwa **Buchungstag**, **Betrag** oder **Soll (Ausgang)** und
+  **Haben (Eingang)**, **Name**, **IBAN** und **Verwendungszweck** (auch aus mehreren Spalten). Darunter stehen die
+  ersten Umsätze so, wie sie eingelesen werden; **Einlesen** übernimmt sie.
+
+Umsätze, die schon da sind, kommen kein zweites Mal hinein, auch wenn sich Auszüge überschneiden; zwei gleiche
+Buchungen am selben Tag bleiben zwei. Die Meldung danach nennt, wie viele neu, schon vorhanden oder vorgemerkt waren.
+
+Die Liste zeigt **Offen**, **Zugeordnet**, **Ausgeblendet** oder **Alle** Umsätze mit **Datum**, **Kontoumsatz** (Name
+und Verwendungszweck), **Betrag** und **Zuordnung**. Zu jedem offenen Umsatz sucht FilMaNH Vorschläge und nennt, was
+passt:
+
+- **Rechnungsnummer:** steht im Verwendungszweck; mehrere Nummern ergeben eine **Sammelzahlung**.
+- **Betrag** gleich dem offenen Betrag, oder **Betrag mit Skonto**, wenn der Buchungstag in der Skontofrist liegt.
+- **Bekanntes Konto:** eine IBAN, von der der Kunde schon gezahlt hat, oder die seines SEPA-Mandats; sonst zählt der
+  **Name**.
+- **Sammelzahlung:** der Betrag deckt alles Offene eines Kunden.
+- **Teilzahlung** oder **Überzahlung:** Rechnungsnummer genannt, Betrag anders; verteilt wird nach Fälligkeit.
+- Bei Ausgängen: **Rücklastschrift** (Rückgabegrund der Bank oder „Rücklastschrift“ im Verwendungszweck),
+  **Erstattung** eines Guthabens, Erstattung zu einer **Rechnungskorrektur**, offene Eingangsrechnungen und **Eigene
+  Überweisung** aus einer Überweisungsdatei (siehe [Ausgaben](#ausgaben)).
+
+Sicher (grüner Punkt) ist ein Vorschlag, wenn Rechnungsnummer und Betrag passen oder der Betrag von einem bekannten
+Konto kommt und zu genau einer Rechnung bzw. zu allem Offenen des Kunden passt. Passen zwei Vorschläge gleich gut, ist
+keiner sicher. **… sichere Vorschläge übernehmen** ordnet alle sicheren auf einmal zu.
+
+- **Übernehmen** in der Zeile ordnet den besten Vorschlag zu.
+- **Andere …** bzw. **Zuordnen …** (oder Doppelklick) öffnet **Umsatz zuordnen**: oben die **Vorschläge**, darunter
+  **Von Hand** mit Suche nach Nummer, Name oder Betrag. Eingänge gehen an offene Rechnungen (die des Kunden zuerst)
+  oder Gutschriften von Lieferanten, Ausgänge an Erstattungen, Rücklastschriften oder offene Eingangsrechnungen,
+  jeweils in derselben Währung. Je Rechnung lässt sich der Betrag ändern; was dann fehlt: **Rest bleibt offen**,
+  **Rest als Skonto** oder **Rest als Bankgebühr** (z.B. Gebühren einer Auslandsüberweisung; nicht bei
+  Eingangsrechnungen). **Zuordnen** trägt die Zahlungen ein.
+- **Ausblenden** für Umsätze ohne Rechnung (Kontoführung, Privates); **Wieder zeigen** holt sie zurück.
+- Rechtsklick: zusätzlich **Zuordnung aufheben**, die die eingetragenen Zahlungen wieder entfernt, und **Löschen** für
+  Umsätze ohne Zuordnung.
+
+Jede Zuordnung ist eine Zahlung an der Rechnung mit dem Hinweis „Kontoauszug“. Als **Zahlungsweg** gilt
+**Lastschrift**, wenn ein Mandat oder eine Rückgabe dabei ist, **PayPal** beim Konto PayPal, sonst **Überweisung**;
+als **Konto** das passende aus den **Weiteren Konten** in [Firma](#firma), sonst **Bankkonto**. Die IBAN des Zahlers
+merkt sich FilMaNH beim Kunden (Kundenakte › **Bekannte Konten**, dort **Vergessen**), die eines Lieferanten, wenn
+bei ihm noch keine steht. Eine **Rücklastschrift** bucht die Zahlung auf die Rechnung zurück; die Rechnung ist wieder
+offen. Ein zum Teil zugeordneter Umsatz zeigt, was von ihm noch offen ist.
+
+#### Zahlungen an der Rechnung
+
+**Bezahlt …** an der Rechnung oder **Zahlung eintragen …** im Rechtsklick öffnet **Zahlung eintragen**:
+
+- **Art:** **Zahlung**, **Bankgebühr**, **Skonto**, **Nachlass**, **Forderungsausfall**; bei überzahlten Rechnungen
+  auch **Erstattung**. Alles außer Zahlung und Erstattung ist ein Ausgleich ohne Geld, höchstens in Höhe des offenen
+  Betrags.
+- **Datum** (nicht in der Zukunft) und **Betrag**; **Mit Skonto: …** setzt vor der ersten Zahlung bis zur Skontofrist
+  den Betrag mit Abzug.
+- **Zahlungsweg** (**Überweisung**, **Lastschrift**, **PayPal**, **Karte**, **Bar**, **Sonstiges**) und **Konto**
+  (**Bankkonto**, **PayPal**, **Kasse** und die **Weiteren Konten**): nur bei Zahlung und Erstattung.
+- **Grund** bei Nachlass und Forderungsausfall (Pflicht), sonst **Notiz**.
+
+**Mehr** (…) › **Ausgleich ohne Zahlung …** öffnet denselben Dialog als **Ausgleich eintragen**, mit Skonto
+vorgewählt. Geht in der Skontofrist der Betrag mit Abzug ein, trägt FilMaNH den Rest selbst als Skonto ein; wird die
+Zahlung zurückgebucht, fällt dieses Skonto mit weg. Skonto, Nachlass und Forderungsausfall mindern bei der
+Soll-Versteuerung die Umsatzsteuer im Monat, in dem sie eingetragen sind (§ 17 UStG).
+
+Unter **Zahlungen** im Beleg steht jede Zahlung mit Datum, Art, Zahlungsweg, Konto und Notiz. **×** entfernt sie
+samt dem dazu gebuchten Skonto; ein zugeordneter Kontoumsatz ist dann wieder offen.
+
+Hat der Kunde zu viel gezahlt, steht dort **Guthaben des Kunden**. Unter **Mehr** (…) trägt **Guthaben erstatten …**
+die Rückzahlung ein (höchstens das Guthaben); **Mit anderer Rechnung verrechnen …** öffnet **Guthaben verrechnen**:
+**Rechnung** (offene Rechnungen desselben Kunden in derselben Währung), **Datum**, **Betrag**, dann **Verrechnen**.
+Beide Rechnungen führen die Verrechnung mit Verweis auf die andere. Hat eine Rechnungskorrektur etwas zu erstatten,
+trägt **Erstattet …** die Rückzahlung ein.
+
+#### Offene Posten
+
+![Offene Posten](bilder/49-offene-posten.png)
+
+**Offene Posten** zeigt alle Rechnungen, die zum **Stichtag** offen waren; Zahlungen und Korrekturen zählen bis zu
+diesem Tag. Oben steht die Altersstruktur: **Nicht fällig**, **1–30 Tage**, **31–60 Tage**, **61–90 Tage** und
+**Über 90 Tage** überfällig sowie **Offen insgesamt**; ein Klick auf eine Stufe filtert die Liste. Beträge in anderen
+Währungen stehen nur in der Liste. Sie ist nach Kunden gruppiert, mit **Rechnung**, **Datum**, **Fällig**, **Tage**
+überfällig, **Mahnstufe**, **Betrag** und **Offen**; Doppelklick öffnet die Rechnung.
+
+- **PDF:** die Liste je Kunde mit Altersstruktur, z.B. für den Jahresabschluss.
+- **CSV:** Kunde, Kundennummer, Rechnung, Datum, Fällig, Tage überfällig, Währung, Betrag und Offen.
+
+#### Lastschriften
+
+Rechnungen lassen sich per SEPA-Lastschrift einziehen. Dafür braucht es:
+
+- in [Firma](#firma) die **Gläubiger-ID** und die IBAN der Firma; **Vorlauf der Lastschrift** (Vorgabe 14 Tage) legt
+  fest, wie lange nach dem Rechnungsdatum eingezogen wird; beim Ausstellen rückt der Tag mit dem Rechnungsdatum mit.
+- ein Mandat des Kunden (Kundenakte › **SEPA-Mandate**, siehe [Kunden](#kunden)). Neue Rechnungen an einen Kunden mit
+  Mandat tragen die Lastschrift von selbst, ohne Skonto. Sonst kommt sie über **Angabe hinzufügen** ›
+  **SEPA-Lastschrift** dazu: **Mandatsreferenz**, **Mandat vom**, **Kontoinhaber**, IBAN, BIC, **Einzug am**,
+  **Firmenlastschrift** und bei Bedarf eine eigene **Gläubiger-ID**.
+
+Die Rechnung nennt dann Betrag, Tag des Einzugs, IBAN, Mandatsreferenz und Gläubiger-ID; das ist die
+Vorabankündigung.
+
+**Lastschriften** listet die offenen Rechnungen mit Lastschrift: **Rechnung**, **Kunde**, **Einzug am**, **Mandat**
+(Referenz, IBAN, B2B oder CORE, **einmalig** oder **wiederkehrend**) und **Betrag**. Fehlt etwas (Gläubiger-ID, IBAN,
+Mandat; widerrufenes Mandat; andere Währung als Euro), steht der Grund in der Zeile und die Rechnung lässt sich nicht
+wählen. Vorgewählt sind alle übrigen.
+
+**Lastschriftdatei erstellen …** sichert eine Datei (pain.008) zum Hochladen ins Onlinebanking. Liegt ein Einzugstag
+zu früh, nimmt FilMaNH den nächsten Bankarbeitstag (ohne Wochenende, Neujahr, Karfreitag, Ostermontag, 1. Mai und
+25./26. Dezember). Mit **Zahlungen zum Einzugstag eintragen** gelten die Rechnungen
+an diesem Tag als bezahlt (Lastschrift, Bankkonto); sonst kommt die Zahlung mit dem Kontoauszug. Darunter:
+
+- **Eingereicht, noch offen:** Rechnungen in einer Datei, die noch nicht bezahlt sind.
+- **Lastschriftdateien:** jede Datei mit **Sichern …** und **Verwerfen …**. Danach lassen sich ihre Rechnungen neu
+  einziehen; schon eingetragene Zahlungen bleiben.
 
 ### Mahnungen
 
@@ -822,7 +1601,9 @@ Rechtsklick:
   Änderung des Basiszinssatzes und nach jeder Teilzahlung; Rechnungskorrekturen mindern den Betrag von Anfang an.
   Vorgeschlagen ab: in Deutschland 30 Tage nach der Fälligkeit (nur zwischen Unternehmen), in Österreich der Tag nach
   der Fälligkeit; nach einer Mahnung der Tag nach ihrer Frist, wenn das früher ist. Bei Privatkunden in Deutschland
-  erst nach einer Mahnung. **ab** lässt sich ändern. Fehlt ein neuer Basiszinssatz, weist der Dialog darauf hin; ein Update von FilMaNH bringt ihn mit.
+  erst nach einer Mahnung, außer die Rechnung trägt den **Verzugshinweis für Privatkunden** aus **Einstellungen ›
+  Firma** (§ 286 Abs. 3 BGB): dann ebenfalls 30 Tage nach der Fälligkeit. **ab** lässt sich ändern. Fehlt ein neuer
+  Basiszinssatz, weist der Dialog darauf hin; ein Update von FilMaNH bringt ihn mit.
 - **Pauschale 40,00 €:** nur zwischen Unternehmen; die Mahngebühr wird darauf angerechnet (§ 288 Abs. 5 BGB,
   § 458 UGB).
 
@@ -830,10 +1611,172 @@ Hat der Kunde weitere überfällige Rechnungen, stehen sie unter **Weitere über
 ins selbe Schreiben (Sammelmahnung): jede mit eigenen Zinsen ab ihrem gesetzlichen Beginn und, zwischen Unternehmen,
 eigener Pauschale; die Mahngebühr gibt es einmal. Jede Rechnung führt die Mahnung in ihrem Verlauf.
 
+Unter **Texte** stehen **Einleitung** und **Schluss** des Schreibens. `{ }` (**Platzhalter einfügen**) setzt Werte wie
+`{Rechnungen}`, `{Frist}`, `{Zinsen}` oder `{Mahngebühr}` ein, dazu bedingten Text; `{wenn Mehrere}…{/wenn}` erscheint
+nur in einer Sammelmahnung. Eigene Texte je Stufe legst du unter **Einstellungen › Firma** › **Textvorlagen** an; die
+Vorlage mit **Vorgabe für neue Belege** gilt dann für jede Mahnung dieser Stufe, auch im Mahnlauf. Gibt es eigene
+Vorlagen, wählt **Textvorlage** zwischen ihnen und der **Vorgabe**; die gewählte gilt auch für die E-Mail.
+
 Darunter stehen Rechnungsbetrag, schon Bezahltes, Zinsen, Gebühren und **Zu zahlen**; das Schreiben trägt dazu einen
 GiroCode. **Erstellen** legt die Mahnung unveränderlich ab. Sie steht dann unter **Mahnungen** im Beleg, mit PDF und
 E-Mail; mit dem Anhang im Mailprogramm gilt sie als versendet. Eine Mahnung ist ein Schreiben, keine Rechnung: ohne
 Umsatzsteuer und ohne E-Rechnung.
+
+**Mahnsperre:** In den Kundendaten unter **Konditionen** stoppt **Mahnsperre** das Mahnen für einen Kunden, mit
+**Grund** (optional) und **Bis** (leer: unbefristet). Solange sie gilt, lässt sich keine Mahnung erstellen; die
+Kundenakte zeigt **Mahnsperre bis …**, im Mahnlauf lassen sich die Rechnungen nicht wählen, und sie zählen nicht
+unter **Zu mahnen**.
+
+#### Mahnlauf
+
+![Mahnlauf](bilder/50-mahnlauf.png)
+
+**Zahlungen** › **Mahnlauf** sammelt alle überfälligen Rechnungen mit offenem Betrag, nach Kunden gruppiert:
+**Rechnung**, **Fällig** mit den Tagen seither, **Bisher** (letzte Stufe, bei laufender Frist **Frist bis …**),
+**Nächste Stufe** und **Offen**. Angehakt sind alle, deren letzte Mahnfrist verstrichen ist, außer nach einer **Letzten Mahnung** – dann
+ist die [Forderungsaufstellung](#forderungsaufstellung) der nächste Schritt. Rechnungen mit **Mahnsperre** lassen
+sich nicht wählen. Die Übersicht meldet „… Rechnungen zu mahnen“ und führt mit **Mahnlauf**
+hierher.
+
+- **Je Kunde ein Schreiben** (Vorgabe): die gewählten Rechnungen eines Kunden kommen in eine Sammelmahnung, in der
+  höchsten anstehenden Stufe. Ohne Haken, und bei Rechnungen ohne Kunde aus der Kundenliste, bekommt jede Rechnung
+  ihr eigenes Schreiben.
+- **… Mahnschreiben erstellen** legt alle auf einmal an, mit den Vorgaben des Mahnen-Dialogs: Frist nach der
+  **Mahnfrist**, ab der 2. Mahnung im Verzug Mahngebühr und Verzugszinsen, zwischen Unternehmen in Euro dazu die
+  Pauschale.
+- Danach: **Alle als PDF sichern …** legt alle Schreiben in ein PDF zum Drucken; **E-Mail** öffnet je Schreiben eine
+  Mail mit dem PDF an den Kunden und markiert es als **versendet**. Was nicht erstellt werden konnte, steht mit Grund
+  darunter. **Fertig** zeigt wieder die Liste.
+
+#### Forderungsaufstellung
+
+Zahlt ein Kunde trotz Mahnung nicht, bietet in **Kunden** der Rechtsklick auf ihn (oder **Mehr** (…) in seiner Akte)
+**Forderungsaufstellung …**, sobald bei ihm etwas offen ist – für ein Inkassobüro, den Anwalt oder den
+Online-Mahnantrag. Zum **Stand** (Datum) stehen seine überfälligen Rechnungen zur Wahl. Je Rechnung rechnet FilMaNH
+die **Hauptforderung**, **Verzugszinsen** ab dem gesetzlichen Beginn wie beim Mahnen, **Mahnkosten** aus den Mahnungen
+und, zwischen Unternehmen in Euro, die **Pauschale** (Mahnkosten werden darauf angerechnet); darunter **Gesamt**.
+
+- **Als PDF sichern …** und **Per E-Mail senden:** die Aufstellung mit Anschrift des Kunden, in seiner Sprache.
+- **Text für den Mahnantrag kopieren:** Hauptforderungen, Zinsen (Punkte über dem Basiszinssatz, mit Zeitraum), Kosten
+  und Summe als Text zum Übertragen in den Online-Mahnantrag.
+
+### Ausgaben
+
+![Ausgaben](bilder/51-ausgaben.png)
+
+**Ausgaben** in der Seitenleiste verwaltet Eingangsrechnungen, also Rechnungen deiner Lieferanten. Die Zahl daneben
+nennt Rechnungen zum Überweisen, die überfällig sind, in den nächsten drei Tagen fällig werden oder deren Skonto dann
+abläuft; rot, wenn eine überfällig ist. Die Übersicht meldet sie mit **Zahlen**. Reiter: **Eingangsrechnungen**,
+**Zahlen**, **Lieferanten** und **Einnahmen-Überschuss**.
+
+**Eingangsrechnungen** zeigt oben **Zu zahlen**, **Überfällig** und die Ausgaben des Jahres netto. **Überfällig** sind
+nur Rechnungen, die du selbst überweist; Lastschrift, Karte und PayPal zahlen von selbst. Filter **Alle**, **Offen**,
+**Überfällig**, **Bezahlt**, **Storniert**, dazu das Jahr und **Suchen**; Spalten **Nummer**, **Lieferant**,
+**Datum**, **Fällig**, **Betrag** und **Status** lassen sich sortieren. Markiert sind **Gutschrift**, E-Rechnungen,
+Rechnungen **ohne Beleg** und solche **in Überweisung**. **CSV** sichert die Liste mit allen Beträgen, auch in Euro.
+Der Rechtsklick bietet **Öffnen**, **Zahlung eintragen …** und **Stornieren …**; stornieren lässt sich nur eine
+Rechnung ohne Zahlungen, mit **Grund**. ⌘N bzw. Strg+N beginnt eine neue Eingangsrechnung.
+
+#### Eingangsrechnung erfassen
+
+![Eingangsrechnung](bilder/52-ausgabe.png)
+
+Zieh die Rechnung als PDF, E-Rechnung (XML) oder Foto (PNG, JPG, WebP, HEIC) ins Fenster oder wähle **Beleg
+einlesen …**:
+
+- **E-Rechnungen** (XRechnung und ZUGFeRD bzw. Factur-X, als CII oder UBL, auch die XML in einem ZUGFeRD-PDF) liest
+  FilMaNH ganz: Lieferant mit Anschrift, USt-IdNr. und Bankverbindung, Nummer, Daten, Beträge je Steuersatz,
+  Steuerfall, Zahlungsweg und Skonto. Dabei prüft es Pflichtangaben, Summen und Steuer; Abweichungen stehen oben.
+- **PDF ohne E-Rechnung und Fotos** werden angehängt; die Angaben trägst du ein.
+
+Ist der Lieferant schon bekannt (gleiche USt-IdNr., IBAN oder gleicher Name), gelten seine Vorgaben; sonst steht
+„Neuer Lieferant: wird beim Sichern angelegt.“ **Eingangsrechnung erfassen** beginnt ohne Datei; die kommt dann mit
+**Beleg …** oder per Ziehen dazu.
+
+- **Lieferant:** aus der Liste oder neu; **Bearbeiten …** bzw. **Anlegen …** öffnet seine Daten.
+- **Land** und **USt-IdNr. des Lieferanten** (nötig bei Erwerb und § 13b).
+- **Rechnungsnummer**, **Rechnungsdatum**, **Leistung von**, **Leistung bis**, **Fällig am**.
+- **Gutschrift des Lieferanten:** Geld kommt zurück, statt dass du zahlst.
+- **Betreff** und **Kategorie**, z.B. **Material und Waren**, **Ersatzteile, Werkzeug, Wartung**, **Strom und
+  Energie**, **Software und Abos**, **Geringwertige Wirtschaftsgüter** oder **Anlagegüter**.
+- **Steuerfall:** **Nach Land: …** (gleiches Land wie die Firma: Inland; EU: Erwerb; sonst § 13b) oder fest
+  **Inland mit Vorsteuer**, **Innergemeinschaftlicher Erwerb**, **Steuerschuld des Empfängers (§ 13b UStG)** (in
+  Österreich § 19 UStG), **Einfuhr (Einfuhrumsatzsteuer)** oder **Ohne Vorsteuer**.
+- **Währung**, bei fremder Währung mit **Kurs: 1 EUR =**.
+- **Beträge:** je Zeile **Beschreibung**, **Kategorie** (**wie oben**), **Satz**, **Netto**, **Steuer** und
+  **Brutto**; aus einem Betrag rechnet FilMaNH die anderen. **Weiterer Satz oder Kategorie** fügt eine Zeile an.
+  Darunter stehen **Netto**, **Vorsteuer** (bei Erwerb und § 13b die selbst geschuldete Steuer, zugleich Vorsteuer;
+  bei Einfuhr die Einfuhrumsatzsteuer an den Zoll), **Zu zahlen** und **Offen**.
+- **Zahlung:** **Zahlungsweg** (**Überweisung**, **Lastschrift**, **Karte**, **PayPal**, **Bar**, **Verrechnung**),
+  **Verwendungszweck**, **IBAN**, **BIC**, **Skonto (%)** (höchstens 20) und **Skonto bis** mit dem Abzug.
+- **Auftrag:** die Rechnung zählt in die Nachkalkulation des Auftrags (siehe [Aufträge](#aufträge)); dort legt
+  **Eingangsrechnung erfassen** sie gleich mit Bezug an.
+- **Notiz:** nur für dich.
+
+Hinweise oben nennen, was auffällt: Steuer passt nicht zum Satz, keine Datei, USt-IdNr. fehlt, Geringwertige
+Wirtschaftsgüter über der Grenze (800 € netto, Österreich 1.000 €) oder Anlagegüter darunter. Gibt es die
+Rechnungsnummer beim selben Lieferanten schon, zeigt „Diese Rechnung ist schon erfasst:“ die vorhandene; dieselbe
+Datei ein zweites Mal nimmt FilMaNH nicht an.
+
+**Erfassen** bzw. **Sichern** (⌘S bzw. Strg+S) legt die Rechnung mit eigener Belegnummer ab (ER-2026-0001 …).
+Rechts steht die Datei, eine E-Rechnung als lesbare Ansicht; **Lesbare Ansicht sichern …** sichert diese als PDF.
+**Datei …** hängt weitere Dateien an (bis 25 MB). Alle Dateien bleiben unverändert gespeichert; die eingelesene
+Rechnung lässt sich nicht entfernen.
+
+**Zahlung eintragen …** (bei Gutschriften **Erstattung eintragen …**) bietet **Art** (**Zahlung**, **Skonto**,
+**Nachlass**), **Mit Skonto: …**, **Zahlungsweg**, **Konto** und **Notiz**; zahlst du in der Frist den Betrag mit
+Abzug, trägt FilMaNH das Skonto selbst ein. Zahlungen aus dem Kontoauszug sind so gekennzeichnet. Der **Verlauf** hält
+fest, wann die Rechnung erfasst, geändert, bezahlt oder storniert wurde und welche Dateien dazukamen.
+
+#### Lieferanten
+
+**Lieferanten** listet **Aktiv** oder **Archiviert** mit **Nummer**, **Name**, **Rechnungen**, **Offen**, **Dieses
+Jahr (netto)** und **Zuletzt**. Beim Einlesen einer E-Rechnung entsteht der Lieferant von selbst, beim Sichern einer
+Eingangsrechnung mit neuem Namen ebenso. **Neuer Lieferant** bzw. ein Klick öffnet seine Daten:
+
+- **Lieferant:** **Name**, **Lieferantennummer** (**automatisch**: L-1001 …), Anschrift, **USt-IdNr.**,
+  **Steuernummer**, **Ansprechpartner**, **E-Mail**, **Telefon**, **Website**, **Unsere Kundennummer dort**.
+- **Bank:** **IBAN**, **BIC**, **Kontoinhaber**.
+- **Vorgaben** für neue Eingangsrechnungen: **Kategorie**, **Steuerfall**, **Zahlungsweg**, **Zahlungsziel (Tage)**,
+  **Skonto (%)** und **Skontofrist (Tage)**.
+- **Notiz**.
+
+Rechtsklick: **Bearbeiten …**, **Archivieren** bzw. **Wieder aktivieren**, **Löschen** (nur ohne Rechnungen).
+
+#### Zahlen
+
+**Zahlen** listet offene Eingangsrechnungen mit **Lieferant** (Kontoinhaber, IBAN, Verwendungszweck), **Rechnung**,
+**Fällig**, **Skonto** und **Betrag**, nach Skontofrist und Fälligkeit. Angehakt sind die, die in den nächsten 7 Tagen
+fällig oder schon überfällig sind oder deren Skonto in 7 Tagen abläuft; Skonto ist angehakt, solange es angeboten ist.
+
+- **Ausführen am:** Tag der Überweisung, frühestens der nächste Bankarbeitstag. Skonto gibt es nur, wenn er in der
+  Frist liegt.
+- **Zahlungen zum Ausführungstag eintragen:** die Rechnungen gelten dann als bezahlt, mit Skonto; sonst kommt die
+  Zahlung mit dem Kontoauszug.
+- **Überweisungsdatei erstellen …** sichert eine SEPA-Sammelüberweisung (pain.001) zum Hochladen ins Onlinebanking;
+  dafür braucht es die eigene IBAN in den **Firmendaten**.
+
+Rechnungen per Lastschrift, Karte oder PayPal stehen unter **Ohne Überweisung (Lastschrift, Karte, PayPal …)**; fehlt
+die IBAN, ist sie ungültig oder die Rechnung nicht in Euro, steht der Grund in der Zeile. **In einer
+Überweisungsdatei, noch nicht bezahlt** und **Überweisungsdateien** mit **Sichern …** und **Verwerfen …** arbeiten wie
+bei den Lastschriften; verworfen werden auch die mit der Datei eingetragenen Zahlungen ohne Kontoumsatz. Im
+Kontoauszug erkennt FilMaNH die Überweisungen der Datei wieder (**Eigene Überweisung**), einzeln oder als
+Sammelbuchung.
+
+#### Einnahmen-Überschuss
+
+**Einnahmen-Überschuss** zeigt für das laufende Jahr und die zwei davor **Einnahmen**, **Ausgaben** und **Ergebnis**
+nach Zahlungsdatum: je **Monat** **Einnahmen (netto)**, **Umsatzsteuer**, **Ausgaben (netto)**, **Vorsteuer** und
+**Ergebnis**, darunter **Ausgaben nach Kategorie** und **Anlagegüter**, die über die Nutzungsdauer abgeschrieben
+werden und im Ergebnis fehlen. Als Kleinunternehmer rechnet die Übersicht brutto. **PDF** sichert sie als vorläufig:
+ohne Abschreibungen, Privatentnahmen und -einlagen, Zahlungen an das Finanzamt und Ausgaben ohne Eingangsrechnung. Sie
+ersetzt keine Steuererklärung.
+
+Eingangsrechnungen fließen weiter: Die Vorsteuer (bei Erwerb und § 13b auch die selbst geschuldete Steuer, bei
+Einfuhr die Einfuhrumsatzsteuer) geht unter **Steuer** in die Umsatzsteuer-Voranmeldung; Skonto und Nachlass mindern
+sie im Monat der Zahlung. Das Paket für das Steuerbüro enthält die Dateien unverändert im Ordner „Eingangsrechnungen“
+mit einer Liste, der DATEV-Export bucht sie auf Kreditoren und Aufwandskonten je Kategorie (siehe
+[Für das Steuerbüro](#für-das-steuerbüro)).
 
 ### Umsatz
 
@@ -844,17 +1787,211 @@ Rechnungskorrekturen, die **Umsatzsteuer** (Kleinunternehmer: den Stand zur **Kl
 **Eingegangen** nach Zahlungsdatum und **Offen** mit dem überfälligen Teil. Darunter der Umsatz je Monat als Diagramm und
 Tabelle sowie **Je Kunde** mit **Anteil** und offenem Betrag; ein Klick auf den Kunden öffnet ihn.
 
+Daneben stehen die Reiter **Deckungsbeitrag** und **Kennzahlen**; das Jahr oben rechts gilt für alle drei. Gezählt
+werden Belege in der Währung unter Einstellungen › **Kosten**; wie viele des Jahres in anderer Währung fehlen, steht
+oben. **CSV** neben
+einer Überschrift sichert die Tabelle darunter als CSV-Datei.
+
+#### Deckungsbeitrag
+
+![Deckungsbeitrag](bilder/53-deckungsbeitrag.png)
+
+Oben **Erlös netto** aus den Positionen der Rechnungen des Jahres abzüglich Korrekturen, **Kosten**,
+**Deckungsbeitrag** und **Marge**. Deckungsbeitrag und Marge rechnen nur mit dem Erlös, zu dem Kosten bekannt sind;
+den Rest nennt **Kosten** als „ohne Kosten: … Erlös“.
+
+**Kunden**, **Artikel** und **Aufträge** wechseln die Tabelle:
+
+- **Kunden:** Rechnungen, Erlös, Kosten, Deckungsbeitrag und Marge je Kunde. Rechnungen eines Auftrags tragen dessen
+  Ist-Kosten aus der Nachkalkulation anteilig nach Erlös, andere Positionen die Kosten ihres Artikels.
+- **Artikel:** Menge, Erlös und Kosten aus dem Artikel (aktueller Stand). Positionen ohne Artikel stehen unter ihrer
+  Bezeichnung mit „ohne Artikel“, Anzahlungen und Teilrechnungen in einer eigenen Zeile ohne Kosten.
+- **Aufträge:** Aufträge mit Rechnungen im Jahr, Erlös und Kosten über den ganzen Auftrag wie in der Nachkalkulation
+  ([Aufträge](#aufträge)). **Deckungsbeitrag I** zieht Material, Maschine, Zukaufteile und Eingangsrechnungen ab,
+  **Deckungsbeitrag II** zusätzlich die Arbeit; die **Marge** bezieht sich auf II. Ohne erfasste Ist-Kosten gelten die
+  Kosten der Artikel, markiert mit **Plan**. Ein Klick auf die Nummer öffnet den Auftrag.
+
+Ein **!** bei den Kosten heißt unvollständig: mehr als 5 % des Erlöses ohne Kosten, eine Position ohne Kosten, ein
+ungebuchter Druck oder eine Spule ohne Preis – der Tooltip sagt, was fehlt. Negative Werte stehen rot. Ein Klick auf
+eine Spaltenüberschrift sortiert, ein zweiter kehrt die Reihenfolge um; vorgegeben ist der Deckungsbeitrag, der
+höchste oben.
+
+#### Kennzahlen
+
+- **Stand heute:** **Offene Posten**, **Überfällig**, **Zu mahnen** (wie der Mahnlauf),
+  **Aufträge fällig in 7 Tagen**, **Wiedervorlagen fällig**, **Steuermeldungen fällig** und
+  **Serienrechnungen in 7 Tagen**, unabhängig vom Jahr. Ein Klick öffnet die passende Liste.
+- **Angebote** des Jahres nach Stand (**Angenommen**, **Abgelehnt**, **Abgelaufen**, **Offen**, **Storniert**) mit
+  Anzahl und Netto. Die **Angebotsquote** ist der Anteil der angenommenen an angenommenen, abgelehnten und
+  abgelaufenen Angeboten, **nach Anzahl** und **nach Wert**.
+- **Zahlungsdauer** der Rechnungen, die im Jahr vollständig bezahlt wurden: **Ø bis zur Zahlung** vom Rechnungsdatum
+  bis zur letzten Zahlung, nach Betrag gewichtet, dazu **Ø Zahlungsziel** und **Pünktlich bezahlt**. Darunter die zehn
+  Kunden, die am längsten brauchen, mit **Ø Tage** (rot, wenn länger als das Ø Zahlungsziel) und **Verspätet**.
+- **Top-Kunden und -Artikel:** je die zehn mit dem meisten **Erlös netto** und ihrem **Anteil**.
+
+### Steuer
+
+![Steuer](bilder/54-steuer.png)
+
+**Steuer** in der Seitenleiste bereitet die Meldungen ans Finanzamt vor, für Firmen in Deutschland und Österreich:
+**Fristen**, **Voranmeldung** (Österreich: **UVA**), **ZM** (Zusammenfassende Meldung), **OSS** und [Archiv](#archiv).
+FilMaNH übermittelt nichts selbst: Die Werte trägst du in Mein ELSTER bzw. FinanzOnline ein, Dateien lädst du dort
+hoch. Die Zahl am Menüpunkt nennt fällige Meldungen, rot, sobald eine Frist verstrichen ist.
+
+Grundlage sind die Angaben unter Einstellungen › **Firma** › **Steuer**:
+
+- **Versteuerung:** **Soll** (nach vereinbarten Entgelten) oder **Ist** (nach vereinnahmten Entgelten).
+- **Voranmeldung:** **monatlich**, **vierteljährlich** oder **keine, nur jährlich**.
+- **Dauerfristverlängerung** (nur Deutschland): jede Voranmeldung einen Monat später. Bei monatlicher Voranmeldung
+  dazu die **Sondervorauszahlung**; FilMaNH zieht sie in der Voranmeldung für Dezember ab (Kz 39).
+- **Zusammenfassende Meldung:** **monatlich** oder **vierteljährlich**, sobald eine USt-IdNr. eingetragen ist. In
+  Österreich folgt sie dem Zeitraum der UVA.
+- **Fernverkauf in der EU:** Rechnungen an Privatkunden in anderen EU-Ländern mit der Steuer des Bestimmungslands
+  (One-Stop-Shop).
+
+Wann ein Betrag zählt:
+
+- **Soll:** mit der Leistung (Leistungsdatum, bei einem Zeitraum dessen Ende, sonst Rechnungsdatum);
+  Rechnungskorrekturen an ihrem Datum; Skonto, Nachlass und Forderungsausfall am Tag des Ausgleichs (§ 17 UStG).
+  Anzahlungen zählen erst mit der Zahlung.
+- **Ist:** mit dem Geld, auch bei Teilzahlungen; die Steuer rechnet FilMaNH aus der Zahlung heraus.
+- Immer nach Rechnung bzw. Leistung: innergemeinschaftliche Lieferungen (Rechnungsdatum, spätestens Ende des Monats
+  nach der Lieferung) und Leistungen an Unternehmen in anderen EU-Ländern.
+- Belege in anderer Währung gehen mit ihrem Kurs in Euro ein.
+
+#### Fristen
+
+**Fristen** listet je Jahr alle Meldungen mit Zeitraum, Frist und Stand: **Läuft**, **Offen**, **Überfällig**,
+**Nichts zu melden** (ZM und OSS ohne Umsätze), **Gemeldet am …** oder **Seit der Meldung geändert**. **Öffnen** oder
+ein Doppelklick zeigt die Meldung. Die OSS-Meldung steht dort, sobald **Fernverkauf in der EU** an ist oder es im Jahr
+Fernverkäufe gibt.
+
+- **Voranmeldung Deutschland:** am 10. des Folgemonats, mit Dauerfristverlängerung einen Monat später; bei **keine,
+  nur jährlich** am 31.07. des Folgejahres.
+- **UVA Österreich:** am 15. des zweiten Monats nach dem Zeitraum.
+- **Zusammenfassende Meldung:** in Deutschland am 25. des Folgemonats, in Österreich am Ende des Folgemonats.
+- **OSS-Meldung:** am Ende des Monats nach dem Quartal.
+
+Fällt eine Frist auf ein Wochenende oder einen bundesweiten Feiertag (Österreich: auch Karfreitag und 24.12.), gilt
+der nächste Werktag – außer bei der OSS-Meldung.
+
+Oben stehen Hinweise zu Grenzen, jeweils mit **Einstellungen**:
+
+- **Kleinunternehmer:** Grenze überschritten – in Deutschland 25.000 € im Vorjahr oder 100.000 € im laufenden Jahr, in
+  Österreich 55.000 € bzw. 60.500 € – oder im laufenden Jahr zu mehr als 80 % erreicht.
+- **Ist-Versteuerung** bei mehr als 800.000 € Umsatz im Vorjahr (Österreich 110.000 €).
+- **Voranmeldung monatlich:** in Deutschland bei mehr als 9.000 € Umsatzsteuer im Vorjahr, in Österreich bei mehr als
+  100.000 € Umsatz. **Vierteljährlich** statt jährlich in Deutschland bei mehr als 2.000 €.
+- **Zusammenfassende Meldung monatlich**, wenn die innergemeinschaftlichen Lieferungen im laufenden oder einem der
+  vier vorigen Quartale 50.000 € übersteigen.
+- **Fernverkäufe** über 10.000 €, solange **Fernverkauf in der EU** aus ist.
+
+Kleinunternehmer sehen statt der Meldungen **Umsatz im Vorjahr** und **Umsatz in diesem Jahr** mit der jeweiligen
+Grenze; Voranmeldung und Zusammenfassende Meldung entfallen.
+
+In jeder Meldung steht oben die Frist. Ist der Zeitraum vorbei, hält **Als gemeldet vermerken …** mit **Übermittelt
+am** und **Notiz** (z.B. Transferticket) fest, dass die Meldung abgegeben ist, und merkt sich ihre Werte. Ändern sie
+sich danach, etwa durch eine Rechnung mit Leistungsdatum im Zeitraum oder eine Zahlung bei Ist-Versteuerung, steht
+dort „Seit der Meldung geändert: bitte berichtigt melden“, in Deutschland mit „(Kz 10 = 1)“.
+**Berichtigung vermerken …** hält die berichtigte Meldung fest, **Vermerk entfernen** (×) nimmt einen Vermerk zurück.
+
+Nicht vermerkte Meldungen, deren Zeitraum vorbei ist, erscheinen in der Übersicht und am Menüpunkt, bis 45 Tage nach
+der Frist; ebenso vermerkte, die sich seither geändert haben.
+
+#### Voranmeldung
+
+![Voranmeldung](bilder/55-voranmeldung.png)
+
+Oben Jahr und Zeitraum; vorgegeben ist der zuletzt abgelaufene. Die Tabelle zeigt die Kennzahlen des Formulars mit
+**Bemessungsgrundlage** und **Steuer**: Umsätze nach Steuersatz, steuerfreie und nicht steuerbare Umsätze, in
+Deutschland zur Information **Darin: Minderung wegen Forderungsausfall** (Kz 50). Unter **Abziehbare Vorsteuer**
+stehen Vorsteuer, innergemeinschaftliche Erwerbe und § 13b aus den Eingangsrechnungen ([Ausgaben](#ausgaben)). Unten
+**Umsatzsteuer**, **Vorsteuer** und Kz 83 **Vorauszahlung** bzw. **Überschuss** (Österreich: KZ 095 **Zahllast**). In
+Deutschland stehen die Bemessungsgrundlagen in vollen Euro, die Steuer zu Kz 81 und 86 rechnet FilMaNH wie das
+Formular daraus; Österreich rechnet mit Cent.
+
+Ein Klick auf eine Kennzahl zeigt die Buchungen dahinter: Datum, Beleg, Art (Rechnung, Zahlung, Skonto, Nachlass,
+Forderungsausfall), Kunde, Betrag und Steuer; die Nummer öffnet den Beleg. Belege, die sich nicht auswerten lassen,
+etwa in Fremdwährung ohne Kurs, stehen als Hinweis darunter.
+
+- **Belegliste** sichert alle Buchungen des Zeitraums als CSV, mit Kennzahl, Steuerfall und Eingangsrechnungen.
+- **PDF** sichert die Voranmeldung zum Übertragen und Ablegen: Kennzahlen, Ergebnis und darunter die Belege je
+  Kennzahl, immer auf Deutsch.
+- **Datei für FinanzOnline** (Österreich) sichert die UVA (U30) als XML zum Hochladen. Dafür braucht es unter
+  Einstellungen › **Firma** die **Steuernummer** mit 9 Ziffern (Finanzamt und Steuernummer).
+
+#### Zusammenfassende Meldung
+
+**ZM** zeigt je USt-IdNr. und Art (**Innergemeinschaftliche Lieferung** oder **Sonstige Leistung**) die Summe in
+vollen Euro, mit Kunde und Zahl der Belege. Bei monatlicher Meldung in Deutschland stehen sonstige Leistungen im
+letzten Monat des Quartals, für das ganze Quartal. Unter einer Nummer steht, was fehlt: „USt-IdNr. fehlt.“, „USt-IdNr.
+ungültig.“, „USt-IdNr. laut EU-Prüfung ungültig.“ oder „USt-IdNr. nicht geprüft.“ – geprüft wird beim Kunden mit
+**Prüfen** ([Kunden](#kunden)).
+
+**Datei für ELSTER** sichert die Meldung als CSV zum Hochladen in Mein ELSTER, in Österreich **Datei für
+FinanzOnline** als XML (ohne österreichische UID-Nummern, mit Steuernummer wie oben).
+
+#### OSS
+
+Oben **Fernverkäufe im Vorjahr** und **Fernverkäufe in diesem Jahr** – netto, an Privatkunden in anderen EU-Ländern –
+neben der **Lieferschwelle** von 10.000 €. Liegt ein Wert darüber und **Fernverkauf in der EU** ist aus, weist FilMaNH
+darauf hin. Darunter die OSS-Meldung des Quartals je **Land** und **Steuersatz** mit **Bemessungsgrundlage** und
+**Steuer**; **CSV** sichert sie zum Übertragen ins Portal (Deutschland: BZSt, Österreich: FinanzOnline). In der
+Voranmeldung stehen diese Umsätze unter Kz 45.
+
+### Archiv
+
+![Archiv](bilder/56-archiv.png)
+
+Steuer › **Archiv** sammelt, was Betriebsprüfung und Aufbewahrung brauchen.
+
+**Datenträgerüberlassung** (§ 147 Abs. 6 AO): Zeitraum über die Knöpfe (Vorjahr, die drei Vorjahre, dieses Jahr,
+**Alle**) oder mit **Von** und **Bis**, vorgegeben ist das Vorjahr. **Exportieren …** sichert ein ZIP nach dem
+Beschreibungsstandard der Finanzverwaltung: `index.xml` mit DTD und 13 Tabellen als CSV – Belege, Positionen,
+Umsatzsteuer, Verlauf, Zahlungen, Mahnungen, Kunden, Eingangsrechnungen mit Positionen und Zahlungen, Lieferanten,
+Kontoumsätze und Nummernkreise. Belege zählen nach Belegdatum, Zahlungen und Mahnungen nach ihrem Datum. Prüfprogramme
+wie IDEA lesen das ZIP ein. Danach steht da, wie viele Datensätze jede Tabelle hat.
+
+**Verfahrensdokumentation:** ein vorbefüllter Entwurf aus Firmendaten, Nummernkreisen und Einstellungen – Abläufe,
+Unveränderbarkeit, Protokolle, Datensicherung, Aufbewahrung und internes Kontrollsystem, immer auf Deutsch. **PDF …**
+setzt ihn in deinen Briefbogen, **Text (Markdown) …** sichert ihn zum Weiterschreiben. Stellen in eckigen Klammern
+ergänzt du selbst.
+
+**Alle Verkaufsdaten:** **Exportieren …** sichert ein ZIP mit allen Daten des Verkaufs als JSON (Firma, Kunden,
+Artikel, Belege, Aufträge, Zahlungen, Eingangsrechnungen, Kontoumsätze, Steuermeldungen und mehr) und allen Dateien:
+ausgestellte Belege, Mahnungen, Eingangsrechnungen im Original und Dateien der Aufträge. `LIESMICH.txt` beschreibt den
+Aufbau.
+
+**Aufbewahrung** zeigt je Art **Aufbewahrungsfrist**, **Grundlage**, **Anzahl**, die älteste Unterlage, wie viele
+abgelaufen sind (**Frist abgelaufen**) und das **Nächste Fristende**:
+
+- **Deutschland:** 8 Jahre für Rechnungen, Rechnungskorrekturen, Eingangsrechnungen und Kontoauszüge, 6 Jahre für
+  Angebote, Auftragsbestätigungen, Proformarechnungen und Mahnungen, 10 Jahre für die Verfahrensdokumentation;
+  Lieferscheine ohne Frist.
+- **Österreich:** alles 7 Jahre (§ 132 BAO).
+
+Die Frist beginnt mit dem Ende des Kalenderjahres und endet nicht, solange die Festsetzungsfrist läuft. FilMaNH löscht
+nichts von selbst.
+
+**Kunden mit abgelaufenen Fristen** listet Kunden, deren Belege alle nicht mehr aufzubewahren sind, mit
+**Aufzubewahren bis**; gesperrte sind markiert. Ihre personenbezogenen Daten sind dann zu löschen (Art. 17 DSGVO),
+sofern nichts dagegen spricht: **Anonymisieren …** öffnet den Kunden ([Kunden](#kunden)).
+
 ### Für das Steuerbüro
 
 **Für das Steuerbüro …** (Knopf oben in **Rechnungen**): **Letztes Quartal**, dieses oder letztes Jahr oder ein
 Zeitraum mit **Von** und **Bis**. **Sichern …** schreibt eine ZIP-Datei mit allen ausgestellten Belegen des Zeitraums
-als PDF, nach Belegart in Ordnern, den Mahnungen im Ordner `Mahnungen` und zwei Listen:
+als PDF, nach Belegart in Ordnern, den Mahnungen im Ordner `Mahnungen`, den Eingangsrechnungen des Zeitraums
+unverändert im Ordner `Eingangsrechnungen` und diesen Listen:
 
 - `Belege.csv`: Art, Nummer, Datum, Leistungszeitraum, Fälligkeit, Kunde mit Nummer, Land und USt-IdNr., Steuerfall,
   Bezug (z.B. die Rechnung einer Korrektur), Beträge, Bezahlt, Status, Datei und Prüfsumme. Mahnungen stehen dort mit
   der Rechnung als Bezug, ohne Beträge.
 - `Umsatzsteuer.csv`: Netto und Umsatzsteuer je Steuersatz aus Rechnungen und Rechnungskorrekturen, Korrekturen
   negativ.
+- `Eingangsrechnungen.csv` (wenn es welche gibt): eigene Nummer und Rechnungsnummer, Datum, Lieferant mit USt-IdNr.
+  und Land, Kategorie, Steuerfall, Beträge in der Währung der Rechnung und in Euro, Bezahlt, Offen, Stand und
+  Fälligkeit.
 
 Firmen in Deutschland legen mit **DATEV-Buchungsstapel** den Ordner `DATEV` zum Einlesen in DATEV bei. Die Angaben
 kommen vom Steuerbüro und bleiben gespeichert:
@@ -863,15 +2000,31 @@ kommen vom Steuerbüro und bleiben gespeichert:
 - **Debitoren**: **Ein Sammelkonto** für alle Kunden (Vorgabe 10000) oder **Ein Konto je Kunde**. Dann ist das Konto
   die Zahl unter **Konto + Kundennummer** plus die Ziffern am Ende der Kundennummer (K-1001 → 11001); Belege ohne
   Kundennummer gehen auf die Zahl selbst. Dazu kommt `EXTF_Debitoren.csv` mit Namen, Anschrift und USt-IdNr.
-- **Konten**: **Sachkontenlänge** und abweichende Konten. Leer gilt das Konto des Kontenrahmens (grau im Feld); für
-  0 % Umsatzsteuer gibt es keine Vorgabe.
+- Kreditoren für Eingangsrechnungen folgen derselben Wahl: **Kreditoren: Sammelkonto** (Vorgabe 70000) oder
+  **Kreditoren: Konto + Lieferantennummer** plus die Ziffern am Ende der Lieferantennummer, dann mit
+  `EXTF_Kreditoren.csv` (Namen, Anschrift, USt-IdNr. und Bankverbindung).
+- **Konten**: **Sachkontenlänge** und abweichende Konten, darunter eigene für **Eingangsrechnungen**. Leer gilt das
+  Konto des Kontenrahmens (grau im Feld); für 0 % Umsatzsteuer gibt es keine Vorgabe.
 
 `EXTF_Buchungsstapel_….csv` enthält je Rechnung und Steuersatz eine Buchung, brutto auf das Erlöskonto (DATEV rechnet
-die Umsatzsteuer heraus): Debitor im Soll, bei Korrekturen im Haben, bar Bezahltes auf **Kasse**. Innergemeinschaftliche
-Lieferungen und Leistungen an Unternehmen in der EU tragen die USt-IdNr. des Kunden. Zahlungen sind nicht dabei, die
-bucht das Steuerbüro aus den Kontoauszügen. Der Stapel ist nicht festgeschrieben; das übernimmt die Kanzlei nach der
-Prüfung. Reicht der Zeitraum über zwei Wirtschaftsjahre, gibt es je Jahr eine Datei. Belege in anderer Währung als Euro
-lassen sich nicht übergeben.
+die Umsatzsteuer heraus): Debitor im Soll, bei Korrekturen im Haben, bar Bezahltes auf **Kasse**.
+Innergemeinschaftliche Lieferungen und Leistungen an Unternehmen in der EU tragen die USt-IdNr. des Kunden,
+Fernverkäufe (OSS) Bestimmungsland und Steuersatz. Eine Schlussrechnung bucht nur den Rest; die Anzahlungen stehen mit
+ihren eigenen Rechnungen im Stapel.
+
+Nachlass und Forderungsausfall im Zeitraum bucht FilMaNH immer, auf Erlösschmälerungen bzw. Forderungsverluste.
+Zahlungen, Skonto und Bankgebühren kommen nur mit **Zahlungen, Skonto und Bankgebühren mitbuchen** dazu, auch zu
+Rechnungen aus früheren Zeiträumen, mit **Bank**, **Kasse** oder **PayPal** als Geldkonto; sonst bucht sie das
+Steuerbüro aus den Kontoauszügen.
+
+Eingangsrechnungen mit Datum im Zeitraum gehen brutto mit dem Kreditor im Haben auf das Konto ihrer Kategorie, die
+Vorsteuer über den BU-Schlüssel (9 für 19 %, 8 für 7 %); Erwerb, § 13b und Einfuhrumsatzsteuer auf eigene Konten, für
+Kleinunternehmer brutto ohne Vorsteuer. Stornierte bleiben weg. Ein Nachlass mindert den Aufwand immer; Zahlungen an
+Lieferanten und Skonto kommen nur mit **Zahlungen, Skonto und Bankgebühren mitbuchen** dazu.
+
+Der Stapel ist nicht festgeschrieben; das übernimmt die Kanzlei nach der Prüfung. Reicht der Zeitraum über zwei
+Wirtschaftsjahre, gibt es je Jahr eine Datei. Belege in anderer Währung als Euro stehen mit Währung, Kurs und
+Euro-Betrag im Stapel; fehlt einem der Kurs, bricht das Sichern mit einem Hinweis ab.
 
 ## 14. Einstellungen
 
@@ -1052,10 +2205,11 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 
 ![Befehle](bilder/27-befehle.png)
 
-- **⌘K** (Mac) bzw. **Strg+K** (Windows): Suche nach Spulen, Druckern, Drucken, Modellen, Kunden, Belegen und
-  Befehlen.
-- In **Kunden**, **Angebote** und **Rechnungen**: **⌘F** bzw. **Strg+F** sucht, **⌘N** bzw. **Strg+N** legt neu an,
-  Pfeiltasten wählen, Enter öffnet, der Rechtsklick zeigt das Kontextmenü.
+- **⌘K** (Mac) bzw. **Strg+K** (Windows): Suche nach Spulen, Druckern, Drucken, Modellen, Kunden, Artikeln,
+  Aufträgen, Serienrechnungen, Belegen und Befehlen, etwa **Neuer Auftrag**, **Mahnlauf** oder **Steuer**.
+- In **Kunden**, **Artikel**, **Aufträge**, **Angebote** und **Rechnungen**: **⌘F** bzw. **Strg+F** sucht, **⌘N** bzw.
+  **Strg+N** legt neu an, Pfeiltasten wählen, Enter öffnet, der Rechtsklick zeigt das Kontextmenü. In **Ausgaben** legt
+  **⌘N** bzw. **Strg+N** eine Eingangsrechnung an.
 - **F1**: [Hilfe](#14-einstellungen).
 - **⌘[** oder **⌘←** (Mac) bzw. **Alt+←** (Windows), die Zurück-Taste der Maus oder der Pfeil vor dem Titel: einen
   Schritt zurück auf dem Weg, den man gekommen ist; **⌘]** bzw. **Alt+→** oder die Vor-Taste der Maus wieder vor.

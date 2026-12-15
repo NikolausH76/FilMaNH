@@ -80,8 +80,11 @@ Verlauf und wartet auf die Wahl der Spule.
 
 - **Projekte:** Kosten je Projekt aus Drucken und Zukaufteilen; anlegen, Arbeitszeit, Stückzahl und Aufschlag
   eintragen, abschließen.
-- **Verkauf:** **Rechnungen** mit Offen, Überfällig und Eingegangen, **Zahlung eintragen**, als PDF auf den USB-Stick;
-  **Angebote**, **Kunden** und **Umsatz** wie am Rechner.
+- **Verkauf:** **Aufträge** nach Liefertermin mit Kennzahlen, Fertigung je Projekt, Lieferstand und Belegen; den
+  **Status** von Hand setzen oder den Belegen folgen lassen. **Rechnungen** mit Offen, Überfällig und Eingegangen,
+  **Zahlung eintragen**, als PDF auf den USB-Stick; **Angebote**, **Kunden** mit Aktivitäten, Ansprechpartnern und
+  **Wiedervorlagen** zum Abhaken und **Umsatz** wie am Rechner. Ist die Station das Hauptgerät, legt sie fällige
+  Serienrechnungen selbst an.
 
 ## 7. Einstellungen
 
@@ -109,7 +112,8 @@ Hauptgerät ist) und eigene Töne.
 
 ## 9. Nur am Rechner
 
-Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden anlegen und bearbeiten, Firma und Briefbogen, DATEV,
-Quelldateien an Modelle hängen und in Bambu Studio öffnen. Die Station zeigt die Knöpfe dafür und sagt beim Antippen,
+Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden anlegen und bearbeiten, Aufträge anlegen und
+bearbeiten, Lieferschein und Rechnung aus dem Auftrag, Ausgaben, Serienrechnungen, Steuer und Archiv, Firma und
+Briefbogen, DATEV, Quelldateien an Modelle hängen und in Bambu Studio öffnen. Die Station zeigt die Knöpfe dafür und sagt beim Antippen,
 wo es geht: am gekoppelten Rechner oder – ohne Rechner – mit einem QR-Code zum kostenlosen FilMaNH für Mac und
 Windows.

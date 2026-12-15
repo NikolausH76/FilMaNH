@@ -177,13 +177,53 @@ Der Tab **Scannen** erkennt:
 </p>
 
 Der Bereich **Verkauf** erscheint, sobald am Rechner der Verkauf eingerichtet ist (**Einstellungen › Firma**). Oben
-steht der offene Betrag, darunter, was überfällig und zu mahnen ist. **Offen**, **Zu mahnen** und **Alle** filtern
-die ausgestellten Rechnungen.
+steht der offene Betrag, darunter, was überfällig und zu mahnen ist. **Aufträge**, **Kunden** und **Wiedervorlagen**
+führen weiter (mit FilMaNH ab 2.0.0 auf dem Hauptgerät). **Offen**, **Zu mahnen** und **Alle** filtern die
+ausgestellten Rechnungen.
 
 Eine Rechnung zeigt das PDF – wischen blättert, zwei Finger zoomen –, dazu Betrag, Zahlungen und was noch offen ist.
 **Teilen …** gibt das PDF weiter, etwa per Mail; Rechnungen enthalten darin die E-Rechnung. **Zahlung eintragen**
 schlägt den offenen Betrag vor, in der Skontofrist auch den Betrag mit Skonto; Datum (bis heute) und Notiz lassen sich
 ändern. Ausstellen, Mahnen und Stornieren gehen nur am Rechner.
+
+### Aufträge
+
+<p>
+  <img src="bilder/iphone-auftraege.png" width="240" alt="Aufträge">
+  <img src="bilder/iphone-auftrag.png" width="240" alt="Auftrag">
+</p>
+
+Oben stehen die offenen, die überfälligen und die in den nächsten 7 Tagen fälligen Aufträge, darunter der
+Auftragsbestand und der Wert offener Angebote. **Offen** zeigt die laufenden Aufträge nach Liefertermin, **Alle** auch
+bezahlte, stornierte und verlorene. Ein überschrittener Liefertermin steht rot, ein Ausrufezeichen markiert hohe
+(orange) oder dringende (rot) Priorität; der Balken zeigt, wie viel geliefert ist, das Druckersymbol laufende Drucke.
+
+Ein Auftrag zeigt Kunde, Status und Priorität, **Liefertermin**, **Eingegangen**, **Bestellnummer** und wie viel
+**Geliefert** ist, dazu **Auftragswert**, **Noch zu berechnen**, **Berechnet** und **Offen**. Darunter der
+**Ansprechpartner** zum Anrufen oder Schreiben, die **Fertigung** je Projekt mit fertigen und laufenden Drucken, die
+**Positionen** mit gelieferter und bestellter Menge, die **Belege** – eine Rechnung öffnet sich mit Tippen –,
+**Lieferanschrift** und **Notiz**. Die Fahne oben setzt den **Status** von Hand; **Status aus den Belegen** lässt ihn
+wieder den Belegen und Drucken folgen. Aufträge anlegen und Belege schreiben geht am Rechner.
+
+### Kunden und Wiedervorlagen
+
+<p>
+  <img src="bilder/iphone-kunde.png" width="240" alt="Kunde">
+  <img src="bilder/iphone-wiedervorlagen.png" width="240" alt="Wiedervorlagen">
+</p>
+
+**Kunden** listet die Kunden mit Nummer, Ort, offenem Betrag und fälligen Wiedervorlagen; die Suche findet Name,
+Nummer und Ort, das Archiv-Symbol oben zeigt die archivierten. In der Akte öffnen **Anrufen**, **E-Mail**, **Karte**
+und **Webseite** Telefon, Mailprogramm, Karten und Browser. Darunter stehen **Umsatz**, **Offen**, **Guthaben**,
+**USt-IdNr.** und eine **Mahnsperre**, dann **Wiedervorlagen**, **Aktivitäten**, **Ansprechpartner**,
+**Lieferanschriften**, **Aufträge**, **Belege** und **Notiz**. Ein gesperrter Kunde ist nur lesbar.
+
+Das Stift-Symbol oben rechts in der Akte oder **Aktivität festhalten** unter den Aktivitäten hält eine **Notiz**, einen **Anruf**, eine **E-Mail**, ein **Treffen** oder eine **Wiedervorlage** fest: Datum
+(bis heute) bzw. **Fällig am** und Text. Wer aus der Akte angerufen hat, bekommt das beim Zurückkehren gleich als
+**Anruf** angeboten.
+
+**Wiedervorlagen** sammelt die offenen Wiedervorlagen aller Kunden, **Fällig** (bis heute) und **Später**. Der Kreis
+hakt eine ab, Tippen öffnet den Kunden. Erledigte stehen in der Akte unter den Aktivitäten; nach links wischen und **Wieder offen** holt eine zurück.
 
 ## 9. Einstellungen
 

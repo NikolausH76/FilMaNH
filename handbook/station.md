@@ -80,8 +80,11 @@ wait for you to choose the spool.
 
 - **Projects:** costs per project from prints and purchased parts; create, enter working time, quantity and markup,
   close.
-- **Sales:** **Invoices** with open, overdue and received, **Record payment**, as PDF to a USB stick; **Quotes**,
-  **Customers** and **Revenue** as on the computer.
+- **Sales:** **Orders** by delivery date with key figures, production per project, delivery progress and documents;
+  set the **Status** by hand or let it follow the documents. **Invoices** with open, overdue and received, **Record
+  payment**, as PDF to a USB stick; **Quotes**, **Customers** with activities, contact persons and **Follow-ups** to
+  tick off, and **Revenue** as on the computer. If the station is the main device, it creates due recurring invoices
+  itself.
 
 ## 7. Settings
 
@@ -109,7 +112,8 @@ own sounds.
 
 ## 9. Computer only
 
-Writing quotes and invoices, reminders, cancelling, creating and editing customers, company and letterhead, DATEV,
-attaching source files to models and opening them in Bambu Studio. The station shows the buttons for these and tells
+Writing quotes and invoices, reminders, cancelling, creating and editing customers, creating and editing orders,
+delivery notes and invoices from an order, expenses, recurring invoices, tax and archive, company and letterhead,
+DATEV, attaching source files to models and opening them in Bambu Studio. The station shows the buttons for these and tells
 you where it works when you tap them: on the paired computer or – without a computer – with a QR code to the free
 FilMaNH for Mac and Windows.

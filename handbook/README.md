@@ -116,6 +116,16 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
   - Spools in a printer without a price, with **Enter price** – only once any spool has a price.
   - Bambu spools whose remaining amount according to RFID differs from the calculated one by 15 percentage points or
     more: **Weigh** or **Ignore**. Spools weighed in the last 7 days are left out.
+  - Tax returns that are due ([Tax](#tax)), at most three, with **Open**; red once the deadline has passed.
+  - Supplier invoices that need paying or whose early payment discount is about to expire: **Pay**
+    ([Expenses](#expenses)).
+  - Invoices to remind – overdue, last reminder deadline passed, no **Final reminder** yet, no dunning block:
+    **Dunning run**.
+  - Orders whose delivery date is within the next 7 days or has already passed and that haven’t been delivered yet:
+    **View**.
+  - Recurring invoices that are on hold or whose last invoice was not issued, with **View**; drafts from recurring
+    invoices with **Check**.
+  - Due follow-ups for customers, at most three, with **Show**.
   - Almost empty spools; **Show** opens them in the spool list.
 
 ## 5. Spools
@@ -528,7 +538,10 @@ one. Prints are added with **Add prints** or in the print under **Project**.
 - **Selling price:** the print costs (material, electricity, machine) plus **Labour** at the hourly rate from
   Settings › Costs, on top of that the **Failed-print surcharge** and then the **Markup** – net, gross and per
   **piece**. The markup applies per project; left empty, the default from the settings applies. If failed prints (cancelled or waste) belong to the project, they are already in the print costs; the surcharge shrinks by them. Purchased parts are added without the failed-print surcharge; they only get the markup with **Markup** ticked
-  (leave it unticked e.g. for shipping).
+  (leave it unticked e.g. for shipping). **Save as item …** turns this into an [item](#items) for quotes and
+  invoices; the project’s items are listed below with their price.
+- **Quote** and **Invoice** at the top create a draft with the selling price. On the right are the **Order** the
+  project belongs to ([Orders](#orders)) and the project’s **Documents**.
 - **Photos:** the project’s own photos and those of its prints, with a link to the print. **Add photo …** or drag
   images into the window; a click opens the large view.
 - **CSV** exports the prints, **Print …** an overview as an A4 page with purchased parts, total and selling price (also as PDF in the
@@ -605,32 +618,63 @@ right there.
 
 ## 13. Sales
 
-Quotes, order confirmations, delivery notes, invoices and credit notes with your own letterhead, for businesses in
-Germany and Austria. Every invoice is also an e-invoice (ZUGFeRD, profile EN 16931): a PDF/A with embedded invoice
-data that people can read and accounting software can import. FilMaNH creates the documents; bookkeeping and tax
-returns stay with you.
+Customers, items and orders, plus quotes, order confirmations, delivery notes, pro forma invoices, invoices and credit
+notes with your own letterhead, for businesses in Germany and Austria. Every invoice is also an e-invoice (ZUGFeRD,
+profile EN 16931): a PDF/A with embedded invoice data that people can read and accounting software can import. Also
+payments and bank statements, reminders, expenses, revenue, the VAT returns and the archive for tax audits. FilMaNH
+creates the documents and prepares the figures; bookkeeping and tax returns stay with you or your accountant.
 
 **Sales** appears in the sidebar as soon as a name is entered under Settings › **Company**. If a station is the main
-device, customers and documents are kept there; this computer shows and edits them as usual.
-Viewing invoices and recording payments also works in the phone apps and on the station.
+device, customers, orders and documents are kept there; this computer shows and edits them as usual. Viewing invoices,
+recording payments, viewing orders and customers and ticking off follow-ups also works in the phone apps
+([iPhone](iphone.md), [Android](android.md)) and on the [station](station.md).
 
 ### Company
 
 ![Company](images/32-einst-firma.png)
 
 Settings › **Company:** name, **Owner or managing director**, address (Germany or Austria), **Commercial register**
-and **Contact**. Under **Tax**, **Small business** or **With VAT**, plus **Tax number** and **VAT ID** (Austria:
-**VAT ID (UID)**). **Bank** with IBAN and BIC is on every invoice, next to a GiroCode that banking apps can scan.
-**PayPal** (email address or paypal.me link) appears on invoices and reminders as a further way to pay, or as the only
-one without a bank account.
+and **Contact**. Under **Tax**, **Small business** or **With VAT**, plus **Tax number** and **VAT ID** (Austria: **VAT
+ID (UID)**). **Bank** with IBAN and BIC is on every invoice, next to a GiroCode that banking apps can scan. **PayPal**
+(email address or paypal.me link) appears on invoices and reminders as a further way to pay, or as the only one
+without a bank account.
+
+With VAT, **Tax** also holds the details for the VAT return and other filings:
+
+- **Taxation basis:** **Accrual basis** (by agreed consideration) or **Cash basis** (by payments received, § 20 UStG).
+- **VAT return:** **monthly**, **quarterly** or **none, annual only**.
+- **Permanent filing extension** (Germany only): the VAT return is due one month later. With monthly returns, also the
+  **Special advance payment** set by the tax office; it is deducted in the return for December (Kz 39).
+- **EC Sales List** (Germany only, with your own VAT ID): **monthly** or **quarterly**. In Austria it follows the
+  period of the VAT return.
+- **Distance sales in the EU:** new documents for customers without a VAT ID in other EU countries get the tax case
+  **EU distance sale, VAT of destination country** with that country’s VAT rates; they are reported through the
+  One-Stop-Shop (OSS).
+
+If a setting no longer fits your revenue, e.g. **Cash basis** with more than €800,000 revenue in the previous year
+(Austria €110,000), a note appears under **Tax** › **Deadlines**. The **EORI number** (for exports) is copied into
+every document to which you add **Shipping and customs**.
+
+Under **Payment**, besides bank and PayPal:
+
+- **Creditor ID:** for SEPA direct debits; FilMaNH checks the check digits. Plus **Direct debit lead time** (2 to
+  30 days, default 14): a new invoice with direct debit sets the collection date this many days later. The invoice
+  also serves as the pre-notification.
+- **Other accounts:** **Add account** with name and **IBAN (optional)**, e.g. a savings account. Together with **Bank
+  account**, PayPal and **Cash** they can be chosen when you record a payment or import a bank statement; payments
+  from a bank statement with their IBAN count towards that account.
+
+Further down:
 
 - **Letterhead:** **Logo** (PNG, JPG or SVG) and **Color** for name, title and lines; **Black** resets it.
 - **Design:** **Design letterhead …** opens the designer ([Letterhead designer](#letterhead-designer)).
-- **Numbers:** the next number per document type; **Change …** sets the format: a template such as RE-2026-0001 or
-  RE-2612-001, or your own text with **Year**, **Year, two digits**, **Month** and **Sequential number**, plus
-  **Digits**, **Restarts** (**Every year**, **Every month** or **Never**) and **Next number**. If you wrote documents
-  with another program before, enter the next free number there. **Changes** lists when the format or the next number
-  was changed – the record behind a jump in the numbers.
+- **Texts:** **Text templates** › **Edit …** opens the [text templates](#text-templates); below it is the number of
+  your own templates.
+- **Numbers:** the next number per document type, for orders and for supplier invoices; **Change …** sets the format:
+  a template such as RE-2026-0001 or RE-2612-001, or your own text with **Year**, **Year, two digits**, **Month** and
+  **Sequential number**, plus **Digits**, **Restarts** (**Every year**, **Every month** or **Never**) and **Next
+  number**. If you wrote documents with another program before, enter the next free number there. **Changes** lists
+  when the format or the next number was changed – the record behind a jump in the numbers.
 - **Defaults:** **Language of documents**, **Payment term**, **Early payment discount** for new invoices (rate and
   period in days), **Quotes valid** in days, **Reminder deadline** and **Reminder fee** (from the second reminder).
 - **Gross prices for consumers:** new documents for private customers start with prices including VAT.
@@ -656,8 +700,8 @@ change is saved straight away and applies to new documents; issued documents kee
 - Double-click a text or press Enter to edit it right on the page; Esc ends.
 - **Insert field** adds details from the company data, e.g. phone or IBAN; they follow every change there. Click the
   field for **With label “Phone”** or **Remove**. A line whose fields are all empty is left out.
-- **Layers** (left): what is at the top lies in front; drag to change the order. Elements below **Document content** lie
-  behind text and items. The eye hides, the lock locks.
+- **Layers** (left): what is at the top lies in front; drag to change the order. Elements below **Document content**
+  lie behind text and items. The eye hides, the lock locks.
 - **Address field**, **Info block** and **Text and items** stay fixed per DIN 5008 so the window envelope fits. An
   element inside the address field or covering the info block or text has a red outline.
 - On the right are the settings of the selected element: font, size, colour, alignment, position in millimetres and
@@ -673,123 +717,839 @@ computer** lists the installed fonts that allow embedding; FilMaNH copies the on
 same. **Load font …** adds TTF or OTF files, several styles at once if you like.
 
 **Stationery:** under **Stationery** › **Page 1**, choose your printer's PDF or an A4 image. Page 2 of the PDF is used
-for the following pages, otherwise **Same as page 1** or a separate one. FilMaNH takes PDFs over as an image at 300 dpi
-so the e-invoice stays valid.
+for the following pages, otherwise **Same as page 1** or a separate one. FilMaNH takes PDFs over as an image at
+300 dpi so the e-invoice stays valid.
 
 **Logo:** **Replace …** on the logo also changes it in the company details. An SVG stays a vector graphic. Without a
 logo, the company name takes its place.
+
+### Text templates
+
+![Text templates](images/40-textvorlagen.png)
+
+Settings › **Company** › **Text templates** › **Edit …**: your own texts for the **Introduction** and **Closing** of
+documents and for the **Subject** and **Text** of the email. On the left are the purposes: every document type, for
+invoices also advance payment, partial and final invoices, the four reminder levels from **Payment reminder** to
+**Final reminder**, plus **Open items** and **Statement** (see [Customer file](#customer-file)). Under each purpose
+are your own templates and **Built-in**, the texts that come with FilMaNH. The menu at the top selects the language.
+
+- **+** (**New template**) and **Create own template from this** start with the built-in texts of the purpose;
+  **Duplicate** copies one of your own.
+- **Name**, **Applies to** (the purpose) and **Language**.
+- **Default for new documents:** at most one per purpose and language; a new default replaces the previous one.
+  Without a default of your own, **Built-in** applies.
+- **Document:** **Introduction** and **Closing**.
+- **Email:** **Subject** and **Text**. Left empty, the built-in ones apply; their text begins with the customer’s
+  letter greeting.
+- **Save** (for new ones **Create**), **Discard** and **Delete …**.
+
+On the right is the **Preview** with the values of the most recent matching document, whose number is shown above it;
+if there is none, with sample values.
+
+New documents start with the introduction and closing of the default for their purpose in the document’s language. In
+the document and under **Send reminder …**, the menu next to **Texts** picks another template as soon as you have your
+own for that purpose and language; **Default** brings back the default. The texts can still be changed afterwards.
+**Email** on the document takes the subject and text of the chosen template, otherwise of the default. Reminders by
+email take the template chosen under **Send reminder …**, otherwise the default of their level; statements the default
+of their type.
+
+**Placeholders:** **{ }** (**Insert placeholder**) inserts a placeholder at the cursor of the field used last, in the
+text templates as well as in the document and under **Send reminder …**; the menu only shows what fits the purpose. In
+the preview and when issuing, FilMaNH fills in the placeholders with the values of the document; after that the values
+are fixed. A **Copy as draft** gets the placeholders back. A placeholder without a value stays empty, an unknown one
+is left as it is. Upper and lower case don’t matter, and the German names (`{Kunde}`, `{Fällig}` …) work as well.
+
+- **Customer:** `{salutation}` (letter greeting without comma, e.g. “Dear Dr. Muster”), `{customer}`,
+  `{customer_number}`, `{contact}` (businesses only).
+- **Document:** `{number}`, `{date}`, `{due}` (invoices with a payment term; in reminders the due date of the
+  invoice), `{valid_until}` (quotes), `{subject}`, the customer’s `{order_ref}`, `{order_no}` and `{project}` (from
+  **Our order number** and **Project** under **References**), `{service_period}`, `{month}`, `{quarter}` and `{year}`
+  of the supply (without a date of supply, of the document date), `{delivery_date}` (quote, order confirmation,
+  delivery note).
+- **Amounts:** `{amount}` (to pay; in reminders the open invoice amount), `{net}`, `{open}` (for an issued invoice the
+  remaining open amount, in reminders including interest and fees, in a statement the total), `{discount}` (rate),
+  `{discount_amount}` (amount after deduction), `{discount_date}`.
+- **Print:** `{material}`, `{weight}` and `{print_time}` of the finished prints, without failed prints, from the
+  document’s project.
+- **Reminder:** `{dunning_level}`, `{invoices}` (numbers), `{fee}` (including flat-rate compensation), `{interest}`,
+  `{deadline}` and `{several}` (only set in a combined reminder).
+- **Statement:** `{period}`.
+- **Company:** `{company}`, `{sender}` (owner or managing director, otherwise the company name).
+
+The document shows the letter greeting above the introduction anyway; `{salutation}` is meant for the email text.
+
+**Conditional text:** `{if discount}…{else}…{/if}` shows the first part if the placeholder has a value, otherwise the
+part after `{else}`, which may be left out. `{if not order_ref}` reverses the condition; conditions can be nested. If
+a paragraph drops out, no double blank line remains. Example:
+`{if discount}If you pay by {discount_date}, deduct {discount}.{else}Payable by {due} without deduction.{/if}`. A
+reminder template of your own applies to single and combined reminders; `{if several}` tells them apart.
 
 ### Customers
 
 ![Customers](images/34-kunden.png)
 
 **Customers** lists businesses and private customers with number, town, **Last document**, **Revenue** and amount
-outstanding, in red for overdue invoices; **Businesses**, **Private** and **Archive** narrow the list. Clicking a
-column header sorts, clicking again reverses the order. The search field (⌘F or Ctrl+F) finds customers by any detail,
-including customer number, email and VAT ID; arrow keys select, Enter opens for editing.
+outstanding, in red for overdue invoices; **Businesses**, **Private** and **Archive** narrow the list, as do the tags
+next to them (a second click removes the filter). Right-clicking a tag: **Edit …** changes its name and colour,
+**Delete …** removes it – both for all customers and orders. Clicking a column header sorts, clicking again reverses
+the order. The search field (⌘F or Ctrl+F) finds customers by any detail, including customer number, email, VAT ID,
+contact persons and tags; arrow keys select, Enter opens for editing. At the top is how many customers have open
+invoices and how many follow-ups are due.
 
-**+** (⌘N or Ctrl+N) adds a customer: **Business or authority** or **Private**, name, **Contact person**, address,
-email, **VAT ID**, for German public authorities the **Leitweg ID**, **Language of documents** and **Payment term**.
-FilMaNH assigns the **Customer no.** if you leave it empty. Email, VAT ID, postcode and Leitweg ID are checked when
-you leave the field; if a customer with the same name, email or VAT ID already exists, a note appears below.
+**+** (⌘N or Ctrl+N) adds a customer, a double-click edits one. The details are spread over tabs:
+
+![Edit customer](images/41-kunde-bearbeiten.png)
+
+- **Customer:** **Business or authority** with **Name**, or **Private** with **Salutation** (**Ms**, **Mr** or
+  **none**), **Title**, **First name** and **Last name**; plus address, **Email**, **Phone**, **Mobile**, **Website**,
+  for businesses the **VAT ID** and for German public authorities the **Leitweg ID**. **Tags:** Enter adds one, known
+  ones are suggested, FilMaNH picks the colour. FilMaNH assigns the **Customer no.** if you leave it empty.
+- **Contact person** (businesses only): as many as you like with salutation, title, first and last name, **Role or
+  department**, email, phone and mobile. The **Main contact** appears below the company name in new documents, in the
+  letter greeting and in the e-invoice; in the document, the **Contact person** field picks another one.
+- **Delivery addresses:** different addresses with **Label** (e.g. warehouse) and **Recipient**. The one marked
+  **Default for new documents** goes into new documents automatically (except credit notes) and appears there as
+  “Delivery address”; in the document, **Delivery address** picks another one.
+- **Terms:** apply to new documents for this customer (list below).
+- **Note:** only for you.
+
+Under **Terms**:
+
+- **Language of documents** and **Payment term:** **as company** or empty means the default from Settings ›
+  **Company**.
+- **Early payment discount:** **as company**, **no early-payment discount** or **custom** with **Rate** and **Within**
+  (days). Only for invoices, and only if the period fits within the payment term.
+- **Discount** in percent on the whole document, except on delivery notes.
+- **Prices:** **as company**, **net** or **gross**.
+- **Tax case:** **automatic** (by country and VAT ID) or always the same, e.g. reverse charge.
+- **Payment method:** **Bank transfer** or **Direct debit**. With direct debit, a new invoice carries the customer’s
+  active SEPA mandate (see [Customer file](#customer-file)), without early payment discount. This needs the **Creditor
+  ID** in the company details; if it is missing, a note appears below.
+- **Delivery:** **Email with XRechnung** attaches the XRechnung when sending by email. In an issued document that
+  hasn’t been sent yet, the matching button is highlighted: **Email** for **Email** and **Email with XRechnung**,
+  **PDF** for **Post**; with post, FilMaNH offers **Mark as sent** after the PDF has been saved.
+- **Invoice email** and **Copy to** (several separated by commas): invoices, credit notes, reminders and statements go
+  to this address instead of the general one, with a copy to the others. Other documents go to the document’s contact
+  person if they have an email address.
+- **Letter greeting:** if empty, FilMaNH builds it in the document’s language from salutation, title and last name of
+  the private customer or main contact, e.g. “Dear Ms Muster,” or with a title “Dear Dr. Muster,”; without a
+  salutation “Dear Erika Muster,”, for businesses without a contact person “Dear Sir or Madam,”. The field shows it in
+  grey. It appears above the introduction of every document and at the start of the built-in email texts.
+- **Dunning block** with **Reason** and, if you like, **To**: while it applies, the customer’s invoices can’t be
+  reminded; under **Payments** › **Dunning run** they are marked **Dunning block** and can’t be selected.
+
+Email addresses, VAT ID, postcode and Leitweg ID are checked when you leave the field; if a customer with the same
+name, email or VAT ID already exists, a note appears below.
 
 **Check** next to the VAT ID asks the EU (VIES) whether the number is valid – only when you click; the number and, if
 entered, your own VAT ID are sent to the EU. The result is shown with its date at the customer; the tooltip shows name
 and address from the register and, with your own VAT ID, the **Confirmation number** as proof. If the number changes,
 the check no longer applies.
 
-**More** (…) at the top: **Import …** reads customers from a CSV file (from Lexware Office, sevdesk or Excel, for
-example) or a vCard from your address book. FilMaNH detects separator and character set and assigns the columns by
-their headings; **Columns** lets you change that. The **Preview** shows what will be imported and marks customers that
-**already exist** (same name, email or VAT ID) – they are left out unless you include them explicitly. **Export as
-CSV …** and **Export as vCard …** save the customers shown.
+**Import and export** (…) at the top: **Import …** reads customers from a CSV file (from Lexware Office, sevdesk or
+Excel, for example) or a vCard from your address book. FilMaNH detects separator and character set and assigns the
+columns by their headings, including salutation, title, first and last name (for businesses as main contact), invoice
+email, mobile, website, payment term and tags; **Columns** lets you change that. The **Preview** shows what will be
+imported and marks customers that **already exist** (same name, email or VAT ID) – they are left out unless you
+include them explicitly. **Export as CSV …** and **Export as vCard …** save the customers shown with the same details;
+the vCard carries customer number, VAT ID, Leitweg ID and invoice email as separate fields.
 
-On the right are the details, **Quote** and **Invoice** for this customer and all their documents. Right-clicking a
-customer offers **New quote**, **New invoice**, **Edit …**, **Write email**, **Merge …**, **Archive** and
-**Delete …**. **Merge …** cleans up customers entered twice: documents and projects move to the chosen customer,
-missing details are filled in there, and the duplicate is deleted. Customers with documents can only be archived or
-merged, not deleted.
+On the right is the [customer file](#customer-file) with **Quote** and **Invoice** for this customer. **More** (…)
+next to them and right-clicking a customer offer **Edit …**, **Write email**, **Statement …**, with open invoices
+**Statement of claim …**, **Merge …**, **Archive** or **Restore from archive**, **Export personal data …** and,
+depending on the state, **Restrict (data protection) …**, **Anonymise …** or **Delete …**; the right-click also **New
+quote** and **New invoice**. **Merge …** cleans up customers entered twice: documents, orders, projects, activities,
+SEPA mandates and known accounts move to the chosen customer, missing details, contact persons, delivery addresses and
+tags are added there, and the duplicate is deleted. Customers with documents can only be archived or merged, not
+deleted.
 
 In a project, the **Customer** field suggests your customers. **Quote** and **Invoice** at the top of the project
 create a draft with the project’s selling price; **Documents** lists all documents of the project.
+
+### Customer file
+
+![Customer file](images/39-kundenakte.png)
+
+To the right of the customer list is the file of the selected customer. At the top are the tags and, if set, **Dunning
+block** (the tooltip gives the reason) or **Restricted until …**. Below are the key figures from documents in the
+currency of the settings:
+
+- **Revenue** in the current year and **Total revenue:** net from invoices less credit notes.
+- **Open** and **Overdue** (red).
+- **Avg. days to pay:** days from the invoice date to the last payment, averaged over the paid invoices.
+- **Last payment** and, after an overpayment, **Credit**.
+
+Then the details with **Invoice email**, the result of the last VAT ID check and **Terms**; email addresses and phone
+numbers can be clicked. Then **Contact person** with **Main contact**, **Delivery addresses** with **Default**, **SEPA
+mandates**, **Known accounts**, **Activities**, **Orders**, **Documents** with drafts and status, **Payments** (the
+last five, **Show all …** shows all of them) and the **Change log**. Clicking an order, document or payment opens it.
+
+- **SEPA mandates:** appear with payment method direct debit. **+** (**Add SEPA mandate**): **Mandate reference**
+  (suggested from the customer number and a sequential number, e.g. K-1001-01; up to 35 characters without spaces,
+  unique), **Signed on**, **Account holder**, **IBAN**, **BIC**, **Core direct debit** or **B2B direct debit** and
+  **Recurring** (off: one-off). Status: **active**, **used** (a one-off mandate after its debit), **expired** (36
+  months without a debit) or **revoked**. New invoices take the newest active mandate; an invoice with a mandate that
+  is no longer active can’t be issued. An unused mandate can be changed with **Edit …** or removed with **Delete**, a
+  used one only with **Revoke**; for new details, add a new mandate.
+- **Known accounts:** IBANs the customer has paid from. FilMaNH remembers them when matching a bank statement and
+  recognises the customer by them; **Forget** removes one.
+- **Activities:** **+** (**Add activity**) records a **Note**, a **Call**, an **Email**, a **Meeting** or a
+  **Follow-up** with date and text. A follow-up also has the day it is due and a checkbox to tick it off; due ones are
+  red. A click on the text changes an entry, × deletes it. Due follow-ups of all customers also appear in the overview
+  under **To do** (the first three; **Show** opens the customer), at the top of **Customers** and under **Revenue** ›
+  **Key figures**.
+- **Change log:** expands to show when which field was changed from which value to which, plus creating, archiving,
+  merging, mandates and restrictions. It cannot be changed.
+
+**Statement …** (under **More** or on a right-click) compiles a customer’s invoices with your letterhead and in their
+language, the selection on the left, the PDF on the right:
+
+- **Open items:** all invoices open as of today with due date, amount and remaining amount, overdue ones with the
+  number of days; credit from overpayments is deducted. Below is the total, with a GiroCode for euros and an IBAN
+  entered.
+- **Period** with **From** and **To** (default 1 January to today): invoices, credit notes, payments and adjustments
+  with debit, credit and balance, starting with the balance on the first day.
+
+**Save as PDF …** or **Send by email**: a new message to the invoice email with its copy recipients and the PDF
+attached. Introduction, closing and email come from the [text templates](#text-templates) **Open items** or
+**Statement**. Documents in a currency other than the one in the settings are not included.
+
+**Data protection:**
+
+- **Export personal data …** (Art. 15 GDPR): a ZIP file with `Stammdaten.json` (master data with contact persons and
+  delivery addresses, mandates, activities, change log), `Stammdaten.csv`, all issued documents and reminders as PDF
+  and `Auskunft.txt` with controller, purposes, legal bases, recipients, retention period and rights. For customers
+  with a language other than German, this text is in English (`Information.txt`).
+- **Restrict (data protection) …** (Art. 18 GDPR, § 35 (3) BDSG): for customers whose documents still have to be kept.
+  Phone, mobile, email addresses, website, note, letter greeting, contact persons, delivery addresses, tags, dunning
+  block and activities are deleted immediately. Name, address and documents remain until the end of the longest
+  retention period; until then the customer is listed as restricted in the **Archive**, read-only and in no selection.
+  **Lift restriction** undoes this; whatever was deleted stays deleted.
+- **Anonymise …:** only once all retention periods have ended. Permanently deletes all of the customer’s documents
+  with payments, reminders and files, their activities, mandates and the change log; only the customer number remains.
+- **Delete …:** only for customers without issued documents; drafts are kept without a customer.
+
+The periods are the same as for **Keep until** in the document: in Germany 8 years for invoices and credit notes,
+6 years for quotes, order confirmations and pro forma invoices, in Austria 7 years, each from the end of the year.
+
+### Items
+
+![Items](images/42-artikel.png)
+
+**Items** in the sidebar keeps goods and services that appear on documents again and again, with **Number**,
+**Category**, **Price** per unit, **Margin** and how often they are used in documents (**Used**, the tooltip gives the
+date of last use); items with tiered prices are marked **Tiered**, those from a project **Project**. **Active** and
+**Archive** switch the list, the categories next to them narrow it; at the top are the number of items and of price
+checks. Columns sort as for customers. The search field (⌘F or Ctrl+F) also finds items by description, EAN/GTIN,
+commodity code and note; arrow keys select, Enter or a double-click opens for editing.
+
+**+** (⌘N or Ctrl+N) adds an item:
+
+- **Name**, **Item number**, **Category** (suggests existing ones) and **Description**. If the number is left empty,
+  FilMaNH assigns the next free one (highest existing plus one, starting with A-1001); each number exists only once.
+- **Price** as **net** or **gross**, **Unit** and **VAT**.
+- **Tiered prices:** **Add tier** sets from which quantity a different unit price applies, in the same price basis as
+  **Price**. The highest tier reached applies.
+- **Cost per unit (net):** gives the **Margin** on the net price.
+- **EAN/GTIN** (FilMaNH checks the check digit), **Commodity code** (customs tariff number, digits only, e.g. 3926 90
+  97) and **Country of origin** for e-invoice, pro forma invoice and customs.
+- **Note:** only for you, not on documents.
+
+**Price check:** if the price or a tiered price is below cost, **below cost** appears next to the margin, and the list
+shows it in red. If it doesn’t cover the costs plus the **Markup** from Settings › Costs, **Price check** appears next
+to it, and the list shows the margin in orange.
+
+Right-clicking an item offers **Edit …**, **Duplicate …** (copy with a new number), **Open project** (for items from a
+project), **Archive** or **Restore from archive**, and **Delete …**. Only items that are not used in any document can
+be deleted; archive the others. FilMaNH no longer suggests archived items.
+
+**Import and export** (…) at the top: **Import …** reads items from a CSV file (from Lexware Office, sevdesk or Excel,
+for example). FilMaNH detects separator and character set and assigns the columns by their headings; **Columns** lets
+you change that, one column must be **Name**. Units may be given as a word (“Stück”, “Std.”, “pcs”), tax rates as “19”
+or “19 %”. The **Preview** shows what will be imported. Rows without a name or with an unknown unit, unknown tax rate,
+invalid price or unknown country are left out, as are items that **already exist** (same number or same name) – unless
+you include them explicitly, then with a new number. Tiered prices go in a **Tiered prices** column as “quantity:
+price”, several separated by “|” (e.g. “10: 11.50 | 50: 10”). **Export as CSV …** saves the items shown, including
+tiered prices.
+
+**From a project:** in the project under **Selling price**, **Save as item …** creates an item with the project’s
+name. The price is the net selling price per piece (**Pieces**), the costs are the cost price per piece without markup
+– provided all prints are deducted and all spools have a price. After that, the item’s costs follow the project (new
+prints, prices, labour). The project lists its items with price and price check against the project’s markup; **Open
+project** on right-clicking the item leads back.
+
+**In documents:** while you type the name of a line, matching items come first (searched by name, number, EAN/GTIN,
+category and description), followed by lines from earlier documents; ↓ and Enter or a click take one over. An item
+brings its name, description (if still empty), unit, tax rate, price, item number, EAN/GTIN, commodity code and
+country of origin. FilMaNH converts the price to the document’s price basis (net or gross); with tiered prices it
+follows the quantity as long as you don’t change it by hand. For a line without an item, **More** (…) next to it or a
+right-click with **Save as item …** creates one, prefilled with its details; after that the line belongs to it. The
+lines of an order suggest items too, there with net prices.
+
+The command palette (⌘K or Ctrl+K) finds items by name, number, category and EAN/GTIN and offers **New item**.
+
+### Orders
+
+![Orders](images/43-auftraege.png)
+
+An order keeps together everything that belongs to a customer’s order: quotes, order confirmation, delivery notes,
+invoices, projects with their prints, time and files. **Orders** in the sidebar counts the open ones, in red as soon
+as one has passed its delivery date.
+
+At the top are **Order backlog** (what ordered jobs still have to invoice), **In prospect** (value of inquiries and
+quotes), **Outstanding receivables** (unpaid invoices of all orders) and **Overdue**. **Open** shows all running
+orders, next to it each status that occurs with its count, **Closed** the paid, cancelled and lost ones; the tags
+below narrow the list.
+
+The list shows **Number**, **Order** with priority (! high, !! urgent), tags and a clock while time is running,
+**Customer**, **Due** (red if passed), **Value** net, **To invoice** and **Status**, with partial deliveries marked
+**partly delivered**. By default it is sorted by due date; columns sort as for customers. The search field (⌘F or
+Ctrl+F) also finds orders by the customer’s order number, note, tags and lines; arrow keys select, Enter or a
+double-click opens. The right-click offers **Open**, **Mark as cancelled**, **Mark as lost** (for inquiries and
+quotes), **Status from documents** (after a manual change) and **Delete …**. Deleting only works without issued
+documents; drafts and projects remain, just without an order.
+
+**+** (⌘N or Ctrl+N) adds an order: **Title**, **Customer** (a new name can be added as a customer right away) and
+**Delivery date**; **Create** opens it. FilMaNH assigns the number immediately from its own number range, default
+AU-2026-0001, adjustable under Settings › **Company** › **Numbers** (**Order**).
+
+An issued quote or order confirmation becomes an order with **Create order** under **More** (…) in the document or on
+right-clicking it in the list. The order takes over the subject as title, customer, contact person, the customer’s
+order number, delivery address, project and contract reference, the date of supply as delivery date and the lines with
+net prices, without optional and alternative items; the document then belongs to the order. If a document already
+belongs to an order, **Open order** appears there instead.
+
+Orders also appear in the customer file (with status), in the project on the right under **Order** and in the document
+under **Order**. The command palette (⌘K or Ctrl+K) offers **New order** and finds orders by number, title, customer,
+the customer’s order number and tag. The overview reports orders that are due in the next 7 days or already overdue
+and not yet delivered.
+
+#### In the order
+
+![Order](images/44-auftrag.png)
+
+Every change is saved immediately.
+
+- **Title**, **Customer**, **Contact person** (one of the customer’s or **Customer default**), **Customer’s order
+  number**, **Received**, **Delivery date** and **Priority** (**Normal**, **High**, **Urgent**).
+- **Tags:** type and press Enter; orders and customers share the tags, new ones get a colour.
+- **Note:** only for you.
+- **More details:** **Delivery address** (if the customer has any), **Hourly rate for time entries** (empty means the
+  **Hourly rate for your work** from Settings › Costs), **Project reference (for e-invoices)** and **Contract
+  reference**.
+
+Below are **Order value** (the lines net; without lines the order confirmation, otherwise the latest quote not
+declined), **Invoiced** (invoices including advance payments less credit notes, net), **Paid** with the amount
+outstanding and **Still to invoice**.
+
+**Status:** it follows the order’s documents, prints and time:
+
+- **Inquiry:** no document issued yet.
+- **Quoted:** a quote has been issued.
+- **Ordered:** order confirmation issued, quote accepted or an invoice issued, including an advance payment invoice.
+- **In progress:** a print in one of the order’s projects, a time entry, a partial delivery or an invoice other than
+  an advance payment invoice.
+- **Finished:** the projects have prints, none is running, and all projects are closed.
+- **Delivered:** all lines have been delivered.
+- **Invoiced:** all lines have been invoiced.
+- **Paid:** everything is invoiced and no invoice is open any more.
+- **Lost:** all quotes have been declined.
+
+Clicking the status at the top sets it by hand, including **Cancelled** or **Lost**; a dot after the status shows
+this. It then stays until **Status from documents (…)** lets it follow again. Every change is recorded in the history.
+
+**Items** with **Product**, description, **Quantity**, **Unit**, **Unit price (net)**, **VAT** and **Total**; the name
+suggests items and earlier lines as in a document. **Add item** adds a line. Under **Progress**, two bars show how
+much has been delivered (issued delivery notes) and how much invoiced (invoices less credit notes; after a final
+invoice only that counts). Delivered or invoiced lines can no longer be removed. The progress per line is tracked by
+the documents created in the order via **Document** and their follow-up documents.
+
+**More** (…) at the top: **Create project**, **Assign documents …** and, as long as no document has been issued,
+**Delete order …**.
+
+#### Documents from the order
+
+**Document** (at the top or under **Documents**) creates a draft and opens it:
+
+- **Quote** and **Order confirmation:** all lines, the delivery date as date of supply.
+- **Delivery note:** whatever has not been delivered yet.
+- **Invoice for the remainder:** whatever has not been invoiced yet.
+- **Advance payment invoice …:** **Share** of the order value (default 30%) or **Net amount**; **Create draft** writes
+  “Advance payment for order …” as a line, split by the tax rates of the lines.
+- **Partial invoice …:** the open lines are ticked, with **Net total**; **Create draft** invoices what is still open
+  of the ticked ones.
+- **Final invoice** (as soon as an advance payment invoice has been issued): all lines, with the order’s issued
+  advance payment invoices deducted (§ 14 (5) UStG, see [Quotes and invoices](#quotes-and-invoices)).
+- **Pro forma invoice:** whatever has not been invoiced yet.
+
+Each document takes over customer, contact person, delivery address, the title as subject, the customer’s order
+number, the order number, project and contract reference and the order’s first project. If everything has already been
+delivered or invoiced, FilMaNH says so instead of creating an empty document. Follow-up documents from a document of
+the order, such as the invoice from the order confirmation, also belong to it.
+
+**Documents** lists all of the order’s documents with status and amount and names the drafts; a collective invoice
+covering several orders is marked **Collective invoice**. The right-click offers **Open**, for a delivery note in
+draft **Attach material traceability**, and **Remove from order**. **Assign documents …** adds existing documents of
+the same customer that don’t belong to an order; they count in the totals but don’t change the progress per line.
+**Record supplier invoice** creates an expense for this order; supplier invoices then appear under **Supplier
+invoices** and count in the post-calculation.
+
+#### Production and time
+
+**Production** shows the order’s projects with the state of their prints (e.g. “2 of 3 done · 1 running”) and the
+number of prints at the top. **Create project** creates a project with the order’s title and customer and opens it;
+**Assign project …** adds an open project that doesn’t belong to any order yet. A project belongs to at most one
+order; **×** takes it out. If some prints are finished and others not, and not everything has been delivered yet,
+**Partial delivery possible** appears next to it.
+
+**Time:** type an **Activity** and click **Start**. The stopwatch keeps counting even if you leave the page or quit
+FilMaNH; **Stop** rounds up to whole minutes. At most one runs per order. **Record time** adds an entry afterwards:
+date, **Activity**, **Duration** (1:30, 1.5 h or minutes), **billable** and **Hourly rate**, preset from the order or
+the settings. A double-click changes an entry, **×** removes it.
+
+**Bill (…)** turns all open billable time into a draft invoice: one line in hours per activity and hourly rate
+(without an activity “Labour”), with the first to last day as service period. Billed time shows its invoice and can no
+longer be changed; if the draft is deleted, the time is open again.
+
+#### Post-calculation
+
+![Post-calculation](images/45-nachkalkulation.png)
+
+**Post-calculation** compares **Plan** and **Actual**:
+
+- **Net revenue:** planned the order value, actual what has been invoiced.
+- Less **Material** (including failed prints) and **Power and machine** from the prints of the projects, **Purchased
+  parts** of the projects and **Supplier invoices** for the order (net, gross for small businesses): **Contribution
+  margin I**.
+- Less **Labour in projects** and **Time on the order**: **Contribution margin II**.
+- **Costs:** in the plan from the costs of the items in the lines – only if every line has an item with costs.
+- **Margin:** contribution margin divided by revenue.
+
+Labour and time cost the **Hourly rate for your work** from the settings, including non-billable time; without an
+hourly rate, labour doesn’t count as a cost. **Costs above plan** appears if the costs exceed the plan by more than
+10%, **Loss** if the actual contribution margin is below zero. If not all prints are deducted or not all spools have a
+price, “Incomplete” appears below. [Revenue](#revenue) shows the contribution margin of all orders.
+
+#### Files and history
+
+**Files:** **Add file …** attaches drawings, 3D files, photos or the customer’s purchase order, up to 25 MB per file.
+They are stored in the database and thus in every backup. **Save …** stores a copy, **×** removes the file.
+
+**History:** when the order was created, every status change (automatic or by hand), documents, projects and files
+that were added or taken out, and billed time. It cannot be changed.
+
+#### Collective invoice
+
+Several delivery notes of one customer, even from different orders, can be billed in one invoice. In **Quotes**,
+right-clicking an issued delivery note that hasn’t been invoiced yet offers **Collective invoice …**: the dialog shows
+all of this customer’s delivery notes not yet invoiced, with the chosen one ticked. **Create invoice** turns them into
+a draft invoice: per delivery note a heading “Delivery note … of …” with its lines and, with several lines, a
+subtotal. The service period runs from the day of the first to the day of the last delivery note; order number and
+delivery address come from the first. Each order involved counts its share.
+
+Invoiced delivery notes are marked **invoiced** in the list, also after **Create invoice** from a delivery note. If
+the invoice is deleted or cancelled, they are open again.
+
+#### Material traceability
+
+For a delivery note that belongs to an order or project, the material traceability shows what was used for printing:
+per finished print of the projects (without failed prints) part, date, printer, manufacturer, material and colour,
+spool, **Batch** and usage in grams, at the end the total per material. The PDF carries the letterhead, the delivery
+note number and the order; the batch comes from the spool’s details.
+
+In the delivery note draft under **Material traceability**: **Attach** adds it to the delivery note as an attachment
+(replacing an older one), **Save …** saves it as PDF. For an issued delivery note: **More** (…) › **Save material
+traceability …**.
 
 ### Quotes and invoices
 
 ![Invoices](images/35-rechnungen.png)
 
-**Quotes** shows quotes, order confirmations and delivery notes, **Invoices** shows invoices and credit notes, each
-with totals, filter and year. Columns sort as for customers; the search also finds amounts and customer numbers, and
-below the list are the count, total and amount outstanding of the documents shown. Right-clicking a document offers
-**Open**, **Save PDF …**, **Send by email …**, **Record payment …**, **Send reminder …**, **Copy as draft**, for drafts
-**Delete draft** and for issued documents **Cancel**. An invoice that has been reminded shows the last reminder level
-next to its status; **To remind** shows overdue invoices whose last reminder deadline has passed. **+** (⌘N or
-Ctrl+N) starts a new document.
+**Quotes** shows quotes, order confirmations, delivery notes and pro forma invoices, **Invoices** shows invoices and
+credit notes, each with totals, filter and year. Filters in **Invoices**: **All**, **Open**, **Overdue**, **To
+remind**, **Paid**, **Drafts** and **Series** (see [Recurring invoices](#recurring-invoices)); in **Quotes**: **All**,
+**Open**, **Accepted** and **Drafts**. Columns: **Number**, **Customer**, **Date**, **Due** or **Valid until**,
+**Amount** and **Status**. Next to the customer are the document type (e.g. delivery note or final invoice), the
+subject and, for delivery notes already included in an invoice, “invoiced”. Columns sort as for customers; the search
+also finds amounts and customer numbers, and below the list are the count, total and amount outstanding of the
+documents shown.
 
-A new document is a **Draft** and is saved as you type; on the right is a preview of the PDF.
+Right-clicking a document offers **Open**, **Save PDF …**, **Send by email …**, **Record payment …**, **Send reminder
+…**, **Copy as draft**, **Open order** or **Create order** (see [Orders](#orders)), for drafts **Delete draft** and
+for issued documents **Cancel**. For a delivery note, **Collective invoice …** combines it with other open delivery
+notes of the same customer into one invoice (**Create invoice**): one heading per delivery note, a subtotal with
+several lines, and the first to last delivery note as service period. The delivery notes then count as invoiced until
+the invoice is deleted or cancelled.
+
+An invoice that has been reminded shows the last reminder level next to its status, with an overpayment “Credit”; **To
+remind** shows overdue invoices whose last reminder deadline has passed. **+** selects the document type: in
+**Quotes** **New quote**, **New order confirmation**, **New delivery note** or **New pro forma invoice**, in
+**Invoices** **New invoice** or **New series …**. ⌘N or Ctrl+N starts a quote or an invoice straight away. Credit
+notes are created from an invoice.
+
+#### Draft
 
 ![New invoice](images/36-rechnung.png)
 
+A new document is a **Draft** and is saved as you type; on the right is a preview of the PDF.
+
 - **Customer:** typing searches by name, number, town or email; with nothing typed, the most recently used customers
   come first, and a new name can be added as a customer right away. **Without customer record** enters the address in
-  this document only; **Change for this document** changes it for this document only.
+  this document only; **Change for this document** changes it for this document only. The document takes over the
+  customer’s address, tax case, language and payment term and their terms: early payment discount, discount, net or
+  gross prices, the delivery address marked **Default for new documents** and, for payment by direct debit, the valid
+  mandate. Choosing another customer resets them.
+- **Contact person** (businesses with contact persons): one of them or **none**. They appear in the address and in the
+  e-invoice; the email for quotes, order confirmations, delivery notes and pro forma invoices goes to their address.
 - **Date:** invoices and credit notes carry the date they are issued; an older draft moves to today, the payment term
-  with it. Quotes, order confirmations and delivery notes can be dated freely. **Date of supply** as a **Day** or
-  **Period**, for quotes **Valid** in days.
+  and the collection date with it. Quotes, order confirmations, delivery notes and pro forma invoices can be dated
+  freely. **Date of supply** as a **Day** or **Period** (for delivery notes **Delivery date**), for quotes **Valid**
+  in days.
+- **Type** (invoice): **Invoice**, **Advance payment invoice**, **Partial invoice** or **Final invoice** (see [Advance
+  payment and final invoice](#advance-payment-and-final-invoice)).
 - **Payment** (invoice): **Not yet paid** with **Payable** in days and, if needed, an **Early payment discount** with
-  rate and period; the invoice states the date and the reduced amount. Already paid, for example when selling in
-  person: **Received in cash**, **Received by card**, **Received online, e.g. PayPal** or **Received by bank
-  transfer** – the invoice then confirms receipt instead of stating a payment term, and it is paid as soon as it is
-  issued.
+  rate and period; the invoice states the date and the reduced amount. Already paid: **Received in cash, recorded in
+  the till**, **Received by card**, **Received online, e.g. PayPal** or **Received by bank transfer** – the invoice
+  then confirms receipt instead of stating a payment term, and it is paid as soon as it is issued. For cash, the
+  payment then appears on the invoice with the account **Cash**. FilMaNH is not a till and keeps no cash book: record
+  cash receipts in your till; the invoice only records that the money arrived there.
 - **Default notice** (invoice to a private customer in Germany): the notice under § 286 (3) BGB, preset from the
   company details and switchable off here for this invoice.
 - **Subject**, the customer’s **Order number**, **Tax** (with VAT, small business, intra-Community supply, reverse
-  charge, export or **Service outside the EU, not subject to VAT**, such as design work for a company in Switzerland –
-  the matching note goes on the document), **Language** and **Project**.
+  charge, export, **Service outside the EU, not subject to VAT**, such as design work for a company in Switzerland, or
+  **EU distance sale, VAT of destination country** – the matching note goes on the document), **Language** and
+  **Project**.
 - **Prices:** **Net** or **Gross**. With Gross you enter prices including VAT; the amount stays exact to the cent, and
   the document shows the net amount and the VAT included below it. Switching converts the prices.
-- **Items** with **Quantity**, **Unit**, **Unit price (net)** (or **Unit price (gross)**) and, if needed, their own tax rate; **Discount** on
-  everything; under **Texts**, **Introduction** and **Closing**. While you type a name, FilMaNH suggests items from
-  earlier documents with unit and price; ↓ and Enter take one over. Enter in the price of the last item starts a new
-  one. **More** (…) next to an item, or a right-click: **Move up**, **Move down**, **Duplicate**, **Insert item
-  below** and **Remove item**; **Undo** brings a removed item back.
+
+**Distance sales in the EU (OSS):** if the switch **Distance sales in the EU** is on under Settings › **Company**
+(with VAT only), the tax case **EU distance sale, VAT of destination country** is available; new documents for
+customers without a VAT ID in another EU country start with it. The lines take the VAT rates of the country of
+destination; a rate that doesn’t exist there becomes its standard rate. Businesses with a VAT ID get an
+intra-Community supply instead. Threshold and return are under **Tax** › **OSS**.
+
+#### Line items
+
+![Quote with heading and optional item](images/46-angebot-positionen.png)
+
+- **Items** with **Quantity**, **Unit**, **Unit price (net)** (or **Unit price (gross)**) and, if needed, their own
+  tax rate; **Discount** below the totals applies to everything. Enter in the price of the last line starts a new one.
+  **More** (…) next to a line, or a right-click: **Move up**, **Move down**, **Duplicate**, **Insert item below** and
+  **Remove item**; **Undo** brings a removed line back.
+- **Suggestions:** while you type a name, FilMaNH first suggests items (name, number or EAN), then lines from earlier
+  documents with unit and price; ↓ and Enter take one over. An item brings price, unit, tax rate, item number, GTIN,
+  commodity code and origin; with tiered prices the price follows the quantity as long as it hasn’t been changed by
+  hand. **Save as item …** in the menu turns the line into an item (see [Items](#items)).
+- **More lines** (⌄ next to **Add item**) or **Insert heading below**, **Insert text below**, **Insert subtotal
+  below** and **Insert page break below** in the menu: a **Heading** structures the lines, a **Text** is a paragraph
+  without a price, a **Subtotal** adds up the lines since the last heading or subtotal, a **Page break** starts a new
+  page in the PDF. Only items get numbers. **Remove line** deletes such a line.
+- **Discount, item number …** in a line’s menu opens **Discount** in percent for this line only, **Item number**,
+  **GTIN**, **Commodity code** (customs tariff number) and **Origin** (country). Discount, item number, commodity code
+  and origin appear on the document below the name, everything together in the e-invoice. **Remove details** deletes
+  these details again.
+- **Optional item** (extra, if wanted) and **Alternative item** (instead of another one) exist only in quotes, in a
+  line’s menu; **Fixed item** reverses this. They don’t count towards the total: the document shows them with
+  “(optional)” or “(alternative)” and a grey amount, with a note below that they are not included in the total. When
+  the quote becomes an order confirmation, delivery note, invoice or pro forma invoice, FilMaNH asks **Which optional
+  and alternative items should be included?**: ticked ones become fixed items, the others are dropped. **Copy as
+  draft** keeps them.
+- **Texts:** **Introduction** and **Closing**. If there are templates of your own for this document type and language
+  under Settings › **Company** › **Text templates**, the menu next to them picks one of them or the **Default**; it
+  also applies to the email. **{ }** inserts a placeholder, e.g. `{salutation}` or `{due}`; it is filled in when
+  issuing.
+
+#### More details
+
+**Add details** below the texts extends the draft; × removes a detail again.
+
+- **Delivery address:** a different address, if you like via **Choose a customer address …** from the customer’s
+  delivery addresses. It appears on the document below the title and in the e-invoice.
+- **References:** **Our order number**, **Project**, **Contract** and, for invoices and credit notes, **Delivery
+  note**; they appear in the info block and in the e-invoice.
+- **Foreign currency:** **Currency** (e.g. CHF, USD or GBP) and **Rate** as “1 EUR = …” with **Source**. Invoices,
+  credit notes and pro forma invoices with VAT need the rate; the document states it and the VAT additionally in euros
+  (§ 16 (6) UStG). GiroCode, direct debit and small-amount invoices are only available in euros.
+- **SEPA direct debit** (invoice with **Not yet paid**): **Mandate reference**, **Mandate dated**, **Account holder**,
+  IBAN, BIC, **Collection date** (suggested: document date plus **Direct debit lead time** from Settings ›
+  **Company**), **B2B direct debit** and **Creditor ID** from the company details. The invoice announces the
+  collection with amount, date, shortened IBAN, mandate reference and creditor ID, without GiroCode. If the customer
+  pays by direct debit and has a valid mandate, it is already filled in for new invoices to them (with a creditor ID
+  in the company details). The file for the bank is created under [Payments](#payments).
+- **Shipping and customs:** **Shipping method**, **Tracking number**, **Packages**, **Weight** net and gross in kg,
+  **Incoterms** with place, **Reason for export** and **EORI number** (from the company details). They appear in one
+  line below the items. A delivery note takes them over from the document it is created from and passes them on to the
+  invoice made from it.
+- **Attachments:** **Attach file …** takes PDF, PNG, JPEG, CSV, XLSX or ODS, at most 20 files, up to 10 MB each, 20 MB
+  in total. The document lists them below the items; when issuing, FilMaNH embeds them in the PDF, for invoices and
+  credit notes also in the e-invoice.
+
+#### Advance payment and final invoice
+
+**Type** in an invoice draft; introduction and closing change with it as long as you haven’t edited them. Advance
+payment, partial and final invoices share the invoice number range. They can also be created directly from an order
+(see [Orders](#orders)).
+
+- **Advance payment invoice:** before the work is done; the document notes that it will be settled with the final
+  invoice.
+- **Partial invoice:** for a finished part of the work; it is not deducted in the final invoice.
+- **Final invoice:** **Deduct advance payment …** below the totals selects issued advance payment invoices of the same
+  customer in the same currency. The document deducts each one with number, date, net amount and VAT and states the
+  **Balance due**; early payment discount, GiroCode, direct debit and e-invoice refer to this remainder. A final
+  invoice is issued as **Not yet paid**.
+
+#### Pro forma invoice and delivery note
+
+- **Pro forma invoice:** listed in **Quotes**, with its own number range (default PF-2026-0001). It carries the note
+  “not a VAT invoice, for customs purposes only, not payable”, has no payment term and no e-invoice. Customs details:
+  **Shipping and customs** under **Add details** and commodity code and origin per line. From a quote or order
+  confirmation **Create pro forma invoice**, from the pro forma invoice **Create invoice** or **Create delivery
+  note**.
+- **Delivery note:** lines and quantities without prices, discounts, subtotals and totals, plus **Delivery date** and,
+  if entered, **Shipping and customs**. The prices in the draft carry over to the invoice made from it. If the
+  delivery note belongs to an order or project, **Attach** in the **Material traceability** row attaches the record
+  (manufacturer, material, colour, batch and spool per printed part), **Save …** saves it as PDF.
+
+#### Issuing
 
 **Before issuing** lists what is still missing, e.g. the customer’s VAT ID for a supply within the EU. A small-amount
-invoice up to €250 gross (Austria €400) needs no recipient; without one it carries no e-invoice data. **Issue** shows
-the number, recipient, date, amount and payment for a final check, then assigns the number and locks the document:
-after that it can be neither changed nor deleted. A wrong invoice is corrected with a **Credit note**; if it covers
-the whole amount, the invoice is marked **Cancelled** (see [Cancelling](#cancelling)).
+invoice up to €250 gross (Austria €400) needs no recipient; without one it carries no e-invoice data. This only
+applies in euros and with **With VAT** or **Small business, no VAT**, not to final invoices, direct debits and
+distance sales (OSS, § 33 sentence 3 UStDV).
 
-An issued document:
+**Issue** shows the number, recipient, date, amount and payment for a final check, then assigns the number and locks
+the document: after that it can be neither changed nor deleted. FilMaNH fills in the placeholders in introduction and
+closing and files the PDF in today’s letterhead, for invoices and credit notes with e-invoice; attachments are
+embedded. An invoice that is already paid gets its payment straight away. A direct debit mandate from the customer
+file must still be valid. If an order confirmation or invoice is issued from a quote, the quote is marked
+**Accepted**. A wrong invoice is corrected with a **Credit note**; if it covers the whole amount, the invoice is
+marked **Cancelled** (see [Cancelling](#cancelling)).
+
+#### Issued documents
 
 - **PDF** saves the PDF.
-- **Email** opens a new message to the customer in your mail program, with text in the document’s language and the
-  PDF attached (for public authorities also the XRechnung), and marks the document as sent. You send it yourself. If
-  the mail program can’t take an attachment, an empty message opens along with the folder containing the file.
-- **Paid …** records a payment with date and amount, partial payments too; within the discount period, **With
-  discount: …** suggests the reduced amount. If it arrives by the deadline, the invoice is paid. If something is still
-  open after the payment term, the invoice is marked **Overdue**; a quote past its validity is marked **Expired**.
+- **Email** opens a new message in your mail program with subject and text from the text template in the document’s
+  language and the PDF attached, and marks the document as sent. Invoices and credit notes go to the customer’s
+  invoice email with its copy recipients, other documents to the selected contact person, otherwise to the customer’s
+  email. Public authorities and customers with delivery **Email with XRechnung** also get the XRechnung. You send it
+  yourself. If the mail program can’t take an attachment, an empty message opens along with the folder containing the
+  file.
+- **Paid …** records a payment with date, amount, **Payment method** and **Account**, partial payments too; within the
+  discount period, **With discount: …** suggests the reduced amount. If it arrives by the deadline, the invoice is
+  paid. If something is still open after the payment term, the invoice is marked **Overdue**; a quote past its
+  validity is marked **Expired**.
 - **Send reminder …** appears as soon as an invoice is overdue (see [Payment reminders](#payment-reminders)).
-- Under **More** (…): from a quote **Create order confirmation**, **Create delivery note** or **Create invoice**, from
-  an invoice **Create credit note**; also **Copy as draft**, **Save XRechnung …**, for quotes **Accepted**,
-  **Declined** and **Open again**, **Mark as sent**, **Send reminder …** and, last, **Cancel**.
-- **History:** when the document was issued, sent, paid, reminded or cancelled, and which follow-up documents came
-  from it. It cannot be changed.
+- Under **More** (…): from a quote **Create order confirmation**, **Create delivery note**, **Create invoice** or
+  **Create pro forma invoice** (from an order confirmation the last three), from a delivery note **Create invoice**,
+  from an invoice **Create credit note** or **Create delivery note**; also **Copy as draft**, for invoices of the type
+  **Invoice** **Make recurring …** (see [Recurring invoices](#recurring-invoices)), for invoices and credit notes
+  **Save XRechnung …**, for delivery notes **Save material traceability …**, for quotes and order confirmations
+  **Create order**, for quotes **Accepted**, **Declined** and **Open again**, **Mark as sent**, **Send reminder …**,
+  **Settle without payment …**, with a credit **Refund credit …** and **Offset against another invoice …** (see
+  [Payments](#payments)) and, last, **Cancel**.
+- **History:** when the document was issued, sent, paid, reminded or cancelled and which follow-up documents came from
+  it, plus series, order and submitted direct debits. It cannot be changed.
 - **Note:** only for you, not on the document.
-- **Keep until:** the end of the statutory retention period – in Germany 8 years for invoices and credit notes, 6 years
-  for quotes and order confirmations, in Austria 7 years, each from the end of the year. Issued documents can’t be
+- **Keep until:** the end of the statutory retention period – in Germany 8 years for invoices and credit notes,
+  6 years for quotes, order confirmations and pro forma invoices, in Austria 7 years, each from the end of the year.
+  In Germany, delivery notes only have to be kept until the invoice and have no entry. Issued documents can’t be
   deleted anyway.
 
 ### Cancelling
 
-Issued documents are never deleted, and their numbers stay gap-free. **Cancel** under **More** (…) or on a right-click:
+Issued documents are never deleted, and their numbers stay gap-free. **Cancel** under **More** (…) or on a
+right-click:
 
-- **Invoice:** **Cancel …** shows the credit note number, customer and amount; **Reason** is optional and is printed on
-  the credit note. **Cancel invoice** immediately issues a credit note for the whole amount that refers to the
+- **Invoice:** **Cancel …** shows the credit note number, customer and amount; **Reason** is optional and is printed
+  on the credit note. **Cancel invoice** immediately issues a credit note for the whole amount that refers to the
   invoice; the invoice is then marked **Cancelled**. Anything already paid appears on the credit note as a refund, and
   **Refunded …** records the repayment. If the invoice already has a credit note for part of it, record the rest as a
   **Credit note** as well. Together, the credit notes must not exceed the invoice amount.
-- **Quote, order confirmation, delivery note:** marked **Cancelled** afterwards. **Undo** in the message restores the
-  previous status, **Open again** under **More** sets the document to open.
+- **Quote, order confirmation, delivery note, pro forma invoice:** marked **Cancelled** afterwards. **Undo** in the
+  message restores the previous status, **Open again** under **More** sets the document to open.
+
+### Recurring invoices
+
+![Series](images/47-serien.png)
+
+FilMaNH creates recurring invoices, e.g. for a maintenance contract, on schedule. **Invoices** › **Series** lists them
+with **Customer**, **Interval**, **Next** (date), **Amount** per invoice and **Status** (**running**, **paused**,
+**ended**), below them the running series net per month. Next to them are drafts still to be checked and **Problem**
+if the last invoice could not be issued.
+
+A series is created from an issued invoice with **More** (…) › **Make recurring …** – a copy of the invoice with its
+attachments becomes the template – or empty via **+** › **New series …** in **Invoices** (also in the command palette,
+⌘K) with **Customer**; the lines are then added via **Edit template**:
+
+- **Name**, suggested from the subject or customer.
+- **Interval:** **Weekly**, **Every 2 weeks**, **Every 4 weeks**, **Monthly**, **Every 2 months**, **Quarterly**,
+  **Half-yearly** or **Yearly**. If the series starts on the last day of a month, every date stays on the last day of
+  the month.
+- **First date:** the next first of the month is suggested. If it lies in the past, only the invoice for the current
+  period is created, not all past ones.
+- **End:** **Open-ended**, **On a date** with **Last date** or **After a number** with the number of **Invoices**.
+- **Service period:** **From the date (in advance)** – from the date until before the next one –, **Up to the date (in
+  arrears)** – from the previous date until before this one – or **On the invoice date**.
+- **When due:** **Check as draft** or **Issue right away**.
+- **Note:** only for you.
+
+On the right, **Upcoming dates** lists the next five dates with service period; if the first is today or earlier, it
+says “The first invoice is created right away.” FilMaNH fills in `{service_period}`, `{month}`, `{quarter}` and
+`{year}` in the subject and lines of the template with the period of each invoice: “Maintenance {month}” becomes
+“Maintenance December 2026”, `{quarter}` becomes “Q4 2026”. Month, quarter and year are based on the start of the
+service period. Placeholders in introduction and closing are filled in when issuing.
+
+FilMaNH creates due invoices 90 seconds after starting and then every hour, one invoice per date. It carries the date
+of the day it is created and a payment term with as many days as in the template. Address and direct debit mandate
+come fresh from the customer details each time, contact person, delivery address and attachments from the template. If
+FilMaNH was not running, it catches up on missed dates, up to 24 at once per series, the rest an hour later. If
+issuing fails with **Issue right away**, the invoice stays a draft and the series shows **Last one not issued** with
+the reason. If no invoice can be created from the template, e.g. because the customer is restricted, FilMaNH stops the
+series (**On hold**).
+
+The page of a series shows **Next invoice**, the amount per invoice, **Created** and **Issued**, below them the
+**Invoices** of the series, **Upcoming dates**, **Settings** (**Change …**) and the **History**.
+
+- **Edit template** opens the template like a draft, without date and date of supply; it is never issued.
+- **Create now** brings the next date forward; the one after moves up.
+- **Pause** skips the dates until **Resume**; it resumes from today.
+- **More** (…): **Settings …**, **End** and **Delete series …**. Deleting removes the template; invoices already
+  created remain, open drafts as ordinary drafts.
+- If the **First date** (then **Dates from**) or **Interval** of a series with invoices changes, it continues from
+  today at the new interval. A later **End** continues an ended series.
+
+Drafts from series count towards the **Invoices** menu item. The overview reports recurring invoices to check
+(**Check**) and series on hold (**View**); the menu item then turns red. With **Notifications** (Settings ›
+**General**), you get a notification when invoices have been created or a series is on hold. If the station is the
+main device, it creates the due invoices and reports them on the station and in the phone apps; this computer shows
+and edits the series as usual.
+
+### Payments
+
+![Payments](images/48-zahlungen.png)
+
+**Payments** in the sidebar has the tabs **Statement**, **Open items**, **Dunning run** (see [Payment
+reminders](#payment-reminders)) and **Direct debits**. The number next to it gives overdue invoices for which no
+reminder deadline is running any more.
+
+#### Bank statement
+
+**Import bank statement …** takes the transactions from an online banking file (up to 60 MB):
+
+- **camt.052, camt.053, camt.054:** as XML or as ZIP with several statements. Pending transactions are skipped;
+  FilMaNH splits batch bookings with single items (e.g. collected direct debits) into the individual transactions.
+- **MT940** (.sta, .mt940, .txt).
+- **CSV** from any bank and from PayPal: FilMaNH detects separator, character set, header row and columns itself. In
+  the **Import bank statement** dialog everything can be changed: **Delimiter**, **Header row**, **Account** (for
+  PayPal **PayPal**), **Currency** and the column per field, e.g. **Booking date**, **Amount** or **Debit (outgoing)**
+  and **Credit (incoming)**, **Name**, **IBAN** and **Reference text** (also from several columns). Below are the
+  first transactions as they will be imported; **Import** takes them over.
+
+Transactions that are already there are not imported a second time, even if statements overlap; two identical bookings
+on the same day stay two. The message afterwards says how many were new, already there or pending.
+
+The list shows **Open**, **Matched**, **Hidden** or **All** transactions with **Date**, **Bank transaction** (name and
+reference text), **Amount** and **Match**. For each open transaction FilMaNH looks for suggestions and names what
+fits:
+
+- **Invoice number:** appears in the reference text; several numbers make a **Combined payment**.
+- **Amount** equal to the open amount, or **Amount less discount** if the booking date is within the discount period.
+- **Known account:** an IBAN the customer has paid from before, or that of their SEPA mandate; otherwise the **Name**
+  counts.
+- **Combined payment:** the amount covers everything open for a customer.
+- **Partial payment** or **Overpayment:** invoice number given, amount different; distributed by due date.
+- For outgoing payments: **Returned debit** (return reason from the bank or “Rücklastschrift” in the reference text),
+  **Refund** of a credit, refund for a **Credit note**, open supplier invoices and **Own transfer** from a transfer
+  file (see [Expenses](#expenses)).
+
+A suggestion is sure (green dot) if invoice number and amount match, or if the amount comes from a known account and
+fits exactly one invoice or everything open for the customer. If two suggestions fit equally well, neither is sure.
+**Accept … sure matches** matches all sure ones at once.
+
+- **Apply** in the row matches the best suggestion.
+- **Other …** or **Match …** (or a double-click) opens **Match transaction**: the **Suggestions** at the top, below
+  them **Manually** with search by number, name or amount. Incoming payments go to open invoices (the customer’s
+  first) or credit notes from suppliers, outgoing ones to refunds, returned debits or open supplier invoices, each in
+  the same currency. The amount per invoice can be changed; for what is then missing: **Rest stays open**, **Rest as
+  discount** or **Rest as bank fee** (e.g. charges for a foreign transfer; not for supplier invoices). **Assign**
+  records the payments.
+- **Hide** for transactions without an invoice (account fees, private items); **Show again** brings them back.
+- Right-click: also **Undo match**, which removes the recorded payments again, and **Delete** for transactions without
+  a match.
+
+Every match is a payment on the invoice marked “Statement”. As **Payment method**, **Direct debit** applies if a
+mandate or a return is involved, **PayPal** for the PayPal account, otherwise **Bank transfer**; as **Account** the
+matching one from the **Other accounts** in [Company](#company), otherwise **Bank account**. FilMaNH remembers the
+payer’s IBAN with the customer (customer file › **Known accounts**, where **Forget** removes it), and a supplier’s if
+none is stored with them yet. A **Returned debit** reverses the payment on the invoice; the invoice is open again. A
+partly matched transaction shows what is still open of it.
+
+#### Payments on the invoice
+
+**Paid …** on the invoice or **Record payment …** on a right-click opens **Record payment**:
+
+- **Type:** **Payment**, **Bank fee**, **Early payment discount**, **Allowance**, **Bad debt**; for overpaid invoices
+  also **Refund**. Everything except payment and refund is a settlement without money, at most the open amount.
+- **Date** (not in the future) and **Amount**; **With discount: …** sets the reduced amount before the first payment
+  until the end of the discount period.
+- **Payment method** (**Bank transfer**, **Direct debit**, **PayPal**, **Card**, **Cash**, **Other**) and **Account**
+  (**Bank account**, **PayPal**, **Cash** and the **Other accounts**): only for payment and refund.
+- **Reason** for allowance and bad debt (required), otherwise **Note**.
+
+**More** (…) › **Settle without payment …** opens the same dialog as **Record adjustment**, with early payment
+discount preselected. If the reduced amount arrives within the discount period, FilMaNH records the rest as discount
+itself; if the payment is reversed, this discount goes too. With the accrual basis, discount, allowance and bad debt
+reduce the VAT in the month in which they are recorded (§ 17 UStG).
+
+Under **Payments** in the document, each payment is listed with date, type, payment method, account and note. **×**
+removes it together with the discount recorded with it; a matched bank transaction is then open again.
+
+If the customer has paid too much, **Customer credit** appears there. Under **More** (…), **Refund credit …** records
+the repayment (at most the credit); **Offset against another invoice …** opens **Offset credit**: **Invoice** (open
+invoices of the same customer in the same currency), **Date**, **Amount**, then **Offset**. Both invoices record the
+offset with a reference to the other. If a credit note has something to refund, **Refunded …** records the repayment.
+
+#### Open items
+
+![Open items](images/49-offene-posten.png)
+
+**Open items** shows all invoices that were open on the **Cut-off date**; payments and credit notes count up to that
+day. At the top is the ageing: **Not due**, **1–30 days**, **31–60 days**, **61–90 days** and **Over 90 days** overdue
+plus **Total open**; clicking a band filters the list. Amounts in other currencies appear only in the list. It is
+grouped by customer, with **Invoice**, **Date**, **Due**, **days** overdue, **Reminder level**, **Amount** and
+**Open**; a double-click opens the invoice.
+
+- **PDF:** the list per customer with ageing, e.g. for the annual accounts.
+- **CSV:** customer, customer number, invoice, date, due date, days overdue, currency, amount and open amount.
+
+#### Direct debits
+
+Invoices can be collected by SEPA direct debit. This needs:
+
+- in [Company](#company) the **Creditor ID** and the company’s IBAN; **Direct debit lead time** (default 14 days) sets
+  how long after the invoice date the amount is collected; when issuing, the collection date moves with the invoice
+  date.
+- a mandate from the customer (customer file › **SEPA mandates**, see [Customers](#customers)). New invoices to a
+  customer with a mandate carry the direct debit automatically, without early payment discount. Otherwise it is added
+  via **Add details** › **SEPA direct debit**: **Mandate reference**, **Mandate dated**, **Account holder**, IBAN,
+  BIC, **Collection date**, **B2B direct debit** and, if needed, a different **Creditor ID**.
+
+The invoice then states amount, collection date, IBAN, mandate reference and creditor ID; this is the
+pre-notification.
+
+**Direct debits** lists the open invoices with direct debit: **Invoice**, **Customer**, **Collection date**,
+**Mandate** (reference, IBAN, B2B or CORE, **one-off** or **recurring**) and **Amount**. If something is missing
+(creditor ID, IBAN, mandate; revoked mandate; currency other than euro), the reason appears in the row and the invoice
+can’t be selected. All others are preselected.
+
+**Create direct debit file …** saves a file (pain.008) for upload to online banking. If a collection date is too
+early, FilMaNH takes the next bank working day (excluding weekends, New Year’s Day, Good Friday, Easter Monday, 1 May
+and 25/26 December). With **Record payments on the collection date**, the invoices count as paid on that day (direct
+debit, bank account); otherwise the payment comes with the bank statement. Below:
+
+- **Submitted, still open:** invoices in a file that are not paid yet.
+- **Direct debit files:** each file with **Save …** and **Discard …**. After discarding, its invoices can be collected
+  again; payments already recorded remain.
 
 ### Payment reminders
 
@@ -803,13 +1563,14 @@ Issued documents are never deleted, and their numbers stay gap-free. **Cancel** 
 - **Reminder fee:** from the second reminder, the default from the company details. Fees and the flat-rate
   compensation are only possible once the customer is in default; the first reminder, which only puts the customer in
   default, must not cost anything.
-- **Default interest** at the statutory rate: in Germany 9 percentage points above the base rate between businesses,
-  5 for consumers (§ 288 BGB); in Austria 9.2 points above the base rate of 1 January or 1 July of the half-year
-  between businesses (§ 456 UGB), 4% for consumers. FilMaNH calculates per period, with every change of the base rate
-  and after every part payment; credit notes reduce the amount from the start. Suggested start: in Germany 30 days
-  after the due date (between businesses only), in Austria the day after the due date; after a reminder, the day after
-  its deadline if that is earlier. For consumers in Germany only after a reminder. **from** can be changed. If a new base rate
-  is missing, the dialog says so; an update of FilMaNH brings it.
+- **Default interest** at the statutory rate: in Germany 9 percentage points above the base rate between businesses, 5
+  for consumers (§ 288 BGB); in Austria 9.2 points above the base rate of 1 January or 1 July of the half-year between
+  businesses (§ 456 UGB), 4% for consumers. FilMaNH calculates per period, with every change of the base rate and
+  after every part payment; credit notes reduce the amount from the start. Suggested start: in Germany 30 days after
+  the due date (between businesses only), in Austria the day after the due date; after a reminder, the day after its
+  deadline if that is earlier. For consumers in Germany only after a reminder, unless the invoice carries the
+  **Default notice for consumers** from **Settings › Company** (§ 286 (3) BGB): then also 30 days after the due date.
+  **from** can be changed. If a new base rate is missing, the dialog says so; an update of FilMaNH brings it.
 - **Flat-rate compensation €40.00:** between businesses only; the reminder fee is offset against it (§ 288 (5) BGB,
   § 458 UGB).
 
@@ -817,10 +1578,171 @@ If the customer has other overdue invoices, they are listed under **Other overdu
 same letter (a combined reminder): each with its own interest from its statutory start and, between businesses, its
 own flat-rate compensation; the reminder fee is charged once. Every invoice records the reminder in its history.
 
+Under **Texts** are the **Introduction** and **Closing** of the letter. `{ }` (**Insert placeholder**) inserts values
+such as `{invoices}`, `{deadline}`, `{interest}` or `{fee}`, plus conditional text; `{if several}…{/if}` only appears
+in a combined reminder. You create your own texts per level under **Settings › Company** › **Text templates**; the
+template marked **Default for new documents** then applies to every reminder of that level, also in the dunning run.
+If there are templates of your own, **Text template** chooses between them and the **Default**; the chosen one also
+applies to the email.
+
 Below are the invoice amount, anything already paid, interest, fees and **Amount due**; the letter adds a GiroCode.
 **Create** files the reminder so it can no longer be changed. It then appears under **Reminders** in the document,
 with PDF and email; once attached in the mail program, it counts as sent. A reminder is a letter, not an invoice: no
 VAT and no e-invoice.
+
+**Dunning block:** in the customer details under **Terms**, **Dunning block** stops reminders for a customer, with
+**Reason** (optional) and **To** (empty: indefinitely). While it applies, no reminder can be created; the customer
+file shows **Dunning block until …**, in the dunning run the invoices can’t be selected, and they don’t count under
+**To remind**.
+
+#### Dunning run
+
+![Dunning run](images/50-mahnlauf.png)
+
+**Payments** › **Dunning run** collects all overdue invoices with an open amount, grouped by customer: **Invoice**,
+**Due** with the days since, **So far** (last level, with a running deadline **Deadline …**), **Next level** and
+**Open**. All whose last reminder deadline has passed are ticked, except after a **Final reminder** – then the
+[statement of claim](#statement-of-claim) is the next step. Invoices with **Dunning block** can’t be selected. The
+overview reports “… invoices to dun” and leads here with **Dunning run**.
+
+- **One letter per customer** (default): the selected invoices of a customer go into one combined reminder, at the
+  highest pending level. Unticked, and for invoices without a customer from the customer list, each invoice gets its
+  own letter.
+- **Create … reminders** creates them all at once, with the defaults of the reminder dialog: deadline from the
+  **Reminder deadline**, from the second reminder onwards, once the customer is in default, reminder fee and default
+  interest, between businesses in euros also the flat-rate compensation.
+- Afterwards: **Save all as PDF …** puts all letters in one PDF for printing; **Email** opens a message with the PDF
+  to the customer for each letter and marks it as **sent**. Whatever could not be created is listed below with the
+  reason. **Done** shows the list again.
+
+#### Statement of claim
+
+If a customer doesn’t pay despite reminders, right-clicking them in **Customers** (or **More** (…) in their file)
+offers **Statement of claim …** as soon as something is open for them – for a debt collection agency, a lawyer or the
+online application for a court order for payment (Online-Mahnantrag). Their overdue invoices as of the date under **As
+of** are available to choose from. Per invoice FilMaNH calculates the **Principal**, **Default interest** from the
+statutory start as when sending reminders, **Reminder costs** from the reminders and, between businesses in euros, the
+**Flat-rate compensation** (reminder costs are offset against it); below that the **Total**.
+
+- **Save as PDF …** and **Send by email:** the statement with the customer’s address, in their language.
+- **Copy text for the court claim:** principal claims, interest (points above the base rate, with period), costs and
+  total as text to transfer into the online application.
+
+### Expenses
+
+![Expenses](images/51-ausgaben.png)
+
+**Expenses** in the sidebar manages supplier invoices, i.e. the invoices from your suppliers. The number next to it
+gives invoices to be paid by transfer that are overdue, due in the next three days or whose discount expires by then;
+in red if one is overdue. The overview reports them with **Pay**. Tabs: **Supplier invoices**, **Pay**, **Suppliers**
+and **Cash-basis profit**.
+
+**Supplier invoices** shows **Amount due**, **Overdue** and the year’s expenses net at the top. Only invoices you pay
+by transfer yourself count as **Overdue**; direct debit, card and PayPal are paid automatically. Filters **All**,
+**Open**, **Overdue**, **Paid**, **Cancelled**, plus the year and **Search**; the columns **Number**, **Supplier**,
+**Date**, **Due**, **Amount** and **Status** can be sorted. **Credit note**, e-invoices, invoices with **no receipt**
+and those **in transfer** are marked. **CSV** saves the list with all amounts, also in euros. The right-click offers
+**Open**, **Record payment …** and **Cancel …**; only an invoice without payments can be cancelled, with a **Reason**.
+⌘N or Ctrl+N starts a new supplier invoice.
+
+#### Recording a supplier invoice
+
+![Supplier invoice](images/52-ausgabe.png)
+
+Drag the invoice as PDF, e-invoice (XML) or photo (PNG, JPG, WebP, HEIC) onto the window or choose **Read receipt …**:
+
+- **E-invoices** (XRechnung and ZUGFeRD or Factur-X, as CII or UBL, also the XML in a ZUGFeRD PDF) are read in full:
+  supplier with address, VAT ID and bank details, number, dates, amounts per tax rate, tax case, payment method and
+  early payment discount. FilMaNH checks mandatory details, totals and tax; deviations are shown at the top.
+- **PDFs without an e-invoice and photos** are attached; you enter the details.
+
+If the supplier is already known (same VAT ID, IBAN or name), their defaults apply; otherwise it says “New supplier:
+created on save.” **Record supplier invoice** starts without a file; it is then added with **Receipt …** or by
+dragging.
+
+- **Supplier:** from the list or new; **Edit …** or **Create …** opens their details.
+- **Country** and **Supplier’s VAT ID** (needed for acquisitions and § 13b).
+- **Invoice number**, **Invoice date**, **Service from**, **Service to**, **Due on**.
+- **Credit note from supplier:** money comes back instead of you paying.
+- **Subject** and **Category**, e.g. **Materials and goods**, **Spare parts, tools, maintenance**, **Electricity and
+  energy**, **Software and subscriptions**, **Low-value assets** or **Fixed assets**.
+- **Tax case:** **By country: …** (same country as the company: domestic; EU: acquisition; otherwise § 13b) or fixed
+  **Domestic with input tax**, **Intra-Community acquisition**, **Reverse charge (§ 13b UStG)** (in Austria § 19
+  UStG), **Import (import VAT)** or **Without input tax**.
+- **Currency**, for a foreign currency with **Rate: 1 EUR =**.
+- **Amounts:** per row **Description**, **Category** (**as above**), **Rate**, **Net**, **Tax** and **Gross**; FilMaNH
+  calculates the others from one amount. **Another rate or category** adds a row. Below are **Net**, **Input tax**
+  (for acquisitions and § 13b the tax you owe yourself, which is input tax at the same time; for imports the import
+  VAT paid to customs), **Amount due** and **Open**.
+- **Payment:** **Payment method** (**Bank transfer**, **Direct debit**, **Card**, **PayPal**, **Cash**, **Offset**),
+  **Reference text**, **IBAN**, **BIC**, **Discount (%)** (at most 20) and **Discount until** with the deduction.
+- **Order:** the invoice counts in the order’s post-calculation (see [Orders](#orders)); there, **Record supplier
+  invoice** creates it with the reference right away.
+- **Note:** only for you.
+
+Notes at the top point out anything unusual: tax doesn’t match the rate, no file, VAT ID missing, low-value assets
+above the limit (€800 net, Austria €1,000) or fixed assets below it. If the invoice number already exists for the same
+supplier, “This invoice has already been recorded:” shows the existing one; FilMaNH doesn’t accept the same file a
+second time.
+
+**Record** or **Save** (⌘S or Ctrl+S) files the invoice with its own document number (ER-2026-0001 …). On the right is
+the file, an e-invoice as a readable view; **Save readable view …** saves that as PDF. **File …** attaches further
+files (up to 25 MB). All files are stored unchanged; the imported invoice cannot be removed.
+
+**Record payment …** (for credit notes **Record refund …**) offers **Type** (**Payment**, **Early payment discount**,
+**Allowance**), **With discount: …**, **Payment method**, **Account** and **Note**; if you pay the reduced amount
+within the period, FilMaNH records the discount itself. Payments from the bank statement are marked as such. The
+**History** records when the invoice was recorded, changed, paid or cancelled and which files were added.
+
+#### Suppliers
+
+**Suppliers** lists **Active** or **Archived** suppliers with **Number**, **Name**, **Invoices**, **Open**, **This
+year (net)** and **Last** (date of the last invoice). When an e-invoice is imported, the supplier is created
+automatically, likewise when a supplier invoice with a new name is saved. **New supplier** or a click opens their
+details:
+
+- **Supplier:** **Name**, **Supplier no.** (**automatic**: L-1001 …), address, **VAT ID**, **Tax number**, **Contact
+  person**, **Email**, **Phone**, **Website**, **Our customer no. there**.
+- **Bank:** **IBAN**, **BIC**, **Account holder**.
+- **Defaults** for new supplier invoices: **Category**, **Tax case**, **Payment method**, **Payment term (days)**,
+  **Discount (%)** and **Discount period (days)**.
+- **Note**.
+
+Right-click: **Edit …**, **Archive** or **Reactivate**, **Delete** (only without invoices).
+
+#### Pay
+
+**Pay** lists open supplier invoices with **Supplier** (account holder, IBAN, reference text), **Invoice**, **Due**,
+**Early payment discount** and **Amount**, by discount period and due date. Ticked are those due in the next 7 days or
+already overdue, or whose discount expires within 7 days; the discount is ticked as long as it is offered.
+
+- **Execute on:** the day of the transfer, at the earliest the next bank working day. The discount only applies if
+  this day is within the discount period.
+- **Record payments on the execution date:** the invoices then count as paid, with discount; otherwise the payment
+  comes with the bank statement.
+- **Create transfer file …** saves a SEPA bulk transfer (pain.001) for upload to online banking; this needs your own
+  IBAN in the **Company details**.
+
+Invoices paid by direct debit, card or PayPal are listed under **Without transfer (direct debit, card, PayPal …)**; if
+the IBAN is missing or invalid or the invoice is not in euros, the reason appears in the row. **In a transfer file,
+not yet paid** and **Transfer files** with **Save …** and **Discard …** work as for direct debits; discarding also
+removes the payments recorded with the file that have no bank transaction. In the bank statement FilMaNH recognises
+the transfers from the file (**Own transfer**), individually or as a batch booking.
+
+#### Cash-basis profit
+
+**Cash-basis profit** shows for the current year and the two before it **Income**, **Expenses** and **Result** by
+payment date: per **Month** **Income (net)**, **VAT**, **Expenses (net)**, **Input tax** and **Result**, below that
+**Expenses by category** and **Fixed assets**, which are depreciated over their useful life and are not included in
+the result. For small businesses the overview calculates gross. **PDF** saves it as provisional: without depreciation,
+private withdrawals and contributions, payments to the tax office and expenses without a supplier invoice. It does not
+replace a tax return.
+
+Supplier invoices flow on: the input tax (for acquisitions and § 13b also the tax you owe yourself, for imports the
+import VAT) goes into the VAT return under **Tax**; early payment discount and allowance reduce it in the month of
+payment. The package for the accountant contains the files unchanged in the folder “Eingangsrechnungen” with a list,
+and the DATEV export books them to creditors and expense accounts per category (see [For the
+accountant](#for-the-accountant)).
 
 ### Revenue
 
@@ -831,34 +1753,238 @@ VAT and no e-invoice.
 the overdue part. Below are the revenue per month as a chart and table, and **Per customer** with **Share** and the
 amount outstanding; clicking a customer opens it.
 
+Next to it are the tabs **Contribution margin** and **Key figures**; the year at the top right applies to all three.
+Documents in the currency under Settings › **Costs** are counted; how many of the year’s documents in another currency
+are missing is shown at the top. **CSV** next to a heading saves the table below it as a CSV file.
+
+#### Contribution margin
+
+![Contribution margin](images/53-deckungsbeitrag.png)
+
+At the top **Net revenue** from the lines of the year’s invoices less credit notes, **Costs**, **Contribution margin**
+and **Margin**. Contribution margin and margin only use the revenue for which costs are known; **Costs** names the
+rest as “without costs: … revenue”.
+
+**Customers**, **Items** and **Orders** switch the table:
+
+- **Customers:** invoices, revenue, costs, contribution margin and margin per customer. Invoices of an order carry its
+  actual costs from the post-calculation pro rata by revenue, other lines the costs of their item.
+- **Items:** quantity, revenue and costs from the item (current values). Lines without an item appear under their name
+  with “no item”, advance payments and partial invoices in a separate row without costs.
+- **Orders:** orders with invoices in the year, revenue and costs over the whole order as in the post-calculation
+  ([Orders](#orders)). **Contribution margin I** deducts material, machine, purchased parts and supplier invoices,
+  **Contribution margin II** also labour; the **Margin** refers to II. Without recorded actual costs, the costs of the
+  items apply, marked **Plan**. Clicking the number opens the order.
+
+A **!** at the costs means incomplete: more than 5% of revenue without costs, a line without costs, a print not
+deducted or a spool without a price – the tooltip says what is missing. Negative values are red. Clicking a column
+header sorts, clicking again reverses the order; by default the highest contribution margin comes first.
+
+#### Key figures
+
+- **As of today:** **Open items**, **Overdue**, **To remind** (as in the dunning run), **Orders due in 7 days**,
+  **Follow-ups due**, **Tax returns due** and **Recurring invoices in 7 days**, regardless of the year. A click opens
+  the matching list.
+- **Quotes** of the year by status (**Accepted**, **Declined**, **Expired**, **Open**, **Cancelled**) with count and
+  net amount. The **Quote conversion** is the share of accepted quotes among accepted, declined and expired ones, **by
+  count** and **by value**.
+- **Payment time** of the invoices paid in full during the year: **Avg. to payment** from the invoice date to the last
+  payment, weighted by amount, plus **Avg. payment terms** and **Paid on time**. Below are the ten customers who take
+  longest, with **Avg. days** (red if longer than the average payment term) and **Late**.
+- **Top customers and items:** the ten with the highest **Net revenue** each, with their **Share**.
+
+### Tax
+
+![Tax](images/54-steuer.png)
+
+**Tax** in the sidebar prepares the returns to the tax office, for businesses in Germany and Austria: **Deadlines**,
+**VAT return** (Austria: **UVA**), **ESL** (EC Sales List), **OSS** and [Archive](#archive). FilMaNH doesn’t submit
+anything itself: you enter the figures in Mein ELSTER or FinanzOnline and upload files there. The number at the menu
+item gives returns that are due, in red as soon as a deadline has passed.
+
+They are based on the details under Settings › **Company** › **Tax**:
+
+- **Taxation basis:** **Accrual basis** (by agreed consideration) or **Cash basis** (by consideration received).
+- **VAT return:** **monthly**, **quarterly** or **none, annual only**.
+- **Permanent filing extension** (Germany only): every VAT return one month later. With monthly returns also the
+  **Special advance payment**; FilMaNH deducts it in the return for December (Kz 39).
+- **EC Sales List:** **monthly** or **quarterly**, as soon as a VAT ID is entered. In Austria it follows the period of
+  the UVA.
+- **Distance sales in the EU:** invoices to consumers in other EU countries with the VAT of the country of destination
+  (One-Stop-Shop).
+
+When an amount counts:
+
+- **Accrual basis:** with the supply (date of supply, for a period its end, otherwise the invoice date); credit notes
+  on their date; early payment discount, allowance and bad debt on the day they are recorded (§ 17 UStG). Advance
+  payments only count when paid.
+- **Cash basis:** with the money, partial payments too; FilMaNH works out the VAT from the payment.
+- Always by invoice or supply: intra-Community supplies (invoice date, at the latest the end of the month after the
+  supply) and services to businesses in other EU countries.
+- Documents in another currency count in euros at their rate.
+
+#### Deadlines
+
+**Deadlines** lists all returns per year with period, deadline and status: **Running**, **Open**, **Overdue**,
+**Nothing to file** (ESL and OSS without transactions), **Filed on …** or **Changed since filing**. **Open** or a
+double-click shows the return. The OSS return appears there as soon as **Distance sales in the EU** is on or there are
+distance sales in the year.
+
+- **VAT return Germany:** on the 10th of the following month, with permanent filing extension one month later; with
+  **none, annual only** on 31 July of the following year.
+- **UVA Austria:** on the 15th of the second month after the period.
+- **EC Sales List:** in Germany on the 25th of the following month, in Austria at the end of the following month.
+- **OSS return:** at the end of the month after the quarter.
+
+If a deadline falls on a weekend or a nationwide public holiday (Austria: also Good Friday and 24 December), the next
+working day applies – except for the OSS return.
+
+At the top are notes on thresholds, each with **Settings**:
+
+- **Small business:** threshold exceeded – in Germany €25,000 in the previous year or €100,000 in the current year, in
+  Austria €55,000 or €60,500 – or more than 80% reached in the current year.
+- **Cash accounting** with more than €800,000 revenue in the previous year (Austria €110,000).
+- **VAT return monthly:** in Germany with more than €9,000 VAT in the previous year, in Austria with more than
+  €100,000 revenue. **Quarterly** instead of annually in Germany with more than €2,000.
+- **EC Sales List monthly** if the intra-Community supplies in the current or one of the four previous quarters exceed
+  €50,000.
+- **Distance sales** over €10,000 while **Distance sales in the EU** is off.
+
+Instead of the returns, small businesses see **Turnover last year** and **Turnover this year** with the respective
+limit; VAT return and EC Sales List don’t apply.
+
+Each return shows its deadline at the top. Once the period is over, **Mark as filed …** with **Submitted on** and
+**Note** (e.g. transfer ticket) records that the return has been filed and remembers its figures. If they change
+afterwards, e.g. through an invoice with a date of supply in the period or a payment with the cash basis, it says
+“Changed since filing: please file a corrected return”, in Germany with “(field 10 = 1)”. **Record correction …**
+records the corrected return, **Remove note** (×) takes a note back.
+
+Returns not marked as filed whose period is over appear in the overview and at the menu item until 45 days after the
+deadline; so do filed ones that have changed since.
+
+#### VAT return
+
+![VAT return](images/55-voranmeldung.png)
+
+Year and period at the top; the last completed period is preset. The table shows the fields of the form (Kz) with
+**Taxable amount** and **Tax**: sales by tax rate, exempt and non-taxable sales, in Germany for information
+**Included: reduction for bad debts** (Kz 50). Under **Deductible input tax** are input tax, intra-Community
+acquisitions and § 13b from the supplier invoices ([Expenses](#expenses)). At the bottom **VAT**, **Input tax** and
+Kz 83 **Advance payment** or **Refund** (Austria: KZ 095 **Tax payable**). In Germany the taxable amounts are in whole
+euros, and FilMaNH calculates the tax for Kz 81 and 86 from them as the form does; Austria calculates with cents.
+
+Clicking a field shows the entries behind it: date, document, type (invoice, payment, discount, allowance, bad debt),
+customer, amount and tax; the number opens the document. Documents that can’t be evaluated, e.g. in a foreign currency
+without a rate, are listed as a note below.
+
+- **Document list** saves all entries of the period as CSV, with field, tax case and supplier invoices.
+- **PDF** saves the VAT return for transferring and filing: fields, result and below them the documents per field,
+  always in German.
+- **File for FinanzOnline** (Austria) saves the UVA (U30) as XML for upload. This needs the **Tax number** with 9
+  digits (tax office and tax number) under Settings › **Company**.
+
+#### EC Sales List
+
+**ESL** shows per VAT ID and type (**Intra-EU supply** or **Service**) the total in whole euros, with customer and
+number of documents. With monthly filing in Germany, services appear in the last month of the quarter, for the whole
+quarter. Below a number it says what is missing: “VAT ID missing.”, “Invalid VAT ID.”, “VAT ID invalid according to
+the EU check.” or “VAT ID not verified.” – the number is checked at the customer with **Check**
+([Customers](#customers)).
+
+**File for ELSTER** saves the return as CSV for upload to Mein ELSTER, in Austria **File for FinanzOnline** as XML
+(without Austrian UID numbers, with the tax number as above).
+
+#### OSS
+
+At the top **Distance sales last year** and **Distance sales this year** – net, to consumers in other EU countries –
+next to the **Threshold** of €10,000. If a value is above it and **Distance sales in the EU** is off, FilMaNH points
+this out. Below, the OSS return of the quarter per **Country** and **Tax rate** with **Taxable amount** and **Tax**;
+**CSV** saves it for transfer to the portal (Germany: BZSt, Austria: FinanzOnline). In the VAT return these sales
+appear under Kz 45.
+
+### Archive
+
+![Archive](images/56-archiv.png)
+
+Tax › **Archive** collects what tax audits and retention require.
+
+**Data export for tax audit** (§ 147 (6) AO): choose the period with the buttons (previous year, the three previous
+years, this year, **All**) or with **From** and **To**; the previous year is preset. **Export …** saves a ZIP
+following the German tax authority’s description standard: `index.xml` with DTD and 13 tables as CSV – documents,
+lines, VAT, history, payments, reminders, customers, supplier invoices with lines and payments, suppliers, bank
+transactions and number ranges. Documents count by document date, payments and reminders by their date. Audit software
+such as IDEA reads the ZIP. Afterwards it shows how many records each table has.
+
+**Process documentation:** a prefilled draft from company details, number ranges and settings – processes,
+immutability, logs, data backup, retention and internal control system, always in German. **PDF …** sets it in your
+letterhead, **Text (Markdown) …** saves it for further editing. You complete the parts in square brackets yourself.
+
+**All sales data:** **Export …** saves a ZIP with all sales data as JSON (company, customers, items, documents,
+orders, payments, supplier invoices, bank transactions, tax returns and more) and all files: issued documents,
+reminders, supplier invoices in the original and the orders’ files. `LIESMICH.txt` describes the structure.
+
+**Retention** shows per type the **Retention period**, **Legal basis**, **Count**, the oldest record, how many have
+expired (**Period ended**) and the **Next end of period**:
+
+- **Germany:** 8 years for invoices, credit notes, supplier invoices and bank statements, 6 years for quotes, order
+  confirmations, pro forma invoices and reminders, 10 years for the process documentation; delivery notes without a
+  period.
+- **Austria:** everything 7 years (§ 132 BAO).
+
+The period starts at the end of the calendar year and does not end while the tax assessment period is still running.
+FilMaNH never deletes anything on its own.
+
+**Customers whose periods have ended** lists customers none of whose documents still need to be kept, with **Retain
+until**; restricted ones are marked. Their personal data must then be erased (Art. 17 GDPR) unless something else
+requires keeping it: **Anonymise …** opens the customer ([Customers](#customers)).
+
 ### For the accountant
 
 **For the accountant …** (button at the top of **Invoices**): **Last quarter**, this or last year, or a period with
 **From** and **To**. **Save …** writes a ZIP file with all issued documents of the period as PDFs, in folders by
-document type, the reminders in the folder `Mahnungen` and two lists (column names in German):
+document type, the reminders in the folder `Mahnungen`, the period’s supplier invoices unchanged in the folder
+`Eingangsrechnungen` and these lists (column names in German):
 
 - `Belege.csv`: type, number, date, period of supply, due date, customer with number, country and VAT ID, tax case,
   reference (e.g. the invoice of a credit note), amounts, paid, status, file and checksum. Reminders are listed there
   with the invoice as reference, without amounts.
 - `Umsatzsteuer.csv`: net amount and VAT per tax rate from invoices and credit notes, credit notes negative.
+- `Eingangsrechnungen.csv` (if there are any): own number and invoice number, date, supplier with VAT ID and country,
+  category, tax case, amounts in the invoice currency and in euros, paid, open, status and due date.
 
 Companies in Germany add the folder `DATEV` for import into DATEV with **DATEV booking batch**. The details come from
-the tax office and are kept:
+the accountant and are kept:
 
 - **Adviser number**, **Client number**, **Chart of accounts** (SKR 03 or SKR 04), **Financial year starts**.
 - **Debtors**: **One collective account** for all customers (default 10000) or **One account per customer**. The
   account is then the number under **Account + customer number** plus the digits at the end of the customer number
   (K-1001 → 11001); documents without a customer number go to the number itself. `EXTF_Debitoren.csv` with name,
   address and VAT ID is added.
-- **Accounts**: **G/L account length** and different accounts. Empty means the account of the chart of accounts (grey
-  in the field); there is no default for 0% VAT.
+- Creditors for supplier invoices follow the same choice: **Creditors: collective account** (default 70000) or
+  **Creditors: account + supplier number** plus the digits at the end of the supplier number, then with
+  `EXTF_Kreditoren.csv` (name, address, VAT ID and bank details).
+- **Accounts**: **G/L account length** and different accounts, including separate ones for **Supplier invoices**.
+  Empty means the account of the chart of accounts (grey in the field); there is no default for 0% VAT.
 
-`EXTF_Buchungsstapel_….csv` contains one booking per invoice and tax rate, gross to the revenue account (DATEV works out
-the VAT): debtor on the debit side, on the credit side for credit notes, cash payments to **Cash**. Intra-Community
-supplies and services to businesses in the EU carry the customer's VAT ID. Payments are not included; the tax office
-books them from the bank statements. The batch is not finalised; the tax office does that after checking it. If the
-period spans two financial years, there is one file per year. Documents in a currency other than euros cannot be
-transferred.
+`EXTF_Buchungsstapel_….csv` contains one booking per invoice and tax rate, gross to the revenue account (DATEV works
+out the VAT): debtor on the debit side, on the credit side for credit notes, cash payments to **Cash**.
+Intra-Community supplies and services to businesses in the EU carry the customer’s VAT ID, distance sales (OSS) the
+country of destination and the tax rate. A final invoice only books the remainder; the advance payments are in the
+batch with their own invoices.
+
+FilMaNH always books allowances and bad debts in the period, to sales deductions or bad debt losses. Payments,
+discounts and bank fees are only included with **Also book payments, cash discounts and bank charges**, also for
+invoices from earlier periods, with **Bank**, **Cash** or **PayPal** as cash account; otherwise the accountant books
+them from the bank statements.
+
+Supplier invoices dated within the period go gross, with the creditor on the credit side, to the account of their
+category, the input tax via the BU key (9 for 19%, 8 for 7%); acquisitions, § 13b and import VAT to separate accounts,
+for small businesses gross without input tax. Cancelled ones are left out. An allowance always reduces the expense;
+payments to suppliers and discounts are only included with **Also book payments, cash discounts and bank charges**.
+
+The batch is not finalised; the accountant does that after checking it. If the period spans two financial years, there
+is one file per year. Documents in a currency other than euros appear in the batch with currency, rate and euro
+amount; if one lacks the rate, saving stops with a note.
 
 ## 14. Settings
 
@@ -1034,9 +2160,11 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 
 ![Commands](images/27-befehle.png)
 
-- **⌘K** (Mac) or **Ctrl+K** (Windows): search spools, printers, prints, models, customers, documents and commands.
-- In **Customers**, **Quotes** and **Invoices**: **⌘F** or **Ctrl+F** searches, **⌘N** or **Ctrl+N** adds, arrow keys
-  select, Enter opens, a right-click shows the context menu.
+- **⌘K** (Mac) or **Ctrl+K** (Windows): search spools, printers, prints, models, customers, items, orders, recurring
+  invoices, documents and commands, e.g. **New order**, **Dunning run** or **Tax**.
+- In **Customers**, **Items**, **Orders**, **Quotes** and **Invoices**: **⌘F** or **Ctrl+F** searches, **⌘N** or
+  **Ctrl+N** adds, arrow keys select, Enter opens, a right-click shows the context menu. In **Expenses**, **⌘N** or
+  **Ctrl+N** adds a supplier invoice.
 - **F1**: [help](#14-settings).
 - **⌘[** or **⌘←** (Mac) or **Alt+←** (Windows), the back button of the mouse or the arrow before the page title: one
   step back along the way you came; **⌘]** or **Alt+→** or the forward button of the mouse goes forward again.

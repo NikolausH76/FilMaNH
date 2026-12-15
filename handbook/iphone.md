@@ -177,13 +177,51 @@ The **Scan** tab recognises:
 </p>
 
 The **Sales** tab appears once sales are set up on the computer (**Settings › Company**). At the top is the open
-amount, below it what is overdue and due for a reminder. **Open**, **To remind** and **All** filter the issued
-invoices.
+amount, below it what is overdue and due for a reminder. **Orders**, **Customers** and **Follow-ups** lead on (with
+FilMaNH 2.0.0 or later on the main device). **Open**, **To remind** and **All** filter the issued invoices.
 
 An invoice shows the PDF – swipe to turn pages, pinch to zoom – along with the amount, payments and what is still open.
 **Share …** passes the PDF on, e.g. by email; for invoices it contains the e-invoice. **Record payment** suggests the
 open amount, within the discount period also the amount with discount; date (up to today) and note can be changed.
 Issuing, reminders and cancelling only work on the computer.
+
+### Orders
+
+<p>
+  <img src="images/iphone-auftraege.png" width="240" alt="Orders">
+  <img src="images/iphone-auftrag.png" width="240" alt="Order">
+</p>
+
+At the top are the open orders, the overdue ones and those due in the next 7 days, below them the order backlog and
+the value of open quotes. **Open** shows the running orders by delivery date, **All** also paid, cancelled and lost
+ones. A missed delivery date is red, an exclamation mark flags high (orange) or urgent (red) priority; the bar shows
+how much has been delivered, the printer symbol running prints.
+
+An order shows customer, status and priority, **Delivery date**, **Received**, **Order number** and how much is
+**Delivered**, plus **Order value**, **Still to invoice**, **Invoiced** and **Open**. Below are the **Contact person**
+to call or write to, **Production** per project with finished and running prints, the **Items** with delivered and
+ordered quantity, the **Documents** – tap an invoice to open it –, **Delivery address** and **Note**. The flag at the
+top sets the **Status** by hand; **Status from documents** lets it follow the documents and prints again. Creating
+orders and writing documents is done on the computer.
+
+### Customers and follow-ups
+
+<p>
+  <img src="images/iphone-kunde.png" width="240" alt="Customer">
+  <img src="images/iphone-wiedervorlagen.png" width="240" alt="Follow-ups">
+</p>
+
+**Customers** lists the customers with number, city, open amount and due follow-ups; search finds name, number and
+city, the archive symbol at the top shows archived ones. In the customer file, **Call**, **Email**, **Map** and
+**Website** open the phone, mail app, maps and browser. Below are **Revenue**, **Open**, **Credit**, **VAT ID** and a
+**Dunning block**, then **Follow-ups**, **Activities**, **Contact person**, **Delivery addresses**, **Orders**,
+**Documents** and **Note**. A restricted customer is read-only.
+
+The pencil symbol at the top right of the customer file or **Log activity** below the activities logs a **Note**, a **Call**, an **Email**, a **Meeting** or a **Follow-up**: date (up to today) or **Due on**,
+and text. If you called from the customer file, it is offered as a **Call** right away when you come back.
+
+**Follow-ups** collects the open follow-ups of all customers, **Due** (up to today) and **Later**. The circle ticks one
+off, tapping opens the customer. Done ones are listed in the customer file under activities; swipe left and **Reopen** brings one back.
 
 ## 9. Settings
 
