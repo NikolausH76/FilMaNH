@@ -3,7 +3,7 @@
 *[Deutsch](../handbuch/README.md) · English · [iPhone app](iphone.md) · [Android app](android.md) · [Station](station.md)*
 
 FilMaNH keeps track of your filament spools and deducts what every print uses, automatically. It runs locally on
-your computer and reads from the printers on your network (Bambu Lab, Snapmaker U1, experimentally also Klipper, Creality and Prusa); on a printer it only deletes files you
+your computer and reads from the printers on your network (Bambu Lab, Snapmaker U1, experimentally also Klipper, Creality, Prusa, Anycubic, Elegoo and Flashforge); on a printer it only deletes files you
 confirm.
 
 1. [Installation](#1-installation)
@@ -55,8 +55,8 @@ Then FilMaNH searches your network for printers and asks for each one whether to
 
 ![Printer found](images/02-setup-suche.png)
 
-- **Access code:** If Bambu Studio is set up on the computer, FilMaNH takes the code from there. Otherwise you find
-  it on the printer under **Settings › WLAN**.
+- **Access code:** If Bambu Studio or OrcaSlicer is set up on the computer, FilMaNH takes the code from there.
+  Otherwise you find it on the printer under **Settings › WLAN**.
 - **Password** (Prusa): on the printer under **Settings › Network › PrusaLink**, see [Other
   printers](#other-printers-experimental).
 - **Purchase price** (optional): for the machine costs, see [Settings](#14-settings).
@@ -148,8 +148,8 @@ are.
 Type brand, material or colour into the search field, e.g. “sunlu petg white”. Filaments you already have are listed
 first under **Existing**, below them the **Catalog** with more than 7,000 filaments; picking one fills in colour, net
 weight and empty spool weight. Optionally add the price (gross or net), location and **Quantity**: 3 creates three
-spools, each with its own number. If a filament is not in the catalog: **Without catalog** and enter it yourself.
-Your own filament presets from Bambu Studio are in the catalog too.
+spools, each with its own number. If a filament is not in the catalog: **Without catalog** and enter it yourself. Your
+own filament presets from Bambu Studio and OrcaSlicer are in the catalog too.
 
 **Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
 yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
@@ -365,7 +365,7 @@ fetch timelapses from the U1.
 
 ### Other printers (experimental)
 
-FilMaNH also reads Klipper printers, Creality and Prusa. These connections are built from the sources of open projects
+FilMaNH also reads Klipper printers, Creality, Prusa, Anycubic, Elegoo and Flashforge. These connections are built from the sources of open projects
 and checked in the simulator, but not yet tried on a real device; such printers are marked **experimental**. A short
 [report](https://github.com/NikolausH76/FilMaNH/issues) helps.
 
@@ -382,9 +382,35 @@ and checked in the simulator, but not yet tried on a real device; such printers 
 - **Prusa** (MK3.5, MK3.9, MK4/MK4S, MINI, XL, CORE One) via PrusaLink: FilMaNH asks for the **Password**, found on the
   printer under **Settings › Network › PrusaLink**. Only then does FilMaNH know the serial number. The MMU3 appears as
   **MMU**, the XL under **Heads**. PrusaLink has neither camera nor light; FilMaNH books cancelled prints by print time.
+- **Anycubic** (Kobra 3, Kobra 4, Kobra S1, Kobra X): only in **LAN mode**, turned on at the printer under **Settings ›
+  Network › LAN Mode**; it needs no access code. In LAN mode the Anycubic app and printing via the cloud don’t work;
+  with newer firmware it also removes the printer from your Anycubic account, and it stays removed after you turn LAN
+  mode off. The slots appear as **ACE 1** with **Slot 1** to **4**, without an ACE as the external spool. The printer
+  reports the usage, often only after the end; FilMaNH estimates cancelled prints from the layer. **Light** works on the
+  Kobra S1. For the live image FilMaNH turns the camera on and off again afterwards; meanwhile the printer turns its
+  light on, and the first picture takes a few seconds. Kobra 2 and older don’t work.
+- **Elegoo** (Centauri Carbon): no login, nothing to set up on the printer. The four slots of the Canvas appear as
+  **Canvas** with **Slot 1** to **4**; without a Canvas the spool is external. The printer doesn’t hand over the print
+  file while printing: grams and booking follow shortly after the end, cancelled prints up to the last layer. For files
+  from a USB drive you enter the usage by hand. **Light** and **Live** work; the printer has only a few places for the
+  image – if it stays off, close other programs that show it.
+- **Elegoo Centauri Carbon 2**: only in **LAN mode**, turned on at the printer under **Settings › Network › LAN Mode**.
+  If an **Access code** is set there, FilMaNH asks for it. In LAN mode the Elegoo app and printing via the cloud don’t
+  work. Canvas, usage, **Light** and **Live** as with the Centauri Carbon. A print that ran while FilMaNH was off and
+  was cancelled appears as **End unknown**: the printer doesn’t say how far it got.
+- **Flashforge** (Adventurer 5M and 5M Pro, AD5X, Creator 5 and 5 Pro, Guider 4): usually only in **LAN mode**, turned
+  on at the printer in its network settings. The **Access code** is there too (“Check Code”, eight digits and lower-case
+  letters). In LAN mode the Flashforge app and printing via the cloud don’t work. The slots of the AD5X appear as
+  **IFS** with **Slot 1** to **4**, the holder next to it as the external spool; the Creator 5 is listed under
+  **Heads**. Only the AD5X reports grams per filament, the others the total: if more than one spool is possible on the
+  Creator 5, you enter the usage by hand. FilMaNH estimates cancelled prints from the progress. **Light** works on the
+  5M Pro and the Creator 5, **Live** only if the printer has a camera.
 
-For all three, **Storage** shows the print files and deletes them on request, never during a print. What ran while
-FilMaNH was off is caught up from the printer’s print history for Klipper and Creality; PrusaLink keeps none.
+If the camera of an Elegoo or Flashforge printer is off, FilMaNH turns it on for **Live** and off again afterwards.
+
+Except for Flashforge, **Storage** shows the print files and deletes them on request, never during a print. What ran
+while FilMaNH was off is caught up from the printer’s print history for Klipper, Creality and Elegoo; Prusa, Anycubic
+and Flashforge keep none.
 
 ### Assign a spool
 
@@ -440,11 +466,11 @@ creates your own. Tasks that are due also appear on the overview, there with **D
 
 ![Check print file](images/13-druckdatei.png)
 
-Find out before printing whether the filament is enough: in Bambu Studio export the sliced plate as `.gcode.3mf`
-and drop it onto the FilMaNH window or choose it via **Check print file**. FilMaNH shows for each filament which
-spools are enough and estimates the cost (material, electricity, machine). If no single spool is enough but two
-identical ones are, it shows **enough together** with both numbers. If the filament is abrasive and the nozzle is
-stainless steel or brass, a warning is shown. **Selling price** (expand) calculates a price from the costs, as in
+Find out before printing whether the filament is enough: in Bambu Studio or OrcaSlicer export the sliced plate as
+`.gcode.3mf` and drop it onto the FilMaNH window or choose it via **Check print file**. FilMaNH shows for each
+filament which spools are enough and estimates the cost (material, electricity, machine). If no single spool is enough
+but two identical ones are, it shows **enough together** with both numbers. If the filament is abrasive and the nozzle
+is stainless steel or brass, a warning is shown. **Selling price** (expand) calculates a price from the costs, as in
 [projects](#9-projects). If the file contains several plates, choose the plate at the top.
 
 ## 8. History
@@ -480,7 +506,8 @@ deleted.
   below.
 - **Spool changed during the print** (e.g. to the spare spool in the AMS): the filament is listed with its sections
   per spool and layer; each section is deducted separately.
-- **Open in Bambu Studio** opens the kept print file. If the model comes from MakerWorld, **MakerWorld** leads there.
+- **Open in slicer** opens the kept print file with the program the system uses for 3MF files, e.g. Bambu Studio or
+  OrcaSlicer. If the model comes from MakerWorld, **MakerWorld** leads there.
 - **Project:** assign the print to a [project](#9-projects) or create one with **New project …**; closed projects are
   not offered. **Selling price** (expand) calculates the price for this print. Below it a **Note**.
 - **…** menu: **Mark as waste** (part unusable – counts as a failed print in the statistics; **Not waste** undoes
@@ -560,8 +587,8 @@ All prints grouped by model, with count, cost and cancellations; search by name.
 Cost, material, success rate and all prints of the model.
 
 - **Source files:** **Attach file …** (or drag files into the window) takes project 3MF, STL, STEP and OBJ; FilMaNH
-  keeps a copy in the data folder and suggests the files recently opened in Bambu Studio to **Attach**. **3D** shows
-  the real model for STL and 3MF, **Open** opens the file with the program the system uses for it.
+  keeps a copy in the data folder and suggests the files recently opened in Bambu Studio or OrcaSlicer to **Attach**.
+  **3D** shows the real model for STL and 3MF, **Open** opens the file with the program the system uses for it.
 - **…** menu: **Rename** and **Merge with another model** (e.g. for two versions of the same model). **Detach** on a
   print removes it from this model.
 
@@ -2040,9 +2067,9 @@ files and timelapses may use.
 
 - **Download timelapses:** once after the print, as soon as the printer has finished writing it. Photo, playback
   and saving then no longer need the printer.
-- **Take print files from Bambu Studio:** when you print from Bambu Studio on this computer, Bambu Studio briefly
-  stores the print file and FilMaNH takes it. This way usage is booked even if the printer does not provide the
-  file. Nothing to set up.
+- **Take print files from the slicer:** when you print from Bambu Studio or OrcaSlicer on this computer, the slicer
+  briefly stores the print file and FilMaNH takes it. This way usage is booked even if the printer does not provide
+  the file. Nothing to set up.
 - **Humidity in statistics:** shows “Humidity and failed prints” in Statistics. FilMaNH always records the
   humidity at print start, even when the switch is off.
 
@@ -2074,8 +2101,8 @@ sets that up. What the station can do is described in the [handbook for the stat
 ![Pair station](images/31-station-koppeln.png)
 
 **Main device:** a FilMaNH Station that works on its own can be the main device. It then connects the printers and
-keeps the inventory; this computer only shows it and brings it the print files from Bambu Studio. **Search for
-station** finds it on your home network, **Pair** shows a code that you allow on the station.
+keeps the inventory; this computer only shows it and brings it the print files from Bambu Studio and OrcaSlicer.
+**Search for station** finds it on your home network, **Pair** shows a code that you allow on the station.
 
 - **Transfer …** sends all data of this computer to the station: inventory, prints with their print folders (without
   timelapse videos), photos, filament catalog and access codes. Only once the station confirms the takeover does
@@ -2177,8 +2204,8 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 
 - All data stays on your computer, including print files, photos and timelapses, in the app’s data folder
   (Settings › Data › **Data folder** › **Open**).
-- With **Take print files from Bambu Studio**, FilMaNH reads the print files Bambu Studio stores while printing on
-  this computer – nothing else.
+- With **Take print files from the slicer**, FilMaNH reads the print files Bambu Studio and OrcaSlicer store while
+  printing on this computer – nothing else.
 - No account, no cloud. FilMaNH reads from the printers and never controls them – except the chamber light, which it
   switches only when you click or as you set it. On a printer's storage it only deletes files you select under
   **Storage** and confirm. Access codes are stored in the system keychain.
@@ -2203,10 +2230,10 @@ subnet (“also in subnet”) or the IP address under Settings › Printers. If 
 up, FilMaNH searches there automatically.
 
 **A printer shows “connecting …” although it is switched on.** Printers accept only a few direct connections from the
-network at the same time. These include Bambu Studio or Orca Slicer (when they are connected directly to the
-printer), Home Assistant and similar programs – but not the Bambu Handy app, which goes through Bambu’s cloud.
-FilMaNH keeps trying by itself and catches up on the print once it is connected again; the print itself is not
-affected. If it stays that way, close another connected program or update the printer’s firmware.
+network at the same time. These include Bambu Studio or OrcaSlicer (when they are connected directly to the printer),
+Home Assistant and similar programs – but not the Bambu Handy app, which goes through Bambu’s cloud. FilMaNH keeps
+trying by itself and catches up on the print once it is connected again; the print itself is not affected. If it stays
+that way, close another connected program or update the printer’s firmware.
 
 **“macOS denies FilMaNH access to the local network”.** System Settings › Privacy & Security › **Local Network**: turn
 on FilMaNH (the **Open System Settings** button on the overview and when adding a printer takes you there), then
@@ -2219,8 +2246,9 @@ network itself and connects to the new address. If that doesn’t work: under Se
 **“Wrong access code”.** The code on the printer has changed (e.g. after a reset). Under Settings › Printers enter
 the IP address and the new code and click **Update** – assignments and history are kept.
 
-**Do I have to switch on LAN-only mode or developer mode on the printer?** No. Only the video under **Live** needs
-**LAN Mode Liveview** on (see [Printers](#6-printers)).
+**Do I have to switch on LAN-only mode or developer mode on the printer?** No. Only the video under **Live** needs **LAN
+Mode Liveview** on (see [Printers](#6-printers)). Anycubic, Flashforge and the Elegoo Centauri Carbon 2 need LAN mode
+(see [Other printers](#other-printers-experimental)).
 
 **Live shows no image.** “Video over LAN is off on the printer”: switch on **LAN Mode Liveview** at the printer.
 “Camera busy”: close other live views, e.g. in Bambu Studio. If there is a firewall between computer and printer,

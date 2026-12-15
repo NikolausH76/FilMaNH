@@ -62,8 +62,8 @@ On the left, the selected printer is shown large: picture, the current print wit
 in the AMS. On the right are all printers, printing ones first; tap one to select it. **Details** leads to AMS slots
 with spools, chamber light, printer storage, maintenance and printer settings. **Live view** shows the camera, with
 the same selection at the side. **Show all printers** shows all live views at once. **Check print file** tells you
-before printing whether the spools are enough and what it costs – with files from Bambu Studio on the computer or from
-a USB stick.
+before printing whether the spools are enough and what it costs – with files from Bambu Studio or OrcaSlicer on the
+computer or from a USB stick.
 
 The usage of a print is booked automatically. Only when no spool fits does it stay under **Open** in the history and
 wait for you to choose the spool.
@@ -98,8 +98,8 @@ The sections are on the left with their current state; they are used right there
 - **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)
   with a label roll or an A4/US Letter sheet, as on the computer; for sheets **Start at label**.
 - **Computers and phones:** switch the **Main device**, paired devices, **Pair phone**. If FilMaNH on the computer
-  uses the station as its main device, it brings the print files from Bambu Studio by itself; otherwise a computer can
-  be paired for this under **Print files from the computer**.
+  uses the station as its main device, it brings the print files from Bambu Studio and OrcaSlicer by itself; otherwise
+  a computer can be paired for this under **Print files from the computer**.
 - **Data:** **Backups** (SD card and USB stick, when the station is the main device), **Export and import**,
   **Spoolman**, update the filament **Catalog**.
 - **System:** Wi-Fi, country and time, language, updates, **Restart** and **Shut down**.
@@ -114,6 +114,6 @@ own sounds.
 
 Writing quotes and invoices, reminders, cancelling, creating and editing customers, creating and editing orders,
 delivery notes and invoices from an order, expenses, recurring invoices, tax and archive, company and letterhead,
-DATEV, attaching source files to models and opening them in Bambu Studio. The station shows the buttons for these and tells
-you where it works when you tap them: on the paired computer or – without a computer – with a QR code to the free
-FilMaNH for Mac and Windows.
+DATEV, attaching source files to models and opening them in the slicer. The station shows the buttons for these and
+tells you where it works when you tap them: on the paired computer or – without a computer – with a QR code to the
+free FilMaNH for Mac and Windows.

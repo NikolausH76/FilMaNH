@@ -3,7 +3,7 @@
 *Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md) · [Station](station.md)*
 
 FilMaNH verwaltet deine Filamentspulen und bucht den Verbrauch jedes Drucks automatisch ab. Das Programm läuft
-lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1, experimentell auch Klipper, Creality und Prusa); auf einem Drucker löscht es nur Dateien,
+lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1, experimentell auch Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge); auf einem Drucker löscht es nur Dateien,
 wenn du es bestätigst.
 
 1. [Installation](#1-installation)
@@ -55,8 +55,8 @@ Dann sucht FilMaNH die Drucker im Netzwerk und fragt für jeden einzeln, ob er h
 
 ![Drucker gefunden](bilder/02-setup-suche.png)
 
-- **Zugangscode:** Ist Bambu Studio auf dem Rechner eingerichtet, übernimmt FilMaNH den Code von dort. Sonst steht
-  er am Drucker unter **Einstellungen › WLAN**.
+- **Zugangscode:** Ist Bambu Studio oder OrcaSlicer auf dem Rechner eingerichtet, übernimmt FilMaNH den Code von dort.
+  Sonst steht er am Drucker unter **Einstellungen › WLAN**.
 - **Passwort** (Prusa): steht am Drucker unter **Einstellungen › Netzwerk › PrusaLink**, siehe [Weitere
   Drucker](#weitere-drucker-experimentell).
 - **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#14-einstellungen).
@@ -144,11 +144,11 @@ bleiben dabei stehen.
 
 ![Neue Spule](bilder/04-neue-spule.png)
 
-Hersteller, Material oder Farbe ins Suchfeld tippen, z.B. „sunlu petg weiß“. Filamente, die du schon hast, stehen
-oben unter **Vorhanden**, darunter der **Katalog** mit über 7.000 Filamenten; die Auswahl füllt Farbe, Füllmenge und
+Hersteller, Material oder Farbe ins Suchfeld tippen, z.B. „sunlu petg weiß“. Filamente, die du schon hast, stehen oben
+unter **Vorhanden**, darunter der **Katalog** mit über 7.000 Filamenten; die Auswahl füllt Farbe, Füllmenge und
 Leergewicht aus. Dazu optional Preis (brutto oder netto), Lagerort und **Anzahl**: Bei 3 entstehen drei Spulen mit
-eigener Nummer. Steht ein Filament nicht im Katalog: **Ohne Katalog** und selbst eintragen.
-Auch deine eigenen Filamentprofile aus Bambu Studio stehen im Katalog.
+eigener Nummer. Steht ein Filament nicht im Katalog: **Ohne Katalog** und selbst eintragen. Auch deine eigenen
+Filamentprofile aus Bambu Studio und OrcaSlicer stehen im Katalog.
 
 **Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes
 Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivierten) Spule, deren altes Etikett mit ihr
@@ -365,7 +365,7 @@ holt FilMaNH vom U1 nicht.
 
 ### Weitere Drucker (experimentell)
 
-FilMaNH liest auch Klipper-Drucker, Creality und Prusa. Diese Anbindungen sind nach den Quellen offener Projekte gebaut
+FilMaNH liest auch Klipper-Drucker, Creality, Prusa, Anycubic, Elegoo und Flashforge. Diese Anbindungen sind nach den Quellen offener Projekte gebaut
 und im Simulator geprüft, aber noch an keinem echten Gerät erprobt; solche Drucker tragen den Hinweis **experimentell**.
 Eine kurze [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
 
@@ -383,10 +383,37 @@ Eine kurze [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
   am Drucker unter **Einstellungen › Netzwerk › PrusaLink**. Die Seriennummer kennt FilMaNH erst danach. Der MMU3
   erscheint als **MMU**, der XL unter **Köpfe**. PrusaLink hat weder Kamera noch Licht; abgebrochene Drucke bucht
   FilMaNH nach der Druckzeit.
+- **Anycubic** (Kobra 3, Kobra 4, Kobra S1, Kobra X): nur im **LAN-Modus**, einzuschalten am Drucker unter
+  **Einstellungen › Netzwerk › LAN-Modus**; einen Zugangscode braucht er nicht. Im LAN-Modus gehen die Anycubic-App und
+  das Drucken über die Cloud nicht; mit neuerer Firmware nimmt er den Drucker auch aus deinem Anycubic-Konto, und dort
+  bleibt er nach dem Ausschalten entfernt. Die Plätze erscheinen als **ACE 1** mit **Slot 1** bis **4**, ohne ACE als
+  externe Spule. Den Verbrauch meldet der Drucker, oft erst nach dem Ende; abgebrochene Drucke schätzt FilMaNH über die
+  Schicht. **Licht** gibt es am Kobra S1. Für das **Live-Bild** schaltet FilMaNH die Kamera ein und danach wieder aus;
+  solange macht der Drucker sein Licht an, und bis zum ersten Bild dauert es einige Sekunden. Kobra 2 und ältere gehen
+  nicht.
+- **Elegoo** (Centauri Carbon): ohne Anmeldung, am Drucker ist nichts einzustellen. Die vier Plätze des Canvas erscheinen
+  als **Canvas** mit **Slot 1** bis **4**, ohne Canvas hängt die Spule extern. Im Druck gibt der Drucker die Druckdatei
+  nicht heraus: Gramm und Buchung kommen kurz nach dem Ende, abgebrochene Drucke bis zur letzten Schicht. Bei Dateien
+  vom USB-Stick trägst du den Verbrauch von Hand ein. **Licht** und **Live** gehen; für das Bild hat der Drucker nur
+  wenige Plätze – bleibt es aus, schließe andere Programme, die es zeigen.
+- **Elegoo Centauri Carbon 2**: nur im **LAN-Modus**, einzuschalten am Drucker unter **Einstellungen › Netzwerk ›
+  LAN-Modus**. Ist dort ein **Zugangscode** vergeben, fragt FilMaNH danach. Im LAN-Modus gehen die Elegoo-App und das
+  Drucken über die Cloud nicht. Canvas, Verbrauch, **Licht** und **Live** wie beim Centauri Carbon. Lief ein Druck,
+  während FilMaNH aus war, und wurde abgebrochen, steht er unter **Ende offen**: Wie weit er kam, sagt der Drucker
+  nicht.
+- **Flashforge** (Adventurer 5M und 5M Pro, AD5X, Creator 5 und 5 Pro, Guider 4): meist nur im **LAN-Modus**,
+  einzuschalten am Drucker in den Netzwerk-Einstellungen. Dort steht auch der **Zugangscode** („Check Code“, acht
+  Zeichen aus Ziffern und Kleinbuchstaben). Im LAN-Modus gehen die Flashforge-App und das Drucken über die Cloud nicht.
+  Die Plätze des AD5X erscheinen als **IFS** mit **Slot 1** bis **4**, der Halter daneben als externe Spule; der Creator
+  5 steht unter **Köpfe**. Nur der AD5X nennt die Gramm je Filament, die anderen die Summe: Kommt am Creator 5 mehr als
+  eine Spule in Frage, trägst du den Verbrauch von Hand ein. Abgebrochene Drucke schätzt FilMaNH über den Fortschritt.
+  **Licht** gibt es am 5M Pro und am Creator 5, **Live** nur, wenn der Drucker eine Kamera hat.
 
-Bei allen dreien zeigt **Speicher** die Druckdateien und löscht sie auf Wunsch, nie während eines Drucks. Was lief,
-während FilMaNH aus war, holt es bei Klipper und Creality aus dem Druckverlauf des Druckers nach; PrusaLink führt
-keinen.
+Läuft die Kamera bei Elegoo oder Flashforge nicht, schaltet FilMaNH sie für **Live** ein und danach wieder aus.
+
+Außer bei Flashforge zeigt **Speicher** die Druckdateien und löscht sie auf Wunsch, nie während eines Drucks. Was lief,
+während FilMaNH aus war, holt es bei Klipper, Creality und Elegoo aus dem Druckverlauf des Druckers nach; Prusa,
+Anycubic und Flashforge führen keinen.
 
 ### Spule zuordnen
 
@@ -442,11 +469,11 @@ legt eigene an. Fällige Aufgaben stehen auch in der Übersicht, dort ebenfalls 
 
 ![Druckdatei prüfen](bilder/13-druckdatei.png)
 
-Vor dem Druck klären, ob das Filament reicht: In Bambu Studio die geslicte Platte als `.gcode.3mf` exportieren und
-auf das FilMaNH-Fenster ziehen oder über **Druckdatei prüfen** auswählen. FilMaNH zeigt je Filament, welche
-Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Reicht keine Spule allein, aber zwei gleiche
-zusammen, steht **reicht zusammen** mit beiden Nummern. Ist das Filament abrasiv und die Düse aus Edelstahl oder
-Messing, steht eine Warnung dabei. **Verkaufspreis** (aufklappen) rechnet aus den Kosten einen Preis wie bei den
+Vor dem Druck klären, ob das Filament reicht: In Bambu Studio oder OrcaSlicer die geslicte Platte als `.gcode.3mf`
+exportieren und auf das FilMaNH-Fenster ziehen oder über **Druckdatei prüfen** auswählen. FilMaNH zeigt je Filament,
+welche Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Reicht keine Spule allein, aber zwei
+gleiche zusammen, steht **reicht zusammen** mit beiden Nummern. Ist das Filament abrasiv und die Düse aus Edelstahl
+oder Messing, steht eine Warnung dabei. **Verkaufspreis** (aufklappen) rechnet aus den Kosten einen Preis wie bei den
 [Projekten](#9-projekte). Hat die Datei mehrere Platten, lässt sich oben die Platte wählen.
 
 ## 8. Verlauf
@@ -482,8 +509,8 @@ Laufende Drucke lassen sich nicht löschen.
   mit Link.
 - **Spule im Druck gewechselt** (z.B. auf die Ersatzspule im AMS): Das Filament steht mit seinen Abschnitten je Spule
   und Schicht da; gebucht wird je Abschnitt.
-- **In Bambu Studio öffnen** öffnet die aufbewahrte Druckdatei. Stammt das Modell von MakerWorld, führt
-  **MakerWorld** dorthin.
+- **Im Slicer öffnen** öffnet die aufbewahrte Druckdatei mit dem Programm, das das System für 3MF-Dateien nimmt, z.B.
+  Bambu Studio oder OrcaSlicer. Stammt das Modell von MakerWorld, führt **MakerWorld** dorthin.
 - **Projekt:** den Druck einem [Projekt](#9-projekte) zuordnen oder mit **Neues Projekt …** eines anlegen;
   abgeschlossene Projekte stehen nicht zur Auswahl. **Verkaufspreis** (aufklappen) rechnet den Preis für diesen
   Druck. Darunter eine **Notiz**.
@@ -566,9 +593,9 @@ Alle Drucke nach Modell zusammengefasst, mit Anzahl, Kosten und Abbrüchen; Such
 Kosten, Material, Erfolgsquote und alle Drucke des Modells.
 
 - **Quelldateien:** **Datei anhängen …** (oder Dateien ins Fenster ziehen) nimmt Projekt-3MF, STL, STEP und OBJ auf;
-  FilMaNH legt eine Kopie im Datenordner ab und schlägt die zuletzt in Bambu Studio geöffneten Dateien zum
-  **Anhängen** vor. **3D** zeigt bei STL und 3MF das echte Modell, **Öffnen** öffnet die Datei mit dem Programm, das
-  das System dafür nimmt.
+  FilMaNH legt eine Kopie im Datenordner ab und schlägt die zuletzt in Bambu Studio oder OrcaSlicer geöffneten Dateien
+  zum **Anhängen** vor. **3D** zeigt bei STL und 3MF das echte Modell, **Öffnen** öffnet die Datei mit dem Programm,
+  das das System dafür nimmt.
 - Menü **…**: **Umbenennen** und **Mit anderem Modell zusammenführen** (z.B. für zwei Versionen desselben Modells).
   **Abtrennen** an einem Druck löst ihn aus diesem Modell.
 
@@ -2080,8 +2107,8 @@ und Zeitraffer höchstens belegen.
 
 - **Zeitraffer herunterladen:** einmal nach dem Druck, sobald der Drucker ihn fertig geschrieben hat. Foto,
   Abspielen und Speichern brauchen dann den Drucker nicht mehr.
-- **Druckdateien aus Bambu Studio übernehmen:** Druckst du aus Bambu Studio auf diesem Rechner, legt Bambu Studio
-  die Druckdatei kurz ab, und FilMaNH übernimmt sie. So wird auch gebucht, wenn der Drucker die Datei nicht
+- **Druckdateien aus dem Slicer übernehmen:** Druckst du aus Bambu Studio oder OrcaSlicer auf diesem Rechner, legt der
+  Slicer die Druckdatei kurz ab, und FilMaNH übernimmt sie. So wird auch gebucht, wenn der Drucker die Datei nicht
   herausgibt. Einzurichten ist nichts.
 - **Feuchte in der Auswertung:** zeigt in der Auswertung „Feuchte und Fehldrucke“. Die Feuchte beim Druckstart
   hält FilMaNH immer fest, auch wenn der Schalter aus ist.
@@ -2114,8 +2141,8 @@ sonst richtet **Freigeben** das ein. Was die Station kann, steht im [Handbuch f�
 ![Station koppeln](bilder/31-station-koppeln.png)
 
 **Hauptgerät:** Eine FilMaNH Station, die allein arbeitet, kann das Hauptgerät sein. Sie verbindet dann die Drucker
-und führt den Bestand; dieser Rechner zeigt ihn nur an und bringt ihr die Druckdateien aus Bambu Studio. **Station
-suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Station erlaubst.
+und führt den Bestand; dieser Rechner zeigt ihn nur an und bringt ihr die Druckdateien aus Bambu Studio und
+OrcaSlicer. **Station suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Station erlaubst.
 
 - **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
   Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet
@@ -2223,8 +2250,8 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 
 - Alle Daten liegen auf deinem Rechner, auch Druckdateien, Fotos und Zeitraffer, im Datenordner der App
   (Einstellungen › Daten › **Datenordner** › **Öffnen**).
-- Mit **Druckdateien aus Bambu Studio übernehmen** liest FilMaNH die Druckdateien, die Bambu Studio beim Drucken
-  auf diesem Rechner ablegt – nichts sonst.
+- Mit **Druckdateien aus dem Slicer übernehmen** liest FilMaNH die Druckdateien, die Bambu Studio und OrcaSlicer beim
+  Drucken auf diesem Rechner ablegen – nichts sonst.
 - Kein Konto, keine Cloud. FilMaNH liest die Drucker aus und steuert sie nicht – bis auf das Innenlicht, das es nur
   auf Klick oder nach deiner Einstellung schaltet. Auf dem Speicher eines Druckers löscht es nur Dateien, die du
   unter **Speicher** auswählst und bestätigst. Zugangscodes liegen im Schlüsselbund des Systems.
@@ -2250,7 +2277,7 @@ unter Einstellungen › Drucker das Netz („auch in Netz“) oder die IP-Adress
 diesem Netz eingerichtet, sucht FilMaNH dort von selbst mit.
 
 **Bei einem Drucker steht „verbinde …“, obwohl er an ist.** Drucker nehmen nur wenige direkte Verbindungen aus dem
-Netzwerk gleichzeitig an. Dazu zählen auch Bambu Studio oder Orca Slicer (wenn sie direkt mit dem Drucker verbunden
+Netzwerk gleichzeitig an. Dazu zählen auch Bambu Studio oder OrcaSlicer (wenn sie direkt mit dem Drucker verbunden
 sind), Home Assistant und ähnliche Programme – die Bambu-Handy-App nicht, sie läuft über Bambus Cloud. FilMaNH
 versucht es selbst weiter und holt den Druck nach, sobald es wieder verbunden ist; der Druck wird dadurch nicht
 gestört. Bleibt es dabei, ein anderes verbundenes Programm schließen oder die Firmware des Druckers aktualisieren.
@@ -2268,7 +2295,8 @@ Zuordnungen und Verlauf bleiben erhalten.
 Drucker die IP-Adresse und den neuen Code eingeben und **Aktualisieren** – Zuordnungen und Verlauf bleiben.
 
 **Muss ich am Drucker den LAN-Modus oder Entwicklermodus einschalten?** Nein. Nur für das Video unter **Live** muss
-**LAN Mode Liveview** an sein (siehe [Drucker](#6-drucker)).
+**LAN Mode Liveview** an sein (siehe [Drucker](#6-drucker)). Anycubic, Flashforge und der Elegoo Centauri Carbon 2
+brauchen den LAN-Modus (siehe [Weitere Drucker](#weitere-drucker-experimentell)).
 
 **Live zeigt kein Bild.** „Video über LAN ist am Drucker aus“: am Drucker **LAN Mode Liveview** einschalten.
 „Kamera belegt“: andere Live-Ansichten schließen, etwa in Bambu Studio. Liegt eine Firewall zwischen Rechner und

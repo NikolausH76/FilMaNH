@@ -63,7 +63,8 @@ Links steht der gewählte Drucker groß: Bild, laufender Druck mit Fortschritt u
 stehen alle Drucker, druckende zuerst; Antippen wählt einen anderen. **Details** führt zu AMS-Slots mit Spulen,
 Innenlicht, Speicher des Druckers, Wartung und Einstellungen des Druckers. **Live-Bild** zeigt die Kamera, mit
 derselben Auswahl am Rand. **Alle Drucker anzeigen** zeigt alle Live-Bilder auf einmal. **Druckdatei prüfen** sagt vor
-dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio am Rechner oder vom USB-Stick.
+dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio oder OrcaSlicer am Rechner oder vom
+USB-Stick.
 
 Der Verbrauch eines Drucks wird von selbst gebucht. Nur wenn keine Spule in Frage kommt, steht er unter **Offen** im
 Verlauf und wartet auf die Wahl der Spule.
@@ -98,8 +99,8 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 - **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im
   Netz) mit Etikettenrolle oder A4-/US-Letter-Bogen wie am Rechner; bei Bögen **Beginnen bei Etikett**.
 - **Rechner und Handys:** **Hauptgerät** umstellen, gekoppelte Geräte, **Handy koppeln**. Nutzt FilMaNH am Rechner die
-  Station als Hauptgerät, bringt es ihr die Druckdateien aus Bambu Studio von selbst; sonst lässt sich dafür unter
-  **Druckdateien vom Rechner** ein Rechner koppeln.
+  Station als Hauptgerät, bringt es ihr die Druckdateien aus Bambu Studio und OrcaSlicer von selbst; sonst lässt sich
+  dafür unter **Druckdateien vom Rechner** ein Rechner koppeln.
 - **Daten:** **Sicherungen** (SD-Karte und USB-Stick, wenn die Station das Hauptgerät ist), **Export und Import**,
   **Spoolman**, **Katalog** der Filamente aktualisieren.
 - **System:** WLAN, Land und Zeit, Sprache, Updates, **Neu starten** und **Ausschalten**.
@@ -112,8 +113,7 @@ Hauptgerät ist) und eigene Töne.
 
 ## 9. Nur am Rechner
 
-Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden anlegen und bearbeiten, Aufträge anlegen und
-bearbeiten, Lieferschein und Rechnung aus dem Auftrag, Ausgaben, Serienrechnungen, Steuer und Archiv, Firma und
-Briefbogen, DATEV, Quelldateien an Modelle hängen und in Bambu Studio öffnen. Die Station zeigt die Knöpfe dafür und sagt beim Antippen,
-wo es geht: am gekoppelten Rechner oder – ohne Rechner – mit einem QR-Code zum kostenlosen FilMaNH für Mac und
-Windows.
+Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden anlegen und bearbeiten, Aufträge anlegen und bearbeiten,
+Lieferschein und Rechnung aus dem Auftrag, Ausgaben, Serienrechnungen, Steuer und Archiv, Firma und Briefbogen, DATEV,
+Quelldateien an Modelle hängen und im Slicer öffnen. Die Station zeigt die Knöpfe dafür und sagt beim Antippen, wo es
+geht: am gekoppelten Rechner oder – ohne Rechner – mit einem QR-Code zum kostenlosen FilMaNH für Mac und Windows.

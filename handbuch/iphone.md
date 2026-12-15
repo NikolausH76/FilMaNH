@@ -87,6 +87,30 @@ unklar oder fehlt die Druckdatei, geht das nur am Rechner bzw. an der Station.
 
 **Foto aufnehmen** oder **Foto auswählen** legt ein Foto zum Druck ab; antippen zeigt es groß, dort **Foto löschen**.
 
+### Projekte
+
+<p>
+  <img src="bilder/iphone-projekte.png" width="240" alt="Projekte">
+  <img src="bilder/iphone-projekt.png" width="240" alt="Projekt">
+</p>
+
+**Projekte** oben im Verlauf zeigt deine Projekte wie am Rechner (siehe [Projekte](README.md#9-projekte)), mit Kunde,
+Zahl der Drucke, Gramm und Kosten. **+** legt eins an.
+
+Ein Projekt zeigt Kunde und Notiz, seine Drucke und Zukaufteile, die **Gesamtkosten**, den **Verkaufspreis** mit
+Rechenweg und die Fotos.
+
+- **Drucke hinzufügen:** die Drucke antippen, dann oben **Hinzufügen**. Nach links wischen nimmt einen Druck wieder
+  heraus.
+- **Zukaufteil hinzufügen:** Name, Menge, Stückpreis und **Mit Aufschlag**. Ein Tipp auf ein Teil öffnet es zum
+  Ändern; dort nimmst du auch Fotos dazu auf.
+- **Bearbeiten:** Name, Kunde und Notiz, für den Verkaufspreis **Arbeitszeit**, **Stück** und **Aufschlag**. Bleibt
+  der Aufschlag leer, gilt die Vorgabe aus den Einstellungen am Rechner bzw. an der Station; dort steht auch der
+  Stundensatz.
+- **Mehr** (…): **Abschließen** bzw. **Wieder öffnen** und **Projekt löschen** – die Drucke bleiben.
+
+Gehört ein Druck zu einem Projekt, steht es auch beim Druck; ein Tipp darauf öffnet es.
+
 ## 5. Spulen
 
 <p>

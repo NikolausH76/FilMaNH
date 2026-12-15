@@ -90,6 +90,28 @@ unclear or the print file is missing, this is only possible on the computer or t
 
 **Take photo** or **Choose photo** adds a photo to the print; tap it to see it large, there **Delete photo**.
 
+### Projects
+
+<p>
+  <img src="images/android-projekte.png" width="240" alt="Projects">
+  <img src="images/android-projekt.png" width="240" alt="Project">
+</p>
+
+**Projects** at the top of the history shows your projects as on the computer (see [Projects](README.md#9-projects)),
+with customer, number of prints, grams and costs. **+** creates one.
+
+A project shows customer and note, its prints and purchased parts, the **Total costs**, the **Selling price** with its
+calculation, and the photos.
+
+- **Add prints:** tap the prints, then **Add** at the top. The × takes a print out again.
+- **Add purchased part:** name, quantity, unit price and **With markup**. Tap a part to change it; you can also add
+  photos to it there.
+- **Edit:** name, customer and note, and **Labour**, **Pieces** and **Markup** for the selling price. If the markup is
+  empty, the default from the settings on the computer or the Station applies; the hourly rate is set there, too.
+- **More** (…): **Close** or **Reopen**, and **Delete project** – the prints stay.
+
+If a print belongs to a project, the print shows it; tap it to open the project.
+
 ## 5. Spools
 
 <p>
