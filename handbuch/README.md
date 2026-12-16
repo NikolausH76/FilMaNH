@@ -2193,7 +2193,10 @@ Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; P
     abbuchen, nach FilMaNH (im Verlauf der Spule **Aus Spoolman**).
   - Lagerort, Charge, Notiz, aufgebraucht und NFC-Aufkleber gleichen sich ebenso ab. Ändern sich beide Seiten
     zugleich, gilt FilMaNH.
-  - Gelöschte Spulen bleiben auf der anderen Seite. Spulen mit anderem Durchmesser als 1,75 mm bleiben in Spoolman.
+  - Löschst du in FilMaNH eine Spule, verschwindet sie auch in Spoolman, wenn FilMaNH sie dort angelegt hat und dort
+    seitdem nichts davon verbraucht wurde. Sonst bleibt sie dort stehen. In Spoolman gelöschte Spulen bleiben in
+    FilMaNH.
+  - Spulen mit anderem Durchmesser als 1,75 mm bleiben in Spoolman.
   - **Trennen** beendet den Abgleich; was bis zum erneuten Verbinden geschieht, kommt dann nach.
 - **Aus Spoolman übernehmen** liest Spulen aus einem Spoolman-Server (Adresse eingeben, **Prüfen**) oder einer
   Spoolman-Exportdatei (**Datei …**). Erst steht da, was gefunden wurde, dann übernimmt ein zweiter Klick die neuen

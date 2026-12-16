@@ -281,7 +281,6 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 - **Snapmaker U1:** Wechsel auf einen anderen Kopf bei leerer Spule (Auto-Refill), Nachholen aus dem Druckverlauf
   und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
   Original- und Extended Firmware.
-- **Spoolman am Snapmaker U1** (Extended Firmware): die Spule je Kopf aus Spoolman übernehmen
 - **Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge:** nach den Quellen offener Projekte gebaut und im
   Simulator geprüft, noch an keinem echten Gerät
 - **OrcaSlicer:** Zugangscodes, Druckdateien, Filamentprofile und zuletzt geöffnete Projekte übernehmen

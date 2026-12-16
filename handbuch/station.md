@@ -57,6 +57,39 @@ unter **Anzeige und Wetter**); Antippen weckt die Station.
 - **Spulen:** Bestand mit Suche, Filtern nach Zustand, Material, Hersteller und Lagerort, Archiv. Eine Spule zeigt
   Fotos und Buchungen; bearbeiten, als getrocknet markieren, archivieren und löschen geht dort.
 
+### NFC-Leser
+
+Mit einem NFC-Leser erkennt die Station eine Spule an ihrem Aufkleber. Geeignet ist das Modul PN532 (V3) an der
+Stiftleiste des Raspberry Pi. Am Modul Schalter 1 auf ON und Schalter 2 auf OFF stellen (I²C), die Station ausschalten
+und vom Strom trennen, dann verbinden:
+
+| PN532 | Raspberry Pi |
+|---|---|
+| VCC | Pin 1 (3,3 V, nicht 5 V) |
+| SDA | Pin 3 |
+| SCL | Pin 5 |
+| GND | Pin 9 |
+
+Danach in den **Einstellungen** unter **System** den **NFC-Leser** auf **An** stellen; darunter steht **verbunden**.
+
+- **Lesen:** Aufkleber vor den Leser halten – die Spule öffnet sich. Beim Wiegen und beim Etikett wählt er die Spule.
+- **Beschreiben:** In der Spule auf **NFC** tippen und den Aufkleber vor den Leser halten, bis **Aufkleber
+  beschrieben** erscheint. Nötig ist ein NTAG215 oder größer. Der Inhalt ist derselbe wie mit den Handy-Apps
+  (OpenSpool). Eine Spule kann mehrere Aufkleber haben.
+- **Unbekannter Aufkleber:** Unter **Welche Spule ist das?** eine Spule antippen, das ordnet ihn zu. Ein leerer
+  Aufkleber wird gleich beschrieben.
+- **Neue Original-Spule** (Bambu Lab, Snapmaker): **Neue Spule** und **NFC** antippen, dann die Spule vor den Leser
+  halten. Hersteller, Material, Farbe und Füllmenge kommen vom eingebauten Chip. Danach fragt die Station nach der
+  anderen Seite, denn jede Seite hat einen eigenen Chip. Eine unbekannte Spule einfach davorhalten geht auch: dann
+  **Neue Spule anlegen** antippen.
+- **Eingebaute Chips** lassen sich auch einer vorhandenen Spule zuordnen, aber nicht beschreiben. Das AMS von Bambu
+  Lab erkennt nur die eigenen.
+- **Bambu-Spulen am Snapmaker U1** mit Extended Firmware kommen von selbst in den richtigen Kopf, wenn die Station
+  beide Seiten kennt.
+- **Lösen:** In der Spule auf den Stift tippen, dann zweimal auf die Kennung des Aufklebers.
+
+Ist der Rechner das Hauptgerät, braucht er zum Zuordnen und Beschreiben FilMaNH ab 2.1.1.
+
 ## 4. Drucker
 
 Links steht der gewählte Drucker groß: Bild, laufender Druck mit Fortschritt und Restzeit, Spulen im AMS. Rechts
@@ -107,7 +140,7 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
   dafür unter **Druckdateien vom Rechner** ein Rechner koppeln.
 - **Daten:** **Sicherungen** (SD-Karte und USB-Stick, wenn die Station das Hauptgerät ist), **Export und Import**,
   **Spoolman**, **Katalog** der Filamente aktualisieren.
-- **System:** WLAN, Land und Zeit, Sprache, Updates, **Neu starten** und **Ausschalten**.
+- **System:** WLAN, Land und Zeit, Sprache, **NFC-Leser**, Updates, **Neu starten** und **Ausschalten**.
 
 ## 8. USB-Stick
 

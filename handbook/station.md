@@ -56,6 +56,37 @@ everything ever printed counts, and after that it's back home. Without a running
 - **Spools:** inventory with search, filters by state, material, brand and location, archive. A spool shows photos and
   bookings; edit, mark as dried, archive and delete it there.
 
+### NFC reader
+
+With an NFC reader the station recognizes a spool by its tag. The PN532 module (V3) works, connected to the pin header
+of the Raspberry Pi. On the module, set switch 1 to ON and switch 2 to OFF (I²C), shut down the station and unplug it,
+then connect:
+
+| PN532 | Raspberry Pi |
+|---|---|
+| VCC | Pin 1 (3.3 V, not 5 V) |
+| SDA | Pin 3 |
+| SCL | Pin 5 |
+| GND | Pin 9 |
+
+Then, in the **Settings** under **System**, set **NFC reader** to **On**; it shows **connected** below.
+
+- **Read:** Hold the tag to the reader – the spool opens. When weighing or printing a label, it selects the spool.
+- **Write:** In the spool, tap **NFC** and hold the tag to the reader until **Tag written** appears. You need an
+  NTAG215 or larger. The content is the same as with the phone apps (OpenSpool). A spool can have several tags.
+- **Unknown tag:** Under **Which spool is this?**, tap a spool to assign the tag. A blank tag is written right away.
+- **New original spool** (Bambu Lab, Snapmaker): Tap **New spool** and **NFC**, then hold the spool to the reader.
+  Brand, material, color and filament weight come from the built-in chip. The station then asks for the other side,
+  because each side has its own chip. You can also simply hold an unknown spool to the reader and tap **Create new
+  spool**.
+- **Built-in chips** can also be assigned to an existing spool, but not written. The Bambu Lab AMS only recognizes its
+  own.
+- **Bambu spools on the Snapmaker U1** with the Extended firmware are assigned to the right toolhead automatically
+  once the station knows both sides.
+- **Remove:** In the spool, tap the pencil, then tap the tag's ID twice.
+
+If the computer is the main device, it needs FilMaNH 2.1.1 or later for assigning and writing.
+
 ## 4. Printers
 
 On the left, the selected printer is shown large: picture, the current print with progress and remaining time, spools
@@ -106,7 +137,7 @@ The sections are on the left with their current state; they are used right there
   a computer can be paired for this under **Print files from the computer**.
 - **Data:** **Backups** (SD card and USB stick, when the station is the main device), **Export and import**,
   **Spoolman**, update the filament **Catalog**.
-- **System:** Wi-Fi, country and time, language, updates, **Restart** and **Shut down**.
+- **System:** Wi-Fi, country and time, language, **NFC reader**, updates, **Restart** and **Shut down**.
 
 ## 8. USB stick
 

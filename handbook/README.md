@@ -2150,7 +2150,9 @@ Settings such as language, timelapse or autostart stay with each device; prices 
   - Consumption goes both ways: prints from FilMaNH to Spoolman, and what other printers or programs deduct in Spoolman
     to FilMaNH (shown as **From Spoolman** in the spool’s history).
   - Location, lot, note, used up and NFC stickers are synced too. If both sides change at the same time, FilMaNH wins.
-  - Deleted spools stay on the other side. Spools with a diameter other than 1.75 mm stay in Spoolman.
+  - If you delete a spool in FilMaNH, it also disappears from Spoolman, provided FilMaNH created it there and none of
+    it has been used there since. Otherwise it stays there. Spools deleted in Spoolman stay in FilMaNH.
+  - Spools with a diameter other than 1.75 mm stay in Spoolman.
   - **Disconnect** stops syncing; whatever happens until you connect again is caught up then.
 - **Import from Spoolman** reads spools from a Spoolman server (enter the address, **Check**) or a Spoolman export
   file (**File …**). First it shows what was found, then a second click imports the new spools. Archived spools and

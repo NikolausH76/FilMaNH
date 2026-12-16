@@ -280,7 +280,6 @@ helps.
 - **Snapmaker U1:** switching to another head because a spool ran out (auto refill), catching up from the print
   history, and the Extended firmware with login – checked in the simulator. Capturing and deducting prints works on
   the device, with the original and the Extended firmware.
-- **Spoolman on the Snapmaker U1** (Extended firmware): taking over the spool per toolhead from Spoolman
 - **Klipper, Creality, Prusa, Anycubic, Elegoo and Flashforge:** built from the sources of open projects and checked in
   the simulator, not yet on a real device
 - **OrcaSlicer:** taking over access codes, print files, filament presets and recently opened projects
