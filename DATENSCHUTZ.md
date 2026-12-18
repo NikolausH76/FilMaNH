@@ -1,6 +1,6 @@
 # FilMaNH – Datenschutz
 
-*Stand: 15. Dezember 2026 · English below*
+*Stand: 18. Dezember 2026 · English below*
 
 FilMaNH besteht aus einem Programm für Mac und Windows, Apps für iPhone und Android und der FilMaNH Station. Sie erheben keine Daten für
 den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analyse und kein Tracking.
@@ -33,6 +33,8 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
 - Ist unter Einstellungen › Station **Station erlauben** an, nimmt es außerdem Verbindungen einer FilMaNH Station an
   und antwortet im Heimnetz auf deren Suche; Daten bekommen nur gekoppelte Stationen.
 - Es liest auf deinem Rechner Zugangscodes, Druckdateien und Filamentprofile aus Bambu Studio und OrcaSlicer. Sie bleiben auf dem Rechner.
+- Ist deine FilMaNH Station das Hauptgerät, holt es sich von ihr den Bestand und die Zugangscodes der Drucker. Auch sie
+  bleiben auf dem Rechner.
 - Ins Internet verbindet es sich nur
   - zur Suche nach Updates und für den Filament-Katalog (beides auf GitHub),
   - wenn du einen Shop-Link einfügst oder mit dem Handy scannst: zur Seite dieses Shops (nie zu einer Adresse im
@@ -41,8 +43,11 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
     Verbindung gehen deine Spulen und ihr Verbrauch dorthin,
   - wenn du bei einem Kunden die USt-IdNr. prüfst: zum Dienst VIES der Europäischen Kommission. Übertragen werden die
     Nummer des Kunden und, wenn eingetragen, deine eigene.
-- Rechnungen und Mahnungen verschickt es nicht selbst: Es öffnet dein Mailprogramm. Auch ans Finanzamt übermittelt es
-  nichts.
+- E-Mails an Kunden sendet es nur, wenn du unter Einstellungen › E-Mail ein eigenes Postfach einrichtest (ab Version
+  2.1.3), und nur auf **Senden**: direkt an deinen Mailanbieter, verschlüsselt. Beim Einrichten fragt es bei der Domain
+  deiner Adresse nach dem Mailserver. Mails abgerufen werden nicht; das Passwort liegt im Schlüsselbund des Rechners, mit
+  einer Station als Hauptgerät verschlüsselt auf ihr, dann sendet sie. Ohne Postfach öffnet es dein Mailprogramm. Ans
+  Finanzamt übermittelt es nichts.
 - Der Installer für Windows lädt bei Bedarf Microsoft WebView2 nach (die Anzeige-Komponente von Windows), wenn sie auf
   dem Rechner fehlt.
 
@@ -55,7 +60,7 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
     und für die Uhrzeit,
   - wenn du für die Ruhe-Anzeige einen Ort wählst: zum Wetterdienst Open-Meteo. Übertragen werden beim Suchen der
     eingegebene Ort und das Land, danach die auf etwa einen Kilometer gerundete Lage,
-  - für einen Shop-Link und für Spoolman wie das Programm auf dem Rechner.
+  - für einen Shop-Link, für Spoolman und für E-Mails über dein Postfach wie das Programm auf dem Rechner.
 
 ## Kontakt
 
@@ -65,7 +70,7 @@ Fragen zum Datenschutz über [Fehler melden](https://github.com/NikolausH76/FilM
 
 # FilMaNH – Privacy
 
-*As of 15 December 2026*
+*As of 18 December 2026*
 
 FilMaNH consists of a program for Mac and Windows, apps for iPhone and Android and the FilMaNH Station. None of them collects any data for the developer
 or for third parties. There is no account, no advertising, no analytics and no tracking.
@@ -96,6 +101,8 @@ or for third parties. There is no account, no advertising, no analytics and no t
 - While **Allow station** (Settings › Station) is on, it also accepts connections from a FilMaNH Station and answers
   its search on your home network; only paired stations get data.
 - It reads access codes, print files and filament profiles from Bambu Studio and OrcaSlicer on your computer. They stay on your computer.
+- If your FilMaNH Station is the main device, it fetches the inventory and the printers' access codes from it. They also
+  stay on your computer.
 - It only connects to the internet
   - to check for updates and for the filament catalog (both on GitHub),
   - when you paste a shop link or scan one with your phone: to that shop's page (never to an address on your own
@@ -104,8 +111,11 @@ or for third parties. There is no account, no advertising, no analytics and no t
     your spools and their usage are sent there,
   - when you check a customer's VAT ID: to the VIES service of the European Commission. The customer's number and, if
     entered, your own are sent.
-- It doesn't send invoices or reminders itself: it opens your mail program. It doesn't submit anything to the tax office
-  either.
+- It only sends email to customers if you set up your own mailbox under Settings › Email (from version 2.1.3), and only
+  when you click **Send**: straight to your mail provider, encrypted. During setup it asks the domain of your address for
+  the mail server. It never fetches mail; the password is kept in the computer's keychain, or encrypted on the station if
+  that is the main device, which then does the sending. Without a mailbox it opens your mail program. It doesn't submit
+  anything to the tax office.
 - The Windows installer downloads Microsoft WebView2 (the Windows display component) if it is missing on the computer.
 
 ## FilMaNH Station
@@ -117,7 +127,7 @@ or for third parties. There is no account, no advertising, no analytics and no t
     time,
   - when you choose a place for the idle screen: to the weather service Open-Meteo. The place you enter and the country
     are sent when searching, after that the location rounded to about one kilometre,
-  - for a shop link and for Spoolman, like the program on the computer.
+  - for a shop link, for Spoolman and for email through your mailbox, like the program on the computer.
 
 ## Contact
 
