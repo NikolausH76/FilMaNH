@@ -197,7 +197,7 @@ Die Zuordnung liegt am Rechner bzw. an der Station und gilt für alle gekoppelte
 
 **+** unten rechts in der Spulenliste. Die Suche geht über deine vorhandenen Filamente und den Katalog des Rechners
 (Hersteller, Bezeichnung, Farbe). **Eigenes Filament** zum selbst Eintragen (Farbe wie beim Bearbeiten), darunter
-**Vorhandene Filamente** und **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl,
+**Vorhandene Filamente** und **Katalog**. Danach Füllung, Rest jetzt, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl,
 dann **Anlegen**.
 
 **Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes

@@ -158,11 +158,14 @@ own filament presets from Bambu Studio and OrcaSlicer are in the catalog too.
 yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
 is taken. With several spools, the first gets the number you entered, the others the next free ones.
 
-Under **More details**: net weight, **Remaining now** (for a spool that is already in use; empty means full), empty
-spool, VAT, purchase date, shop, batch and EAN.
+**Remaining now** is for a spool that is already in use; empty means full. **Empty spool** is the empty weight from
+the catalog. If it is wrong, enter the right one: FilMaNH remembers it and uses it for every new spool of this
+filament, in other colours too. Existing spools stay as they are.
 
 With a scale connected, the scale button next to **Remaining now** and **Empty spool** takes the weight; for
 **Remaining now** FilMaNH subtracts the empty spool weight.
+
+Under **More details**: net weight, VAT, purchase date, shop, batch and EAN.
 
 ![Choose a colour](images/04c-farbe.png)
 

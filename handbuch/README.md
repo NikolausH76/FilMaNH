@@ -158,11 +158,14 @@ Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivie
 weggeht. Die Nummer einer Spule im Bestand ist vergeben. Bei mehreren Spulen bekommt die erste die eingetragene
 Nummer, die weiteren die nächsten freien.
 
-Unter **Weitere Angaben**: Füllung, **Rest jetzt** (für eine schon angebrochene Spule; leer heißt voll), leere Spule,
-MwSt, Kaufdatum, Händler, Charge und EAN.
+**Rest jetzt** ist für eine schon angebrochene Spule; leer heißt voll. **Leere Spule** ist das Leergewicht aus dem
+Katalog. Stimmt es nicht, trag das richtige ein: FilMaNH merkt es sich und nimmt es für jede neue Spule dieses
+Filaments, auch in anderen Farben. Vorhandene Spulen bleiben unverändert.
 
 Mit angeschlossener Waage übernimmt der Waagen-Knopf neben **Rest jetzt** und **Leere Spule** das Gewicht; bei **Rest
 jetzt** zieht FilMaNH das Leergewicht ab.
+
+Unter **Weitere Angaben**: Füllung, MwSt, Kaufdatum, Händler, Charge und EAN.
 
 ![Farbe wählen](bilder/04c-farbe.png)
 

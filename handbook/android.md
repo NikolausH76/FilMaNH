@@ -194,7 +194,7 @@ The assignment is stored on the computer or the Station and applies to all paire
 
 **+** at the bottom right of the spool list. The search covers your existing filaments and the computer's catalog
 (brand, product, color). **Custom filament** to enter it yourself (color as when editing), below it the **Existing
-filaments** and the **Catalog**. Then fill, empty spool, price, purchase, location, EAN, number and quantity, then **Create**.
+filaments** and the **Catalog**. Then fill, remaining now, empty spool, price, purchase, location, EAN, number and quantity, then **Create**.
 
 **Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
 yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock

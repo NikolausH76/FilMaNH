@@ -51,8 +51,12 @@ Station weiter mit; Antippen weckt sie.
 ## 3. Wiegen und Spulen
 
 - **Wiegen:** Spule auflegen, mit dem Scanner oder per **Spule wählen** bestimmen, **Übernehmen**. Die Station rechnet
-  mit dem Leergewicht der Spule; fehlt es, steht das dort.
-- **Neue Spule:** aus dem Katalog, per Strichcode (EAN) oder mit einem Shop-Link (Scanner oder Handy).
+  mit dem Leergewicht der Spule; fehlt es, steht das dort. Ohne Waage an der Station auf das Gewicht tippen und
+  **Gewicht mit Spule** eintippen.
+- **Neue Spule:** aus dem Katalog, per Strichcode (EAN) oder mit einem Shop-Link (Scanner oder Handy). Bei
+  **Angebrochen** kommt das Gewicht von der Waage oder wird eingetippt, als **Gewicht mit Spule** oder **Rest jetzt**.
+  Ein korrigiertes **Leergewicht** gilt auch für weitere Spulen dieses Filaments. Fehlt die Farbe im Katalog, auf
+  **Andere Farbe** tippen. Später lässt sich die Farbe in der Spule mit dem Stift unter **Farbe** ändern.
 - **Etikett:** druckt das Etikett einer Spule – auf einem Brother QL direkt oder auf dem Drucker, der unter
   **Etikettendrucker** gewählt ist.
 - **Spulen:** Bestand mit Suche, Filtern nach Zustand, Material, Hersteller und Lagerort, Archiv. Eine Spule zeigt
@@ -75,11 +79,14 @@ Das Raspberry Pi Touch Display 2 passt daneben: Sein Stromkabel kommt auf die ä
 auf Pin 6.
 
 Danach in den **Einstellungen** unter **System** den **NFC-Leser** auf **An** stellen; darunter steht **verbunden**.
+Steht dort **NFC-Leser hängt**, die Station ausschalten und kurz vom Strom trennen. Bleibt es dabei, die Kabel prüfen.
 
 - **Lesen:** Aufkleber vor den Leser halten – die Spule öffnet sich. Beim Wiegen und beim Etikett wählt er die Spule.
 - **Beschreiben:** In der Spule auf **NFC** tippen und den Aufkleber vor den Leser halten, bis **Aufkleber
   beschrieben** erscheint. Nötig ist ein NTAG215 oder größer. Der Inhalt ist derselbe wie mit den Handy-Apps
-  (OpenSpool). Eine Spule kann mehrere Aufkleber haben.
+  (OpenSpool). Danach fragt die Station nach dem zweiten Aufkleber für die andere Seite; mit **Nur einer** bleibt es
+  bei einem. Wie viele eine Spule hat, steht neben ihrem Gewicht. Antippen zeigt sie und löst sie wieder. Bei **Neue
+  Spule** legt **Anlegen und NFC** die Spule an und beschreibt gleich den Aufkleber.
 - **Unbekannter Aufkleber:** Unter **Welche Spule ist das?** eine Spule antippen, das ordnet ihn zu. Ein leerer
   Aufkleber wird gleich beschrieben.
 - **Neue Original-Spule** (Bambu Lab, Snapmaker): **Neue Spule** und **NFC** antippen, dann die Spule vor den Leser

@@ -173,7 +173,7 @@ beim bisherigen Verbrauch keine vier Wochen mehr; **Fast leer**: Spulen unter de
 
 **+** oben rechts. Die Suche geht über deine vorhandenen Filamente und den Katalog des Rechners (Hersteller,
 Bezeichnung, Farbe). **Eigenes Filament** zum selbst Eintragen (Farbe wie beim Bearbeiten), darunter die **Vorhandenen
-Filamente** und der **Katalog**. Danach Füllung, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl, dann **Anlegen**.
+Filamente** und der **Katalog**. Danach Füllung, Rest jetzt, leere Spule, Preis, Kauf, Lagerort, EAN, Nummer und Anzahl, dann **Anlegen**.
 
 **Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes
 Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivierten) Spule, deren altes Etikett mit ihr

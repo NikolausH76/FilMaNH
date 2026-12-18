@@ -172,7 +172,7 @@ the list on as text. Without a connection it shows the last state.
 
 **+** at the top right. The search covers your existing filaments and the computer's catalog (brand, product,
 colour). **Custom filament** to enter it yourself (colour as when editing), below it the **Existing filaments** and
-the **Catalog**. Then fill, empty spool, price, purchase, location, EAN, number and count, then **Create**.
+the **Catalog**. Then fill, remaining now, empty spool, price, purchase, location, EAN, number and count, then **Create**.
 
 **Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
 yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock

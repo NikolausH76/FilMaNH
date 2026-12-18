@@ -51,8 +51,12 @@ station keeps recording prints; a tap wakes it.
 ## 3. Weighing and spools
 
 - **Weigh:** Put the spool on the scale, identify it with the scanner or **Choose spool**, then **Apply**. The station
-  uses the empty weight of the spool; if it is missing, it says so.
-- **New spool:** from the catalog, by barcode (EAN) or with a shop link (scanner or phone).
+  uses the empty weight of the spool; if it is missing, it says so. Without a scale on the station, tap the weight and
+  enter the **Weight with spool**.
+- **New spool:** from the catalog, by barcode (EAN) or with a shop link (scanner or phone). With **Opened**, the
+  weight comes from the scale or is typed in, as **Weight with spool** or **Remaining now**. A corrected empty weight
+  also applies to further spools of this filament. If the colour is not in the catalog, tap **Other color**. Later you
+  can change the colour in the spool: tap the pencil, then **Color**.
 - **Label:** prints the label of a spool – directly on a Brother QL or on the printer chosen under **Label printer**.
 - **Spools:** inventory with search, filters by state, material, brand and location, archive. A spool shows photos and
   bookings; edit, mark as dried, archive and delete it there.
@@ -73,11 +77,15 @@ then connect:
 The Raspberry Pi Touch Display 2 fits next to it: its power cable goes on the outer row, red on pin 2 and black on pin
 6.
 
-Then, in the **Settings** under **System**, set **NFC reader** to **On**; it shows **connected** below.
+Then, in the **Settings** under **System**, set **NFC reader** to **On**; it shows **connected** below. If it says
+**NFC reader is stuck**, turn the station off and unplug it briefly. If that does not help, check the cables.
 
 - **Read:** Hold the tag to the reader – the spool opens. When weighing or printing a label, it selects the spool.
 - **Write:** In the spool, tap **NFC** and hold the tag to the reader until **Tag written** appears. You need an
-  NTAG215 or larger. The content is the same as with the phone apps (OpenSpool). A spool can have several tags.
+  NTAG215 or larger. The content is the same as with the phone apps (OpenSpool). The station then asks for a second
+  tag for the other side; **Just one** leaves it at one. The number of tags is shown next to the spool’s weight. Tap
+  it to see or remove them. Under **New spool**, **Create and write NFC** creates the spool and writes its tag right
+  away.
 - **Unknown tag:** Under **Which spool is this?**, tap a spool to assign the tag. A blank tag is written right away.
 - **New original spool** (Bambu Lab, Snapmaker): Tap **New spool** and **NFC**, then hold the spool to the reader.
   Brand, material, color and filament weight come from the built-in chip. The station then asks for the other side,
