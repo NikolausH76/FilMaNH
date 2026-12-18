@@ -723,6 +723,29 @@ Weiter unten:
 
 Rechts steht eine Beispielrechnung mit den aktuellen Angaben.
 
+### E-Mail
+
+Unter **Einstellungen › E-Mail** richtest du das Postfach ein, über das FilMaNH Belege, Mahnungen und Mails an Kunden
+verschickt. Ohne Postfach öffnet FilMaNH dafür dein Mailprogramm.
+
+- **E-Mail-Adresse** und **Passwort** eintragen; den **Mailserver** findet FilMaNH bei den meisten Anbietern selbst,
+  mit **Ändern …** trägst du ihn von Hand ein. Einige Anbieter verlangen ein eigenes Passwort für Mailprogramme
+  (App-Passwort), etwa Gmail, iCloud und Yahoo. Adressen von Outlook.com und Hotmail gehen nicht: Microsoft nimmt dort
+  kein Passwort mehr an.
+- **Absendername** steht beim Empfänger vor der Adresse.
+- **Kopie in „Gesendet“ ablegen** legt jede Mail auch im Postfach ab. Mails abgerufen werden nie.
+- **Testmail senden** schickt eine Mail an die eigene Adresse.
+- **Absender je Zweck:** eigene Adressen für **Kontakt**, **Angebote und Aufträge**, **Rechnungen** und **Mahnungen**.
+  Eine Adresse im Feld geht über dasselbe Postfach (der Anbieter muss sie erlauben), **…** daneben richtet ein eigenes
+  Postfach ein. Leer gilt das Postfach oben.
+
+Vor dem Senden zeigt ein Fenster **Von**, **An**, **Betreff**, Text und Anhänge. Alles lässt sich ändern, **Kopie**
+fügt weitere Empfänger hinzu, **Datei anhängen …** weitere Dateien. Erst **Senden** verschickt die Mail; **Im
+Mailprogramm öffnen** gibt sie stattdessen dorthin.
+
+Das Passwort liegt im Schlüsselbund des Rechners. Ist eine Station Hauptgerät, sendet sie die Mails, und das Passwort
+liegt verschlüsselt auf ihr.
+
 ### Briefbogen
 
 ![Briefbogen](bilder/33-briefbogen.png)
@@ -1388,12 +1411,12 @@ die Rechnung auf **Storniert** (siehe [Stornieren](#stornieren)).
 #### Ausgestellte Belege
 
 - **PDF** sichert das PDF.
-- **E-Mail** öffnet im Mailprogramm eine neue Mail mit Betreff und Text aus der Textvorlage in der Sprache des Belegs
-  und dem PDF im Anhang und markiert den Beleg als versendet. Rechnungen und Korrekturen gehen an die Rechnungs-E-Mail
-  des Kunden mit ihren Kopie-Empfängern, andere Belege an den gewählten Ansprechpartner, sonst an die E-Mail des
-  Kunden. Behörden und Kunden mit Versand **E-Mail mit XRechnung** bekommen zusätzlich die XRechnung. Abschicken musst
-  du sie selbst. Kann das Mailprogramm keinen Anhang übernehmen, öffnet sich eine leere Mail und der Ordner mit der
-  Datei.
+- **E-Mail** öffnet die fertige Mail mit Betreff und Text aus der Textvorlage in der Sprache des Belegs und dem PDF im
+  Anhang; **Senden** verschickt sie über dein [Postfach](#e-mail) und markiert den Beleg als versendet. Rechnungen und
+  Korrekturen gehen an die Rechnungs-E-Mail des Kunden mit ihren Kopie-Empfängern, andere Belege an den gewählten
+  Ansprechpartner, sonst an die E-Mail des Kunden. Behörden und Kunden mit Versand **E-Mail mit XRechnung** bekommen
+  zusätzlich die XRechnung. Ohne Postfach öffnet sich dein Mailprogramm, abschicken musst du dort selbst; kann es
+  keinen Anhang übernehmen, öffnet sich eine leere Mail und der Ordner mit der Datei.
 - **Bezahlt …** trägt eine Zahlung mit Datum, Betrag, **Zahlungsweg** und **Konto** ein, auch Teilzahlungen; in der
   Skontofrist schlägt **Mit Skonto: …** den Betrag mit Abzug vor. Geht er bis zur Frist ein, ist die Rechnung bezahlt.
   Ist nach dem Zahlungsziel noch etwas offen, steht die Rechnung auf **Überfällig**; ein Angebot nach seinem Ablauf
@@ -1649,8 +1672,8 @@ Vorlagen, wählt **Textvorlage** zwischen ihnen und der **Vorgabe**; die gewähl
 
 Darunter stehen Rechnungsbetrag, schon Bezahltes, Zinsen, Gebühren und **Zu zahlen**; das Schreiben trägt dazu einen
 GiroCode. **Erstellen** legt die Mahnung unveränderlich ab. Sie steht dann unter **Mahnungen** im Beleg, mit PDF und
-E-Mail; mit dem Anhang im Mailprogramm gilt sie als versendet. Eine Mahnung ist ein Schreiben, keine Rechnung: ohne
-Umsatzsteuer und ohne E-Rechnung.
+E-Mail; gesendet oder mit dem Anhang im Mailprogramm gilt sie als versendet. Eine Mahnung ist ein Schreiben, keine
+Rechnung: ohne Umsatzsteuer und ohne E-Rechnung.
 
 **Mahnsperre:** In den Kundendaten unter **Konditionen** stoppt **Mahnsperre** das Mahnen für einen Kunden, mit
 **Grund** (optional) und **Bis** (leer: unbefristet). Solange sie gilt, lässt sich keine Mahnung erstellen; die
@@ -2102,6 +2125,8 @@ bzw. Provinz verschieden ist; für ein Land, das FilMaNH nicht kennt, Euro und 0
 
 **Firma:** Absender, Briefkopf, Nummern und Vorgaben für Angebote und Rechnungen, siehe [Verkauf](#13-verkauf).
 
+**E-Mail:** Postfach und Absender für den Versand von Belegen und Mahnungen, siehe [E-Mail](#e-mail).
+
 **Erfassung:** Grenze für „fast leer“, Korrektur aus Wiegungen lernen, Feuchte in der Auswertung, Bambu-Spulen mit RFID automatisch anlegen,
 Druckdateien aufbewahren (Datei und Bild, oder nur Bild), Zeitraffer herunterladen und wie viel Platz Druckdateien
 und Zeitraffer höchstens belegen.
@@ -2153,6 +2178,9 @@ OrcaSlicer. **Station suchen** findet sie im Heimnetz, **Koppeln** zeigt einen C
   hier änderst, führt die Station aus. Handys koppelst du hier oder an der Station, sie verbinden sich mit der
   Station. Live-Bild und Mitteilungen kommen dann über die Station, Kosten und „fast leer“ gelten wie dort; ist die
   Station nicht erreichbar oder hat sie eine andere Version, steht das oben.
+- Ist die Station aus, verbindet dieser Rechner die Drucker nach etwa 15 Sekunden selbst: Du siehst den laufenden Druck
+  und das Live-Bild, mehr geht ohne Station nicht. Gespeichert und gebucht wird dabei nichts; ist die Station wieder da,
+  kommt alles wieder von ihr. Die Zugangscodes dafür holt sich der Rechner, solange beide verbunden sind.
 - **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät: Alle Daten der Station kommen hierher, auch die
   Zeitraffer-Videos, FilMaNH startet neu, und die Station arbeitet wieder mit diesem Rechner, ohne neues Koppeln.
 - **Zurückholen und entkoppeln …** macht dasselbe, die Station wird danach aber nicht mehr verwendet: Sie ist entkoppelt
@@ -2260,7 +2288,8 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
   Drucken auf diesem Rechner ablegen – nichts sonst.
 - Kein Konto, keine Cloud. FilMaNH liest die Drucker aus. Es schaltet nur das Innenlicht, auf Klick oder nach deiner
   Einstellung, und bei manchen Druckern die Kamera für **Live**. Auf dem Speicher eines Druckers löscht es nur Dateien, die du
-  unter **Speicher** auswählst und bestätigst. Zugangscodes liegen im Schlüsselbund des Systems.
+  unter **Speicher** auswählst und bestätigst. Zugangscodes und Mail-Passwörter liegen im
+  Schlüsselbund des Systems.
 - Das Kamerabild (**Live**) kommt nur auf Klick direkt vom Drucker ins Fenster und wird nicht gespeichert.
 - Solange ein Handy gekoppelt ist oder der QR-Code zum Koppeln offen ist, nimmt FilMaNH im lokalen Netzwerk
   verschlüsselte Verbindungen an (Port 47474, ist er belegt, einer der nächsten neun); Daten bekommen nur gekoppelte
@@ -2268,10 +2297,11 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - Ist **Station erlauben** an, läuft dieser Dienst auch für Stationen, und FilMaNH antwortet im lokalen Netzwerk auf
   die Suche einer Station (UDP, Port 47474). Daten bekommen nur gekoppelte Stationen.
 - Ist eine Station Hauptgerät, gehen die Daten samt Zugangscodes über die gekoppelte, verschlüsselte Verbindung auf
-  sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand.
+  sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand. Die Zugangscodes holt er ebenfalls; sie liegen in seinem
+  Schlüsselbund.
 - Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung (auf Klick), einen
   Spoolman-Import, wenn du einen startest, die Spoolman-Verbindung, wenn du eine einrichtest (nur zur eingegebenen
-  Adresse), für die USt-IdNr. eines Kunden, wenn du auf **Prüfen** klickst (sie und deine eigene gehen an den
+  Adresse), für E-Mails, wenn du ein Postfach einrichtest (nur zu deinem Mailanbieter), für die USt-IdNr. eines Kunden, wenn du auf **Prüfen** klickst (sie und deine eigene gehen an den
   EU-Dienst VIES), und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy scannst (dann ruft FilMaNH genau
   diese Seite ab – nie eine Adresse im eigenen Netzwerk).
 

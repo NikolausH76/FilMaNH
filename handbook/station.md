@@ -45,7 +45,8 @@ shown as a moving picture – sun, clouds, fog, rain, snow, thunderstorms – ab
 seasons; before Christmas it gets more festive every day, and there are fireworks on New Year's Eve and New Year's
 Day. With a place chosen, a line below the date shows how many metres of filament are left to print to HQ 49504;
 everything ever printed counts, and after that it's back home. Without a running print it goes dark after an hour
-(**Screen off** under **Display and weather**); a tap wakes the station.
+(**Screen off** under **Display and weather**) and saves power; on Touch Display 2 the backlight turns off too. The
+station keeps recording prints; a tap wakes it.
 
 ## 3. Weighing and spools
 
@@ -68,6 +69,9 @@ then connect:
 | SDA | Pin 3 |
 | SCL | Pin 5 |
 | GND | Pin 9 |
+
+The Raspberry Pi Touch Display 2 fits next to it: its power cable goes on the outer row, red on pin 2 and black on pin
+6.
 
 Then, in the **Settings** under **System**, set **NFC reader** to **On**; it shows **connected** below.
 
@@ -126,8 +130,9 @@ wait for you to choose the spool.
 The sections are on the left with their current state; they are used right there on the right:
 
 - Add and set up **Printers**.
-- **Display and weather:** light or dark, **Rotate screen 180°**; for the idle screen **Weather** (place, data from
-  Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes to 2 hours or **Never**.
+- **Display and weather:** light or dark, **Brightness** (Touch Display 2), **Rotate screen 180°**; for the idle screen
+  **Weather** (place, data from Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes
+  to 2 hours or **Never**.
 - **Sounds** for “done” and “error” on or off, volume, output, your own sounds from a USB stick.
 - **Costs** and **Tracking** apply on the main device.
 - **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)

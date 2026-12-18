@@ -45,7 +45,8 @@ Drucke groß, sonst Uhr und Wetter (Ort unter **Anzeige und Wetter**). Dahinter 
 Weihnachten wird sie jeden Tag festlicher, an Silvester und Neujahr gibt es Feuerwerk. Mit gewähltem Ort steht unter
 dem Datum, wie viele Meter Filament noch zu drucken sind bis zum Headquarter 49504; es zählt alles, was je gedruckt
 wurde, danach geht es zurück nach Hause. Ohne laufenden Druck wird sie nach einer Stunde dunkel (**Bildschirm aus**
-unter **Anzeige und Wetter**); Antippen weckt die Station.
+unter **Anzeige und Wetter**) und spart Strom, beim Touch Display 2 geht auch die Beleuchtung aus. Drucke schreibt die
+Station weiter mit; Antippen weckt sie.
 
 ## 3. Wiegen und Spulen
 
@@ -69,6 +70,9 @@ und vom Strom trennen, dann verbinden:
 | SDA | Pin 3 |
 | SCL | Pin 5 |
 | GND | Pin 9 |
+
+Das Raspberry Pi Touch Display 2 passt daneben: Sein Stromkabel kommt auf die äußere Reihe, Rot auf Pin 2 und Schwarz
+auf Pin 6.
 
 Danach in den **Einstellungen** unter **System** den **NFC-Leser** auf **An** stellen; darunter steht **verbunden**.
 
@@ -129,8 +133,9 @@ Verlauf und wartet auf die Wahl der Spule.
 Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 
 - **Drucker** hinzufügen und einstellen.
-- **Anzeige und Wetter:** hell oder dunkel, **Bild um 180° drehen**; für die Ruhe-Anzeige **Wetter** (Ort, Daten von
-  Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach 15 Minuten bis 2 Stunden oder **Nie**.
+- **Anzeige und Wetter:** hell oder dunkel, **Helligkeit** (Touch Display 2), **Bild um 180° drehen**; für die
+  Ruhe-Anzeige **Wetter** (Ort, Daten von Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach
+  15 Minuten bis 2 Stunden oder **Nie**.
 - **Töne** bei „fertig“ und „Fehler“ an oder aus, Lautstärke, Ausgabe, eigene Töne vom USB-Stick.
 - **Kosten** und **Erfassung** gelten am Hauptgerät.
 - **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im

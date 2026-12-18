@@ -714,6 +714,28 @@ Further down:
 
 On the right is a sample invoice with the current details.
 
+### Email
+
+Under **Settings › Email** you set up the mailbox FilMaNH uses to send documents, reminders and messages to customers.
+Without a mailbox, FilMaNH opens your mail app instead.
+
+- Enter **Email address** and **Password**; FilMaNH finds the **Mail server** itself for most providers, **Change …**
+  lets you enter it by hand. Some providers require a separate password for mail apps (app password), such as Gmail,
+  iCloud and Yahoo. Outlook.com and Hotmail addresses don’t work: Microsoft no longer accepts a password for them.
+- **Sender name** appears in front of the address at the recipient.
+- **Keep a copy in “Sent”** also files every message in the mailbox. FilMaNH never fetches any mail.
+- **Send test email** sends a message to your own address.
+- **Sender by purpose:** separate addresses for **Contact**, **Quotes and orders**, **Invoices** and **Reminders**. An
+  address in the field goes through the same mailbox (your provider has to allow it), **…** next to it sets up a
+  separate mailbox. If empty, the mailbox above is used.
+
+Before sending, a window shows **From**, **To**, **Subject**, text and attachments. Everything can be changed, **Cc**
+adds more recipients, **Attach file …** more files. Only **Send** sends the message; **Open in mail app** hands it
+over there instead.
+
+The password is stored in the computer’s keychain. If a station is the main device, it sends the messages and keeps
+the password encrypted.
+
 ### Letterhead designer
 
 ![Letterhead](images/33-briefbogen.png)
@@ -1359,12 +1381,12 @@ marked **Cancelled** (see [Cancelling](#cancelling)).
 #### Issued documents
 
 - **PDF** saves the PDF.
-- **Email** opens a new message in your mail program with subject and text from the text template in the document’s
-  language and the PDF attached, and marks the document as sent. Invoices and credit notes go to the customer’s
-  invoice email with its copy recipients, other documents to the selected contact person, otherwise to the customer’s
-  email. Public authorities and customers with delivery **Email with XRechnung** also get the XRechnung. You send it
-  yourself. If the mail program can’t take an attachment, an empty message opens along with the folder containing the
-  file.
+- **Email** opens the finished message with subject and text from the text template in the document’s language and the
+  PDF attached; **Send** sends it through your [mailbox](#email) and marks the document as sent. Invoices and credit
+  notes go to the customer’s invoice email with its copy recipients, other documents to the selected contact person,
+  otherwise to the customer’s email. Public authorities and customers with delivery **Email with XRechnung** also get
+  the XRechnung. Without a mailbox your mail app opens and you send the message there yourself; if it can’t take an
+  attachment, an empty message opens along with the folder containing the file.
 - **Paid …** records a payment with date, amount, **Payment method** and **Account**, partial payments too; within the
   discount period, **With discount: …** suggests the reduced amount. If it arrives by the deadline, the invoice is
   paid. If something is still open after the payment term, the invoice is marked **Overdue**; a quote past its
@@ -1618,8 +1640,8 @@ applies to the email.
 
 Below are the invoice amount, anything already paid, interest, fees and **Amount due**; the letter adds a GiroCode.
 **Create** files the reminder so it can no longer be changed. It then appears under **Reminders** in the document,
-with PDF and email; once attached in the mail program, it counts as sent. A reminder is a letter, not an invoice: no
-VAT and no e-invoice.
+with PDF and email; once sent, or attached in the mail app, it counts as sent. A reminder is a letter, not an invoice:
+no VAT and no e-invoice.
 
 **Dunning block:** in the customer details under **Terms**, **Dunning block** stops reminders for a customer, with
 **Reason** (optional) and **To** (empty: indefinitely). While it applies, no reminder can be created; the customer
@@ -2063,6 +2085,8 @@ doesn’t know, euro and 0 %; with no country at all, euro and 19 %).
 
 **Company:** sender, letterhead, numbers and defaults for quotes and invoices, see [Sales](#13-sales).
 
+**Email:** mailbox and senders for sending documents and reminders, see [Email](#email).
+
 **Tracking:** threshold for “almost empty”, learn correction from weighings, humidity in statistics, create Bambu spools with RFID
 automatically, keep print files (file and image, or image only), download timelapses and the maximum space print
 files and timelapses may use.
@@ -2114,6 +2138,9 @@ keeps the inventory; this computer only shows it and brings it the print files f
   whatever you change here, the station carries out. You pair phones here or on the station; they connect to the
   station. Live view and notifications then come through the station, and costs and “almost empty” are as set there;
   if the station can’t be reached or has a different version, it says so at the top.
+- If the station is off, this computer connects to the printers itself after about 15 seconds: you see the current print
+  and the live view; nothing else works without the station. Nothing is saved or booked meanwhile; once the station is
+  back, everything comes from it again. The computer fetches the access codes for this while both are connected.
 - **Bring back …** makes this computer the main device again: all of the station's data comes here, timelapse videos
   included, FilMaNH restarts, and the station works with this computer again, without pairing anew.
 - **Bring back and unpair …** does the same, but the station is no longer used afterwards: it is unpaired and records
@@ -2214,7 +2241,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
   printing on this computer – nothing else.
 - No account, no cloud. FilMaNH reads from the printers. It only switches the chamber light, when you click or as you
   set it, and on some printers the camera for **Live**. On a printer's storage it only deletes files you select under
-  **Storage** and confirm. Access codes are stored in the system keychain.
+  **Storage** and confirm. Access codes and mail passwords are stored in the system keychain.
 - The camera image (**Live**) only comes on a click, directly from the printer into the window, and is not saved.
 - As long as a phone is paired or the pairing QR code is open, FilMaNH accepts encrypted connections on your local
   network (port 47474, or one of the next nine if it is in use); only paired phones get any data. Once no phone is
@@ -2222,10 +2249,11 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - While **Allow station** is on, this service also runs for stations, and FilMaNH answers a station’s search on your
   local network (UDP, port 47474). Only paired stations get any data.
 - If a station is the main device, the data including access codes go to it over the paired, encrypted connection,
-  and this computer fetches its inventory every 30 seconds.
+  and this computer fetches its inventory every 30 seconds. It also fetches the access codes and stores them in its own
+  keychain.
 - FilMaNH only goes online to check for updates, to update the catalog (when you click), for a Spoolman import if
   you start one, for the Spoolman connection if you set one up (only to the address you entered),
-  for a customer’s VAT ID when you click **Check** (it and your own go to the EU service VIES), and for a shop link when
+  for email if you set up a mailbox (only to your mail provider), for a customer’s VAT ID when you click **Check** (it and your own go to the EU service VIES), and for a shop link when
   you paste one or scan it with your phone (then FilMaNH fetches exactly that page – never an address on your own
   network).
 
