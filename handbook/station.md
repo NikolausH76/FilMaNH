@@ -45,6 +45,7 @@ FilMaNH on the computer (Mac or Windows, version 2.1.5 or later).
 - A new station accepts only the first computer, so set it up right after connecting it.
 - **Computer lost:** On the SD card, create an empty file `filmanh-neu-koppeln` in the `bootfs` drive and start the
   station. It then accepts a computer once more; its data stay.
+- If the station gets its data from a computer as the main device, it needs a display.
 - If you connect a screen, the user interface starts by itself.
 - Scale, label printer and NFC reader on the station need a display. Without one, use the computer or phone.
 

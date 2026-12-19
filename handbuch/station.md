@@ -46,6 +46,7 @@ FilMaNH am Rechner (Mac oder Windows, ab Version 2.1.5).
 - Eine neue Station nimmt nur den ersten Rechner an, deshalb gleich nach dem Anschließen einrichten.
 - **Rechner verloren:** Auf der SD-Karte im Laufwerk `bootfs` eine leere Datei `filmanh-neu-koppeln` anlegen und die
   Station starten. Sie nimmt dann einmal wieder einen Rechner an, ihre Daten bleiben.
+- Holt sich die Station ihre Daten von einem Rechner als Hauptgerät, braucht sie ein Display.
 - Wird ein Bildschirm angeschlossen, startet die Oberfläche von selbst.
 - Waage, Etikettendrucker und NFC-Leser an der Station brauchen ein Display. Ohne geht das am Rechner oder Handy.
 
