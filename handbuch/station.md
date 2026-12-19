@@ -55,6 +55,7 @@ FilMaNH am Rechner (Mac oder Windows, ab Version 2.1.5).
 Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Projekte** und
 – wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen, wenn angeschlossen, Waage und Etikettendrucker; ein
 Punkt zeigt, ob der gekoppelte Rechner verbunden ist (grün) oder nicht (rot). Rechts geht es zu den Einstellungen.
+Das Symbol ganz rechts öffnet **Ausschalten** und **Neu starten**; erst ausschalten, dann den Stecker ziehen.
 **… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke, Spulen ohne Preis, Abweichungen im AMS, fällige
 Wartung und Filament, das getrocknet werden sollte.
 
@@ -161,7 +162,7 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 - **Drucker** hinzufügen und einstellen.
 - **Anzeige und Wetter:** hell oder dunkel, **Helligkeit** (Touch Display 2), **Bild um 180° drehen**; für die
   Ruhe-Anzeige **Wetter** (Ort, Daten von Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach
-  15 Minuten bis 2 Stunden oder **Nie**.
+  15 Minuten bis 2 Stunden oder **Nie**; mit **Auch beim Drucken** geht er auch während eines Drucks aus.
 - **Töne** bei „fertig“ und „Fehler“ an oder aus, Lautstärke, Ausgabe, eigene Töne vom USB-Stick.
 - **Kosten** und **Erfassung** gelten am Hauptgerät.
 - **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im

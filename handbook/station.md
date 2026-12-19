@@ -53,7 +53,8 @@ FilMaNH on the computer (Mac or Windows, version 2.1.5 or later).
 
 The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Projects** and – when
 invoices are set up – **Sales**. The top bar shows the scale and the label printer when connected; a dot shows whether
-the paired computer is connected (green) or not (red). The settings are on the right. **… to do** collects what is
+the paired computer is connected (green) or not (red). The settings are on the right.
+The symbol on the far right opens **Shut down** and **Restart**; shut down first, then unplug. **… to do** collects what is
 pending: prints not yet booked, spools without a price, differences in the AMS, maintenance that is due and filament
 that should be dried.
 
@@ -158,7 +159,7 @@ The sections are on the left with their current state; they are used right there
 - Add and set up **Printers**.
 - **Display and weather:** light or dark, **Brightness** (Touch Display 2), **Rotate screen 180°**; for the idle screen
   **Weather** (place, data from Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes
-  to 2 hours or **Never**.
+  to 2 hours or **Never**; with **Also while printing** it turns off during a print too.
 - **Sounds** for “done” and “error” on or off, volume, output, your own sounds from a USB stick.
 - **Costs** and **Tracking** apply on the main device.
 - **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)
