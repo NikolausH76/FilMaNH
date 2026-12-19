@@ -2367,8 +2367,10 @@ hinzufügen.
 **Etwas funktioniert nicht.** Auf GitHub unter [Issues](https://github.com/NikolausH76/FilMaNH/issues/new/choose) das
 Formular **Fehler melden / Report a bug** ausfüllen. Hilfreich ist die Diagnose: in der App unter Einstellungen ›
 Über FilMaNH › **Diagnose** › **Kopieren**, dann in das Formular einfügen – ohne Seriennummern, Adressen und Codes.
-Die Diagnose enthält auch das Ende des Fehlerprotokolls (Verbindungsfehler, nicht gebuchte Drucke, Abstürze), ebenfalls
-ohne Seriennummern, Adressen und Namen von Drucken. Das Protokoll selbst liegt als `fehlerprotokoll.log` im Datenordner.
+Am besten gleich, nachdem es passiert ist: Die Diagnose zeigt, was die Drucker zuletzt gemeldet haben und was FilMaNH
+daraus gemacht hat (Druck angelegt, beendet, gebucht), dazu das Ende des Fehlerprotokolls. Auch darin stehen keine
+Seriennummern, Adressen und Namen von Drucken. Ist die Station das Hauptgerät, kommt ihr Teil von dort. Die Protokolle
+selbst liegen als `ablauf.log` und `fehlerprotokoll.log` im Datenordner.
 
 ---
 

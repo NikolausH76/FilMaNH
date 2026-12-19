@@ -174,8 +174,8 @@ The sections are on the left with their current state; they are used right there
 ## 8. USB stick
 
 What the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export (JSON), history (CSV),
-documents (PDF). It reads print files to check, JSON exports to import (when the station is the main device) and your
-own sounds.
+documents (PDF) and the diagnostics for a problem report (TXT, under **Data** › **Export and import**). It reads print
+files to check, JSON exports to import (when the station is the main device) and your own sounds.
 
 ## 9. Computer only
 

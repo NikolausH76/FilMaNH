@@ -177,8 +177,8 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 ## 8. USB-Stick
 
 Was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export (JSON), Verlauf
-(CSV), Belege (PDF). Lesen kann sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (wenn die Station das
-Hauptgerät ist) und eigene Töne.
+(CSV), Belege (PDF) und die Diagnose für eine Fehlermeldung (TXT, unter **Daten** › **Export und Import**). Lesen kann
+sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (wenn die Station das Hauptgerät ist) und eigene Töne.
 
 ## 9. Nur am Rechner
 

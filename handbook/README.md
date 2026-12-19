@@ -2317,8 +2317,10 @@ the print details.
 **Something doesn’t work.** On GitHub, fill in the form **Fehler melden / Report a bug** under
 [Issues](https://github.com/NikolausH76/FilMaNH/issues/new/choose). The diagnostics help: in the app under Settings ›
 About FilMaNH › **Diagnostics** › **Copy**, then paste them into the form – without serial numbers, addresses and
-codes. The diagnostics also include the end of the error log (connection errors, prints not deducted, crashes), again
-without serial numbers, addresses or print names. The log itself is `fehlerprotokoll.log` in the data folder.
+codes. Best done right after it happened: the diagnostics show what the printers last reported and what FilMaNH made of it
+(print added, ended, deducted), plus the end of the error log. These don’t contain serial numbers, addresses or print
+names either. If the station is the main device, its part comes from there. The logs themselves are `ablauf.log` and
+`fehlerprotokoll.log` in the data folder.
 
 ---
 
