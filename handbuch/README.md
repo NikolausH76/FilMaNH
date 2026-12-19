@@ -2173,7 +2173,16 @@ sonst richtet **Freigeben** das ein. Was die Station kann, steht im [Handbuch f�
 
 **Hauptgerät:** Eine FilMaNH Station, die allein arbeitet, kann das Hauptgerät sein. Sie verbindet dann die Drucker
 und führt den Bestand; dieser Rechner zeigt ihn nur an und bringt ihr die Druckdateien aus Bambu Studio und
-OrcaSlicer. **Station suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Station erlaubst.
+OrcaSlicer. **Station suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Station erlaubst. Wird sie
+nicht gefunden, etwa in einem anderen Netzbereich, ihre **IP-Adresse** eintragen (sie steht im Router) und auf
+**Suchen** klicken.
+
+Eine neue Station ohne Bildschirm steht dort als **neu, ohne Display**. **Einrichten** koppelt sie ohne Code und fragt
+dann nach dem Übertragen der Daten, siehe [Station ohne Display](station.md#ohne-display).
+
+Ist eine Station gekoppelt, stehen darunter ihr **Netzwerk** mit **WLAN wählen …**, **Sprache**, **Land und Zeitzone**,
+ihre Version mit **Aktualisieren** und die Knöpfe **Neu starten** und **Ausschalten**, auch bei einer Station mit
+Display (ab Station 0.9.5).
 
 - **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
   Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet

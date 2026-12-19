@@ -31,6 +31,23 @@ Choose at the top during setup, later in the **Settings** under **Computers and 
 If the station is the main device, FilMaNH on the computer can still show it (see
 [Settings › Station](README.md#14-settings) in the handbook for the computer).
 
+### Without a display
+
+With no screen connected, the station runs without a user interface and is the main device itself. You operate it with
+FilMaNH on the computer (Mac or Windows, version 2.1.5 or later).
+
+1. Write the image to the SD card, connect the network cable and power, and wait a few minutes.
+2. In FilMaNH, click **Search for station** under Settings › Station. It is listed as **new, no display**. If it is not
+   found, enter its **IP address** from your router.
+3. Click **Set up**, then **Transfer**. No code is needed; language and time zone come from the computer.
+4. For Wi-Fi, click **Choose Wi-Fi …** there, then unplug the cable.
+
+- A new station accepts only the first computer, so set it up right after connecting it.
+- **Computer lost:** On the SD card, create an empty file `filmanh-neu-koppeln` in the `bootfs` drive and start the
+  station. It then accepts a computer once more; its data stay.
+- If you connect a screen, the user interface starts by itself.
+- Scale, label printer and NFC reader on the station need a display. Without one, use the computer or phone.
+
 ## 2. Home
 
 The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Projects** and – when

@@ -31,6 +31,24 @@ Gewählt wird bei der Einrichtung oben, später in den **Einstellungen** unter *
 Ist die Station das Hauptgerät, kann FilMaNH am Rechner sie trotzdem anzeigen (siehe
 [Einstellungen › Station](README.md#14-einstellungen) im Handbuch für den Rechner).
 
+### Ohne Display
+
+Ist kein Bildschirm angeschlossen, läuft die Station ohne Oberfläche und ist selbst das Hauptgerät. Bedient wird sie mit
+FilMaNH am Rechner (Mac oder Windows, ab Version 2.1.5).
+
+1. Das Image auf die SD-Karte schreiben, Netzwerkkabel und Strom anschließen und ein paar Minuten warten.
+2. In FilMaNH unter Einstellungen › Station auf **Station suchen** klicken. Sie steht dort als **neu, ohne Display**.
+   Wird sie nicht gefunden, ihre **IP-Adresse** aus dem Router eintragen.
+3. Auf **Einrichten** klicken, dann auf **Übertragen**. Ein Code ist nicht nötig, Sprache und Zeitzone kommen vom
+   Rechner.
+4. Für WLAN dort **WLAN wählen …** anklicken, danach das Kabel abziehen.
+
+- Eine neue Station nimmt nur den ersten Rechner an, deshalb gleich nach dem Anschließen einrichten.
+- **Rechner verloren:** Auf der SD-Karte im Laufwerk `bootfs` eine leere Datei `filmanh-neu-koppeln` anlegen und die
+  Station starten. Sie nimmt dann einmal wieder einen Rechner an, ihre Daten bleiben.
+- Wird ein Bildschirm angeschlossen, startet die Oberfläche von selbst.
+- Waage, Etikettendrucker und NFC-Leser an der Station brauchen ein Display. Ohne geht das am Rechner oder Handy.
+
 ## 2. Start
 
 Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Projekte** und

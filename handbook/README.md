@@ -2133,7 +2133,15 @@ sets that up. What the station can do is described in the [handbook for the stat
 
 **Main device:** a FilMaNH Station that works on its own can be the main device. It then connects the printers and
 keeps the inventory; this computer only shows it and brings it the print files from Bambu Studio and OrcaSlicer.
-**Search for station** finds it on your home network, **Pair** shows a code that you allow on the station.
+**Search for station** finds it on your home network, **Pair** shows a code that you allow on the station. If it is
+not found, for example on another network segment, enter its **IP address** (your router shows it) and click **Search**.
+
+A new station without a screen is listed as **new, no display**. **Set up** pairs it without a code and then asks about
+transferring the data, see [Station without a display](station.md#without-a-display).
+
+Once a station is paired, its **Network** with **Choose Wi-Fi …**, **Language**, **Country and time zone**, its version
+with **Update** and the buttons **Restart** and **Shut down** appear below, also for a station with a display (Station
+0.9.5 or later).
 
 - **Transfer …** sends all data of this computer to the station: inventory, prints with their print folders (without
   timelapse videos), photos, filament catalog and access codes. Only once the station confirms the takeover does
