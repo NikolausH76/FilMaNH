@@ -287,9 +287,9 @@ helps.
 
 ## Support
 
-FilMaNH is free and will stay free. If you like, support its development with a coffee on
-[Ko-fi](https://ko-fi.com/filmanh): first the Apple developer account for Mac and iPhone, then new printers so more brands
-can be added.
+FilMaNH is free and will stay free. The first goal has been reached: the Apple developer account for Mac and iPhone is paid
+for. Thank you all! Next up is a printer for testing, so that more brands work reliably. If you like, help with a coffee on
+[Ko-fi](https://ko-fi.com/filmanh).
 
 ## Questions and bugs
 

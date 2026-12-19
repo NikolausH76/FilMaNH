@@ -288,8 +288,9 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 
 ## Unterstützen
 
-FilMaNH ist kostenlos und bleibt es. Wer mag, unterstützt die Entwicklung auf [Ko-fi](https://ko-fi.com/filmanh) mit einem
-Kaffee: als Erstes das Apple-Entwicklerkonto für Mac und iPhone, danach neue Drucker, damit weitere Marken dazukommen.
+FilMaNH ist kostenlos und bleibt es. Das erste Ziel ist erreicht: Das Apple-Entwicklerkonto für Mac und iPhone ist bezahlt.
+Danke an alle! Als Nächstes kommt ein Drucker zum Testen, damit weitere Marken zuverlässig laufen. Wer mag, hilft auf
+[Ko-fi](https://ko-fi.com/filmanh) mit einem Kaffee.
 
 ## Fragen und Fehler
 
