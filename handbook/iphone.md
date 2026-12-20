@@ -57,6 +57,7 @@ picture: every spool in its colour in its window, the loaded slot marked, a slot
 dashed; under each window the spool number or the reported material. Plus humidity and temperature (while drying, the
 time left), then the external spool (left/right with two nozzles, as on H2D and H2C).
 On the Snapmaker U1 the four **Heads** appear as tiles **T1** to **T4** instead of an AMS, each with its spool.
+If a printer has nozzles of different sizes, the size is shown at the slot, e.g. “7 · ⌀ 0.6”.
 
 When the printer is connected, the camera on its card opens the **Live view**; the bulb switches the chamber light,
 also in the live view. If prints are not deducted, **1 print not deducted** or **… prints not deducted** appears at the

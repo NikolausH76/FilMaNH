@@ -204,7 +204,7 @@ you have printed before and that the remaining filament is still enough for.
 ![Spool menu](images/07-spule-mehr.png)
 
 **Weigh** and **Print label** are below the remaining amount, **Close** (×) hides the spool. In the **…** menu: Edit,
-Correct remaining, Change location, Another spool like this, Add photo (or change and remove it), Archive (or **Unarchive**) and Delete. A **photo** applies to all spools of
+Correct remaining, Change location, Another spool like this, NFC tag, Add photo (or change and remove it), Archive (or **Unarchive**) and Delete. A **photo** applies to all spools of
 this filament and shows the real colour in the circle at the bottom right of the spool; without a photo, the circle shows the filament’s
 texture in its colour – glossy for silk, sparkling for galaxy.
 
@@ -277,6 +277,11 @@ printer driver lists it in portrait (such as Dymo 36 × 89 mm), FilMaNH prints a
 outlines** adds the outlines – to align on plain paper first. Keep the scale at 100 % in the print dialog. FilMaNH
 remembers which spools have a label.
 
+**NFC tag** in the **…** menu of a spool shows the content for a tag as a QR code (open format OpenSpool), along with
+material, print temperature and size. The Android app and the station with an NFC reader write tags directly; for other
+NFC apps, scan the QR code or take the content with **Copy**. **Show right after adding** opens the window after every
+new spool. The spool’s view shows how many tags and built-in chips it has.
+
 ### Moisture
 
 PETG, PCTG and PET show a notice after 30 days open, TPU and TPE after 14 days, PA, PPA, PC, PVA and BVOH after
@@ -314,6 +319,11 @@ external spool. H2D and H2C have two external holders (left and right); an empty
 shown. Drag a spool from **Spools on the shelf** onto a slot to assign it. Also on the page: the
 [maintenance](#maintenance), the latest prints of this printer, and at the very bottom model, firmware and IP address.
 **Setup** at the top right opens the printer settings.
+
+On the H3C, the AMS 3H appears with its nine slots as a picture and as tiles below it; the external inputs are called
+**external 1** to **external 9**. The P3C with the AMS 3P (seven slots) is built in the same way but has not been checked
+on a real printer yet. If a printer has nozzles of different sizes, the size is shown at the slot, e.g. “7 · ⌀ 0.6” – not
+yet checked on an H3C with mixed nozzles.
 
 ![Live](images/10c-live.png)
 

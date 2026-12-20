@@ -126,6 +126,7 @@ with spools, chamber light, printer storage, maintenance and printer settings. *
 the same selection at the side. **Show all printers** shows all live views at once. **Check print file** tells you
 before printing whether the spools are enough and what it costs – with files from Bambu Studio or OrcaSlicer on the
 computer or from a USB stick.
+If a printer has nozzles of different sizes, the size is shown at the slot, e.g. “7 · ⌀ 0.6”.
 
 Which printers work and what to set on them is in the computer manual under [Snapmaker U1](README.md#snapmaker-u1) and
 [Other printers](README.md#other-printers-experimental). On some brands the station turns the camera on for the live

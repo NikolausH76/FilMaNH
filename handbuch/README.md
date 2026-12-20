@@ -204,7 +204,7 @@ schon gedruckt hast und für die der Rest noch reicht.
 ![Menü einer Spule](bilder/07-spule-mehr.png)
 
 **Wiegen** und **Etikett drucken** stehen unter dem Rest, **Schließen** (×) blendet die Spule aus. Im Menü **…**:
-Bearbeiten, Rest korrigieren, Ort ändern, Weitere Spule wie diese, Foto hinzufügen (bzw. ändern und entfernen), Archivieren (bzw. **Zurückholen**) und Löschen. Ein **Foto**
+Bearbeiten, Rest korrigieren, Ort ändern, Weitere Spule wie diese, NFC-Aufkleber, Foto hinzufügen (bzw. ändern und entfernen), Archivieren (bzw. **Zurückholen**) und Löschen. Ein **Foto**
 gilt für alle Spulen dieses Filaments und zeigt die echte Farbe im Kreis unten rechts an der Spule; ohne Foto steht dort die
 Struktur des Filaments in seiner Farbe – glänzend bei Seide, mit Glitzer bei Galaxy.
 
@@ -276,6 +276,12 @@ ist immer quer gestaltet; führt der Druckertreiber es hochkant (etwa Dymo 36 ×
 **Rahmen mitdrucken** druckt die Umrisse mit – zum Ausrichten erst auf Normalpapier. Im Druckdialog die Skalierung
 auf 100 % lassen. FilMaNH merkt sich, welche Spulen ein Etikett haben.
 
+**NFC-Aufkleber** im Menü **…** einer Spule zeigt den Inhalt für einen Aufkleber als QR-Code (offenes Format
+OpenSpool), dazu Material, Drucktemperatur und Größe. Die Android-App und die Station mit NFC-Leser beschreiben
+Aufkleber direkt; für andere NFC-Apps den QR-Code scannen oder den Inhalt mit **Kopieren** übernehmen. **Nach dem
+Anlegen gleich zeigen** öffnet das Fenster nach jeder neuen Spule. Wie viele Aufkleber und eingebaute Chips eine Spule
+hat, steht in ihrer Ansicht.
+
 ### Feuchte
 
 PETG, PCTG und PET zeigen nach 30 Tagen offen einen Hinweis, TPU und TPE nach 14 Tagen, PA, PPA, PC, PVA und BVOH
@@ -313,6 +319,11 @@ Spule. H2D und H2C haben zwei externe Halter (links und rechts); ein leerer, nic
 Eine Spule aus **Spulen im Regal** auf einen Slot ziehen ordnet sie zu. Dazu die [Wartung](#wartung), die letzten
 Drucke dieses Druckers und ganz unten Modell, Firmware und IP-Adresse. **Einrichtung** oben rechts führt zu den
 Druckereinstellungen.
+
+Am H3C steht das AMS 3H mit seinen neun Slots als Bild und darunter als Kacheln; die externen Eingänge heißen
+**extern 1** bis **extern 9**. Der P3C mit dem AMS 3P (sieben Slots) ist genauso eingebaut, aber noch nicht an einem
+echten Gerät geprüft. Hat ein Drucker verschieden große Düsen, steht die Größe am Platz, z.B. „7 · ⌀ 0,6“ – am H3C noch
+nicht mit gemischten Düsen geprüft.
 
 ![Live](bilder/10c-live.png)
 

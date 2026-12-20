@@ -57,6 +57,7 @@ Spule in ihrer Farbe im Fenster, der geladene Slot markiert, ein Slot mit Filame
 gestrichelt; unter jedem Fenster die Nummer der Spule bzw. das gemeldete Material. Dazu Feuchte und Temperatur (beim
 Trocknen die Restzeit), dann die externe Spule (bei zwei Düsen wie an H2D und H2C mit links/rechts).
 Beim Snapmaker U1 stehen statt eines AMS die vier **Köpfe** als Kacheln **T1** bis **T4**, jeder mit seiner Spule.
+Hat ein Drucker verschieden große Düsen, steht die Größe am Platz, z.B. „7 · ⌀ 0,6“.
 
 Ist der Drucker verbunden, öffnet die Kamera auf seiner Karte das **Live-Bild**; die Glühbirne schaltet das
 Innenlicht, auch im Live-Bild. Sind Drucke nicht gebucht, steht oben **1 Druck nicht gebucht** bzw. **… Drucke nicht

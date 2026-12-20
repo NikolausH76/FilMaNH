@@ -129,6 +129,7 @@ Innenlicht, Speicher des Druckers, Wartung und Einstellungen des Druckers. **Liv
 derselben Auswahl am Rand. **Alle Drucker anzeigen** zeigt alle Live-Bilder auf einmal. **Druckdatei prüfen** sagt vor
 dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio oder OrcaSlicer am Rechner oder vom
 USB-Stick.
+Hat ein Drucker verschieden große Düsen, steht die Größe am Platz, z.B. „7 · ⌀ 0,6“.
 
 Welche Drucker gehen und was am Drucker einzustellen ist, steht im Handbuch für den Rechner unter
 [Snapmaker U1](README.md#snapmaker-u1) und [Weitere Drucker](README.md#weitere-drucker-experimentell). Bei manchen Marken
