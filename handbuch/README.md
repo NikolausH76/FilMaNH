@@ -296,8 +296,12 @@ In der Seitenleiste stehen alle Drucker, beim Drucken mit Fortschritt; ein Klick
 
 Der laufende Druck in 3D in den Farben der zugeordneten Spulen – der schon gedruckte Teil voll, der Rest
 durchscheinend –, dazu Fortschritt, Schicht, Restzeit und Uhrzeit des Endes. Darunter die Filamente des Drucks mit der
-Spule im Slot (Nummer wie auf dem Etikett); ein Klick darauf ordnet neu zu, das Modell färbt sich sofort um. **angepasst** heißt: Dieser Drucker braucht erfahrungsgemäß länger oder kürzer, als er anzeigt, und FilMaNH
-rechnet das ein. Das geschieht erst ab drei Drucken und nur, wenn es nachweislich genauer ist.
+Spule im Slot (Nummer wie auf dem Etikett); ein Klick darauf ordnet neu zu, das Modell färbt sich sofort um.
+
+Die **Restzeit** rechnet FilMaNH genauer als der Drucker: Es kennt aus den bisherigen Drucken die Zeit fürs Vorbereiten
+und merkt ab 10 %, ob dieser Druck schneller oder langsamer läuft als vom Slicer vorhergesagt. Dann steht **angepasst**
+dabei; hält man die Maus darauf, zeigt es auch die Angabe des Druckers. Das geschieht je Drucker erst ab drei Drucken und
+nur, wenn es dort nachweislich genauer ist.
 
 Beim Druckstart prüft FilMaNH:
 
@@ -488,7 +492,8 @@ legt eigene an. Fällige Aufgaben stehen auch in der Übersicht, dort ebenfalls 
 
 Vor dem Druck klären, ob das Filament reicht: In Bambu Studio oder OrcaSlicer die geslicte Platte als `.gcode.3mf`
 exportieren und auf das FilMaNH-Fenster ziehen oder über **Druckdatei prüfen** auswählen. FilMaNH zeigt je Filament,
-welche Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Reicht keine Spule allein, aber zwei
+welche Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Dauern Drucke auf diesem Drucker erfahrungsgemäß
+länger oder kürzer, als der Slicer sagt, steht die erwartete Dauer vor der des Slicers. Reicht keine Spule allein, aber zwei
 gleiche zusammen, steht **reicht zusammen** mit beiden Nummern. Ist das Filament abrasiv und die Düse aus Edelstahl
 oder Messing, steht eine Warnung dabei. **Verkaufspreis** (aufklappen) rechnet aus den Kosten einen Preis wie bei den
 [Projekten](#9-projekte). Hat die Datei mehrere Platten, lässt sich oben die Platte wählen.

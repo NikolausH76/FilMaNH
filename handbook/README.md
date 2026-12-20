@@ -296,8 +296,12 @@ The sidebar lists all printers, with progress while printing; click one to open 
 
 The current print in 3D in the colours of the assigned spools – the part already printed solid, the rest
 see-through – plus progress, layer, remaining time and when it will be done. Below, the filaments of the print with
-the spool in each slot (number as on the label); click one to reassign, and the model changes colour right away. **adjusted** means: this printer usually takes longer or shorter than it shows, and FilMaNH takes
-that into account. This only happens after three prints and only if it is measurably more accurate.
+the spool in each slot (number as on the label); click one to reassign, and the model changes colour right away.
+
+FilMaNH calculates the **remaining time** more accurately than the printer: it knows from previous prints how long
+preparation takes, and from 10 % on it notices whether this print runs faster or slower than the slicer predicted. It then
+says **adjusted**; hover over it to see the printer’s own figure too. For each printer this only happens after three prints
+and only if it is measurably more accurate there.
 
 When a print starts, FilMaNH checks:
 
@@ -485,7 +489,8 @@ creates your own. Tasks that are due also appear on the overview, there with **D
 
 Find out before printing whether the filament is enough: in Bambu Studio or OrcaSlicer export the sliced plate as
 `.gcode.3mf` and drop it onto the FilMaNH window or choose it via **Check print file**. FilMaNH shows for each
-filament which spools are enough and estimates the cost (material, electricity, machine). If no single spool is enough
+filament which spools are enough and estimates the cost (material, electricity, machine). If prints on this
+printer usually take longer or shorter than the slicer says, the expected duration is shown before the slicer’s. If no single spool is enough
 but two identical ones are, it shows **enough together** with both numbers. If the filament is abrasive and the nozzle
 is stainless steel or brass, a warning is shown. **Selling price** (expand) calculates a price from the costs, as in
 [projects](#9-projects). If the file contains several plates, choose the plate at the top.
