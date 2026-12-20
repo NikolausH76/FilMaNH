@@ -35,6 +35,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf"><img src="https://img.shields.io/badge/Handbuch-als_PDF-C84A00?style=for-the-badge" alt="Handbuch als PDF"></a>
   <a href="https://ko-fi.com/filmanh"><img src="https://img.shields.io/badge/FilMaNH_unterstützen-Ko--fi-FF5E5B?style=for-the-badge" alt="FilMaNH auf Ko-fi unterstützen"></a>
 </p>
 
@@ -249,9 +250,17 @@ unter [Weitere Drucker](handbuch/README.md#weitere-drucker-experimentell).
 
 ## Handbuch
 
-**[Benutzerhandbuch mit Screenshots](handbuch/README.md)** – Installation, Einrichtung und alle Funktionen. Auch
-direkt im Programm unter **Einstellungen › Hilfe** (F1), in allen 7 Sprachen.
-Für die Handys: [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
+<p align="center">
+  <a href="https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf"><img src="handbuch/bilder/handbuch-pdf.png" width="900" alt="Handbuch als PDF: Titel, Inhalt, Spulen und iPhone-App"></a>
+</p>
+
+**[Handbuch als PDF](https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf)** – ausführlich auf 166 Seiten: alle Funktionen am Rechner, die iPhone-App, die Android-App und
+die Station, mit Inhalts- und Schlagwortverzeichnis (25 MB).
+
+**[Handbuch online](handbuch/README.md)** – dasselbe zum Lesen im Browser, dazu eigene Seiten für
+[Android](handbuch/android.md), [iPhone](handbuch/iphone.md) und die [Station](handbuch/station.md).
+
+**Im Programm** unter **Einstellungen › Hilfe** (F1), in allen 7 Sprachen.
 
 ## Datenschutz
 
