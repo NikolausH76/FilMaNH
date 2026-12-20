@@ -1,6 +1,6 @@
 # FilMaNH – Handbuch
 
-*Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md) · [Station](station.md)*
+*Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md) · [Station](station.md) · [als PDF](https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf)*
 
 FilMaNH verwaltet deine Filamentspulen und bucht den Verbrauch jedes Drucks automatisch ab. Das Programm läuft
 lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1, experimentell auch Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge); auf einem Drucker löscht es nur Dateien,
