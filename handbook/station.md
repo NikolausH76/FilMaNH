@@ -128,6 +128,10 @@ before printing whether the spools are enough and what it costs – with files f
 computer or from a USB stick.
 If a printer has nozzles of different sizes, the size is shown at the slot, e.g. “7 · ⌀ 0.6”.
 
+**Enlarging:** Two fingers enlarge the live view, one finger then moves the visible part. Tap twice to zoom in and back
+out. Every other page can be enlarged the same way. In the 3D view, one finger turns the model, two fingers zoom and
+move it.
+
 Which printers work and what to set on them is in the computer manual under [Snapmaker U1](README.md#snapmaker-u1) and
 [Other printers](README.md#other-printers-experimental). On some brands the station turns the camera on for the live
 view and off again afterwards.

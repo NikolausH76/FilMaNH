@@ -131,6 +131,10 @@ dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Stu
 USB-Stick.
 Hat ein Drucker verschieden große Düsen, steht die Größe am Platz, z.B. „7 · ⌀ 0,6“.
 
+**Vergrößern:** Mit zwei Fingern wird das Live-Bild größer, ein Finger verschiebt dann den Ausschnitt. Zweimal tippen holt
+heran und wieder zurück. Genauso lässt sich jede andere Seite vergrößern. In der 3D-Ansicht dreht ein Finger das Modell,
+zwei Finger zoomen und verschieben es.
+
 Welche Drucker gehen und was am Drucker einzustellen ist, steht im Handbuch für den Rechner unter
 [Snapmaker U1](README.md#snapmaker-u1) und [Weitere Drucker](README.md#weitere-drucker-experimentell). Bei manchen Marken
 schaltet die Station für das Live-Bild die Kamera ein und danach wieder aus.
