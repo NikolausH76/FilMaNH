@@ -89,6 +89,18 @@ erledigen oder entfernen. **Bearbeiten** ändert **Anzahl**, **Fertig bis** und 
 gleich, wann der Druck dann dran wäre. **+** merkt einen Druck nur mit Namen vor. Druckdateien fügst du am Rechner
 oder an der Station hinzu (siehe [Druckplan](README.md#8-druckplan)).
 
+### Modelle
+
+<p>
+  <img src="bilder/iphone-modelle.png" width="240" alt="Modelle">
+  <img src="bilder/iphone-modell.png" width="240" alt="Modell">
+</p>
+
+**Modelle** auf der Seite der Drucker zeigt den Katalog vom Rechner. Tippe auf ein Modell, um Druckzeit, Gewicht,
+Kosten und Dateien zu sehen. **Favorit** und **Will ich drucken** merken es, **Einplanen** setzt eine geslicte Datei
+in den Druckplan; bei mehreren Dateien oder Platten wählst du, welche. Hinzufügen und Ordnen geht am Rechner (siehe
+[Modelle](README.md#11-modelle)).
+
 ## 4. Verlauf
 
 <p>

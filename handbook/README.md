@@ -136,6 +136,22 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
 
 The most urgent items come first. If there are many, **Show all …** shows the rest.
 
+### Customize overview
+
+![Customize overview](images/01b-anpassen.png)
+
+Right-click the page › **Customize overview**, or use the button at the very bottom:
+
+- **Move:** drag a card, also into the other column. With the keyboard: select a card, then use the arrow keys.
+- **Hide:** click the minus, or drag the card down into the tray.
+- **Add:** click a card in the tray or drag it onto the page. You can also choose **Print plan**, **Want to print**,
+  **Almost empty**, **Costs per month** and – once your company is set up – **Open invoices**. A card with nothing to
+  show stays away until it has something.
+- **Sidebar:** the minus next to a page hides it. **Overview** and **Settings** always stay. Only the entry is hidden,
+  the data remains.
+
+**Done** ends customizing, **Reset** brings back the original layout. The layout applies to this computer.
+
 ## 5. Spools
 
 ![Spools](images/05-spulen.png)
@@ -650,17 +666,39 @@ one. Prints are added with **Add prints** or in the print under **Project**.
 
 ![Models](images/17-modelle.png)
 
-All prints grouped by model, with count, cost and cancellations; search by name.
+Your catalog: all your print models in one place, plus the models from the history. Each tile shows the picture and,
+for sliced files, the print time and whether there is enough filament.
+
+**Adding:** drag folders or files into the window, or use **Add …** › **Folder …** or **Single files …**. FilMaNH
+reads 3MF, STL, STEP and OBJ.
+
+- The files stay where they are. FilMaNH only reads them and never moves or deletes anything there.
+- **Use subfolders as collections** turns every subfolder into a collection.
+- **Add new files in the folder automatically**: FilMaNH checks at startup and every ten minutes. To check right away,
+  use **Scan now** in the **…** menu under **Folders** at the bottom; **Remove from catalog** there only removes the
+  entry, not the files.
+- Files that are only in the cloud (e.g. iCloud, OneDrive) are listed but not downloaded. Picture and details appear
+  once they are on the computer.
+
+**Finding and sorting:** The **Collections** are at the top. Below, filter by **Favorites**, **Want to print**,
+**Never printed** and **Enough filament**, and by tag and printer. Right-click a model to plan it, mark it, put it
+into a collection, **Select several** or **Hide**.
 
 ![Model](images/18-modell.png)
 
-Cost, material, success rate and all prints of the model.
+On the left you see the picture, tags, collections, note and source (e.g. the link to the page the model comes from),
+on the right prints, cost and duration.
 
-- **Source files:** **Attach file …** (or drag files into the window) takes project 3MF, STL, STEP and OBJ; FilMaNH
-  keeps a copy in the data folder and suggests the files recently opened in Bambu Studio or OrcaSlicer to **Attach**.
-  **3D** shows the real model for STL and 3MF, **Open** opens the file with the program the system uses for it.
-- **…** menu: **Rename** and **Merge with another model** (e.g. for two versions of the same model). **Detach** on a
-  print removes it from this model.
+- **Print**: every sliced file with print time, weight, approximate cost and whether there is enough filament.
+  **Schedule …** puts it into the [print plan](#8-print-plan), **Open in slicer** opens it. Without slicing there is
+  no print time and no cost.
+- **Files**: **Attach file …** (or drag files into the window) stores a copy in FilMaNH's data folder. FilMaNH
+  suggests files recently opened in the slicer to **Attach**. **3D** shows the real model for STL and 3MF.
+- **…** menu: **Rename**, **Merge with another model** (e.g. for two versions) and **Hide**. **Detach** on a print
+  removes it from this model.
+
+On the station and in the phone apps you can browse the catalog, mark models and plan them. Adding and sorting is done
+on the computer.
 
 ## 12. Statistics
 

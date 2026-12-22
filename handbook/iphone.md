@@ -89,6 +89,17 @@ Move a print to another matching printer with **Print on**, tick it off with **M
 **+** notes a print by name only. Add print files on the computer or at the Station (see [Print
 plan](README.md#8-print-plan)).
 
+### Models
+
+<p>
+  <img src="images/iphone-modelle.png" width="240" alt="Models">
+  <img src="images/iphone-modell.png" width="240" alt="Models">
+</p>
+
+**Models** on the printers page shows the catalog from the computer. Tap a model to see print time, weight, cost and
+files. **Favorite** and **Want to print** mark it, **Schedule** puts a sliced file into the print plan; with several
+files or plates you choose which one. Adding and sorting is done on the computer (see [Models](README.md#11-models)).
+
 ## 4. History
 
 <p>

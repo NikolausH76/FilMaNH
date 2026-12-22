@@ -51,12 +51,16 @@ FilMaNH on the computer (Mac or Windows, version 2.1.5 or later).
 
 ## 2. Home
 
-The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Projects** and – when
+The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Models**, **Projects** and – when
 invoices are set up – **Sales**. The top bar shows the scale and the label printer when connected; a dot shows whether
 the paired computer is connected (green) or not (red). The settings are on the right.
 The symbol on the far right opens **Shut down** and **Restart**; shut down first, then unplug. **… to do** collects what is
 pending: prints not yet booked, spools without a price, differences in the AMS, maintenance that is due and filament
 that should be dried.
+
+**Customize the home screen:** press and hold a tile, then move it or hide it with the minus. Hidden tiles wait at the
+bottom and come back with a tap. **Reset** restores the usual order, **Done** finishes. Also under **Settings › Display
+and weather › Home screen**.
 
 The clock is in the top right corner of every page. After three minutes without a touch the idle screen appears:
 running prints large, otherwise clock and weather (place under **Display and weather**). Behind them the weather is
@@ -151,7 +155,10 @@ plan](README.md#8-print-plan) in the computer handbook.
 
 - **History:** **Open** shows what is not booked yet; **All** with search, filter (period, printer, result, material),
   gross/net and CSV to a USB stick.
-- **Models:** prints per model with costs, material and success rate; rename and merge.
+- **Models:** the catalog of your print models with their previews. Search or filter by **Favorites**, **Want to print**,
+  **Enough filament** and collection; a model shows its files, prints, costs and success rate, **Schedule** puts it into
+  the print plan. Rename and merge right here; add and sort models on the computer ([Models](README.md#11-models) in the
+  computer handbook).
 - **Statistics:** key figures, costs per month (tap a month: per day), where the money goes, models, colors, when you
   print, reasons for cancelling, humidity, estimate and reality, stock – filterable per printer.
 
@@ -172,7 +179,9 @@ The sections are on the left with their current state; they are used right there
 - Add and set up **Printers**.
 - **Display and weather:** light or dark, **Brightness** (Touch Display 2), **Rotate screen 180°**; for the idle screen
   **Weather** (place, data from Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes
-  to 2 hours or **Never**; with **Also while printing** it turns off during a print too.
+  to 2 hours or **Never**; with **Also while printing** it turns off during a print too. **Home screen** › **Customize**
+  and **Your logo** (from a USB stick, or in FilMaNH on the computer under **Settings › Station**): it appears in the
+  header and on the idle screen.
 - **Sounds** for “done” and “error” on or off, volume, output, your own sounds from a USB stick.
 - **Costs** and **Tracking** apply on the main device.
 - **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)
@@ -188,7 +197,8 @@ The sections are on the left with their current state; they are used right there
 
 What the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export (JSON), history (CSV),
 documents (PDF) and the diagnostics for a problem report (TXT, under **Data** › **Export and import**). It reads print
-files to check, JSON exports to import (when the station is the main device) and your own sounds.
+files to check, JSON exports to import (when the station is the main device), your own sounds and
+your logo.
 
 ## 9. Computer only
 

@@ -52,12 +52,16 @@ FilMaNH am Rechner (Mac oder Windows, ab Version 2.1.5).
 
 ## 2. Start
 
-Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Projekte** und
+Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Modelle**, **Projekte** und
 – wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen, wenn angeschlossen, Waage und Etikettendrucker; ein
 Punkt zeigt, ob der gekoppelte Rechner verbunden ist (grün) oder nicht (rot). Rechts geht es zu den Einstellungen.
 Das Symbol ganz rechts öffnet **Ausschalten** und **Neu starten**; erst ausschalten, dann den Stecker ziehen.
 **… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke, Spulen ohne Preis, Abweichungen im AMS, fällige
 Wartung und Filament, das getrocknet werden sollte.
+
+**Startseite anpassen:** eine Kachel lange drücken, dann verschieben oder mit dem Minus ausblenden. Ausgeblendete
+liegen unten und kommen mit einem Tipp zurück. **Zurücksetzen** stellt die gewohnte Anordnung wieder her, **Fertig**
+beendet das Anpassen. Ebenso unter **Einstellungen › Anzeige und Wetter › Startseite**.
 
 Die Uhr steht oben rechts auf jeder Seite. Nach drei Minuten ohne Berührung erscheint die Ruhe-Anzeige: laufende
 Drucke groß, sonst Uhr und Wetter (Ort unter **Anzeige und Wetter**). Dahinter zeigt sie das Wetter als bewegtes Bild
@@ -154,7 +158,10 @@ unter [Druckplan](README.md#8-druckplan) im Handbuch für den Rechner.
 
 - **Verlauf:** **Offen** zeigt, was noch nicht gebucht ist; **Alle** mit Suche, Filter (Zeitraum, Drucker, Ergebnis,
   Material), brutto/netto und CSV auf den USB-Stick.
-- **Modelle:** Drucke je Modell mit Kosten, Material und Erfolgsquote; umbenennen und zusammenführen.
+- **Modelle:** der Katalog mit deinen Druckmodellen und ihren Vorschaubildern. Suchen oder nach **Favoriten**, **Will ich
+  drucken**, **Filament reicht** und Sammlung filtern; ein Modell zeigt Dateien, Drucke, Kosten und Erfolgsquote,
+  **Einplanen** legt es in den Druckplan. Umbenennen und zusammenführen geht hier, Modelle hinzufügen und ordnen am
+  Rechner ([Modelle](README.md#11-modelle) im Handbuch für den Rechner).
 - **Auswertung:** Kennzahlen, Kosten je Monat (Monat antippen: je Tag), wofür das Geld geht, Modelle, Farben, wann
   gedruckt wird, Abbruchgründe, Feuchte, Schätzung und Wirklichkeit, Lager – je Drucker filterbar.
 
@@ -175,7 +182,9 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 - **Drucker** hinzufügen und einstellen.
 - **Anzeige und Wetter:** hell oder dunkel, **Helligkeit** (Touch Display 2), **Bild um 180° drehen**; für die
   Ruhe-Anzeige **Wetter** (Ort, Daten von Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach
-  15 Minuten bis 2 Stunden oder **Nie**; mit **Auch beim Drucken** geht er auch während eines Drucks aus.
+  15 Minuten bis 2 Stunden oder **Nie**; mit **Auch beim Drucken** geht er auch während eines Drucks aus. **Startseite**
+  › **Anpassen** und **Eigenes Logo** (vom USB-Stick oder in FilMaNH am Rechner unter **Einstellungen › Station**): Es
+  steht in der Kopfzeile und in der Ruhe-Anzeige.
 - **Töne** bei „fertig“ und „Fehler“ an oder aus, Lautstärke, Ausgabe, eigene Töne vom USB-Stick.
 - **Kosten** und **Erfassung** gelten am Hauptgerät.
 - **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im
@@ -191,7 +200,8 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 
 Was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export (JSON), Verlauf
 (CSV), Belege (PDF) und die Diagnose für eine Fehlermeldung (TXT, unter **Daten** › **Export und Import**). Lesen kann
-sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (wenn die Station das Hauptgerät ist) und eigene Töne.
+sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (wenn die Station das Hauptgerät ist), eigene Töne und
+dein Logo.
 
 ## 9. Nur am Rechner
 

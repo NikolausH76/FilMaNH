@@ -135,6 +135,23 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
 
 Das Dringendste steht oben. Sind es viele Einträge, zeigt **Alle … anzeigen** den Rest.
 
+### Übersicht anpassen
+
+![Übersicht anpassen](bilder/01b-anpassen.png)
+
+Mit einem Rechtsklick auf die Seite › **Übersicht anpassen** oder dem Knopf ganz unten:
+
+- **Verschieben:** Karte ziehen, auch in die andere Spalte. Mit der Tastatur: Karte auswählen, Pfeiltasten.
+- **Ausblenden:** auf das Minus klicken oder die Karte nach unten in die Leiste ziehen.
+- **Dazuholen:** in der Leiste anklicken oder von dort auf die Seite ziehen. Zur Auswahl stehen auch **Druckplan**,
+  **Will ich drucken**, **Fast leer**, **Kosten je Monat** und – mit eingerichteter Firma – **Offene Rechnungen**. Eine
+  Karte, die gerade nichts zu zeigen hat, bleibt bis dahin weg.
+- **Seitenleiste:** Seiten, die du nicht brauchst, blendet das Minus daneben aus. **Übersicht** und **Einstellungen**
+  bleiben immer da. Ausgeblendet wird nur der Eintrag, die Daten bleiben.
+
+**Fertig** beendet das Anpassen, **Zurücksetzen** stellt die ursprüngliche Anordnung wieder her. Die Anordnung gilt für
+diesen Rechner.
+
 ## 5. Spulen
 
 ![Spulen](bilder/05-spulen.png)
@@ -658,18 +675,40 @@ Ein Projekt fasst Drucke für einen Auftrag oder Kunden zusammen, mit Summen fü
 
 ![Modelle](bilder/17-modelle.png)
 
-Alle Drucke nach Modell zusammengefasst, mit Anzahl, Kosten und Abbrüchen; Suche nach dem Namen.
+Dein Katalog: alle eigenen Druckmodelle an einem Ort, dazu die Modelle aus dem Verlauf. Jede Kachel zeigt das Bild,
+bei geslicten Dateien auch die Druckzeit und ob das Filament reicht.
+
+**Hinzufügen:** Ordner oder Dateien ins Fenster ziehen, oder **Hinzufügen …** › **Ordner …** bzw. **Einzelne Dateien
+…**. FilMaNH liest 3MF, STL, STEP und OBJ.
+
+- Die Dateien bleiben, wo sie sind. FilMaNH liest sie nur und verschiebt oder löscht dort nichts.
+- **Unterordner als Sammlungen übernehmen** macht aus jedem Unterordner eine Sammlung.
+- **Neue Dateien im Ordner von selbst aufnehmen**: FilMaNH sieht beim Start und alle zehn Minuten nach. Sofort geht es
+  unten bei **Ordner** im Menü **…** mit **Jetzt durchsuchen**; **Aus dem Katalog nehmen** entfernt dort nur den
+  Eintrag, nicht die Dateien.
+- Dateien, die nur in der Cloud liegen (z.B. iCloud, OneDrive), stehen im Katalog, werden aber nicht heruntergeladen.
+  Bild und Angaben kommen, sobald sie auf dem Rechner sind.
+
+**Finden und ordnen:** Oben stehen die **Sammlungen**. Darunter filterst du nach **Favoriten**, **Will ich drucken**,
+**Nie gedruckt** und **Filament reicht**, dazu nach Schlagwort und Drucker. Rechtsklick auf ein Modell: einplanen,
+merken, in eine Sammlung legen, **Mehrere auswählen** oder **Ausblenden**.
 
 ![Modell](bilder/18-modell.png)
 
-Kosten, Material, Erfolgsquote und alle Drucke des Modells.
+Links stehen Bild, Schlagworte, Sammlungen, Notiz und Herkunft (z.B. der Link zur Seite, von der das Modell stammt),
+rechts Drucke, Kosten und Dauer.
 
-- **Quelldateien:** **Datei anhängen …** (oder Dateien ins Fenster ziehen) nimmt Projekt-3MF, STL, STEP und OBJ auf;
-  FilMaNH legt eine Kopie im Datenordner ab und schlägt die zuletzt in Bambu Studio oder OrcaSlicer geöffneten Dateien
-  zum **Anhängen** vor. **3D** zeigt bei STL und 3MF das echte Modell, **Öffnen** öffnet die Datei mit dem Programm,
-  das das System dafür nimmt.
-- Menü **…**: **Umbenennen** und **Mit anderem Modell zusammenführen** (z.B. für zwei Versionen desselben Modells).
+- **Drucken**: jede geslicte Datei mit Druckzeit, Gewicht, ungefähren Kosten und ob das Filament reicht. **Einplanen
+  …** setzt sie in den [Druckplan](#8-druckplan), **Im Slicer öffnen** öffnet sie. Ohne Slicen gibt es keine Druckzeit
+  und keine Kosten.
+- **Dateien**: **Datei anhängen …** (oder Dateien ins Fenster ziehen) legt eine Kopie im Datenordner von FilMaNH ab.
+  Zuletzt im Slicer geöffnete Dateien schlägt FilMaNH zum **Anhängen** vor. **3D** zeigt bei STL und 3MF das echte
+  Modell.
+- Menü **…**: **Umbenennen**, **Mit anderem Modell zusammenführen** (z.B. für zwei Versionen) und **Ausblenden**.
   **Abtrennen** an einem Druck löst ihn aus diesem Modell.
+
+An der Station und in den Handy-Apps siehst du den Katalog, markierst Modelle und planst sie ein. Hinzufügen und
+Ordnen geht am Rechner.
 
 ## 12. Auswertung
 
