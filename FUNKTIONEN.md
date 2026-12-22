@@ -1,0 +1,129 @@
+# Alle Funktionen
+
+[← Zurück zur Startseite](README.md) · [English](FEATURES.md)
+
+## Übersicht und Hinweise
+
+<img src="handbuch/bilder/01-uebersicht.png" alt="Übersicht">
+
+- Alle Drucker mit laufendem Druck, Restzeit und Druckstunden – mit ihren AMS als Bild, die Spulen in ihrer Farbe
+- **Live-Bild** der Druckerkamera auf Klick
+- Hinweise mit passender Aktion: falsches Material oder andere Farbe im Slot (direkt zuordnen oder neue Spule
+  anlegen), Spule ohne Zuordnung, Filament zu lange offen, fast leere Spulen, fällige Wartung
+- Zuletzt gedruckt, mit Kosten
+
+## Drucker und AMS
+
+<img src="handbuch/bilder/11-drucker-ams.png" alt="Drucker mit AMS">
+
+- Drucker im Netz finden, Zugangscode aus Bambu Studio oder OrcaSlicer übernehmen
+- **Snapmaker U1:** die vier Köpfe mit ihren Spulen, ohne Zugangscode; wechselt der U1 bei leerer Spule von
+  selbst auf einen anderen Kopf, wird der Verbrauch auf beide Spulen gebucht
+- AMS, AMS 2 Pro und AMS HT als Bild: Spulen in echter Farbe, Material, Feuchte, Temperatur, Trocknung mit Restzeit
+- **Snapmaker U1 mit Extended Firmware (paxx12):** flüssiges Live-Bild, Spoolman-Spule je Kopf, Spulen per
+  NFC-Aufkleber den Köpfen zuordnen
+- **Experimentell:** Klipper-Drucker über Moonraker (z.B. Qidi, Sovol, Voron – auch mit Happy Hare, AFC oder QIDI
+  Box), Creality (K1, K2 mit CFS, Hi, Ender-3 V3, K3), Prusa über PrusaLink (MK4/MK4S, MK3.5/3.9, MINI, XL, CORE
+  One), Anycubic (Kobra 3, 4, S1 und X mit ACE), Elegoo (Centauri Carbon und Centauri Carbon 2 mit Canvas) und
+  Flashforge (Adventurer 5M, AD5X, Creator 5, Guider 4)
+- Live-Bild: Video bei H2, X1 und P2S, laufende Einzelbilder bei P1 und A1; beim Snapmaker U1 flüssig mit Extended
+  Firmware, sonst Einzelbilder
+- Live-Bild auskoppeln: eigenes Fenster ohne Titelleiste, frei in der Größe, auf Wunsch immer im Vordergrund
+- Feuchteverlauf der letzten 7 Tage, Druckstunden gesamt je Drucker
+- H2C und H2D mit zwei Düsen: AMS und externe Spulen je Düse
+- Beim Druckstart: falsches Material, andere Farbe, Spule reicht nicht, abrasives Filament auf weicher Düse
+- Wartungsplan je Drucker nach Druckstunden oder Zeit
+- Innenlicht schalten, auf Wunsch automatisch aus nach dem Druck
+- Speicher des Druckers: Kameraaufzeichnungen, Zeitraffer und Druckdateien anzeigen und aufräumen
+
+## Spulen
+
+<img src="handbuch/bilder/06-spule.png" alt="Spule">
+
+- Rest, Preis, Händler, Lagerort, Bewertung und Verlauf je Spule
+- Wiegen macht den Bestand genau – FilMaNH lernt daraus die Abweichung je Filament
+- **USB-Waage** am Rechner (z. B. Dymo M5): Das Gewicht steht beim Wiegen und bei neuen Spulen gleich drin
+- Hinweis, wenn Filament zu lange offen liegt (PETG nach 30 Tagen, TPU nach 14, PA und PC nach 7)
+- Filter nach Zustand, Material, Hersteller und Lagerort; sortieren nach Füllstand, Name, Hersteller und mehr
+- Katalog mit den neuesten Bambu-Studio-Profilen und deinen eigenen Filamentprofilen aus Bambu Studio und OrcaSlicer
+- Über 80 Filamentfarben zur Wahl, auch mehrfarbig und mit Verlauf
+
+## Drucke und Kosten
+
+<img src="handbuch/bilder/15-druck.png" alt="Druck mit Kosten">
+
+- Verbrauch je Slot aus der Druckdatei, mit Spülabfall (auch im Spülturm), bei einem Abbruch nur bis zur erreichten
+  Schicht
+- Kosten je Druck, netto und brutto: Material, Strom und Maschinenzeit (aus Kaufpreis und Nutzungsdauer);
+  12 Währungen, Mehrwertsteuer je Land vorbelegt
+- Projekte: Drucke je Auftrag bündeln, mit Verkaufspreis aus Kosten, Arbeitszeit und Aufschlag
+- Verlauf mit Bild, 3D-Ansicht, Zeitraffer und eigenen Fotos – auch je Projekt
+- Druckdatei aufbewahren und im Slicer öffnen; Modelle mit allen Drucken, Kosten und Erfolgsquote
+
+## Etiketten
+
+<img src="handbuch/bilder/09-etiketten.png" alt="Etiketten">
+
+- Nummer, Farbe, Hersteller, Öffnungsdatum und QR-Code; auf Wunsch Drucktemperatur, Lagerort, Kaufdatum, Preis
+- Brother QL per USB direkt, ohne Treiber (Mac); jeder Drucker des Systems für Rollen und A4-/Letter-Bögen
+- **Fehlende Etiketten** druckt genau die neuen Spulen
+- **NFC-Aufkleber** im OpenSpool-Format: Die Android-App beschreibt und liest sie, FilMaNH zeigt den Inhalt auch als
+  QR-Code für andere NFC-Apps
+
+## Auswertung und Einkauf
+
+<img src="handbuch/bilder/19-auswertung.png" alt="Auswertung">
+
+- Kosten je Monat (ein Klick zeigt die Tage), wofür das Geld geht, Vergleich zum Vorzeitraum
+- Spülabfall, Farben, wann gedruckt wird, Auslastung je Drucker, Ausschuss und Abbruchgründe
+- Feuchte und Fehldrucke, Schätzung des Slicers gegen Wirklichkeit, Lagerwert und Ladenhüter
+- **Druckdatei prüfen:** Reicht das Filament, was kostet der Druck?
+- Mindestbestand je Filament: Einkaufsliste mit Händler und letztem Preis
+- Reichweite nach dem Verbrauch: was in den nächsten Wochen leer wird
+
+## Aufträge und Rechnungen
+
+<img src="handbuch/bilder/43-auftraege.png" alt="Aufträge">
+
+- Für alle, die ihre Drucke verkaufen, mit Firma in Deutschland oder Österreich; erscheint erst, wenn eine Firma
+  eingetragen ist
+- Aufträge mit Liefertermin, Fertigung je Projekt und Lieferstand; Kunden mit Akte und Wiedervorlagen
+- Angebote, Auftragsbestätigungen, Lieferscheine und Rechnungen auf eigenem Briefbogen, dazu Serienrechnungen
+- Jede Rechnung ist zugleich eine **E-Rechnung** (ZUGFeRD)
+
+## Zahlungen, Ausgaben und Steuer
+
+<img src="handbuch/bilder/54-steuer.png" alt="Steuer">
+
+- Kontoauszug einlesen (CAMT, MT940, CSV) und den Rechnungen zuordnen; offene Posten, Skonto, Mahnungen mit
+  Verzugszinsen
+- Eingangsrechnungen mit Fristen, Umsatz und Deckungsbeitrag
+- Werte für Voranmeldung, Zusammenfassende Meldung und OSS; übermittelt wird nichts, das machst du in ELSTER bzw.
+  FinanzOnline
+- Export für das Steuerbüro (auch DATEV) und Archiv für die Betriebsprüfung
+
+## Eingebaut, aber noch nicht getestet
+
+Diese Funktionen sind schon im Programm, konnten aber noch nicht auf echter Hardware ausprobiert werden – es fehlt
+das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine kurze
+[Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
+
+- **AMS HT** als eigene Einheit
+- **Bambu H3C und P3C** mit AMS 3H und AMS 3P (gebaut nach Mitschnitten von H3C-Nutzern)
+- **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C, A1 mini und Snapmaker U1)
+- **Etiketten unter Windows** direkt auf einen Drucker des Systems
+- **USB-Waage unter Windows** (am Mac geprüft)
+- **NFC-Aufkleber mit der iPhone-App** (mit der Android-App an einem echten Aufkleber geprüft, ebenso das Zuordnen am
+  Snapmaker U1)
+- **Trocknen im AMS 2 Pro und AMS HT:** Die eingelegten Spulen gelten danach als getrocknet – nicht, wenn die
+  Trocknung vor der Hälfte der Zeit abgebrochen wurde
+- **Spulenwechsel im Druck:** Ersatzspule im AMS oder von Hand getauscht – der Verbrauch wird an dieser Schicht auf
+  beide Spulen aufgeteilt
+- **Druck ohne Druckdatei** (z.B. H2 ohne USB-Stick): Verbrauch je Spule eintragen, mit Vorschlag aus der RFID-Anzeige
+- **Snapmaker U1:** Wechsel auf einen anderen Kopf bei leerer Spule (Auto-Refill), Nachholen aus dem Druckverlauf
+  und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
+  Original- und Extended Firmware.
+- **Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge:** nach den Quellen offener Projekte gebaut und im
+  Simulator geprüft, noch an keinem echten Gerät
+- **OrcaSlicer:** Zugangscodes, Druckdateien, Filamentprofile und zuletzt geöffnete Projekte übernehmen
+- **Projekte in den Handy-Apps:** im Simulator und Emulator geprüft, noch auf keinem echten Handy
