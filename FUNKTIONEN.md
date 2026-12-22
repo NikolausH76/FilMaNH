@@ -60,6 +60,17 @@
 - Verlauf mit Bild, 3D-Ansicht, Zeitraffer und eigenen Fotos – auch je Projekt
 - Druckdatei aufbewahren und im Slicer öffnen; Modelle mit allen Drucken, Kosten und Erfolgsquote
 
+## Druckplan
+
+<img src="handbuch/bilder/57-druckplan.png" alt="Druckplan">
+
+- Druckdateien aus Bambu Studio oder OrcaSlicer einplanen, mit Anzahl, Termin und Auftrag, oder nur vormerken
+- Verteilt die Drucke auf die passenden Drucker, nimmt Rücksicht auf Ruhezeit, Liefertermin und eingelegtes Filament
+- Zeitstrahl für alle Drucker: Drucke mit der Maus verschieben, auch auf einen anderen passenden Drucker
+- Zeigt, ob das Filament für alle geplanten Drucke reicht
+- Gestartete Drucke werden erkannt und abgehakt; nach jedem Druck nennt die Mitteilung den nächsten
+- FilMaNH plant nur, gestartet wird im Slicer oder am Drucker
+
 ## Etiketten
 
 <img src="handbuch/bilder/09-etiketten.png" alt="Etiketten">

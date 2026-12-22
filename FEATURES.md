@@ -61,6 +61,17 @@
 - History with image, 3D view, timelapse and your own photos – also per project
 - Keep the print file and open it in the slicer; models with all prints, cost and success rate
 
+## Print plan
+
+<img src="handbook/images/57-druckplan.png" alt="Print plan">
+
+- Plan print files from Bambu Studio or OrcaSlicer with quantity, deadline and order, or just note them for later
+- Assigns prints to the matching printers, taking quiet time, delivery date and loaded filament into account
+- Timeline for all printers: move prints with the mouse, even to another matching printer
+- Shows whether there is enough filament for all planned prints
+- Recognises started prints and ticks them off; after each print, the notification names the next one
+- FilMaNH only plans, prints are started in the slicer or at the printer
+
 ## Labels
 
 <img src="handbook/images/09-etiketten.png" alt="Labels">

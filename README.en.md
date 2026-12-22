@@ -38,23 +38,30 @@ EAN scan or with the link to the shop. Plus labels with QR codes and NFC tags.
 Printers and AMS as they look, with remaining amount, humidity and drying. If the wrong material is loaded or the spool
 won’t last, FilMaNH tells you when the print starts. The camera’s live view is one click away.
 
+## Know what comes next
+
+<img src="bilder/en/plan.webp" width="100%" alt="Print plan: next print for each printer and a timeline for all printers">
+
+Drag in your print files, set quantity and deadline, and FilMaNH assigns them to the matching printers. Long prints run
+overnight, and you see beforehand whether there is enough filament. You still start prints in the slicer or at the printer.
+
 ## What a print really costs
 
-<img src="bilder/en/kosten.webp" width="100%" alt="Statistics with cost per month">
+<img src="bilder/en/kosten.webp" width="100%" alt="Statistics with cost and filament per month">
 
 Material, electricity and machine time, for every print and every month. You also see what purge waste and failed prints
 cost and what you need to buy soon.
 
 ## On your phone, too
 
-<img src="bilder/en/handy.webp" width="100%" alt="Phone app: spools, printers and a single spool">
+<img src="bilder/en/handy.webp" width="100%" alt="Phone app: spools, printers and print plan">
 
 Scan a spool, put it in the slot, done. The app shows running prints as a widget and lets you know when one is finished.
 Get it for **Android** [here](handbook/android.md#1-installing); the **iPhone** app is coming soon to the App Store.
 
 ## Right next to the printer
 
-<a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><img src="bilder/station.webp" width="100%" alt="FilMaNH Station in its printed case"></a>
+<a href="https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md"><img src="bilder/en/station.webp" width="100%" alt="FilMaNH Station in its printed case"></a>
 
 The [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md) to build yourself: a Raspberry Pi with a touch display, optionally with a scale and a label
 printer. It works together with your computer or entirely on its own.

@@ -38,16 +38,23 @@ Jede Spule in ihrer Farbe und so voll, wie sie wirklich ist. Neue Spulen legst d
 Drucker und AMS wie in echt, mit Restmenge, Feuchte und Trocknung. Steckt das falsche Material drin oder reicht die
 Spule nicht, sagt FilMaNH beim Druckstart Bescheid. Das Live-Bild der Kamera ist einen Klick entfernt.
 
+## Wissen, was als Nächstes kommt
+
+<img src="bilder/plan.webp" width="100%" alt="Druckplan: nächster Druck je Drucker und Zeitstrahl für alle Drucker">
+
+Druckdateien hineinziehen, Anzahl und Termin angeben, und FilMaNH verteilt sie auf die passenden Drucker. Lange Drucke landen in
+der Nacht, und du siehst vorher, ob das Filament reicht. Gestartet wird wie gewohnt im Slicer oder am Drucker.
+
 ## Was ein Druck wirklich kostet
 
-<img src="bilder/kosten.webp" width="100%" alt="Auswertung mit Kosten je Monat">
+<img src="bilder/kosten.webp" width="100%" alt="Auswertung mit Kosten und Filament je Monat">
 
 Material, Strom und Maschinenzeit, für jeden Druck und jeden Monat. Du siehst auch, was Spülabfall und Fehldrucke
 kosten und was du bald nachkaufen musst.
 
 ## Auch am Handy
 
-<img src="bilder/handy.webp" width="100%" alt="Handy-App: Spulen, Drucker und eine einzelne Spule">
+<img src="bilder/handy.webp" width="100%" alt="Handy-App: Spulen, Drucker und Druckplan">
 
 Spule scannen, in den Slot legen, fertig. Die App zeigt laufende Drucke als Widget und meldet sich, wenn einer fertig
 ist. Für **Android** gibt es sie [hier](handbuch/android.md#1-installieren), für das **iPhone** demnächst im App Store.
