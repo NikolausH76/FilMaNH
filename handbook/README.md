@@ -13,17 +13,18 @@ confirm.
 5. [Spools](#5-spools)
 6. [Printers](#6-printers)
 7. [Check print file](#7-check-print-file)
-8. [History](#8-history)
-9. [Projects](#9-projects)
-10. [Models](#10-models)
-11. [Statistics](#11-statistics)
-12. [Shopping list](#12-shopping-list)
-13. [Sales](#13-sales)
-14. [Settings](#14-settings)
-15. [Running in the background](#15-running-in-the-background)
-16. [Keyboard and scanner](#16-keyboard-and-scanner)
-17. [Data and privacy](#17-data-and-privacy)
-18. [FAQ](#18-faq)
+8. [Print plan](#8-print-plan)
+9. [History](#9-history)
+10. [Projects](#10-projects)
+11. [Models](#11-models)
+12. [Statistics](#12-statistics)
+13. [Shopping list](#13-shopping-list)
+14. [Sales](#14-sales)
+15. [Settings](#15-settings)
+16. [Running in the background](#16-running-in-the-background)
+17. [Keyboard and scanner](#17-keyboard-and-scanner)
+18. [Data and privacy](#18-data-and-privacy)
+19. [FAQ](#19-faq)
 
 ---
 
@@ -62,7 +63,7 @@ Then FilMaNH searches your network for printers and asks for each one whether to
   [Other printers](#other-printers-experimental).
 - **Password** (Prusa): on the printer under **Settings › Network › PrusaLink**, see [Other
   printers](#other-printers-experimental).
-- **Purchase price** (optional): for the machine costs, see [Settings](#14-settings).
+- **Purchase price** (optional): for the machine costs, see [Settings](#15-settings).
 - **No printer found:** If the printer is on a different subnet (e.g. a separate network for smart-home devices),
   enter that subnet like `192.168.2` or the printer’s IP address.
 
@@ -108,6 +109,8 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
   amount, the loaded slot marked, a slot with filament but no assigned spool dashed; plus the AMS humidity and
   temperature and a running drying cycle. Next to it the external spool. Click a printer to open it. The card’s
   header shows the state and total print hours, on the right **Light** and **Live** (see [Printers](#6-printers)).
+- **Key figures:** stock in kilograms, plus this month’s prints, costs and print time. Click to open the spools or the
+  statistics.
 - **Recently printed** with amount and cost.
 - **To do** on the right, each with the matching action:
   - A print whose end is unknown ([End unknown](#end-unknown)): **Finished** deducts it with one click if all spools
@@ -131,6 +134,8 @@ Finally, FilMaNH asks for the **electricity price** per kWh (for the electricity
   - Due follow-ups for customers, at most three, with **Show**.
   - Almost empty spools; **Show** opens them in the spool list.
 
+The most urgent items come first. If there are many, **Show all …** shows the rest.
+
 ## 5. Spools
 
 ![Spools](images/05-spulen.png)
@@ -139,6 +144,7 @@ Filter by state (Full, Opened, Almost empty, Empty, Archive), material, brand an
 or **List**. Full means nothing has been printed from the spool yet. **Print labels** (icon at the top) prints labels for all spools shown.
 **Missing labels** appears as soon as new spools have no label yet (including spools created on a phone) and prints
 exactly those.
+In the grid, spools look like their brand’s own spool; if FilMaNH doesn’t know it, a neutral one is shown.
 
 The **sort order** (number, fill level in either direction, name, brand, material, last used, newest first) is
 remembered. Click a spool to show it to the right of the list; filters, search and scroll position stay as they
@@ -498,9 +504,45 @@ filament which spools are enough and estimates the cost (material, electricity, 
 printer usually take longer or shorter than the slicer says, the expected duration is shown before the slicer’s. If no single spool is enough
 but two identical ones are, it shows **enough together** with both numbers. If the filament is abrasive and the nozzle
 is stainless steel or brass, a warning is shown. **Selling price** (expand) calculates a price from the costs, as in
-[projects](#9-projects). If the file contains several plates, choose the plate at the top.
+[projects](#10-projects). If the file contains several plates, choose the plate at the top.
 
-## 8. History
+**Schedule …** adds the file to the [Print plan](#8-print-plan).
+
+## 8. Print plan
+
+![Print plan](images/57-druckplan.png)
+
+The print plan spreads prints across your printers and shows what is up next. FilMaNH only plans; you still start
+prints in the slicer or at the printer.
+
+![Plan a print](images/58-einplanen.png)
+
+**Plan a print …** takes a sliced file (`.gcode.3mf` from Bambu Studio or OrcaSlicer); on this page you can also drag
+it into the window. Add **Quantity**, **Finish by**, **Order** (sets the delivery date, 6 pm) and **May run
+overnight**. Below you see at once which printer the print would go to and when, whether it will be done in time and
+whether there is enough filament. **Just note it** stores it without a time; without a file, a name is enough for
+that.
+
+- **Up next**: the next print per printer and whether its filament is loaded. **Open** opens the file in the slicer,
+  **Shopping list** appears when filament is missing.
+- **Timeline**: one row per printer, quiet hours hatched, due dates dashed. Drag a print to move it, also to another
+  matching printer; it then stays there until you choose **Schedule automatically**. **List** shows the same by day.
+- **Filament for the plan**: what all planned prints need together, whether it is enough and what will be left.
+- **Not scheduled yet**: noted prints. **Choose file …** adds the print file, **Schedule** gives the print a time.
+
+Right-click a print for **Open in slicer**, **Edit …**, **Mark as printed**, **Remove only this print** (if there are
+several copies) and **Remove from plan**.
+
+**How prints are spread:** a file only goes to printers of the model it was sliced for. Prints with a due date come
+first. No print starts during quiet hours, but a long one may run into them. Otherwise, prints whose filament is
+already loaded and that leave the printer idle the shortest come first. If a print takes longer or a new one is added,
+FilMaNH recalculates.
+
+**Ticked off automatically:** when you start a planned print, FilMaNH recognises it by its name or by duration and
+weight. Once finished, it leaves the plan; if it is cancelled, it is scheduled again. When a print ends, the
+notification names the next one.
+
+## 9. History
 
 ![History](images/14-verlauf.png)
 
@@ -508,6 +550,7 @@ Every print with image, printer, time, duration, consumption and cost; if there 
 it replaces the preview. Click the image to see the print in 3D. Filter by period, result (Finished, Cancelled,
 Running or open, Not deducted), printer and material; search; gross or net. **CSV** exports the list.
 Page through at the bottom, **10**, **25** or **50 per page**.
+Each day shows its total amount and cost on the right.
 
 **Delete:** tick prints (the box above the list selects all on the page), then **Delete** and **Really delete**. The
 entry, print file, photos and timelapse are removed; the usage stays booked on the spools. Running prints cannot be
@@ -535,7 +578,7 @@ deleted.
   per spool and layer; each section is deducted separately.
 - **Open in slicer** opens the kept print file with the program the system uses for 3MF files, e.g. Bambu Studio or
   OrcaSlicer. If the model comes from MakerWorld, **MakerWorld** leads there.
-- **Project:** assign the print to a [project](#9-projects) or create one with **New project …**; closed projects are
+- **Project:** assign the print to a [project](#10-projects) or create one with **New project …**; closed projects are
   not offered. **Selling price** (expand) calculates the price for this print. Below it a **Note**.
 - **…** menu: **Mark as waste** (part unusable – counts as a failed print in the statistics; **Not waste** undoes
   it), **Undo deduction** (after that, FilMaNH only deducts again on **Deduct**) and, as long as nothing is deducted,
@@ -573,7 +616,7 @@ Prints that ran entirely while FilMaNH was off can only be found through their f
 drive. If neither is in the printer, the printer page says so; **Keep running in background** there turns on **Launch
 at login** and **Keep running when closed**.
 
-## 9. Projects
+## 10. Projects
 
 ![Projects](images/17a-projekte.png)
 
@@ -603,7 +646,7 @@ one. Prints are added with **Add prints** or in the print under **Project**.
 - **Close** marks the project as closed, **Reopen** undoes that. **Delete project** deletes only the project and its
   photos; the prints stay.
 
-## 10. Models
+## 11. Models
 
 ![Models](images/17-modelle.png)
 
@@ -619,7 +662,7 @@ Cost, material, success rate and all prints of the model.
 - **…** menu: **Rename** and **Merge with another model** (e.g. for two versions of the same model). **Detach** on a
   print removes it from this model.
 
-## 11. Statistics
+## 12. Statistics
 
 ![Statistics](images/19-auswertung.png)
 
@@ -633,6 +676,7 @@ don’t count.
   noted below the costs.
 - **Costs per month:** the last 12 months. Click a month to see its days; the whole page then shows that month.
   **Back** returns to the previous period.
+- **Filament per month:** the amount in the colours you printed; per day once a month is selected.
 - **Where the money goes:** material, purge waste, electricity and machine (printer purchase) as shares of the costs.
 - **By material**, **By printer**, the most expensive **Models** and **Purge waste by model**.
 
@@ -655,7 +699,7 @@ don’t count.
 - **Stock:** the current stock, regardless of the period: value of the remaining filament, spools without use for
   more than 6 months, and spools that have been open for more than 60 days and not dried since.
 
-## 12. Shopping list
+## 13. Shopping list
 
 ![Shopping list](images/20-einkauf.png)
 
@@ -670,7 +714,7 @@ even without a minimum stock. Each filament shows roughly how long the stock wil
 **Almost empty, no minimum stock** lists almost empty spools whose filament has no minimum stock; you can enter one
 right there.
 
-## 13. Sales
+## 14. Sales
 
 Customers, items and orders, plus quotes, order confirmations, delivery notes, pro forma invoices, invoices and credit
 notes with your own letterhead, for businesses in Germany and Austria. Every invoice is also an e-invoice (ZUGFeRD,
@@ -2063,7 +2107,7 @@ The batch is not finalised; the accountant does that after checking it. If the p
 is one file per year. Documents in a currency other than euros appear in the batch with currency, rate and euro
 amount; if one lacks the rate, saving stops with a note.
 
-## 14. Settings
+## 15. Settings
 
 **Settings** is in the sidebar below **Shopping list**, on the Mac also in the FilMaNH menu (⌘,).
 
@@ -2087,6 +2131,9 @@ This only applies to a finished print; after a cancel or failure the light stays
 wait or someone switches the light, it stays as it is. **On at print start** turns the light on when each print
 begins. Both only while FilMaNH is running and connected to the printer.
 
+**Print plan**: no planned print starts during **Quiet hours** (10 pm to 7 am by default, can be turned off). **Time
+to change over** is the break between two prints, 15 minutes by default. See [Print plan](#8-print-plan).
+
 ![Printer settings](images/22-einst-drucker.png)
 
 **Costs:** currency, VAT and whether prices are shown **Gross** or **Net**. All amounts on this page are shown and
@@ -2107,7 +2154,7 @@ doesn’t know, euro and 0 %; with no country at all, euro and 19 %).
 
 ![Costs](images/23-einst-kosten.png)
 
-**Company:** sender, letterhead, numbers and defaults for quotes and invoices, see [Sales](#13-sales).
+**Company:** sender, letterhead, numbers and defaults for quotes and invoices, see [Sales](#14-sales).
 
 **Email:** mailbox and senders for sending documents and reminders, see [Email](#email).
 
@@ -2234,7 +2281,7 @@ click.
 **F1** opens it from anywhere. Under **Tour**, **Whole tour** starts the tour from the beginning and a chapter next to
 it starts in the middle; **Start tour** in the command palette does the same.
 
-## 15. Running in the background
+## 16. Running in the background
 
 Closing the window doesn’t quit FilMaNH – prints keep being tracked (Settings › General › **Keep running when
 closed**, on by default).
@@ -2248,7 +2295,7 @@ closed**, on by default).
 
 With **Launch at login** (Settings › General) FilMaNH starts in the background right after you log in.
 
-## 16. Keyboard and scanner
+## 17. Keyboard and scanner
 
 ![Commands](images/27-befehle.png)
 
@@ -2257,7 +2304,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - In **Customers**, **Items**, **Orders**, **Quotes** and **Invoices**: **⌘F** or **Ctrl+F** searches, **⌘N** or
   **Ctrl+N** adds, arrow keys select, Enter opens, a right-click shows the context menu. In **Expenses**, **⌘N** or
   **Ctrl+N** adds a supplier invoice.
-- **F1**: [help](#14-settings).
+- **F1**: [help](#15-settings).
 - **⌘[** or **⌘←** (Mac) or **Alt+←** (Windows), the back button of the mouse or the arrow before the page title: one
   step back along the way you came; **⌘]** or **Alt+→** or the forward button of the mouse goes forward again.
 - Drop a `.gcode.3mf` onto the window: check print file. Drop images onto a print or project: add them as photos.
@@ -2265,7 +2312,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - A barcode scanner reading the QR code of a FilMaNH label opens that spool directly.
 - Scanning the EAN of a spool or its box opens **New spool** – for a known EAN with the filament already selected.
 
-## 17. Data and privacy
+## 18. Data and privacy
 
 - All data stays on your computer, including print files, photos and timelapses, in the app’s data folder
   (Settings › Data › **Data folder** › **Open**).
@@ -2291,7 +2338,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 
 The full privacy statement for the program and the apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md) (German and English).
 
-## 18. FAQ
+## 19. FAQ
 
 **The printer isn’t found.** Is it switched on and on the same network? If it is on a different subnet, enter the
 subnet (“also in subnet”) or the IP address under Settings › Printers. If a printer from that subnet is already set

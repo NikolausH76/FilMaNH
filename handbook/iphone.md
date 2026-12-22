@@ -73,6 +73,22 @@ the computer (see [Matching with the printer](README.md#matching-with-the-printe
 there?** and shows what is assigned in FilMaNH and what the printer reports. The buttons are the answers: **#… is in
 there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Still in there**.
 
+### Print plan
+
+<p>
+  <img src="images/iphone-druckplan.png" width="240" alt="Print plan">
+  <img src="images/iphone-druckplan-druck.png" width="240" alt="Planned print">
+</p>
+
+**Print plan** on the printers page shows what is up next on each printer, when it would be done and whether the
+filament is loaded. Each printer’s card also shows its next print, and the notification at the end of a print names
+it.
+
+Move a print to another matching printer with **Print on**, tick it off with **Mark as printed** or remove it.
+**Edit** changes **Quantity**, **Finish by** and **May run overnight** and shows right away when the print would run.
+**+** notes a print by name only. Add print files on the computer or at the Station (see [Print
+plan](README.md#8-print-plan)).
+
 ## 4. History
 
 <p>
@@ -97,7 +113,7 @@ unclear or the print file is missing, this is only possible on the computer or t
   <img src="images/iphone-projekt.png" width="240" alt="Project">
 </p>
 
-**Projects** at the top of the history shows your projects as on the computer (see [Projects](README.md#9-projects)),
+**Projects** at the top of the history shows your projects as on the computer (see [Projects](README.md#10-projects)),
 with customer, number of prints, grams and costs. **+** creates one.
 
 A project shows customer and note, its prints and purchased parts, the **Total costs**, the **Selling price** with its

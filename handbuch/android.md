@@ -78,6 +78,22 @@ Passt ein Slot nicht zur Meldung des Druckers, steht ein Hinweis auf der Karte d
 steckt drin?** und zeigt, was FilMaNH zugeordnet hat und was der Drucker meldet. Die Knöpfe sind die Antworten: **#…
 steckt drin**, **Andere Spule …**, **Spule wählen …**, **Ja, herausgenommen** oder **Steckt noch drin**.
 
+### Druckplan
+
+<p>
+  <img src="bilder/android-druckplan.png" width="240" alt="Druckplan">
+  <img src="bilder/android-druckplan-druck.png" width="240" alt="Geplanter Druck">
+</p>
+
+**Druckplan** auf der Seite der Drucker zeigt je Drucker, was als Nächstes dran ist, wann es fertig wäre und ob das
+Filament eingelegt ist. Unter jedem Drucker steht der nächste Druck auch direkt auf seiner Karte, und die Mitteilung
+am Druckende nennt ihn.
+
+Ein Druck lässt sich mit **Drucken auf** auf einen anderen passenden Drucker legen, mit **Als gedruckt abhaken**
+erledigen oder entfernen. **Bearbeiten** ändert **Anzahl**, **Fertig bis** und **Darf über Nacht laufen** und zeigt
+gleich, wann der Druck dann dran wäre. **+** merkt einen Druck nur mit Namen vor. Druckdateien fügst du am Rechner
+oder an der Station hinzu (siehe [Druckplan](README.md#8-druckplan)).
+
 ## 4. Verlauf
 
 <p>
@@ -102,7 +118,7 @@ unklar oder fehlt die Druckdatei, geht das nur am Rechner bzw. an der Station.
   <img src="bilder/android-projekt.png" width="240" alt="Projekt">
 </p>
 
-**Projekte** oben im Verlauf zeigt deine Projekte wie am Rechner (siehe [Projekte](README.md#9-projekte)), mit Kunde,
+**Projekte** oben im Verlauf zeigt deine Projekte wie am Rechner (siehe [Projekte](README.md#10-projekte)), mit Kunde,
 Zahl der Drucke, Gramm und Kosten. **+** legt eins an.
 
 Ein Projekt zeigt Kunde und Notiz, seine Drucke und Zukaufteile, die **Gesamtkosten**, den **Verkaufspreis** mit

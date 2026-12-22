@@ -29,7 +29,7 @@ Gewählt wird bei der Einrichtung oben, später in den **Einstellungen** unter *
   bestätigen.
 
 Ist die Station das Hauptgerät, kann FilMaNH am Rechner sie trotzdem anzeigen (siehe
-[Einstellungen › Station](README.md#14-einstellungen) im Handbuch für den Rechner).
+[Einstellungen › Station](README.md#15-einstellungen) im Handbuch für den Rechner).
 
 ### Ohne Display
 
@@ -141,6 +141,14 @@ schaltet die Station für das Live-Bild die Kamera ein und danach wieder aus.
 
 Der Verbrauch eines Drucks wird von selbst gebucht. Nur wenn keine Spule in Frage kommt, steht er unter **Offen** im
 Verlauf und wartet auf die Wahl der Spule.
+
+### Druckplan
+
+**Druckplan** auf der Startseite zeigt je Drucker, was als Nächstes dran ist und ob das Filament eingelegt ist;
+**Alle** zeigt den ganzen Plan. **Druck einplanen** führt zu **Druckdatei prüfen**: Datei wählen, dann **Einplanen**
+mit **Anzahl**, **Fertig bis** und **Auftrag**. **Vormerken** legt einen Druck nur mit Namen ab. Ein Tipp auf einen
+Druck legt ihn auf einen anderen passenden Drucker, hakt ihn ab, ändert oder entfernt ihn. Wie verteilt wird, steht
+unter [Druckplan](README.md#8-druckplan) im Handbuch für den Rechner.
 
 ## 5. Verlauf, Modelle und Auswertung
 

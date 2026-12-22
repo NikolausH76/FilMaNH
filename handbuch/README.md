@@ -13,17 +13,18 @@ wenn du es bestätigst.
 5. [Spulen](#5-spulen)
 6. [Drucker](#6-drucker)
 7. [Druckdatei prüfen](#7-druckdatei-prüfen)
-8. [Verlauf](#8-verlauf)
-9. [Projekte](#9-projekte)
-10. [Modelle](#10-modelle)
-11. [Auswertung](#11-auswertung)
-12. [Einkauf](#12-einkauf)
-13. [Verkauf](#13-verkauf)
-14. [Einstellungen](#14-einstellungen)
-15. [Im Hintergrund](#15-im-hintergrund)
-16. [Tastatur und Scanner](#16-tastatur-und-scanner)
-17. [Daten und Datenschutz](#17-daten-und-datenschutz)
-18. [Häufige Fragen](#18-häufige-fragen)
+8. [Druckplan](#8-druckplan)
+9. [Verlauf](#9-verlauf)
+10. [Projekte](#10-projekte)
+11. [Modelle](#11-modelle)
+12. [Auswertung](#12-auswertung)
+13. [Einkauf](#13-einkauf)
+14. [Verkauf](#14-verkauf)
+15. [Einstellungen](#15-einstellungen)
+16. [Im Hintergrund](#16-im-hintergrund)
+17. [Tastatur und Scanner](#17-tastatur-und-scanner)
+18. [Daten und Datenschutz](#18-daten-und-datenschutz)
+19. [Häufige Fragen](#19-häufige-fragen)
 
 ---
 
@@ -62,7 +63,7 @@ Dann sucht FilMaNH die Drucker im Netzwerk und fragt für jeden einzeln, ob er h
   [Weitere Drucker](#weitere-drucker-experimentell).
 - **Passwort** (Prusa): steht am Drucker unter **Einstellungen › Netzwerk › PrusaLink**, siehe [Weitere
   Drucker](#weitere-drucker-experimentell).
-- **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#14-einstellungen).
+- **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#15-einstellungen).
 - **Kein Drucker gefunden:** Liegt der Drucker in einem anderen Netz (z.B. einem eigenen Netz für Smart-Home-Geräte),
   das Netz wie `192.168.2` oder die IP-Adresse des Druckers eingeben.
 
@@ -108,6 +109,8 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
   geladene Slot markiert, ein Slot mit Filament, aber ohne zugeordnete Spule gestrichelt; dazu Feuchte und Temperatur
   des AMS und eine laufende Trocknung. Daneben die externe Spule. Ein Klick auf den Drucker öffnet ihn. Im Kopf der
   Karte stehen Zustand und Druckstunden gesamt, rechts **Licht** und **Live** (siehe [Drucker](#6-drucker)).
+- **Kennzahlen:** Bestand in Kilogramm, dazu Drucke, Kosten und Druckzeit des Monats. Ein Klick öffnet die Spulen bzw.
+  die Auswertung.
 - **Zuletzt gedruckt** mit Menge und Kosten.
 - **Zu erledigen** rechts, jeweils mit der passenden Aktion:
   - Druck mit offenem Ende ([Ende offen](#ende-offen)): **Fertig gedruckt** bucht mit einem Klick, wenn alle Spulen
@@ -130,6 +133,8 @@ Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter E
   - Fällige Wiedervorlagen bei Kunden, höchstens drei, mit **Anzeigen**.
   - Fast leere Spulen; **Anzeigen** öffnet sie in der Spulenliste.
 
+Das Dringendste steht oben. Sind es viele Einträge, zeigt **Alle … anzeigen** den Rest.
+
 ## 5. Spulen
 
 ![Spulen](bilder/05-spulen.png)
@@ -138,6 +143,7 @@ Filter nach Zustand (Voll, Angebrochen, Fast leer, Leer, Archiv), Material, Hers
 als **Raster** oder **Liste**. Voll heißt: Von der Spule wurde noch nichts gedruckt. **Etiketten drucken** (Symbol oben)
 druckt Etiketten für alle angezeigten Spulen. **Fehlende Etiketten** steht da, sobald neue Spulen noch kein Etikett haben (auch am
 Handy angelegte), und druckt genau diese.
+Im Raster sehen die Spulen aus wie die Rolle ihres Herstellers; kennt FilMaNH sie nicht, erscheint eine neutrale.
 
 Die **Sortierung** (Nummer, Füllstand in beide Richtungen, Name, Hersteller, Material, zuletzt benutzt, neueste
 zuerst) bleibt gespeichert. Ein Klick auf eine Spule zeigt sie rechts neben der Liste; Filter, Suche und Bildlauf
@@ -501,9 +507,47 @@ welche Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Daue
 länger oder kürzer, als der Slicer sagt, steht die erwartete Dauer vor der des Slicers. Reicht keine Spule allein, aber zwei
 gleiche zusammen, steht **reicht zusammen** mit beiden Nummern. Ist das Filament abrasiv und die Düse aus Edelstahl
 oder Messing, steht eine Warnung dabei. **Verkaufspreis** (aufklappen) rechnet aus den Kosten einen Preis wie bei den
-[Projekten](#9-projekte). Hat die Datei mehrere Platten, lässt sich oben die Platte wählen.
+[Projekten](#10-projekte). Hat die Datei mehrere Platten, lässt sich oben die Platte wählen.
 
-## 8. Verlauf
+**Einplanen …** übernimmt die Datei in den [Druckplan](#8-druckplan).
+
+## 8. Druckplan
+
+![Druckplan](bilder/57-druckplan.png)
+
+Der Druckplan verteilt Drucke auf deine Drucker und zeigt, was als Nächstes dran ist. FilMaNH plant nur; gestartet
+wird wie bisher im Slicer oder am Drucker.
+
+![Druck einplanen](bilder/58-einplanen.png)
+
+**Druck einplanen …** nimmt eine geslicte Datei (`.gcode.3mf` aus Bambu Studio oder OrcaSlicer); auf dieser Seite
+lässt sie sich auch ins Fenster ziehen. Dazu **Anzahl**, **Fertig bis**, **Auftrag** (setzt den Liefertermin, 18 Uhr)
+und **Darf über Nacht laufen**. Darunter steht sofort, auf welchen Drucker und wann der Druck käme, ob er rechtzeitig
+fertig wird und ob das Filament reicht. **Nur vormerken** legt ihn ohne Zeit ab; ohne Datei geht das nur mit einem
+Namen.
+
+- **Als Nächstes**: je Drucker der nächste Druck und ob sein Filament eingelegt ist. **Öffnen** öffnet die Datei im
+  Slicer, **Einkauf** steht da, wenn Filament fehlt.
+- **Zeitstrahl**: eine Zeile je Drucker, die Ruhezeit schraffiert, Liefertermine gestrichelt. Einen Druck ziehen
+  verschiebt ihn, auch auf einen anderen passenden Drucker; er bleibt dann dort, bis du **Automatisch einplanen**
+  wählst. **Liste** zeigt dasselbe nach Tagen.
+- **Filament für den Plan**: was alle geplanten Drucke zusammen brauchen, ob es reicht und was danach übrig ist.
+- **Noch nicht eingeplant**: Vorgemerktes. **Datei wählen …** ergänzt die Druckdatei, **Einplanen** gibt dem Druck
+  eine Zeit.
+
+Ein Rechtsklick auf einen Druck bietet **Im Slicer öffnen**, **Bearbeiten …**, **Als gedruckt abhaken**, **Nur diesen
+Druck entfernen** (bei mehreren gleichen) und **Aus dem Plan entfernen**.
+
+**So wird verteilt:** Eine Datei kommt nur auf Drucker des Modells, für das sie geslict ist. Drucke mit Termin gehen
+vor. In der Ruhezeit beginnt kein Druck, ein langer darf aber hineinlaufen. Sonst kommt zuerst, wessen Filament schon
+eingelegt ist und wonach der Drucker am kürzesten stillsteht. Läuft ein Druck länger oder kommt einer dazu, rechnet
+FilMaNH neu.
+
+**Abgehakt wird von selbst:** Startest du einen geplanten Druck, erkennt FilMaNH ihn am Namen oder an Dauer und
+Gewicht. Ist er fertig, verschwindet er aus dem Plan; wird er abgebrochen, wird er neu eingeplant. Ist ein Druck zu
+Ende, nennt die Mitteilung den nächsten.
+
+## 9. Verlauf
 
 ![Verlauf](bilder/14-verlauf.png)
 
@@ -511,6 +555,7 @@ Jeder Druck mit Bild, Drucker, Uhrzeit, Dauer, Verbrauch und Kosten; gibt es ein
 statt der Vorschau. Ein Klick auf das Bild zeigt den Druck in 3D. Filter nach Zeitraum, Ergebnis (Fertig,
 Abgebrochen, Läuft oder offen, Nicht gebucht), Drucker und Material, Suche, Brutto oder Netto. **CSV** exportiert die
 Liste. Unten blättern, wahlweise **10**, **25** oder **50 je Seite**.
+Je Tag stehen rechts Menge und Kosten zusammen.
 
 **Löschen:** Drucke anhaken (das Kästchen über der Liste wählt alle der Seite), dann **Löschen** und **Wirklich
 löschen**. Eintrag, Druckdatei, Fotos und Zeitraffer verschwinden; der Verbrauch bleibt auf den Spulen gebucht.
@@ -538,7 +583,7 @@ Laufende Drucke lassen sich nicht löschen.
   und Schicht da; gebucht wird je Abschnitt.
 - **Im Slicer öffnen** öffnet die aufbewahrte Druckdatei mit dem Programm, das das System für 3MF-Dateien nimmt, z.B.
   Bambu Studio oder OrcaSlicer. Stammt das Modell von MakerWorld, führt **MakerWorld** dorthin.
-- **Projekt:** den Druck einem [Projekt](#9-projekte) zuordnen oder mit **Neues Projekt …** eines anlegen;
+- **Projekt:** den Druck einem [Projekt](#10-projekte) zuordnen oder mit **Neues Projekt …** eines anlegen;
   abgeschlossene Projekte stehen nicht zur Auswahl. **Verkaufspreis** (aufklappen) rechnet den Preis für diesen
   Druck. Darunter eine **Notiz**.
 - Menü **…**: **Als Ausschuss markieren** (Teil unbrauchbar – zählt in der Auswertung als Fehldruck; **Kein
@@ -578,7 +623,7 @@ Drucke, die ganz liefen, während FilMaNH aus war, findet es nur über ihre Date
 USB-Stick des Druckers. Steckt keins von beiden im Drucker, sagt das die Druckerseite; **Im Hintergrund weiterlaufen**
 schaltet dort **Mit dem Rechner starten** und **Beim Schließen weiterlaufen** ein.
 
-## 9. Projekte
+## 10. Projekte
 
 ![Projekte](bilder/17a-projekte.png)
 
@@ -609,7 +654,7 @@ Ein Projekt fasst Drucke für einen Auftrag oder Kunden zusammen, mit Summen fü
 - **Abschließen** markiert das Projekt als abgeschlossen, **Wieder öffnen** hebt das auf. **Projekt löschen** löscht
   nur das Projekt und seine Fotos; die Drucke bleiben.
 
-## 10. Modelle
+## 11. Modelle
 
 ![Modelle](bilder/17-modelle.png)
 
@@ -626,7 +671,7 @@ Kosten, Material, Erfolgsquote und alle Drucke des Modells.
 - Menü **…**: **Umbenennen** und **Mit anderem Modell zusammenführen** (z.B. für zwei Versionen desselben Modells).
   **Abtrennen** an einem Druck löst ihn aus diesem Modell.
 
-## 11. Auswertung
+## 12. Auswertung
 
 ![Auswertung](bilder/19-auswertung.png)
 
@@ -640,6 +685,7 @@ Ausschuss sind nach der ersten Schicht abgebrochene und als Ausschuss markierte 
   Kosten.
 - **Kosten je Monat:** die letzten 12 Monate. Ein Klick auf einen Monat zeigt seine Tage, und die ganze Seite gilt
   dann für diesen Monat; **Zurück** führt zum vorigen Zeitraum.
+- **Filament je Monat:** die Menge in den gedruckten Farben, bei gewähltem Monat je Tag.
 - **Wofür das Geld geht:** Material, Spülabfall, Strom und Maschine (Anschaffung der Drucker) als Anteile der Kosten.
 - **Je Material**, **Je Drucker**, die teuersten **Modelle** und **Spülabfall je Modell**.
 
@@ -662,7 +708,7 @@ Ausschuss sind nach der ersten Schicht abgebrochene und als Ausschuss markierte 
 - **Lager:** der aktuelle Bestand, unabhängig vom Zeitraum: Wert der Restmengen, Spulen ohne Verbrauch seit über
   6 Monaten und Spulen, die seit über 60 Tagen offen und seitdem nicht getrocknet sind.
 
-## 12. Einkauf
+## 13. Einkauf
 
 ![Einkauf](bilder/20-einkauf.png)
 
@@ -677,7 +723,7 @@ auch ohne Mindestbestand. Bei jedem Filament steht, wie lange der Bestand noch u
 **Fast leer, ohne Mindestbestand** listet fast leere Spulen, deren Filament keinen Mindestbestand hat; dort lässt er
 sich gleich eintragen.
 
-## 13. Verkauf
+## 14. Verkauf
 
 Kunden, Artikel und Aufträge, dazu Angebote, Auftragsbestätigungen, Lieferscheine, Proformarechnungen, Rechnungen und
 Rechnungskorrekturen mit eigenem Briefkopf, für Firmen in Deutschland und Österreich. Jede Rechnung ist zugleich eine
@@ -2102,7 +2148,7 @@ Der Stapel ist nicht festgeschrieben; das übernimmt die Kanzlei nach der Prüfu
 Wirtschaftsjahre, gibt es je Jahr eine Datei. Belege in anderer Währung als Euro stehen mit Währung, Kurs und
 Euro-Betrag im Stapel; fehlt einem der Kurs, bricht das Sichern mit einem Hinweis ab.
 
-## 14. Einstellungen
+## 15. Einstellungen
 
 **Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,).
 
@@ -2126,6 +2172,9 @@ nur für einen fertigen Druck; nach einem Abbruch oder Fehler bleibt das Licht a
 Druck oder schaltet jemand das Licht, bleibt es, wie es ist. **Beim Druckstart an** schaltet das Licht zu Beginn jedes
 Drucks ein. Beides nur, solange FilMaNH läuft und mit dem Drucker verbunden ist.
 
+**Druckplan**: In der **Ruhezeit** beginnt kein geplanter Druck (ab Werk 22 bis 7 Uhr, abschaltbar). **Zeit zum
+Wechseln** ist die Pause zwischen zwei Drucken, ab Werk 15 Minuten. Siehe [Druckplan](#8-druckplan).
+
 ![Drucker-Einstellungen](bilder/22-einst-drucker.png)
 
 **Kosten:** Währung, Mehrwertsteuer und ob Preise **Brutto** oder **Netto** angezeigt werden. Alle Beträge auf dieser
@@ -2146,7 +2195,7 @@ bzw. Provinz verschieden ist; für ein Land, das FilMaNH nicht kennt, Euro und 0
 
 ![Kosten](bilder/23-einst-kosten.png)
 
-**Firma:** Absender, Briefkopf, Nummern und Vorgaben für Angebote und Rechnungen, siehe [Verkauf](#13-verkauf).
+**Firma:** Absender, Briefkopf, Nummern und Vorgaben für Angebote und Rechnungen, siehe [Verkauf](#14-verkauf).
 
 **E-Mail:** Postfach und Absender für den Versand von Belegen und Mahnungen, siehe [E-Mail](#e-mail).
 
@@ -2280,7 +2329,7 @@ nichts installiert.
 **F1** öffnet es von überall. Unter **Tour** startet **Ganze Tour** die Tour von vorn, ein Kapitel daneben mitten
 darin; ebenso **Tour starten** in der Befehlspalette.
 
-## 15. Im Hintergrund
+## 16. Im Hintergrund
 
 Das Fenster zu schließen beendet FilMaNH nicht – Drucke werden weiter verfolgt (Einstellungen › Allgemein ›
 **Beim Schließen weiterlaufen**, ab Werk an).
@@ -2294,7 +2343,7 @@ Das Fenster zu schließen beendet FilMaNH nicht – Drucke werden weiter verfolg
 
 Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nach dem Hochfahren gleich im Hintergrund.
 
-## 16. Tastatur und Scanner
+## 17. Tastatur und Scanner
 
 ![Befehle](bilder/27-befehle.png)
 
@@ -2303,7 +2352,7 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - In **Kunden**, **Artikel**, **Aufträge**, **Angebote** und **Rechnungen**: **⌘F** bzw. **Strg+F** sucht, **⌘N** bzw.
   **Strg+N** legt neu an, Pfeiltasten wählen, Enter öffnet, der Rechtsklick zeigt das Kontextmenü. In **Ausgaben** legt
   **⌘N** bzw. **Strg+N** eine Eingangsrechnung an.
-- **F1**: [Hilfe](#14-einstellungen).
+- **F1**: [Hilfe](#15-einstellungen).
 - **⌘[** oder **⌘←** (Mac) bzw. **Alt+←** (Windows), die Zurück-Taste der Maus oder der Pfeil vor dem Titel: einen
   Schritt zurück auf dem Weg, den man gekommen ist; **⌘]** bzw. **Alt+→** oder die Vor-Taste der Maus wieder vor.
 - Eine `.gcode.3mf` auf das Fenster ziehen: Druckdatei prüfen. Bilder auf einen Druck oder ein Projekt ziehen: als
@@ -2312,7 +2361,7 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - Scannt er die EAN einer Spule oder ihres Kartons, öffnet sich **Neue Spule** – bei einer bekannten EAN mit dem
   Filament schon gewählt.
 
-## 17. Daten und Datenschutz
+## 18. Daten und Datenschutz
 
 - Alle Daten liegen auf deinem Rechner, auch Druckdateien, Fotos und Zeitraffer, im Datenordner der App
   (Einstellungen › Daten › **Datenordner** › **Öffnen**).
@@ -2339,7 +2388,7 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 
 Die vollständige Datenschutzerklärung für Programm und Apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md).
 
-## 18. Häufige Fragen
+## 19. Häufige Fragen
 
 **Der Drucker wird nicht gefunden.** Drucker eingeschaltet und im selben Netzwerk? Liegt er in einem anderen Netz,
 unter Einstellungen › Drucker das Netz („auch in Netz“) oder die IP-Adresse eingeben. Ist schon ein Drucker aus

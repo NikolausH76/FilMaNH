@@ -29,7 +29,7 @@ Choose at the top during setup, later in the **Settings** under **Computers and 
   the code.
 
 If the station is the main device, FilMaNH on the computer can still show it (see
-[Settings › Station](README.md#14-settings) in the handbook for the computer).
+[Settings › Station](README.md#15-settings) in the handbook for the computer).
 
 ### Without a display
 
@@ -138,6 +138,14 @@ view and off again afterwards.
 
 The usage of a print is booked automatically. Only when no spool fits does it stay under **Open** in the history and
 wait for you to choose the spool.
+
+### Print plan
+
+**Print plan** on the home page shows what is up next on each printer and whether the filament is loaded; **All**
+shows the whole plan. **Plan a print** leads to **Check print file**: choose a file, then **Schedule** with
+**Quantity**, **Finish by** and **Order**. **Note it** notes a print by name only. Tap a print to move it to another
+matching printer, tick it off, edit or remove it. How prints are spread is explained under [Print
+plan](README.md#8-print-plan) in the computer handbook.
 
 ## 5. History, models and statistics
 
