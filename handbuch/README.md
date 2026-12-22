@@ -298,6 +298,11 @@ Der laufende Druck in 3D in den Farben der zugeordneten Spulen – der schon ged
 durchscheinend –, dazu Fortschritt, Schicht, Restzeit und Uhrzeit des Endes. Darunter die Filamente des Drucks mit der
 Spule im Slot (Nummer wie auf dem Etikett); ein Klick darauf ordnet neu zu, das Modell färbt sich sofort um.
 
+Die Schicht, die gerade entsteht, glüht. Die Kamera umkreist das Modell von selbst und fliegt ab und zu an die Düse;
+wo die Düse ist, schätzt FilMaNH aus dem Drucktempo. Ziehen dreht, das Mausrad zoomt, ein Doppelklick setzt zurück; nach
+15 Sekunden ohne Bedienung fährt die Kamera weiter. Ist im System „Bewegung reduzieren“ an, steht sie still. Schafft der
+Rechner die Ansicht nicht flüssig, zeigt FilMaNH eine einfachere aus Linien.
+
 Die **Restzeit** rechnet FilMaNH genauer als der Drucker: Es kennt aus den bisherigen Drucken die Zeit fürs Vorbereiten
 und merkt ab 10 %, ob dieser Druck schneller oder langsamer läuft als vom Slicer vorhergesagt. Dann steht **angepasst**
 dabei; hält man die Maus darauf, zeigt es auch die Angabe des Druckers. Das geschieht je Drucker erst ab drei Drucken und
@@ -1156,9 +1161,8 @@ steht im Verlauf.
 **Positionen** mit **Bezeichnung**, Beschreibung, **Menge**, **Einheit**, **Einzelpreis netto**, **USt** und
 **Gesamt**; die Bezeichnung schlägt Artikel und frühere Positionen vor wie im Beleg. **Position hinzufügen** fügt eine
 an. Unter **Stand** zeigen zwei Balken, wie viel geliefert (ausgestellte Lieferscheine) und wie viel berechnet ist
-(Rechnungen abzüglich Korrekturen; nach einer Schlussrechnung zählt nur sie). Gelieferte oder berechnete Positionen
-lassen sich nicht mehr entfernen. Den Stand je Position führen die Belege, die im Auftrag über **Beleg** entstehen,
-und ihre Folgebelege.
+(Rechnungen abzüglich Korrekturen). Gelieferte oder berechnete Positionen lassen sich nicht mehr entfernen. Den Stand
+je Position führen die Belege, die im Auftrag über **Beleg** entstehen, und ihre Folgebelege.
 
 **Mehr** (…) oben: **Projekt anlegen**, **Belege zuordnen …** und, solange kein Beleg ausgestellt ist,
 **Auftrag löschen …**.
@@ -1174,9 +1178,9 @@ und ihre Folgebelege.
   schreibt „Anzahlung zu Auftrag …“ als Position, aufgeteilt nach den Steuersätzen der Positionen.
 - **Teilrechnung …:** Die offenen Positionen sind angehakt, mit **Summe netto**; **Entwurf anlegen** berechnet, was
   von den gewählten noch offen ist.
-- **Schlussrechnung** (sobald eine Anzahlungsrechnung ausgestellt ist): alle Positionen, die ausgestellten
-  Anzahlungsrechnungen des Auftrags abgesetzt (§ 14 Abs. 5 UStG, siehe
-  [Angebote und Rechnungen](#angebote-und-rechnungen)).
+- **Schlussrechnung** (sobald eine Anzahlungsrechnung ausgestellt ist): was noch nicht berechnet ist, die
+  ausgestellten Anzahlungsrechnungen des Auftrags abgesetzt (§ 14 Abs. 5 UStG, siehe [Angebote und
+  Rechnungen](#angebote-und-rechnungen)).
 - **Proformarechnung:** was noch nicht berechnet ist.
 
 Jeder Beleg übernimmt Kunde, Ansprechpartner, Lieferanschrift, den Titel als Betreff, Bestellnummer, Auftragsnummer,
@@ -1877,7 +1881,7 @@ den Rest nennt **Kosten** als „ohne Kosten: … Erlös“.
 - **Kunden:** Rechnungen, Erlös, Kosten, Deckungsbeitrag und Marge je Kunde. Rechnungen eines Auftrags tragen dessen
   Ist-Kosten aus der Nachkalkulation anteilig nach Erlös, andere Positionen die Kosten ihres Artikels.
 - **Artikel:** Menge, Erlös und Kosten aus dem Artikel (aktueller Stand). Positionen ohne Artikel stehen unter ihrer
-  Bezeichnung mit „ohne Artikel“, Anzahlungen und Teilrechnungen in einer eigenen Zeile ohne Kosten.
+  Bezeichnung mit „ohne Artikel“, Anzahlungsrechnungen in einer eigenen Zeile ohne Kosten.
 - **Aufträge:** Aufträge mit Rechnungen im Jahr, Erlös und Kosten über den ganzen Auftrag wie in der Nachkalkulation
   ([Aufträge](#aufträge)). **Deckungsbeitrag I** zieht Material, Maschine, Zukaufteile und Eingangsrechnungen ab,
   **Deckungsbeitrag II** zusätzlich die Arbeit; die **Marge** bezieht sich auf II. Ohne erfasste Ist-Kosten gelten die

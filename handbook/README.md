@@ -298,6 +298,11 @@ The current print in 3D in the colours of the assigned spools – the part alrea
 see-through – plus progress, layer, remaining time and when it will be done. Below, the filaments of the print with
 the spool in each slot (number as on the label); click one to reassign, and the model changes colour right away.
 
+The layer being printed glows. The camera circles the model on its own and now and then flies to the nozzle; FilMaNH
+estimates where the nozzle is from the print speed. Drag to rotate, use the mouse wheel to zoom, double-click to reset;
+after 15 seconds without input the camera moves on. If “Reduce motion” is on in the system, it stays still. If the
+computer can’t show the view smoothly, FilMaNH uses a simpler one made of lines.
+
 FilMaNH calculates the **remaining time** more accurately than the printer: it knows from previous prints how long
 preparation takes, and from 10 % on it notices whether this print runs faster or slower than the slicer predicted. It then
 says **adjusted**; hover over it to see the printer’s own figure too. For each printer this only happens after three prints
@@ -1131,9 +1136,9 @@ this. It then stays until **Status from documents (…)** lets it follow again. 
 
 **Items** with **Product**, description, **Quantity**, **Unit**, **Unit price (net)**, **VAT** and **Total**; the name
 suggests items and earlier lines as in a document. **Add item** adds a line. Under **Progress**, two bars show how
-much has been delivered (issued delivery notes) and how much invoiced (invoices less credit notes; after a final
-invoice only that counts). Delivered or invoiced lines can no longer be removed. The progress per line is tracked by
-the documents created in the order via **Document** and their follow-up documents.
+much has been delivered (issued delivery notes) and how much invoiced (invoices less credit notes). Delivered or
+invoiced lines can no longer be removed. The progress per line is tracked by the documents created in the order via
+**Document** and their follow-up documents.
 
 **More** (…) at the top: **Create project**, **Assign documents …** and, as long as no document has been issued,
 **Delete order …**.
@@ -1149,8 +1154,9 @@ the documents created in the order via **Document** and their follow-up document
   “Advance payment for order …” as a line, split by the tax rates of the lines.
 - **Partial invoice …:** the open lines are ticked, with **Net total**; **Create draft** invoices what is still open
   of the ticked ones.
-- **Final invoice** (as soon as an advance payment invoice has been issued): all lines, with the order’s issued
-  advance payment invoices deducted (§ 14 (5) UStG, see [Quotes and invoices](#quotes-and-invoices)).
+- **Final invoice** (as soon as an advance payment invoice has been issued): whatever has not been invoiced yet, with
+  the order’s issued advance payment invoices deducted (§ 14 (5) UStG, see [Quotes and
+  invoices](#quotes-and-invoices)).
 - **Pro forma invoice:** whatever has not been invoiced yet.
 
 Each document takes over customer, contact person, delivery address, the title as subject, the customer’s order
@@ -1841,7 +1847,7 @@ rest as “without costs: … revenue”.
 - **Customers:** invoices, revenue, costs, contribution margin and margin per customer. Invoices of an order carry its
   actual costs from the post-calculation pro rata by revenue, other lines the costs of their item.
 - **Items:** quantity, revenue and costs from the item (current values). Lines without an item appear under their name
-  with “no item”, advance payments and partial invoices in a separate row without costs.
+  with “no item”, advance payment invoices in a separate row without costs.
 - **Orders:** orders with invoices in the year, revenue and costs over the whole order as in the post-calculation
   ([Orders](#orders)). **Contribution margin I** deducts material, machine, purchased parts and supplier invoices,
   **Contribution margin II** also labour; the **Margin** refers to II. Without recorded actual costs, the costs of the
