@@ -217,6 +217,7 @@ The **Scan** tab recognises:
 - **EAN** (barcode on spool or box) – shows the spools with this EAN. Then **Create another spool** and **Assign to
   another spool**, for a new EAN **Create new spool** and **Assign to existing spool** – or **Continue on the
   computer**: there, **New spool** opens with the EAN.
+- **Label of an item** (QR code or its EAN) – opens the [item](#items) with stock and storage place.
 - **Link** (e.g. a product page) – **Send to computer** opens **New spool** there, and FilMaNH reads name, price and
   shop from the page.
 - **Pairing code** – pairs with the computer.
@@ -228,9 +229,10 @@ The **Scan** tab recognises:
   <img src="images/iphone-rechnung.png" width="240" alt="Invoice">
 </p>
 
-The **Sales** tab appears once sales are set up on the computer (**Settings › Company**). At the top is the open
-amount, below it what is overdue and due for a reminder. **Orders**, **Customers** and **Follow-ups** lead on (with
-FilMaNH 2.0.0 or later on the main device). **Open**, **To remind** and **All** filter the issued invoices.
+The **Sales** tab appears once sales are set up on the computer (**Settings › Company**) or there are items with stock.
+At the top is the open amount, below it what is overdue and due for a reminder. **Orders**, **Customers** and
+**Follow-ups** lead on (with FilMaNH 2.0.0 or later on the main device). **Open**, **To remind** and **All** filter the
+issued invoices.
 
 An invoice shows the PDF – swipe to turn pages, pinch to zoom – along with the amount, payments and what is still open.
 **Share …** passes the PDF on, e.g. by email; for invoices it contains the e-invoice. **Record payment** suggests the
@@ -252,9 +254,26 @@ how much has been delivered, the printer symbol running prints.
 An order shows customer, status and priority, **Delivery date**, **Received**, **Order number** and how much is
 **Delivered**, plus **Order value**, **Still to invoice**, **Invoiced** and **Open**. Below are the **Contact person**
 to call or write to, **Production** per project with finished and running prints, the **Items** with delivered and
-ordered quantity, the **Documents** – tap an invoice to open it –, **Delivery address** and **Note**. The flag at the
-top sets the **Status** by hand; **Status from documents** lets it follow the documents and prints again. Creating
-orders and writing documents is done on the computer.
+ordered quantity – for items with stock also what is in stock and what is missing –, the **Documents** – tap an invoice
+to open it –, **Delivery address** and **Note**. The flag at the top sets the **Status** by hand; **Status from
+documents** lets it follow the documents and prints again. Creating orders and writing documents is done on the
+computer.
+
+### Items
+
+<p>
+  <img src="images/iphone-artikel-liste.png" width="240" alt="Items">
+  <img src="images/iphone-artikel.png" width="240" alt="An item with stock">
+</p>
+
+**Items** shows how many of an item are in stock and where. **Reprint** filters everything below the minimum stock, the
+search finds name, number, category, EAN and storage place. The label is quicker: scan the QR code or the EAN under
+**Scan**.
+
+In the item, choose the quantity with **−** and **+** or tap it to type it in, then **Put in stock** or **Take out**.
+**Undo** reverses a booking. **Count** sets the stock to the counted quantity, tapping the storage place changes it.
+**Reprint** shows whether there is enough filament; **Schedule** puts the print in the [print plan](#print-plan). The
+**History** shows the latest movements. New items are created on the computer.
 
 ### Customers and follow-ups
 

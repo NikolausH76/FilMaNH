@@ -245,6 +245,7 @@ Der Bereich **Scannen** erkennt:
 - **EAN** (Strichcode auf Spule oder Karton) – zeigt die Spulen mit dieser EAN. Dazu **Weitere Spule anlegen** und
   **Einer anderen Spule zuordnen**, bei einer neuen EAN **Neue Spule anlegen** und **Vorhandener Spule zuordnen** –
   oder **Am Rechner weitermachen**: Dort öffnet sich **Neue Spule** mit der EAN.
+- **Etikett eines Artikels** (QR-Code oder seine EAN) – öffnet den [Artikel](#artikel) mit Bestand und Lagerplatz.
 - **Link** (z.B. Produktseite) – **An den Rechner schicken** öffnet dort **Neue Spule**, und FilMaNH liest Name,
   Preis und Shop von der Seite.
 - **NFC-Aufkleber** – ans Handy halten öffnet die Spule, siehe [NFC-Aufkleber](#nfc-aufkleber).
@@ -257,10 +258,10 @@ Der Bereich **Scannen** erkennt:
   <img src="bilder/android-rechnung.png" width="240" alt="Rechnung">
 </p>
 
-Der Bereich **Verkauf** erscheint, sobald am Rechner der Verkauf eingerichtet ist (**Einstellungen › Firma**). Oben
-steht der offene Betrag, darunter, was überfällig und zu mahnen ist. **Aufträge**, **Kunden** und **Wiedervorlagen**
-führen weiter (mit FilMaNH ab 2.0.0 auf dem Hauptgerät). **Offen**, **Zu mahnen** und **Alle** filtern die
-ausgestellten Rechnungen.
+Der Bereich **Verkauf** erscheint, sobald am Rechner der Verkauf eingerichtet ist (**Einstellungen › Firma**) oder es
+Artikel mit Bestand gibt. Oben steht der offene Betrag, darunter, was überfällig und zu mahnen ist. **Aufträge**,
+**Kunden** und **Wiedervorlagen** führen weiter (mit FilMaNH ab 2.0.0 auf dem Hauptgerät). **Offen**, **Zu mahnen** und
+**Alle** filtern die ausgestellten Rechnungen.
 
 Eine Rechnung zeigt das PDF – wischen blättert, zwei Finger zoomen –, dazu Betrag, Zahlungen und was noch offen ist.
 **Teilen …** gibt das PDF weiter, etwa per Mail; Rechnungen enthalten darin die E-Rechnung. **Zahlung eintragen**
@@ -282,9 +283,26 @@ bezahlte, stornierte und verlorene. Ein überschrittener Liefertermin steht rot,
 Ein Auftrag zeigt Kunde, Status und Priorität, **Liefertermin**, **Eingegangen**, **Bestellnummer** und wie viel
 **Geliefert** ist, dazu **Auftragswert**, **Noch zu berechnen**, **Berechnet** und **Offen**. Darunter der
 **Ansprechpartner** zum Anrufen oder Schreiben, die **Fertigung** je Projekt mit fertigen und laufenden Drucken, die
-**Positionen** mit gelieferter und bestellter Menge, die **Belege** – eine Rechnung öffnet sich mit Tippen –,
-**Lieferanschrift** und **Notiz**. Die Fahne oben setzt den **Status** von Hand; **Status aus den Belegen** lässt ihn
-wieder den Belegen und Drucken folgen. Aufträge anlegen und Belege schreiben geht am Rechner.
+**Positionen** mit gelieferter und bestellter Menge – bei Artikeln mit Bestand auch, was auf Lager liegt und was fehlt
+–, die **Belege** – eine Rechnung öffnet sich mit Tippen –, **Lieferanschrift** und **Notiz**. Die Fahne oben setzt den
+**Status** von Hand; **Status aus den Belegen** lässt ihn wieder den Belegen und Drucken folgen. Aufträge anlegen und
+Belege schreiben geht am Rechner.
+
+### Artikel
+
+<p>
+  <img src="bilder/android-artikel-liste.png" width="240" alt="Artikel">
+  <img src="bilder/android-artikel.png" width="240" alt="Ein Artikel mit Bestand">
+</p>
+
+**Artikel** zeigt, wie viele von einem Artikel auf Lager liegen und wo. **Nachdrucken** filtert alles unter dem
+Mindestbestand, die Suche findet Name, Nummer, Kategorie, EAN und Lagerplatz. Schneller geht es mit dem Etikett: im
+Bereich **Scannen** den QR-Code oder die EAN scannen.
+
+Im Artikel die Menge mit **−** und **+** wählen oder antippen und eingeben, dann **Einlagern** oder **Entnehmen**.
+**Rückgängig** nimmt eine Buchung zurück. **Zählen** setzt den Bestand auf die gezählte Menge, ein Tipp auf den
+Lagerplatz ändert ihn. Unter **Nachdrucken** steht, ob das Filament reicht; **Einplanen** legt den Druck in den
+[Druckplan](#druckplan). Der **Verlauf** zeigt die letzten Bewegungen. Neue Artikel legst du am Rechner an.
 
 ### Kunden und Wiedervorlagen
 

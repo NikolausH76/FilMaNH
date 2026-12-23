@@ -161,6 +161,8 @@ als **Raster** oder **Liste**. Voll heißt: Von der Spule wurde noch nichts gedr
 druckt Etiketten für alle angezeigten Spulen. **Fehlende Etiketten** steht da, sobald neue Spulen noch kein Etikett haben (auch am
 Handy angelegte), und druckt genau diese.
 Im Raster sehen die Spulen aus wie die Rolle ihres Herstellers; kennt FilMaNH sie nicht, erscheint eine neutrale.
+**Durchsichtig** (rechts neben den Filtern) zeigt alle auf einer durchsichtigen Rolle, auf der gut zu sehen ist, wie viel
+noch drauf ist; **Original** zeigt wieder die Rollen der Hersteller.
 
 Die **Sortierung** (Nummer, Füllstand in beide Richtungen, Name, Hersteller, Material, zuletzt benutzt, neueste
 zuerst) bleibt gespeichert. Ein Klick auf eine Spule zeigt sie rechts neben der Liste; Filter, Suche und Bildlauf
@@ -271,9 +273,10 @@ die Waage Unzen zeigt. Unter Windows ist das noch nicht mit einer echten Waage g
 Auf dem Etikett: Nummer, Farbe (davor das Material, wenn es nicht schon in der Bezeichnung steht), Hersteller und
 Bezeichnung, wann die Spule geöffnet wurde, und ein QR-Code mit der Nummer (abschaltbar: **QR-Code mit der
 Spulennummer**). Bei ungeöffneten Spulen steht „Geöffnet“ mit einem Strich zum Eintragen von Hand. Unter **Auf dem
-Etikett** kommen auf Wunsch **Drucktemperatur**
-(laut Filamentkatalog, wo bekannt), **Lagerort**, **Kaufdatum**, **Preis** und **Füllmenge** in eine Zusatzzeile; das
-Etikett rückt dafür etwas zusammen, eine zu lange Zeile wird gekürzt. FilMaNH merkt sich die Auswahl.
+Etikett** kommen auf Wunsch **Drucktemperatur** (laut Filamentkatalog, wo bekannt), **Lagerort**, **Kaufdatum**,
+**Preis**, **Füllmenge** und **Rest** in eine Zusatzzeile; das Etikett rückt dafür etwas zusammen, eine zu lange Zeile
+wird gekürzt. **Füllmenge** ist die volle Rolle, **Rest** das, was beim Drucken des Etiketts noch drauf ist („Rest 930
+g“). FilMaNH merkt sich die Auswahl.
 
 Unter **Drucken über:**
 
@@ -710,6 +713,23 @@ rechts Drucke, Kosten und Dauer.
 An der Station und in den Handy-Apps siehst du den Katalog, markierst Modelle und planst sie ein. Hinzufügen und
 Ordnen geht am Rechner.
 
+### Kaputte Modelle reparieren
+
+![Modell reparieren](bilder/18b-reparieren.png)
+
+FilMaNH prüft STL- und 3MF-Dateien, die noch nicht geslict sind, auf Fehler. Stört einer beim Slicen, steht er im
+Katalog, z.B. **3 Löcher** oder **unvollständig**, und der Filter **Defekt** zeigt alle davon. Kleinigkeiten, mit denen
+Slicer zurechtkommen, stehen nur bei der Datei (**kleine Fehler, druckbar**).
+
+- **Reparieren …** neben der Datei zeigt das Modell vorher und nachher. Ziehen dreht beide, das Mausrad zoomt.
+- **Speichern** legt eine neue Datei neben das Original, z.B. „Badeente repariert.stl“. Das Original bleibt, wie es ist.
+- In 3MF-Projekten bleiben Platten, Bemalung und Einstellungen erhalten. Nur aus Projekten von PrusaSlicer wird eine
+  STL.
+- Fehlt viel, z.B. die Rückseite bei einem 3D-Scan, schätzt FilMaNH die Fläche und zeigt sie orange. Sieh dir das
+  Ergebnis dann genau an.
+
+Repariert wird auf deinem Rechner, hochgeladen wird nichts.
+
 ## 12. Auswertung
 
 ![Auswertung](bilder/19-auswertung.png)
@@ -1120,8 +1140,8 @@ Ende des Jahres.
 Datum der letzten Verwendung); Artikel mit Staffelpreisen tragen **Staffel**, solche aus einem Projekt **Projekt**.
 **Aktiv** und **Archiv** wechseln die Liste, die Kategorien daneben grenzen ein; oben steht die Zahl der Artikel und
 der Preis-Checks. Spalten sortieren wie bei den Kunden. Das Suchfeld (⌘F bzw. Strg+F)
-findet Artikel auch über Beschreibung, EAN/GTIN, Warennummer und Notiz; Pfeiltasten wählen, Enter oder Doppelklick
-öffnet zum Bearbeiten.
+findet Artikel auch über Beschreibung, EAN/GTIN, Warennummer, Lagerplatz und Notiz; Pfeiltasten wählen, Enter oder
+Doppelklick öffnet die Seite des Artikels.
 
 **+** (⌘N bzw. Strg+N) legt einen Artikel an:
 
@@ -1139,7 +1159,7 @@ findet Artikel auch über Beschreibung, EAN/GTIN, Warennummer und Notiz; Pfeilta
 Liste ist sie rot. Deckt er die Kosten plus den **Aufschlag** aus Einstellungen › Kosten nicht, steht **Preis-Check**
 daneben, in der Liste ist die Marge orange.
 
-Der Rechtsklick auf einen Artikel bietet **Bearbeiten …**, **Duplizieren …** (Kopie mit neuer Nummer),
+Der Rechtsklick auf einen Artikel bietet **Bearbeiten …**, **Duplizieren …** (Kopie mit neuer Nummer), **Etikett …**,
 **Projekt öffnen** (bei Artikeln aus einem Projekt), **Archivieren** bzw. **Aus dem Archiv holen** und **Löschen …**.
 Löschen lassen sich nur Artikel, die in keinem Beleg stehen; die übrigen archiviert man. Archivierte Artikel schlägt
 FilMaNH nicht mehr vor.
@@ -1170,6 +1190,40 @@ danach gehört die Position zu ihm. Die Positionen eines Auftrags schlagen Artik
 
 Die Befehlspalette (⌘K bzw. Strg+K) findet Artikel nach Name, Nummer, Kategorie und EAN/GTIN und bietet
 **Neuer Artikel**.
+
+#### Bestand und Lagerplatz
+
+![Artikel mit Bestand](bilder/63-artikel-bestand.png)
+
+Wer auf Vorrat druckt, schaltet auf der Seite eines Artikels mit **Bestand führen …** den Bestand ein und gibt an, wie
+viele gerade da sind. Artikel ohne Bestand, etwa Leistungen, bleiben, wie sie sind.
+
+- **Entnehmen …**, **Einlagern …** und **Zählen …** ändern den Bestand, auf Wunsch mit **Notiz**. **Zählen …** setzt ihn
+  auf die gezählte Menge.
+- **Lagerplatz** und **Mindestbestand** öffnen sich mit einem Klick darauf. Der Lagerplatz ist freier Text und schlägt
+  vorhandene Plätze vor.
+- Der **Verlauf** zeigt jede Bewegung mit dem Bestand danach. **Rückgängig** nimmt eine mit einer Gegenbuchung zurück.
+- **Mehr** (…) › **Bestand nicht mehr führen …** beendet es, der Verlauf bleibt.
+
+**Nachdrucken:** **Druckdatei verknüpfen …** wählt ein Modell aus dem [Katalog](#11-modelle) oder aus dem Verlauf, auf
+Wunsch nur eine Platte, und die **Menge je Druck**. Ein Artikel kann mehrere Druckdateien haben. **Einplanen …** legt
+den Druck in den [Druckplan](#8-druckplan), so oft, dass der Mindestbestand wieder erreicht ist. Liegt ein Artikel
+unter dem Mindestbestand, steht er in der Liste unter **Nachdrucken**.
+
+**Von selbst** ändert sich der Bestand so:
+
+- Ein fertiger Druck einer verknüpften Druckdatei lagert die Menge je Druck ein (abschaltbar mit **Fertige Drucke von
+  selbst einlagern**). Abgebrochene Drucke und Ausschuss zählen nicht; wird ein Druck später zum Ausschuss, geht seine
+  Menge wieder ab.
+- Ein ausgestellter Lieferschein nimmt die Artikel heraus, eine Rechnung nur, was noch kein Lieferschein herausgenommen
+  hat. Entwürfe ändern nichts, ein Storno bucht zurück.
+- Reicht der Bestand nicht, lässt sich der Beleg trotzdem ausstellen; der Bestand steht dann im Minus.
+
+**Etikett …** druckt ein Etikett mit Name und Nummer, auf Wunsch mit **Preis**, **Lagerplatz**, **QR-Code**,
+**Beschreibung** und **Strichcode (EAN)**. Drucker und Vorlagen sind dieselben wie bei den [Spulen](#etiketten). Wer den
+QR-Code oder die EAN scannt, landet beim Artikel – am Rechner, an der Station und in den Handy-Apps.
+
+![Etikett für einen Artikel](bilder/64-artikel-etikett.png)
 
 ### Aufträge
 
@@ -1247,7 +1301,9 @@ steht im Verlauf.
 **Gesamt**; die Bezeichnung schlägt Artikel und frühere Positionen vor wie im Beleg. **Position hinzufügen** fügt eine
 an. Unter **Stand** zeigen zwei Balken, wie viel geliefert (ausgestellte Lieferscheine) und wie viel berechnet ist
 (Rechnungen abzüglich Korrekturen). Gelieferte oder berechnete Positionen lassen sich nicht mehr entfernen. Den Stand
-je Position führen die Belege, die im Auftrag über **Beleg** entstehen, und ihre Folgebelege.
+je Position führen die Belege, die im Auftrag über **Beleg** entstehen, und ihre Folgebelege. Bei Artikeln mit
+[Bestand](#bestand-und-lagerplatz) steht darunter, wie viele auf Lager liegen, wo, und wie viele noch fehlen;
+**Einplanen …** druckt die fehlenden nach.
 
 **Mehr** (…) oben: **Projekt anlegen**, **Belege zuordnen …** und, solange kein Beleg ausgestellt ist,
 **Auftrag löschen …**.
@@ -2191,7 +2247,7 @@ Euro-Betrag im Stapel; fehlt einem der Kurs, bricht das Sichern mit einem Hinwei
 
 **Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,).
 
-**Allgemein:** **Darstellung** (System, Hell, Dunkel), **Sprache** (wie das System, Deutsch,
+**Allgemein:** **Darstellung** (System, Hell, Dunkel), **Farben** (**Bunt** oder **Neutral**: Symbole und Karten ohne eigene Farbe), **Sprache** (wie das System, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; spricht das System keine davon, Englisch), **Beim Schließen
 weiterlaufen**, **Mit dem Rechner starten** (empfohlen), **Mitteilungen** (Druck fertig, Spule reicht nicht, neue
 Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker) mit **Lautstärke**; für
@@ -2361,8 +2417,10 @@ Kopieren** (für die Hilfe, ohne Seriennummern, Adressen und Codes), Lizenzen.
 
 **Updates:** Mit **Automatisch nach Updates suchen** (ab Werk an) sucht FilMaNH stündlich nach einer neuen Version;
 **Nach Updates suchen** sucht sofort. Gibt es eine, steht **Update …** in der Seitenleiste und unter **Neu in …**,
-was sich ändert; ein Klick auf **Version … installieren** lädt, prüft, installiert und startet neu. Ohne Klick wird
-nichts installiert.
+was sich ändert. **Updates im Hintergrund laden** (ab Werk an) lädt sie schon vorher: Dann wird sie beim nächsten Start
+von FilMaNH installiert oder sofort mit **Version … installieren**. Ist der Schalter aus, wird nur auf diesen Klick
+geladen und installiert. Jedes Update wird vorher auf seine Echtheit geprüft.
+Der Filament-Katalog frischt sich dabei von selbst auf, sobald er eine Woche alt ist.
 
 **Hilfe:** dieses Handbuch in der Sprache der App, dazu die Handbücher der Handy-Apps, mit Suche über alle Kapitel.
 **F1** öffnet es von überall. Unter **Tour** startet **Ganze Tour** die Tour von vorn, ein Kapitel daneben mitten
@@ -2397,6 +2455,7 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - Eine `.gcode.3mf` auf das Fenster ziehen: Druckdatei prüfen. Bilder auf einen Druck oder ein Projekt ziehen: als
   Fotos hinzufügen. Dateien auf ein Modell ziehen: als Quelldateien anhängen.
 - Ein Barcodescanner, der den QR-Code eines FilMaNH-Etiketts liest, öffnet direkt die Spule.
+- Der QR-Code vom Etikett eines Artikels und seine EAN öffnen den [Artikel](#bestand-und-lagerplatz).
 - Scannt er die EAN einer Spule oder ihres Kartons, öffnet sich **Neue Spule** – bei einer bekannten EAN mit dem
   Filament schon gewählt.
 
@@ -2419,7 +2478,7 @@ Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nac
 - Ist eine Station Hauptgerät, gehen die Daten samt Zugangscodes über die gekoppelte, verschlüsselte Verbindung auf
   sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand. Die Zugangscodes holt er ebenfalls; sie liegen in seinem
   Schlüsselbund.
-- Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung (auf Klick), einen
+- Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung, einen
   Spoolman-Import, wenn du einen startest, die Spoolman-Verbindung, wenn du eine einrichtest (nur zur eingegebenen
   Adresse), für E-Mails, wenn du ein Postfach einrichtest (nur zu deinem Mailanbieter), für die USt-IdNr. eines Kunden, wenn du auf **Prüfen** klickst (sie und deine eigene gehen an den
   EU-Dienst VIES), und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy scannst (dann ruft FilMaNH genau

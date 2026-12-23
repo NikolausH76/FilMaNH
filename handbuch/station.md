@@ -82,9 +82,10 @@ Station weiter mit; Antippen weckt sie.
   Ein korrigiertes **Leergewicht** gilt auch für weitere Spulen dieses Filaments. Fehlt die Farbe im Katalog, auf
   **Andere Farbe** tippen. Später lässt sich die Farbe in der Spule mit dem Stift unter **Farbe** ändern.
 - **Etikett:** druckt das Etikett einer Spule – auf einem Brother QL direkt oder auf dem Drucker, der unter
-  **Etikettendrucker** gewählt ist.
+  **Etikettendrucker** gewählt ist. **Rest** druckt mit auf, wie viel gerade noch auf der Spule ist.
 - **Spulen:** Bestand mit Suche, Filtern nach Zustand, Material, Hersteller und Lagerort, Archiv. Eine Spule zeigt
-  Fotos und Buchungen; bearbeiten, als getrocknet markieren, archivieren und löschen geht dort.
+  Fotos und Buchungen; bearbeiten, als getrocknet markieren, archivieren und löschen geht dort. **Durchsichtig** unter
+  **Filter** zeigt alle Spulen auf einer klaren Rolle, dann ist auch bei Papprollen zu sehen, wie viel noch drauf ist.
 
 ### NFC-Leser
 
@@ -160,7 +161,8 @@ unter [Druckplan](README.md#8-druckplan) im Handbuch für den Rechner.
   Material), brutto/netto und CSV auf den USB-Stick.
 - **Modelle:** der Katalog mit deinen Druckmodellen und ihren Vorschaubildern. Suchen oder nach **Favoriten**, **Will ich
   drucken**, **Filament reicht** und Sammlung filtern; ein Modell zeigt Dateien, Drucke, Kosten und Erfolgsquote,
-  **Einplanen** legt es in den Druckplan. Umbenennen und zusammenführen geht hier, Modelle hinzufügen und ordnen am
+  **Einplanen** legt es in den Druckplan. Hat eine 3D-Datei Fehler, steht das dabei, z.B. „3 Löcher“; repariert wird sie
+  am Rechner. Umbenennen und zusammenführen geht hier, Modelle hinzufügen und ordnen am
   Rechner ([Modelle](README.md#11-modelle) im Handbuch für den Rechner).
 - **Auswertung:** Kennzahlen, Kosten je Monat (Monat antippen: je Tag), wofür das Geld geht, Modelle, Farben, wann
   gedruckt wird, Abbruchgründe, Feuchte, Schätzung und Wirklichkeit, Lager – je Drucker filterbar.
@@ -174,13 +176,18 @@ unter [Druckplan](README.md#8-druckplan) im Handbuch für den Rechner.
   **Zahlung eintragen**, als PDF auf den USB-Stick; **Angebote**, **Kunden** mit Aktivitäten, Ansprechpartnern und
   **Wiedervorlagen** zum Abhaken und **Umsatz** wie am Rechner. Ist die Station das Hauptgerät, legt sie fällige
   Serienrechnungen selbst an.
+- **Artikel** (unter **Verkauf**): Bestand, Lagerplatz und Mindestbestand. **Bestand führen** schaltet das je Artikel ein,
+  dann **Einlagern**, **Entnehmen** oder **Zählen**; der **Verlauf** hat **Rückgängig**. **Etikett** druckt das Schild fürs
+  Fach, **Nachdrucken** plant den Druck ein. Das Etikett scannen öffnet den Artikel. Aufträge zeigen je Position, wie viel
+  auf Lager liegt, wo, und was noch fehlt. Angelegt werden Artikel am Rechner.
 
 ## 7. Einstellungen
 
 Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
 
 - **Drucker** hinzufügen und einstellen.
-- **Anzeige und Wetter:** hell oder dunkel, **Helligkeit** (Touch Display 2), **Bild um 180° drehen**; für die
+- **Anzeige und Wetter:** hell oder dunkel, **Farben** (**Bunt** oder **Neutral** mit Symbolen und Karten ohne eigene
+  Farbe), **Rollenart** (**Original** oder **Durchsichtig**), **Helligkeit** (Touch Display 2), **Bild um 180° drehen**; für die
   Ruhe-Anzeige **Wetter** (Ort, Daten von Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach
   15 Minuten bis 2 Stunden oder **Nie**; mit **Auch beim Drucken** geht er auch während eines Drucks aus. **Startseite**
   › **Anpassen** und **Eigenes Logo** (vom USB-Stick oder in FilMaNH am Rechner unter **Einstellungen › Station**): Es
@@ -193,7 +200,8 @@ Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
   Station als Hauptgerät, bringt es ihr die Druckdateien aus Bambu Studio und OrcaSlicer von selbst; sonst lässt sich
   dafür unter **Druckdateien vom Rechner** ein Rechner koppeln.
 - **Daten:** **Sicherungen** (SD-Karte und USB-Stick, wenn die Station das Hauptgerät ist), **Export und Import**,
-  **Spoolman**, **Katalog** der Filamente aktualisieren.
+  **Spoolman**, **Katalog** der Filamente aktualisieren. Als Hauptgerät holt die Station den neuen Katalog einmal in der
+  Woche selbst.
 - **System:** WLAN, Land und Zeit, Sprache, **NFC-Leser**, Updates, **Neu starten** und **Ausschalten**.
 
 ## 8. USB-Stick
@@ -205,7 +213,7 @@ dein Logo.
 
 ## 9. Nur am Rechner
 
-Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden anlegen und bearbeiten, Aufträge anlegen und bearbeiten,
+Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden, Artikel und Aufträge anlegen und bearbeiten,
 Lieferschein und Rechnung aus dem Auftrag, Ausgaben, Serienrechnungen, Steuer und Archiv, Firma und Briefbogen, DATEV,
-Quelldateien an Modelle hängen und im Slicer öffnen. Die Station zeigt die Knöpfe dafür und sagt beim Antippen, wo es
+Quelldateien an Modelle hängen und im Slicer öffnen, kaputte 3D-Modelle reparieren. Die Station zeigt die Knöpfe dafür und sagt beim Antippen, wo es
 geht: am gekoppelten Rechner oder – ohne Rechner – mit einem QR-Code zum kostenlosen FilMaNH für Mac und Windows.

@@ -81,8 +81,10 @@ station keeps recording prints; a tap wakes it.
   also applies to further spools of this filament. If the colour is not in the catalog, tap **Other color**. Later you
   can change the colour in the spool: tap the pencil, then **Color**.
 - **Label:** prints the label of a spool – directly on a Brother QL or on the printer chosen under **Label printer**.
+  **Remaining** also prints how much is currently left on the spool.
 - **Spools:** inventory with search, filters by state, material, brand and location, archive. A spool shows photos and
-  bookings; edit, mark as dried, archive and delete it there.
+  bookings; edit, mark as dried, archive and delete it there. **Clear** under **Filter** shows all spools on a clear
+  spool, so you can see how much is left on cardboard spools, too.
 
 ### NFC reader
 
@@ -157,7 +159,7 @@ plan](README.md#8-print-plan) in the computer handbook.
   gross/net and CSV to a USB stick.
 - **Models:** the catalog of your print models with their previews. Search or filter by **Favorites**, **Want to print**,
   **Enough filament** and collection; a model shows its files, prints, costs and success rate, **Schedule** puts it into
-  the print plan. Rename and merge right here; add and sort models on the computer ([Models](README.md#11-models) in the
+  the print plan. If a 3D file has errors, it says so, e.g. “3 holes”; repairing is done on the computer. Rename and merge right here; add and sort models on the computer ([Models](README.md#11-models) in the
   computer handbook).
 - **Statistics:** key figures, costs per month (tap a month: per day), where the money goes, models, colors, when you
   print, reasons for cancelling, humidity, estimate and reality, stock – filterable per printer.
@@ -171,13 +173,18 @@ plan](README.md#8-print-plan) in the computer handbook.
   payment**, as PDF to a USB stick; **Quotes**, **Customers** with activities, contact persons and **Follow-ups** to
   tick off, and **Revenue** as on the computer. If the station is the main device, it creates due recurring invoices
   itself.
+- **Items** (under **Sales**): stock, storage place and minimum stock. **Track stock** turns it on per item, then **Put in
+  stock**, **Take out** or **Count**; the **History** has **Undo**. **Label** prints the sign for the bin, **Reprint**
+  schedules the print. Scanning the label opens the item. Orders show for each line how much is in stock, where it is and
+  what is still missing. Items are created on the computer.
 
 ## 7. Settings
 
 The sections are on the left with their current state; they are used right there on the right:
 
 - Add and set up **Printers**.
-- **Display and weather:** light or dark, **Brightness** (Touch Display 2), **Rotate screen 180°**; for the idle screen
+- **Display and weather:** light or dark, **Colors** (**Colorful** or **Neutral**, with symbols and cards without a color
+  of their own), **Spool look** (**Original** or **Clear**), **Brightness** (Touch Display 2), **Rotate screen 180°**; for the idle screen
   **Weather** (place, data from Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes
   to 2 hours or **Never**; with **Also while printing** it turns off during a print too. **Home screen** › **Customize**
   and **Your logo** (from a USB stick, or in FilMaNH on the computer under **Settings › Station**): it appears in the
@@ -190,7 +197,8 @@ The sections are on the left with their current state; they are used right there
   uses the station as its main device, it brings the print files from Bambu Studio and OrcaSlicer by itself; otherwise
   a computer can be paired for this under **Print files from the computer**.
 - **Data:** **Backups** (SD card and USB stick, when the station is the main device), **Export and import**,
-  **Spoolman**, update the filament **Catalog**.
+  **Spoolman**, update the filament **Catalog**. As the main device the station fetches the new catalog by itself once a
+  week.
 - **System:** Wi-Fi, country and time, language, **NFC reader**, updates, **Restart** and **Shut down**.
 
 ## 8. USB stick
@@ -202,8 +210,8 @@ your logo.
 
 ## 9. Computer only
 
-Writing quotes and invoices, reminders, cancelling, creating and editing customers, creating and editing orders,
+Writing quotes and invoices, reminders, cancelling, creating and editing customers, items and orders,
 delivery notes and invoices from an order, expenses, recurring invoices, tax and archive, company and letterhead,
-DATEV, attaching source files to models and opening them in the slicer. The station shows the buttons for these and
+DATEV, attaching source files to models and opening them in the slicer, repairing broken 3D models. The station shows the buttons for these and
 tells you where it works when you tap them: on the paired computer or – without a computer – with a QR code to the
 free FilMaNH for Mac and Windows.

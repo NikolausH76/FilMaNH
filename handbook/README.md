@@ -161,6 +161,8 @@ or **List**. Full means nothing has been printed from the spool yet. **Print lab
 **Missing labels** appears as soon as new spools have no label yet (including spools created on a phone) and prints
 exactly those.
 In the grid, spools look like their brand’s own spool; if FilMaNH doesn’t know it, a neutral one is shown.
+**Clear** (to the right of the filters) shows them all on a clear spool that makes it easy to see how much is left;
+**Original** brings back the brands’ spools.
 
 The **sort order** (number, fill level in either direction, name, brand, material, last used, newest first) is
 remembered. Click a spool to show it to the right of the list; filters, search and scroll position stay as they
@@ -271,9 +273,10 @@ even if the scale shows ounces. On Windows this has not been tested with a real 
 On the label: number, colour (with the material in front unless the product name already contains it), brand and
 product, when the spool was opened, and a QR code with the number (can be switched off: **QR code with the spool
 number**). Unopened spools get “Opened” with a line to fill in by hand. Under **On the label** you can add **Print
-temperature** (from the filament catalog, where known), **Location**, **Purchase date**, **Price** and **Net weight** in
-an extra line; the label then gets slightly smaller, and a line that is too long is shortened. FilMaNH remembers your
-choice.
+temperature** (from the filament catalog, where known), **Location**, **Purchase date**, **Price**, **Net weight** and
+**Remaining** in an extra line; the label then gets slightly smaller, and a line that is too long is shortened. **Net
+weight** is the full spool, **Remaining** is what is left on it when the label is printed (“930 g left”). FilMaNH
+remembers your choice.
 
 Under **Print via:**
 
@@ -700,6 +703,22 @@ on the right prints, cost and duration.
 On the station and in the phone apps you can browse the catalog, mark models and plan them. Adding and sorting is done
 on the computer.
 
+### Repairing broken models
+
+![Repair a model](images/18b-reparieren.png)
+
+FilMaNH checks STL and 3MF files that are not sliced yet for errors. If an error gets in the way of slicing, the catalog
+shows it, e.g. **3 holes** or **incomplete**, and the **Broken** filter lists all of them. Small things slicers can handle
+are only shown next to the file (**minor errors, printable**).
+
+- **Repair …** next to the file shows the model before and after. Drag to turn both, use the mouse wheel to zoom.
+- **Save** puts a new file next to the original, e.g. “Rubber duck repaired.stl”. The original stays as it is.
+- 3MF projects keep their plates, painting and settings. Only projects from PrusaSlicer become an STL.
+- If a lot is missing, e.g. the back of a 3D scan, FilMaNH estimates the surface and shows it in orange. Take a close
+  look at the result in that case.
+
+The repair runs on your computer, nothing is uploaded.
+
 ## 12. Statistics
 
 ![Statistics](images/19-auswertung.png)
@@ -1099,7 +1118,7 @@ The periods are the same as for **Keep until** in the document: in Germany 8 yea
 date of last use); items with tiered prices are marked **Tiered**, those from a project **Project**. **Active** and
 **Archive** switch the list, the categories next to them narrow it; at the top are the number of items and of price
 checks. Columns sort as for customers. The search field (⌘F or Ctrl+F) also finds items by description, EAN/GTIN,
-commodity code and note; arrow keys select, Enter or a double-click opens for editing.
+commodity code, storage place and note; arrow keys select, Enter or a double-click opens the item’s page.
 
 **+** (⌘N or Ctrl+N) adds an item:
 
@@ -1117,9 +1136,9 @@ commodity code and note; arrow keys select, Enter or a double-click opens for ed
 shows it in red. If it doesn’t cover the costs plus the **Markup** from Settings › Costs, **Price check** appears next
 to it, and the list shows the margin in orange.
 
-Right-clicking an item offers **Edit …**, **Duplicate …** (copy with a new number), **Open project** (for items from a
-project), **Archive** or **Restore from archive**, and **Delete …**. Only items that are not used in any document can
-be deleted; archive the others. FilMaNH no longer suggests archived items.
+Right-clicking an item offers **Edit …**, **Duplicate …** (copy with a new number), **Label …**, **Open project** (for
+items from a project), **Archive** or **Restore from archive**, and **Delete …**. Only items that are not used in any
+document can be deleted; archive the others. FilMaNH no longer suggests archived items.
 
 **Import and export** (…) at the top: **Import …** reads items from a CSV file (from Lexware Office, sevdesk or Excel,
 for example). FilMaNH detects separator and character set and assigns the columns by their headings; **Columns** lets
@@ -1145,6 +1164,40 @@ right-click with **Save as item …** creates one, prefilled with its details; a
 lines of an order suggest items too, there with net prices.
 
 The command palette (⌘K or Ctrl+K) finds items by name, number, category and EAN/GTIN and offers **New item**.
+
+#### Stock and storage place
+
+![Item with stock](images/63-artikel-bestand.png)
+
+If you print ahead, turn on stock on an item’s page with **Track stock …** and enter how many there are right now.
+Items without stock, such as services, stay as they are.
+
+- **Take out …**, **Put in stock …** and **Count …** change the stock, with a **Note** if you like. **Count …** sets it
+  to the counted quantity.
+- **Storage place** and **Minimum stock** open with a click on them. The storage place is free text and suggests
+  existing places.
+- The **History** shows every movement with the stock after it. **Undo** reverses one with a counter-entry.
+- **More** (…) › **Stop tracking stock …** ends it, the history is kept.
+
+**Reprint:** **Link print file …** picks a model from the [catalog](#11-models) or from the history, just one plate if
+you like, and the **Quantity per print**. An item can have several print files. **Schedule …** puts the print in the
+[print plan](#8-print-plan), as often as it takes to reach the minimum stock again. Items below the minimum stock are
+listed under **Reprint**.
+
+The stock changes **by itself** like this:
+
+- A finished print of a linked print file adds the quantity per print (can be turned off with **Put finished prints in
+  stock automatically**). Aborted prints and scrap don’t count; if a print becomes scrap later, its quantity is taken
+  off again.
+- An issued delivery note takes the items out, an invoice only what no delivery note has taken yet. Drafts change
+  nothing, a cancellation puts them back.
+- If there isn’t enough stock, the document can still be issued; the stock is then negative.
+
+**Label …** prints a label with name and number, optionally with **Price**, **Storage place**, **QR code**,
+**Description** and **Barcode (EAN)**. Printers and templates are the same as for [spools](#labels). Scanning the QR
+code or the EAN opens the item – on the computer, the station and in the phone apps.
+
+![Label for an item](images/64-artikel-etikett.png)
 
 ### Orders
 
@@ -1217,10 +1270,11 @@ Clicking the status at the top sets it by hand, including **Cancelled** or **Los
 this. It then stays until **Status from documents (…)** lets it follow again. Every change is recorded in the history.
 
 **Items** with **Product**, description, **Quantity**, **Unit**, **Unit price (net)**, **VAT** and **Total**; the name
-suggests items and earlier lines as in a document. **Add item** adds a line. Under **Progress**, two bars show how
-much has been delivered (issued delivery notes) and how much invoiced (invoices less credit notes). Delivered or
-invoiced lines can no longer be removed. The progress per line is tracked by the documents created in the order via
-**Document** and their follow-up documents.
+suggests items and earlier lines as in a document. **Add item** adds a line. Under **Progress**, two bars show how much
+has been delivered (issued delivery notes) and how much invoiced (invoices less credit notes). Delivered or invoiced
+lines can no longer be removed. The progress per line is tracked by the documents created in the order via **Document**
+and their follow-up documents. For items with [stock](#stock-and-storage-place), the line below shows how many are in
+stock, where, and how many are still missing; **Schedule …** reprints the missing ones.
 
 **More** (…) at the top: **Create project**, **Assign documents …** and, as long as no document has been issued,
 **Delete order …**.
@@ -2149,7 +2203,7 @@ amount; if one lacks the rate, saving stops with a note.
 
 **Settings** is in the sidebar below **Shopping list**, on the Mac also in the FilMaNH menu (⌘,).
 
-**General:** **Appearance** (System, Light, Dark), **Language** (as the system, Deutsch,
+**General:** **Appearance** (System, Light, Dark), **Colors** (**Colorful** or **Neutral**: symbols and cards without a color of their own), **Language** (as the system, Deutsch,
 English, Español, Français, Italiano, Nederlands, Polski; if the system uses none of them, English), **Keep running
 when closed**, **Launch at login** (recommended), **Notifications** (print finished, spool will run out, new spool
 detected), **Sounds** (print finished, cancelled or printer error) with **Volume**; **Choose file …** sets
@@ -2312,8 +2366,10 @@ Copy** (for support, without serial numbers, addresses and codes), licenses.
 
 **Updates:** With **Check for updates automatically** (on by default) FilMaNH checks for a new version every hour;
 **Check for updates** checks right away. If there is one, **Update …** appears in the sidebar and **New in …** shows
-what changes; **Install version …** downloads, verifies, installs and restarts. Nothing is installed without your
-click.
+what changes. **Download updates in the background** (on by default) fetches it ahead of time: it is then installed the
+next time FilMaNH starts, or right away with **Install version …**. With the switch off, FilMaNH downloads and installs
+only when you click. Every update is checked for authenticity first.
+The filament catalog also refreshes itself once it is a week old.
 
 **Help:** this handbook in the app’s language, plus the handbooks of the phone apps, with search across all chapters.
 **F1** opens it from anywhere. Under **Tour**, **Whole tour** starts the tour from the beginning and a chapter next to
@@ -2348,6 +2404,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - Drop a `.gcode.3mf` onto the window: check print file. Drop images onto a print or project: add them as photos.
   Drop files onto a model: attach them as source files.
 - A barcode scanner reading the QR code of a FilMaNH label opens that spool directly.
+- The QR code on an item’s label and its EAN open the [item](#stock-and-storage-place).
 - Scanning the EAN of a spool or its box opens **New spool** – for a known EAN with the filament already selected.
 
 ## 18. Data and privacy
@@ -2368,7 +2425,7 @@ With **Launch at login** (Settings › General) FilMaNH starts in the background
 - If a station is the main device, the data including access codes go to it over the paired, encrypted connection,
   and this computer fetches its inventory every 30 seconds. It also fetches the access codes and stores them in its own
   keychain.
-- FilMaNH only goes online to check for updates, to update the catalog (when you click), for a Spoolman import if
+- FilMaNH only goes online to check for updates, to update the catalog, for a Spoolman import if
   you start one, for the Spoolman connection if you set one up (only to the address you entered),
   for email if you set up a mailbox (only to your mail provider), for a customer’s VAT ID when you click **Check** (it and your own go to the EU service VIES), and for a shop link when
   you paste one or scan it with your phone (then FilMaNH fetches exactly that page – never an address on your own
