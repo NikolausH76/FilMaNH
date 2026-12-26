@@ -2,9 +2,12 @@
 
 *Deutsch · [English](../handbook/README.md) · [iPhone-App](iphone.md) · [Android-App](android.md) · [Station](station.md) · [als PDF](https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf)*
 
-FilMaNH verwaltet deine Filamentspulen und bucht den Verbrauch jedes Drucks automatisch ab. Das Programm läuft
-lokal auf deinem Rechner und liest die Drucker im Netzwerk aus (Bambu Lab, Snapmaker U1, experimentell auch Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge); auf einem Drucker löscht es nur Dateien,
-wenn du es bestätigst.
+FilMaNH weiß, wie viel Filament auf deinen Spulen ist. Nach jedem Druck zieht es den Verbrauch von selbst ab. Das
+Programm läuft auf deinem Rechner, ohne Konto und ohne Cloud.
+
+Neu hier? Der [Schnellstart](#schnellstart) reicht für den Anfang. Alles andere schlägst du nach, wenn du es brauchst.
+
+- [Schnellstart](#schnellstart)
 
 1. [Installation](#1-installation)
 2. [Ersteinrichtung](#2-ersteinrichtung)
@@ -28,1218 +31,932 @@ wenn du es bestätigst.
 
 ---
 
+## Schnellstart
+
+In fünf Schritten zum ersten Druck, der sich selbst abrechnet:
+
+1. **Installieren und starten.** Drucker und Rechner müssen im selben Netzwerk sein. Mehr dazu unter
+   [Installation](#1-installation).
+2. **Drucker hinzufügen.** FilMaNH sucht sie beim ersten Start selbst. Du bestätigst jeden einzeln.
+3. **Spulen eintragen.** Bambu-Spulen mit RFID erkennt FilMaNH beim Einlegen. Für alle anderen klickst du auf **Neue
+   Spule** und tippst zum Beispiel „sunlu petg weiß“. Den Rest füllt der Katalog aus.
+4. **Spule zuordnen.** Klick beim Drucker auf den Slot und wähle, welche Spule darin steckt.
+5. **Drucken wie immer.** Ist der Druck fertig, ist der Verbrauch abgebucht.
+
+Mehr musst du nicht einstellen. Lass FilMaNH am besten im Hintergrund laufen, dann bekommt es jeden Druck mit. Wer
+sich lieber alles zeigen lässt, startet die **Tour**: beim ersten Start oder später unter Einstellungen › **Hilfe**.
+
+**Und danach?**
+
+| Ich will … | Hier steht es |
+|---|---|
+| wissen, ob das Filament für einen Druck reicht | [Druckdatei prüfen](#7-druckdatei-prüfen) |
+| sehen, was ein Druck gekostet hat | [Verlauf](#9-verlauf) und [Kosten](#kosten) |
+| mehrere Drucke einplanen | [Druckplan](#8-druckplan) |
+| den Bestand genau bekommen | [Wiegen](#wiegen) |
+| Etiketten oder NFC-Aufkleber auf die Spulen kleben | [Etiketten](#etiketten) |
+| meine 3D-Modelle ordnen | [Modelle](#11-modelle) |
+| das Handy benutzen | [iPhone](iphone.md) und [Android](android.md) |
+| Rechnungen schreiben | [Verkauf](#14-verkauf) |
+| wissen, was schiefläuft | [Häufige Fragen](#19-häufige-fragen) |
+
 ## 1. Installation
 
-Download unter [Releases](https://github.com/NikolausH76/FilMaNH/releases/latest).
+Die aktuelle Version liegt auf GitHub unter [Releases](https://github.com/NikolausH76/FilMaNH/releases/latest).
 
-**macOS** (Apple Silicon und Intel): `FilMaNH_…_universal.dmg` öffnen und FilMaNH in den Ordner „Programme“
-ziehen. Die App ist von Apple geprüft (notarisiert); beim ersten Öffnen nur bestätigen, dass die aus dem Internet
-geladene App geöffnet werden soll. Nicht direkt aus dem DMG starten – dort lassen sich keine Updates einspielen.
-Läuft FilMaNH doch einmal aus dem DMG, bietet die Übersicht **In Programme verschieben** an.
+**Mac** (Apple Silicon und Intel): Öffne `FilMaNH_…_universal.dmg` und zieh FilMaNH in den Ordner „Programme“. Beim
+ersten Start fragt macOS, ob du die App aus dem Internet öffnen willst. Apple hat sie geprüft, du kannst zustimmen.
 
-**Windows 10/11** (64 Bit): `FilMaNH_…_x64-setup.exe` starten. Bei „Der Computer wurde durch Windows geschützt“:
-**Weitere Informationen › Trotzdem ausführen**. Administratorrechte sind nicht nötig.
+Starte FilMaNH nicht direkt aus dem DMG, dort klappen keine Updates. Ist es doch passiert, hilft in der Übersicht der
+Knopf **In Programme verschieben**.
 
-Rechner und Drucker müssen im selben Netzwerk erreichbar sein. Bei Bambu Lab und am Snapmaker U1
-muss am Drucker nichts umgestellt werden; Anycubic, der Elegoo Centauri Carbon 2 und meist auch Flashforge brauchen den
-LAN-Modus (siehe [Weitere Drucker](#weitere-drucker-experimentell)). Mit Bambu-Druckern verbindet sich FilMaNH über die
-Ports 8883 (Zustand) und 990 (Druckdateien), für das Kamerabild über 322 (Video) bzw. 6000 (Einzelbilder) – liegt eine
-Firewall dazwischen, müssen sie offen sein.
+**Windows 10 und 11** (64 Bit): Starte `FilMaNH_…_x64-setup.exe`. Meldet sich Windows mit „Der Computer wurde durch
+Windows geschützt“, klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Administratorrechte
+brauchst du nicht.
+
+**Am Drucker** ist bei Bambu Lab und am Snapmaker U1 nichts umzustellen. Anycubic, der Elegoo Centauri Carbon 2 und
+meist auch Flashforge brauchen den LAN-Modus, siehe [Weitere Drucker](#weitere-drucker-experimentell).
+
+**Firewall:** Liegt eine zwischen Rechner und Bambu-Drucker, müssen diese Ports offen sein: 8883 (Zustand), 990
+(Druckdateien) und für die Kamera 322 (Video) oder 6000 (Einzelbilder).
 
 ## 2. Ersteinrichtung
 
-Beim ersten Start begrüßt dich FilMaNH und bietet eine **Tour** an. Sie begleitet die Einrichtung und zeigt danach
-Schritt für Schritt, was du wo einträgst – Drucker, Kosten und Mehrwertsteuer, Firma, die ersten Spulen – und alle
-Bereiche der App. Die gezeigte Stelle bekommt einen Rahmen, dazu gibt es eine Ansage auf Deutsch und Englisch (der
-Lautsprecher schaltet sie ab). **Weiter** bzw. → geht zum nächsten Schritt, **Zurück** bzw. ← zum vorigen, Esc beendet
-die Tour. Wer FilMaNH schon nutzt, bekommt sie nach dem Update einmal angeboten.
+Beim ersten Start bietet dir FilMaNH eine **Tour** an. Sie richtet alles mit dir zusammen ein und zeigt danach jeden
+Bereich. Die gezeigte Stelle bekommt einen Rahmen, eine Stimme erklärt sie auf Deutsch oder Englisch. Der Lautsprecher
+schaltet sie stumm, die Pfeiltasten blättern, Esc beendet die Tour.
 
-Dann sucht FilMaNH die Drucker im Netzwerk und fragt für jeden einzeln, ob er hinzugefügt werden soll.
+Dann sucht FilMaNH die Drucker im Netzwerk und fragt bei jedem, ob er dazugehört.
 
 ![Drucker gefunden](bilder/02-setup-suche.png)
 
-- **Zugangscode:** Ist Bambu Studio oder OrcaSlicer auf dem Rechner eingerichtet, übernimmt FilMaNH den Code von dort.
-  Sonst steht er am Drucker unter **Einstellungen › WLAN**. Für Flashforge und den Elegoo Centauri Carbon 2 siehe
-  [Weitere Drucker](#weitere-drucker-experimentell).
-- **Passwort** (Prusa): steht am Drucker unter **Einstellungen › Netzwerk › PrusaLink**, siehe [Weitere
-  Drucker](#weitere-drucker-experimentell).
-- **Kaufpreis** (optional): für die Maschinenkosten, siehe [Einstellungen](#15-einstellungen).
-- **Kein Drucker gefunden:** Liegt der Drucker in einem anderen Netz (z.B. einem eigenen Netz für Smart-Home-Geräte),
-  das Netz wie `192.168.2` oder die IP-Adresse des Druckers eingeben.
+- **Zugangscode:** Den holt sich FilMaNH aus Bambu Studio oder OrcaSlicer, wenn einer davon auf dem Rechner
+  eingerichtet ist. Sonst steht er am Drucker unter **Einstellungen › WLAN**.
+- **Passwort** (nur Prusa): Es steht am Drucker unter **Einstellungen › Netzwerk › PrusaLink**.
+- **Kaufpreis:** Freiwillig. Damit rechnet FilMaNH die Abnutzung des Druckers in die Kosten ein.
+- **Kein Drucker gefunden?** Vielleicht steckt er in einem anderen Netz, etwa dem für Smart-Home-Geräte. Gib dann das
+  Netz ein, z.B. `192.168.2`, oder gleich die IP-Adresse des Druckers.
 
-Danach fragt FilMaNH, was mit den Drucken passieren soll, die schon auf der Speicherkarte liegen:
+Liegen schon Drucke auf der Speicherkarte, entscheidest du, was mit ihnen passiert:
 
 ![Drucke auf der Speicherkarte](bilder/03-setup-karte.png)
 
-- **Ab jetzt beginnen:** Alte Drucke bleiben außen vor.
-- **Frühere Drucke in den Verlauf übernehmen:** Sie erscheinen im Verlauf und unter Modelle, es wird aber nichts
-  von Spulen abgebucht, und in der Auswertung zählen sie nicht.
+- **Ab jetzt beginnen:** Die alten Drucke bleiben außen vor.
+- **Frühere Drucke in den Verlauf übernehmen:** Du siehst sie im Verlauf und unter Modelle. Von den Spulen wird nichts
+  abgebucht, und in der Auswertung zählen sie nicht.
 
-Zum Schluss fragt FilMaNH nach dem **Strompreis** je kWh (für die Stromkosten der Drucke) und ob es **mit dem Rechner
-starten** soll – empfohlen, so verfolgt FilMaNH jeden Druck.
+Zum Schluss fragt FilMaNH nach dem **Strompreis** und ob es **mit dem Rechner starten** soll. Sag am besten Ja, dann
+entgeht ihm kein Druck.
 
-Die Einrichtung lässt sich mit **Später einrichten** überspringen und unter Einstellungen › Drucker nachholen.
+Keine Zeit? **Später einrichten** überspringt alles. Nachholen kannst du es unter Einstellungen › Drucker.
 
 ## 3. So arbeitet FilMaNH
 
-- Jede Spule hat eine Nummer (#001, #002 …) und einen Restbestand.
-- Steckt eine Spule im AMS oder am externen Halter, ist sie diesem Slot zugeordnet. **Bambu-Spulen mit RFID** legt
-  FilMaNH beim Einlegen selbst an. Bei allen anderen fragt es einmal, welche Spule das ist.
-- **Am Ende jedes Drucks** liest FilMaNH aus der Druckdatei, wie viel Filament aus welchem Slot verbraucht wurde,
-  und bucht es von der Spule ab, das Spülen beim Farbwechsel eingeschlossen. Bei einem Abbruch wird nur bis zur
-  erreichten Schicht gebucht. Meldet der Drucker keine Schicht, schätzt FilMaNH den Anteil nach der Druckzeit. Liegen zwei Filamente der Datei im selben Slot, lässt der Drucker den Wechsel zwischen ihnen samt Spülen aus; FilMaNH bucht dieses Spülen nicht (ein Spülturm wird trotzdem gedruckt und zählt).
-- **War der Rechner aus oder im Ruhezustand**, holt FilMaNH beim Aufwachen bzw. nächsten Start nach, was der Drucker in
-  der Zwischenzeit gedruckt hat. Ist der Drucker dann nicht erreichbar, entscheidet FilMaNH aus Beginn und geplanter
-  Dauer: Ist das erwartete Ende deutlich vorbei, wird gebucht; meldet der Drucker später anderes, wird korrigiert.
-  Was sich nicht sicher klären lässt, erscheint als Hinweis und wird mit einem Klick bestätigt.
-- **Nicht gebucht?** Ist ein Druck vorbei, aber nicht gebucht (z.B. weil keine Spule zugeordnet war), steht oben auf
-  jeder Seite ein rotes Banner **Nicht gebucht**, bis es erledigt ist, und es kommt eine Mitteilung.
-- **Wiegen** macht den Bestand genau. Aus den Wiegungen lernt FilMaNH, wie stark der echte Verbrauch je Filament
-  von der Berechnung abweicht, und rechnet das ab der zweiten Wiegung ein (abschaltbar unter Einstellungen ›
-  Erfassung).
-- **„ca.“** vor einem Gewicht heißt: geschätzt, kann etwas abweichen. Wiegen macht den Wert wieder genau.
+**Jede Spule hat eine Nummer**, #001, #002 und so weiter, und einen Restbestand. Steckt sie im AMS oder am externen
+Halter, ist sie diesem Slot zugeordnet. Bambu-Spulen mit RFID ordnet FilMaNH selbst zu. Bei allen anderen fragt es
+einmal, welche Spule das ist.
+
+**Nach jedem Druck wird gebucht.** FilMaNH liest aus der Druckdatei, wie viel aus welchem Slot verbraucht wurde, und
+zieht es von der Spule ab. Das Spülen beim Farbwechsel ist dabei. Brichst du einen Druck ab, zählt nur, was bis zu
+dieser Schicht verbraucht war. Meldet der Drucker keine Schicht, schätzt FilMaNH nach der Druckzeit.
+
+**War der Rechner aus**, holt FilMaNH die Drucke beim nächsten Start nach, auch nach dem Ruhezustand. Was sich nicht
+sicher klären lässt, fragt es dich mit einem Klick.
+
+**Nicht gebucht?** Fehlte einem Druck die Spule oder ist unklar, wie er ausging, steht oben auf jeder Seite ein rotes
+Banner **Nicht gebucht**, bis du es geklärt hast. Du bekommst auch eine Mitteilung.
+
+**Wiegen macht es genau.** Aus deinen Wiegungen lernt FilMaNH, wie weit der echte Verbrauch von der Berechnung abweicht.
+Ab der zweiten Wiegung rechnet es das je Filament mit ein. Steht **ca.** vor einem Gewicht, ist es geschätzt.
+
+Zwei Sonderfälle zum Nachlesen:
+
+- **Drucker nach dem Neustart nicht erreichbar:** Dann rechnet FilMaNH mit Beginn und geplanter Dauer. Ist das Ende
+  deutlich vorbei, bucht es den Druck. Meldet der Drucker später etwas anderes, korrigiert es die Buchung.
+- **Zwei Filamente der Datei im selben Slot:** Der Drucker lässt den Wechsel samt Spülen aus, also bucht FilMaNH ihn
+  auch nicht. Ein Spülturm wird trotzdem gedruckt und zählt mit.
 
 ## 4. Übersicht
 
 ![Übersicht](bilder/01-uebersicht.png)
 
-- **Drucker** links, druckende zuerst: beim laufenden Druck Fortschrittsbalken mit Restzeit, Ende, Schicht und
-  geschätzten Kosten; Hinweise zu diesem Druck (falsches Material, andere Farbe, abrasives Filament, Spule reicht
-  nicht) direkt darunter. Dann je AMS die Slots: jede Spule als Ring in ihrer Farbe mit Nummer, Farbe und Rest, der
-  geladene Slot markiert, ein Slot mit Filament, aber ohne zugeordnete Spule gestrichelt; dazu Feuchte und Temperatur
-  des AMS und eine laufende Trocknung. Daneben die externe Spule. Ein Klick auf den Drucker öffnet ihn. Im Kopf der
-  Karte stehen Zustand und Druckstunden gesamt, rechts **Licht** und **Live** (siehe [Drucker](#6-drucker)).
-- **Kennzahlen:** Bestand in Kilogramm, dazu Drucke, Kosten und Druckzeit des Monats. Ein Klick öffnet die Spulen bzw.
-  die Auswertung.
-- **Zuletzt gedruckt** mit Menge und Kosten.
-- **Zu erledigen** rechts, jeweils mit der passenden Aktion:
-  - Druck mit offenem Ende ([Ende offen](#ende-offen)): **Fertig gedruckt** bucht mit einem Klick, wenn alle Spulen
-    des Drucks bekannt sind, sonst **Ansehen**.
-  - Nicht gebuchte Drucke, auch solche, deren Druckdatei nicht zu bekommen war.
-  - Slots, die nicht zur Meldung des Druckers passen ([Abgleich mit dem Drucker](#abgleich-mit-dem-drucker)).
-  - Fällige [Wartung](#wartung) mit **Erledigt**.
-  - Spulen im Drucker, die zu lange offen sind ([Feuchte](#feuchte)), mit **Getrocknet**.
-  - Spulen im Drucker ohne Preis mit **Preis eintragen** – erst, sobald irgendeine Spule einen Preis hat.
-  - Bambu-Spulen, deren Rest laut RFID um 15 Prozentpunkte oder mehr vom berechneten abweicht: **Wiegen** oder
-    **Ignorieren**. In den letzten 7 Tagen gewogene Spulen bleiben außen vor.
-  - Fällige Steuermeldungen ([Steuer](#steuer)), höchstens drei, mit **Öffnen**; rot, sobald die Frist verstrichen
-    ist.
-  - Eingangsrechnungen, die zu zahlen sind oder deren Skonto ausläuft: **Zahlen** ([Ausgaben](#ausgaben)).
-  - Rechnungen zu mahnen – überfällig, letzte Mahnfrist verstrichen, noch ohne **Letzte Mahnung**, ohne Mahnsperre:
-    **Mahnlauf**.
-  - Aufträge, deren Liefertermin in den nächsten 7 Tagen liegt oder schon verstrichen ist und die noch nicht geliefert
-    sind: **Ansehen**.
-  - Serienrechnungen, die angehalten sind oder zuletzt nicht ausgestellt wurden, mit **Ansehen**; Entwürfe aus Serienrechnungen mit **Prüfen**.
-  - Fällige Wiedervorlagen bei Kunden, höchstens drei, mit **Anzeigen**.
-  - Fast leere Spulen; **Anzeigen** öffnet sie in der Spulenliste.
+Hier siehst du auf einen Blick, was gerade läuft und was auf dich wartet.
 
-Das Dringendste steht oben. Sind es viele Einträge, zeigt **Alle … anzeigen** den Rest.
+**Drucker:** Was druckt, steht groß oben, mit Fortschritt, Restzeit, Ende und geschätzten Kosten. Stimmt etwas nicht,
+steht es direkt darunter: falsches Material, andere Farbe oder eine Spule, die nicht reicht. Die Ringe sind deine
+Spulen im AMS, jede in ihrer Farbe. Ein gestrichelter Ring heißt: Da steckt Filament, aber FilMaNH weiß nicht,
+welche Spule. Klick auf den Drucker, um ihn zu öffnen. Die Lampe schaltet das Licht, die Kamera zeigt das
+[Live-Bild](#live-bild).
+
+**Zahlen im Überblick** und **Zuletzt gedruckt** führen mit einem Klick zu Spulen, Auswertung und Verlauf.
+
+**Zu erledigen** sammelt alles, was dich braucht, das Dringendste zuerst. Jeder Eintrag hat seinen Knopf dabei:
+
+- Drucke, die nicht gebucht sind oder deren [Ende offen](#ende-offen) ist
+- Slots, in denen etwas anderes steckt als eingetragen ([Abgleich](#abgleich-mit-dem-drucker))
+- Spulen, die getrocknet werden sollten, fast leer sind oder keinen Preis haben
+- Bambu-Spulen, deren RFID-Anzeige um 15 Prozentpunkte oder mehr vom berechneten Rest abweicht
+- fällige [Wartung](#wartung)
+- im Verkauf: Steuermeldungen, Eingangsrechnungen zum Bezahlen, Mahnungen, Liefertermine der nächsten 7 Tage,
+  Serienrechnungen und Wiedervorlagen
 
 ### Übersicht anpassen
 
 ![Übersicht anpassen](bilder/01b-anpassen.png)
 
-Mit einem Rechtsklick auf die Seite › **Übersicht anpassen** oder dem Knopf ganz unten:
+Die Übersicht gehört dir. Klick mit rechts auf die Seite und wähle **Übersicht anpassen**, oder nimm den Knopf ganz
+unten.
 
-- **Verschieben:** Karte ziehen, auch in die andere Spalte. Mit der Tastatur: Karte auswählen, Pfeiltasten.
-- **Ausblenden:** auf das Minus klicken oder die Karte nach unten in die Leiste ziehen.
-- **Dazuholen:** in der Leiste anklicken oder von dort auf die Seite ziehen. Zur Auswahl stehen auch **Druckplan**,
-  **Will ich drucken**, **Fast leer**, **Kosten je Monat** und – mit eingerichteter Firma – **Offene Rechnungen**. Eine
-  Karte, die gerade nichts zu zeigen hat, bleibt bis dahin weg.
-- **Seitenleiste:** Seiten, die du nicht brauchst, blendet das Minus daneben aus. **Übersicht** und **Einstellungen**
-  bleiben immer da. Ausgeblendet wird nur der Eintrag, die Daten bleiben.
+- **Verschieben:** Zieh eine Karte an ihren neuen Platz, auch in die andere Spalte. Mit der Tastatur: Karte auswählen,
+  dann Pfeiltasten.
+- **Ausblenden:** Klick auf das Minus oder zieh die Karte nach unten in die Leiste.
+- **Dazuholen:** Klick sie in der Leiste an. Dort warten auch **Druckplan**, **Will ich drucken**, **Fast leer**,
+  **Kosten je Monat** und **Offene Rechnungen**. Karten, die gerade nichts zu zeigen haben, erscheinen erst, wenn es
+  etwas gibt.
+- **Seitenleiste aufräumen:** Das Minus neben einer Seite blendet sie aus. Ihre Daten bleiben. **Übersicht** und
+  **Einstellungen** sind immer da.
 
-**Fertig** beendet das Anpassen, **Zurücksetzen** stellt die ursprüngliche Anordnung wieder her. Die Anordnung gilt für
+**Fertig** beendet das Anpassen, **Zurücksetzen** stellt die ursprüngliche Anordnung wieder her. Sie gilt nur für
 diesen Rechner.
 
 ### Spiel
 
 ![Spiel](bilder/90-spiel.png)
 
-**Spiel** in der Seitenleiste: Lola, Mandy und Rico bringen Filament zum Drucker und halten Staubmäuse, Motten und
-Spaghetti vom Druck fern. 18 Level in drei Werkstätten. Das Spiel ist eine Alpha-Version: Es ist spielbar, aber noch in
-Arbeit.
+Der Druck dauert noch vier Stunden? In der Seitenleiste unter **Zeitvertreib** wartet ein Spiel: Lola, Mandy und Rico
+bringen Filament zum Drucker und halten Staubmäuse, Motten und Spaghetti vom Druck fern. Es hat 18 Level in drei
+Werkstätten und ist noch eine Alpha-Version.
 
-- **Pfeiltasten** oder **WASD**: laufen, Rollen schieben. **Leertaste**: springen, in der Luft noch einmal für einen
-  Salto.
-- **X**: greifen, basteln, schießen. **1**, **2**, **3**: Figur wechseln. **Esc**: Pause, **M**: Ton aus. Ein
-  Spielecontroller geht auch.
-- Drei Sterne je Level: geschafft, vier von fünf Filamentresten gesammelt, Geschenk gefunden.
-- An der **Werkbank** (Schraubstock im Auswahlraum) tauschst du Filamentreste gegen Verbesserungen.
+| Taste | Was passiert |
+|---|---|
+| **Pfeiltasten** oder **WASD** | laufen, Rollen schieben |
+| **Leertaste** | springen, in der Luft noch einmal für einen Salto |
+| **X** | greifen, basteln, schießen |
+| **1**, **2**, **3** | Figur wechseln |
+| **Esc**, **M** | Pause, Ton aus |
 
-In den Bilderrahmen hängen deine letzten Drucke. Spulen, Verlauf und Drucker ändert das Spiel nicht, der Spielstand bleibt
-auf diesem Rechner. Den Eintrag in der Seitenleiste blendest du unter [Übersicht anpassen](#übersicht-anpassen) aus.
+Ein Spielecontroller geht auch. Je Level gibt es drei Sterne: für das Ziel, für vier von fünf Filamentresten und für
+das Geschenk. An der **Werkbank** im Auswahlraum tauschst du Filamentreste gegen Verbesserungen.
+
+In den Bilderrahmen hängen deine letzten Drucke. An Spulen, Verlauf und Druckern ändert das Spiel nichts. Wer es nicht
+braucht, blendet es unter [Übersicht anpassen](#übersicht-anpassen) aus.
 
 ## 5. Spulen
 
 ![Spulen](bilder/05-spulen.png)
 
-Filter nach Zustand (Voll, Angebrochen, Fast leer, Leer, Archiv), Material, Hersteller und Lagerort; Suche, Ansicht
-als **Raster** oder **Liste**. Voll heißt: Von der Spule wurde noch nichts gedruckt. **Etiketten drucken** (Symbol oben)
-druckt Etiketten für alle angezeigten Spulen. **Fehlende Etiketten** steht da, sobald neue Spulen noch kein Etikett haben (auch am
-Handy angelegte), und druckt genau diese.
-Im Raster sehen die Spulen aus wie die Rolle ihres Herstellers; kennt FilMaNH sie nicht, erscheint eine neutrale.
-**Durchsichtig** (rechts neben den Filtern) zeigt alle auf einer durchsichtigen Rolle, auf der gut zu sehen ist, wie viel
-noch drauf ist; **Original** zeigt wieder die Rollen der Hersteller.
+Dein Filamentregal auf dem Bildschirm. Die Spulen sehen aus wie die Rollen ihrer Hersteller, und die Wicklung zeigt, wie
+viel noch drauf ist. Klick eine an, dann steht rechts alles über sie.
 
-Die **Sortierung** (Nummer, Füllstand in beide Richtungen, Name, Hersteller, Material, zuletzt benutzt, neueste
-zuerst) bleibt gespeichert. Ein Klick auf eine Spule zeigt sie rechts neben der Liste; Filter, Suche und Bildlauf
-bleiben dabei stehen.
+Oben suchst und filterst du. **Voll** heißt dabei: Von der Spule wurde noch nie gedruckt. Rechts daneben wechselst du
+zwischen **Raster** und **Liste** und zwischen zwei Arten von Rollen: **Original** zeigt sie wie beim Hersteller,
+**Durchsichtig** macht alle klar. So siehst du auch bei Papprollen, was noch drauf ist.
+
+Das Druckersymbol oben druckt Etiketten für alle Spulen, die du gerade siehst. Haben neue Spulen noch keins, erscheint
+**Fehlende Etiketten** und druckt genau diese.
 
 ### Neue Spule
 
 ![Neue Spule](bilder/04-neue-spule.png)
 
-Hersteller, Material oder Farbe ins Suchfeld tippen, z.B. „sunlu petg weiß“. Filamente, die du schon hast, stehen oben
-unter **Vorhanden**, darunter der **Katalog** mit über 7.000 Filamenten; die Auswahl füllt Farbe, Füllmenge und
-Leergewicht aus. Dazu optional Preis (brutto oder netto), Lagerort und **Anzahl**: Bei 3 entstehen drei Spulen mit
-eigener Nummer. Steht ein Filament nicht im Katalog: **Ohne Katalog** und selbst eintragen. Auch deine eigenen
-Filamentprofile aus Bambu Studio und OrcaSlicer stehen im Katalog.
+Tipp ins Suchfeld, was auf der Rolle steht, z.B. „sunlu petg weiß“. Oben erscheinen Filamente, die du schon hattest,
+darunter der **Katalog** mit über 7.000 Sorten. Mit der Auswahl sind Farbe, Füllmenge und Leergewicht eingetragen. Auch
+deine eigenen Filamentprofile aus Bambu Studio und OrcaSlicer sind dabei. Steht deins nirgends, nimm **Ohne Katalog**
+und trag es selbst ein.
 
-**Nummer:** Leer bleibt sie automatisch, die Spule bekommt die nächste nie benutzte Nummer. Für ein eigenes
-Lagersystem trägst du sie selbst ein – auch die Nummer einer leeren (archivierten) Spule, deren altes Etikett mit ihr
-weggeht. Die Nummer einer Spule im Bestand ist vergeben. Bei mehreren Spulen bekommt die erste die eingetragene
-Nummer, die weiteren die nächsten freien.
+Alles Weitere ist freiwillig:
 
-**Rest jetzt** ist für eine schon angebrochene Spule; leer heißt voll. **Leere Spule** ist das Leergewicht aus dem
-Katalog. Stimmt es nicht, trag das richtige ein: FilMaNH merkt es sich und nimmt es für jede neue Spule dieses
-Filaments, auch in anderen Farben. Vorhandene Spulen bleiben unverändert.
+- **Preis:** Damit kennt FilMaNH die Kosten deiner Drucke.
+- **Anzahl:** Bei 3 entstehen drei Spulen, jede mit eigener Nummer.
+- **Rest jetzt:** Für angebrochene Spulen. Leer gelassen heißt voll.
+- **Leere Spule:** Das Leergewicht aus dem Katalog. Stimmt es nicht, trag das richtige ein. FilMaNH merkt es sich für
+  jede neue Spule dieses Filaments, auch in anderen Farben. Vorhandene Spulen bleiben, wie sie sind.
+- **Nummer:** Ohne Eintrag bekommt die Spule die nächste, die es noch nie gab. Für ein eigenes System trägst du sie
+  selbst ein. Nummern leerer, archivierter Spulen darfst du wieder vergeben. Bei mehreren Spulen gilt der Eintrag für
+  die erste, die anderen nehmen die nächsten freien.
 
-Mit angeschlossener Waage übernimmt der Waagen-Knopf neben **Rest jetzt** und **Leere Spule** das Gewicht; bei **Rest
-jetzt** zieht FilMaNH das Leergewicht ab.
-
-Unter **Weitere Angaben**: Füllung, MwSt, Kaufdatum, Händler, Charge und EAN.
+Hängt eine Waage am Rechner, übernimmt der Knopf neben dem Feld ihr Gewicht. Bei **Rest jetzt** zieht FilMaNH das
+Leergewicht gleich ab.
 
 ![Farbe wählen](bilder/04c-farbe.png)
 
-Die **Farbe** kommt dann aus über 80 Filamentfarben, sortiert nach **Standard**, **Matt**, **Seide**, **Galaxy**,
-**Transparent** und **Mehrfarbig** – oder du stellst sie selbst ein. **+** fügt weitere Farben hinzu (bis zu acht),
-für Verlaufs- und mehrfarbiges Filament.
+Ohne Katalog wählst du die **Farbe** aus über 80 Filamentfarben, von **Matt** über **Seide** bis **Galaxy**, oder du
+mischst sie selbst. **+** fügt bis zu acht Farben für Verlaufsfilament hinzu.
 
-Das Suchfeld nimmt auch eine **EAN** (Strichcode auf Spule oder Karton) und einen **Shop-Link**:
+**Noch schneller: Strichcode oder Shop-Link.** Beides kommt ins Suchfeld.
 
-- **EAN:** scannen oder eintippen und Enter. Beim ersten Mal das Filament auswählen, FilMaNH merkt sich die EAN.
-  Beim nächsten Mal ist das Filament schon gewählt, mit Preis und Händler der letzten Spule.
-- **Shop-Link:** den Link zur Produktseite einfügen. FilMaNH liest Name, Preis und Shop von der Seite und schlägt
-  passende Filamente aus dem Katalog vor; Preis (in deiner Währung) und Shop werden übernommen. Das klappt nicht bei
-  jedem Shop – manche geben diese Daten nicht heraus.
+- **EAN:** Scann oder tipp den Strichcode auf der Rolle oder dem Karton. Beim ersten Mal wählst du das Filament dazu
+  aus. Danach kennt FilMaNH es und trägt auch Preis und Händler vom letzten Mal ein.
+- **Shop-Link:** FilMaNH liest Name, Preis und Shop von der Produktseite und schlägt passende Filamente vor. Das klappt
+  nicht bei jedem Shop, manche geben diese Daten nicht heraus.
 
 ![Shop-Link](bilder/04b-shop-link.png)
 
-Nach dem Anlegen bietet FilMaNH an, gleich das Etikett zu drucken. Bambu-Spulen mit RFID müssen nicht angelegt
-werden – einlegen genügt.
+Ist die Spule angelegt, kannst du gleich ihr Etikett drucken. Bambu-Spulen mit RFID musst du gar nicht anlegen,
+einlegen genügt.
 
 ### Spule im Detail
 
 ![Spule](bilder/06-spule.png)
 
-Restbestand, Ort (Slot oder Lagerort; ein Klick ändert ihn), Material, Preis, Feuchte, **Bewertung** und jede
-Buchung im Verlauf. Ist der Rest nur geschätzt, steht **Seit … nicht gewogen.** dabei. **Mehr** zeigt
-Restwert und Preis je kg, Genauigkeit, Charge, wann die Spule angelegt, geöffnet und getrocknet wurde, Bambu-ID, EAN,
-die gelernte **Korrektur** (wirkt ab der zweiten Wiegung), Mindestbestand und Notiz.
+Rechts stehen Rest, Ort, Preis und der Verlauf mit jeder Buchung. Ein Klick auf den Ort ändert ihn, **Mehr** zeigt den
+Rest der Angaben.
 
-Ein Klick auf eine Buchung im Verlauf zeigt Quelle und Genauigkeit. Wiegungen und Korrekturen lassen sich dort mit
-**Rückgängig** zurücknehmen, Drucke im Druck mit **Buchung zurücknehmen**.
+**Falsch gebucht?** Klick im Verlauf auf den Eintrag. Wiegungen und Korrekturen nimmst du dort mit **Rückgängig**
+zurück, Drucke im Druck selbst mit **Buchung zurücknehmen**.
 
-Ist die Spule fast leer oder unter 30 %, listet **Reste aufbrauchen** einfarbige Modelle im selben Material, die du
-schon gedruckt hast und für die der Rest noch reicht.
+**Reste aufbrauchen** erscheint, wenn die Spule fast leer ist oder unter 30 % fällt. Es zeigt einfarbige Modelle im
+selben Material, die du schon gedruckt hast und für die der Rest noch reicht.
 
 ![Menü einer Spule](bilder/07-spule-mehr.png)
 
-**Wiegen** und **Etikett drucken** stehen unter dem Rest, **Schließen** (×) blendet die Spule aus. Im Menü **…**:
-Bearbeiten, Rest korrigieren, Ort ändern, Weitere Spule wie diese, NFC-Aufkleber, Foto hinzufügen (bzw. ändern und entfernen), Archivieren (bzw. **Zurückholen**) und Löschen. Ein **Foto**
-gilt für alle Spulen dieses Filaments und zeigt die echte Farbe im Kreis unten rechts an der Spule; ohne Foto steht dort die
-Struktur des Filaments in seiner Farbe – glänzend bei Seide, mit Glitzer bei Galaxy.
+Im Menü **…** stehen die übrigen Aktionen. Ein paar davon wirken weiter, als man denkt:
 
-**Löschen** entfernt eine Spule endgültig, etwa eine versehentlich angelegte oder eine leere, die nicht mehr gebraucht
-wird. Das geht nur, solange kein Druck im **Verlauf** auf sie gebucht ist; sind diese Drucke dort gelöscht, lässt sich
-auch die Spule löschen. Sonst **Archivieren** – das behält Verlauf und Kosten.
+- **Bearbeiten:** Hersteller, Bezeichnung, Material und Farbe gelten für alle Spulen dieses Filaments, ebenso die
+  **Bewertung** mit Sternen. Preis, Lagerort und Nummer gelten nur für diese eine. Änderst du die Nummer, braucht die
+  Spule ein neues Etikett und steht wieder unter **Fehlende Etiketten**.
+- **Foto hinzufügen:** Zeigt die echte Farbe, ebenfalls bei allen Spulen dieses Filaments.
+- **Archivieren:** Für leere Spulen. Verlauf und Kosten bleiben erhalten. **Zurückholen** bringt sie wieder. Trägt
+  inzwischen eine andere Spule ihre Nummer, bekommt sie eine neue.
+- **Löschen** entfernt eine Spule endgültig, zum Beispiel eine versehentlich angelegte. Das geht nur, solange kein Druck
+  im Verlauf auf sie gebucht ist.
 
-Die **Bewertung** (1–5 Sterne) gilt für das Filament, also für alle Spulen dieser Sorte; derselbe Stern noch einmal
-löscht sie. Unter **Bearbeiten** lassen sich EANs von Hand eintragen, mehrere durch Komma getrennt (z.B. mit Spule
-und Refill). Dort lassen sich auch **Hersteller**, **Bezeichnung**, **Material** und **Farbe** ändern (mit derselben Farbauswahl
-wie beim Anlegen); das gilt für alle Spulen dieses Filaments.
-
-Unter **Bearbeiten** lässt sich auch die **Nummer** ändern, nach denselben Regeln. Danach gilt das Etikett als fehlend
-und steht unter **Fehlende Etiketten**. Holst du mit **Zurückholen** eine leere Spule zurück, deren Nummer inzwischen
-eine andere Spule trägt, bekommt sie eine neue Nummer.
-
-Bekommt eine Spule erst nachträglich einen **Preis**, rechnet FilMaNH die Kosten ihrer schon gebuchten Drucke damit
-nach. Ändert sich ein vorhandener Preis, bleiben die bisherigen Kosten – außer mit **Kosten bisheriger Drucke mit
-dem neuen Preis rechnen**.
+**Preis erst später eingetragen?** Dann rechnet FilMaNH die Kosten der schon gebuchten Drucke nach. Änderst du einen
+vorhandenen Preis, bleiben sie, außer du setzt das Häkchen bei **Kosten bisheriger Drucke mit dem neuen Preis
+rechnen**.
 
 ### Wiegen
 
 ![Wiegen](bilder/08-wiegen.png)
 
-Spule samt Rolle wiegen und das Gewicht eintragen. FilMaNH zieht das Leergewicht ab und übernimmt den Rest. Ohne
-Leergewicht geht das nicht – dann unter **Bearbeiten** bei **Leere Spule** eintragen. Weicht das Ergebnis deutlich
-vom gerechneten Rest ab, sagt FilMaNH das (fehlt ein Druck? stimmt das Leergewicht?). Korrigierst du das Leergewicht später, rechnet FilMaNH den Rest ab der letzten Wiegung mit dem neuen Wert neu.
+Spule samt Rolle wiegen und das Gewicht eintragen. FilMaNH zieht das Leergewicht ab und übernimmt den Rest. Weicht er
+deutlich von der Rechnung ab, sagt es dir Bescheid. Dann fehlt vielleicht ein Druck, oder das Leergewicht stimmt nicht.
 
-**Mit USB-Waage:** Steckt eine Waage am Rechner (z. B. Dymo M5), trägt FilMaNH ihr Gewicht selbst ein. Darunter steht
-**Waage · steht** oder **Waage · schwankt**; **Übernehmen** geht erst, wenn der Wert steht. Selbst Getipptes hat
-Vorrang, **Wert der Waage übernehmen** schaltet zurück. Die Dymo-Waagen schalten sich nach 3 Minuten ab, dann steht
-dort **Waage aus – Taste an der Waage drücken**. Einzurichten ist nichts; FilMaNH rechnet immer in Gramm, auch wenn
-die Waage Unzen zeigt. Unter Windows ist das noch nicht mit einer echten Waage geprüft.
+Ist kein Leergewicht bekannt, trag es vorher unter **Bearbeiten** bei **Leere Spule** ein. Korrigierst du es später,
+rechnet FilMaNH ab der letzten Wiegung neu.
 
-**Rest korrigieren** setzt den Rest direkt, auf Wunsch mit Grund.
+**Mit USB-Waage** (z.B. Dymo M5) steht das Gewicht von selbst im Feld. **Übernehmen** geht, sobald die Waage zur Ruhe
+gekommen ist. Eintippen kannst du trotzdem. Einzurichten ist nichts, und ob die Waage Gramm oder Unzen zeigt, ist egal.
+Dymo-Waagen schalten sich nach 3 Minuten ab, dann hilft ein Druck auf ihre Taste. Unter Windows ist das noch nicht mit
+einer echten Waage geprüft.
+
+**Ohne Waage** setzt **Rest korrigieren** im Menü **…** den Rest direkt.
 
 ### Etiketten
 
 ![Etiketten](bilder/09-etiketten.png)
 
-Auf dem Etikett: Nummer, Farbe (davor das Material, wenn es nicht schon in der Bezeichnung steht), Hersteller und
-Bezeichnung, wann die Spule geöffnet wurde, und ein QR-Code mit der Nummer (abschaltbar: **QR-Code mit der
-Spulennummer**). Bei ungeöffneten Spulen steht „Geöffnet“ mit einem Strich zum Eintragen von Hand. Unter **Auf dem
-Etikett** kommen auf Wunsch **Drucktemperatur** (laut Filamentkatalog, wo bekannt), **Lagerort**, **Kaufdatum**,
-**Preis**, **Füllmenge** und **Rest** in eine Zusatzzeile; das Etikett rückt dafür etwas zusammen, eine zu lange Zeile
-wird gekürzt. **Füllmenge** ist die volle Rolle, **Rest** das, was beim Drucken des Etiketts noch drauf ist („Rest 930
-g“). FilMaNH merkt sich die Auswahl.
+Auf dem Etikett stehen Nummer, Farbe, Hersteller und Bezeichnung, dazu ein QR-Code. Scannst du ihn, öffnet sich die
+Spule. **Geöffnet** bleibt bei neuen Spulen leer, zum Eintragen von Hand. Unter **Auf dem Etikett** nimmst du mehr dazu,
+etwa Drucktemperatur, Lagerort oder den aktuellen **Rest**.
 
-Unter **Drucken über:**
+Unter **Drucken über** wählst du den Drucker:
 
-- **Brother QL per USB** (Mac, z.B. QL-570): FilMaNH druckt direkt, ohne Treiber. Unter **Format** stehen alle
-  Rollen, die der Drucker kann; die eingelegte ist markiert. Passt das gewählte Format nicht zur eingelegten Rolle,
-  sagt FilMaNH das und druckt nicht; nach dem Wechsel **Erneut prüfen**. Das Etikett passt sich dem Format an, die
-  Vorschau zeigt genau das Druckbild.
-- **Drucker des Systems:** jeder eingerichtete Drucker mit Namen und Modell, der Standarddrucker ist markiert.
-  FilMaNH druckt direkt darauf, ohne weiteren Dialog – Etikettendrucker (Brother, Dymo, Niimbot, Phomemo, Zebra,
-  Rollo) ebenso wie ein Bürodrucker für Etikettenbögen.
-- **Druckdialog des Systems …** öffnet den gewohnten Dialog, etwa um als PDF zu sichern.
-
-Die Vorschau zeigt alle Etiketten bzw. alle Bögen so, wie sie gedruckt werden.
+- **Brother QL per USB** (am Mac, z.B. QL-570): FilMaNH druckt ohne Treiber und erkennt die eingelegte Rolle. Passt das
+  Format nicht dazu, sagt es das, statt falsch zu drucken.
+- **Jeder andere Drucker**, den dein Rechner kennt: Etikettendrucker von Brother, Dymo, Niimbot, Phomemo, Zebra oder
+  Rollo ebenso wie der Bürodrucker mit Etikettenbögen.
+- **Druckdialog des Systems …** brauchst du zum Beispiel, um ein PDF zu sichern. Lass die Skalierung dort auf 100 %.
 
 ![Etikettenbögen](bilder/09b-etiketten-bogen.png)
 
-Unter **Vorlage** stehen Etikettenrollen sowie A4-Bögen von Avery Zweckform und Herma und US-Letter-Bögen von Avery,
-jeweils mit Bestellnummer (gleichwertige zusammengefasst), Größe und Anzahl je Bogen. Passt keine, legt **Eigene
-Größe …** ein einzelnes Etikett oder einen Bogen mit Spalten, Zeilen, Rändern und Abständen an. Ein einzelnes Etikett
-ist immer quer gestaltet; führt der Druckertreiber es hochkant (etwa Dymo 36 × 89 mm), druckt FilMaNH quer darauf.
+Unter **Vorlage** findest du Etikettenrollen und Bögen von Avery Zweckform, Herma und Avery (US-Letter) mit ihren
+Bestellnummern. Passt keine, legst du mit **Eigene Größe …** deine eigene an. Ist ein Bogen schon angefangen, nutzt
+**Beginnen bei Etikett** ihn weiter. Vor dem ersten Bogen lohnt eine Probe auf Normalpapier mit **Rahmen mitdrucken**.
+Die Vorschau zeigt genau, was aus dem Drucker kommt.
 
-**Anzahl je Spule** druckt mehrere gleiche Etiketten, **Beginnen bei Etikett** nutzt angefangene Bögen weiter.
-**Rahmen mitdrucken** druckt die Umrisse mit – zum Ausrichten erst auf Normalpapier. Im Druckdialog die Skalierung
-auf 100 % lassen. FilMaNH merkt sich, welche Spulen ein Etikett haben.
-
-**NFC-Aufkleber** im Menü **…** einer Spule zeigt den Inhalt für einen Aufkleber als QR-Code (offenes Format
-OpenSpool), dazu Material, Drucktemperatur und Größe. Die Android-App und die Station mit NFC-Leser beschreiben
-Aufkleber direkt; für andere NFC-Apps den QR-Code scannen oder den Inhalt mit **Kopieren** übernehmen. **Nach dem
-Anlegen gleich zeigen** öffnet das Fenster nach jeder neuen Spule. Wie viele Aufkleber und eingebaute Chips eine Spule
-hat, steht in ihrer Ansicht.
+**NFC-Aufkleber:** Damit genügt es, das Handy an die Spule zu halten. Beschreiben kannst du sie mit den Handy-Apps und
+der Station mit NFC-Leser. Für andere NFC-Apps zeigt **NFC-Aufkleber** im Menü **…** den Inhalt als QR-Code, im offenen
+Format OpenSpool. **Nach dem Anlegen gleich zeigen** öffnet das Fenster nach jeder neuen Spule.
 
 ### Feuchte
 
-PETG, PCTG und PET zeigen nach 30 Tagen offen einen Hinweis, TPU und TPE nach 14 Tagen, PA, PPA, PC, PVA und BVOH
-nach 7 Tagen. Gezählt wird ab dem Öffnen bzw. der letzten Trocknung. Steckt die Spule in einem AMS mit unter 20 %
-Feuchte, gibt es keinen Hinweis. **Getrocknet** (am Hinweis oder in der Spule) setzt die Zeit zurück.
+Offenes Filament zieht Feuchte. FilMaNH erinnert dich ans Trocknen:
+
+| Material | Hinweis nach |
+|---|---|
+| PETG, PCTG, PET | 30 Tagen |
+| TPU, TPE | 14 Tagen |
+| PA, PPA, PC, PVA, BVOH | 7 Tagen |
+
+Gezählt wird ab dem Öffnen oder der letzten Trocknung. Steckt die Spule in einem AMS mit weniger als 20 % Feuchte,
+bleibt der Hinweis weg. **Getrocknet** setzt die Zeit zurück.
 
 ## 6. Drucker
 
 ![Drucker](bilder/10-drucker.png)
 
-In der Seitenleiste stehen alle Drucker, beim Drucken mit Fortschritt; ein Klick öffnet die Seite des Druckers.
+Jeder Drucker hat seine eigene Seite, du öffnest sie in der Seitenleiste. Druckt er gerade, siehst du das Teil in 3D
+wachsen, in den Farben deiner Spulen. Die Schicht, die gerade entsteht, glüht. Der Rest steht als blaues Hologramm
+darüber. Ist der Druck fertig, während du zusiehst, baut er sich noch einmal im Zeitraffer auf.
 
-Der laufende Druck in 3D in den Farben der zugeordneten Spulen – der schon gedruckte Teil voll, der Rest
-durchscheinend –, dazu Fortschritt, Schicht, Restzeit und Uhrzeit des Endes. Darunter die Filamente des Drucks mit der
-Spule im Slot (Nummer wie auf dem Etikett); ein Klick darauf ordnet neu zu, das Modell färbt sich sofort um.
+Die Kamera kreist von selbst und fliegt ab und zu an die Düse. Ziehen dreht das Modell, das Mausrad zoomt, ein
+Doppelklick setzt die Ansicht zurück. Ist dein Rechner dafür zu langsam, zeigt FilMaNH eine einfachere Ansicht.
 
-Die Schicht, die gerade entsteht, glüht. Die Kamera umkreist das Modell von selbst und fliegt ab und zu an die Düse;
-wo die Düse ist, schätzt FilMaNH aus dem Drucktempo. Ziehen dreht, das Mausrad zoomt, ein Doppelklick setzt zurück; nach
-15 Sekunden ohne Bedienung fährt die Kamera weiter. Ist im System „Bewegung reduzieren“ an, steht sie still. Schafft der
-Rechner die Ansicht nicht flüssig, zeigt FilMaNH eine einfachere aus Linien.
+Darunter stehen die Filamente des Drucks mit ihren Spulen. Steckt eine andere drin, klick darauf und wähle die richtige.
 
-Die **Restzeit** rechnet FilMaNH genauer als der Drucker: Es kennt aus den bisherigen Drucken die Zeit fürs Vorbereiten
-und merkt ab 10 %, ob dieser Druck schneller oder langsamer läuft als vom Slicer vorhergesagt. Dann steht **angepasst**
-dabei; hält man die Maus darauf, zeigt es auch die Angabe des Druckers. Das geschieht je Drucker erst ab drei Drucken und
-nur, wenn es dort nachweislich genauer ist.
+**Die Restzeit stimmt meist besser als am Drucker.** FilMaNH lernt aus deinen Drucken, wie lange das Vorbereiten dauert,
+und merkt ab 10 %, ob es schneller oder langsamer vorangeht als vorhergesagt. Dann steht **angepasst** dabei. Halt die
+Maus darauf, und du siehst die Angabe des Druckers. Das beginnt je Drucker nach drei Drucken und nur, wenn es dort
+nachweislich genauer ist.
 
-Beim Druckstart prüft FilMaNH:
+**Beim Start prüft FilMaNH den Druck** und warnt dich vor:
 
-- **Falsches Material oder andere Farbe** als in der Druckdatei vorgesehen, mit dem Slot. **Spule zuordnen** öffnet
-  die Auswahl für diesen Slot, Vorschläge passend zur Druckdatei; **Ignorieren** blendet den Hinweis für diesen Druck
-  überall aus.
-- **Spule reicht nicht:** mit Uhrzeit, wann sie leer wird, und ob eine Ersatzspule im AMS steckt.
-- **Abrasives Filament** (mit Kohle- oder Glasfaser, Glow) auf einer Düse aus Edelstahl oder Messing: Die Düse
-  verschleißt, besser eine gehärtete. Welche Düse eingebaut ist, meldet der Drucker.
+- **Falschem Material oder anderer Farbe** als in der Druckdatei. **Spule zuordnen** korrigiert den Slot,
+  **Ignorieren** blendet den Hinweis für diesen Druck aus.
+- **Einer Spule, die nicht reicht.** Du erfährst, um wie viel Uhr sie leer ist und ob eine Ersatzspule im AMS steckt.
+- **Abrasivem Filament auf einer weichen Düse.** Kohlefaser, Glasfaser und Glow schleifen Edelstahl und Messing ab,
+  besser ist eine gehärtete Düse.
 
 ![AMS](bilder/11-drucker-ams.png)
 
-Weiter unten: Drucker und AMS als Bild. Jede Spule steht in ihrer Farbe im Fenster, auf der Zuführung das Material;
-der geladene Slot ist markiert, ein Slot mit Filament, aber ohne zugeordnete Spule gestrichelt. Darunter Nummer,
-Name und Rest; ein Klick auf einen Slot öffnet die [Zuordnung](#spule-zuordnen). Feuchte und Temperatur stehen auf
-dem AMS, beim AMS HT in seiner Anzeige; eine laufende Trocknung mit Restzeit darüber. Ohne Verbindung zeigt FilMaNH
-die gespeicherten Zuordnungen. Danach der Feuchteverlauf der letzten 7 Tage mit der letzten Trocknung und die externe
-Spule. H2D und H2C haben zwei externe Halter (links und rechts); ein leerer, nicht zugeordneter wird nicht gezeigt.
-Eine Spule aus **Spulen im Regal** auf einen Slot ziehen ordnet sie zu. Dazu die [Wartung](#wartung), die letzten
-Drucke dieses Druckers und ganz unten Modell, Firmware und IP-Adresse. **Einrichtung** oben rechts führt zu den
-Druckereinstellungen.
+Weiter unten siehst du Drucker und AMS mit deinen Spulen darin, dazu Feuchte, Temperatur und eine laufende Trocknung.
+Klick auf einen Slot, um eine [Spule zuzuordnen](#spule-zuordnen), oder zieh sie aus **Spulen im Regal** hinein. Es
+folgen der Feuchteverlauf der letzten 7 Tage, die externe Spule, die [Wartung](#wartung) und die letzten Drucke.
 
-Am H3C steht das AMS 3H mit seinen neun Slots als Bild und darunter als Kacheln; die externen Eingänge heißen
-**extern 1** bis **extern 9**. Der P3C mit dem AMS 3P (sieben Slots) ist genauso eingebaut, aber noch nicht an einem
-echten Gerät geprüft. Hat ein Drucker verschieden große Düsen, steht die Größe am Platz, z.B. „7 · ⌀ 0,6“ – am H3C noch
-nicht mit gemischten Düsen geprüft.
+Einige Drucker haben Besonderheiten:
+
+- **H2D und H2C** haben zwei externe Halter, links und rechts. Ein leerer wird nicht gezeigt.
+- **H3C:** Das AMS 3H zeigt neun Slots, die externen Eingänge heißen **extern 1** bis **extern 9**.
+- **P3C** mit AMS 3P (sieben Slots) ist eingebaut, aber noch nicht an einem echten Gerät geprüft.
+- **Verschieden große Düsen:** Die Größe steht am Platz, z.B. „7 · ⌀ 0,6“. Am H3C ist das noch nicht mit gemischten
+  Düsen geprüft.
+
+### Live-Bild
 
 ![Live](bilder/10c-live.png)
 
-**Live** oben rechts zeigt das Kamerabild, solange die Seite offen ist; hängt es, steht links oben, wie alt es ist. In
-der Übersicht öffnet **Live** an der Druckerkarte die Seite gleich mit Bild. X1, H2D, H2S, H2C und P2S
-liefern Video, A1, A1 mini, P1P und P1S Einzelbilder. Für Video muss am Drucker **LAN Mode Liveview** eingeschaltet
-sein (Einstellungen am Drucker, oft ab Werk aus). Ist es aus, steht das auf der Druckerseite, und die Übersicht zeigt
-kein **Live**. Bricht das Bild ab, verbindet **Erneut versuchen** neu. Bei Bambu-Druckern sieht FilMaNH nur zu;
-bei manchen anderen schaltet es für das Bild die Kamera ein.
+**Live** oben rechts zeigt, was die Kamera sieht. X1, H2D, H2S, H2C und P2S liefern Video, A1, A1 mini, P1P und P1S
+einzelne Bilder. Für Video muss am Drucker **LAN Mode Liveview** an sein. Ab Werk ist es oft aus, FilMaNH sagt dir dann
+Bescheid.
 
-Ein Klick aufs laufende Bild koppelt es aus: Es läuft dann nur noch in einem eigenen Fenster ohne Titelleiste. Ziehen
-verschiebt das Fenster, an den Rändern ändert sich die Größe; ein Klick ins Bild öffnet das Menü mit **Immer im
-Vordergrund** und **Schließen**. **Zurück ins Programm** auf der Druckerseite holt es wieder herein.
+Ein Klick ins Bild löst es heraus: Es läuft dann in einem eigenen kleinen Fenster weiter, während du etwas anderes
+machst. Zieh es, wohin du willst. Ein Klick hinein öffnet sein Menü mit **Immer im Vordergrund** und **Schließen**.
+Unten im Fenster stehen Restzeit, Schicht und die Zeit bis zum nächsten Farbwechsel, alles einzeln abschaltbar.
+**Zurück ins Programm** holt das Bild wieder herein.
 
-Während eines Drucks stehen unten im Fenster Restzeit, Schicht und – bei mehrfarbigen Drucken – die Zeit bis zum
-nächsten Farbwechsel, mit einem Punkt in der Farbe, die dann kommt. **Restzeit**, **Schicht** und **Nächster
-Farbwechsel** im Menü blenden die Angaben einzeln ein und aus.
+### Licht und Speicher
 
-**Speicher** zeigt nach **Anzeigen**, was auf der Speicherkarte bzw. im internen Speicher des Druckers liegt:
-Kameraaufzeichnungen, Zeitraffer und Druckdateien, je mit Zahl und Größe. **Löschen …** entfernt einen ganzen Bereich;
-aufgeklappt lassen sich einzelne Dateien auswählen. FilMaNH fragt vorher nach und löscht nur, wenn der Drucker
-verbunden ist und nicht druckt – System- und Protokolldateien des Druckers nie. Zeitraffer von Drucken in FilMaNH
-sichert es vorher im Druckordner, Druckdateien bei **Druckdateien aufbewahren** ebenso, soweit die Speichergrenze
-reicht. **in FilMaNH gesichert** heißt: Die Datei liegt schon auf dem Rechner.
+**Licht** schaltet das Innenlicht, sofern der Drucker eins hat.
 
-**Licht** oben rechts schaltet das Innenlicht des Druckers an oder aus (beim H2C beide Innenlichter), in der Übersicht
-das Lampensymbol an der Druckerkarte. Es erscheint nur, wenn der Drucker verbunden ist und ein Innenlicht meldet. Außer
-dem Innenlicht schaltet FilMaNH am Drucker nur bei manchen Marken die Kamera für **Live**.
+**Speicher** zeigt, was auf der Speicherkarte oder im Drucker liegt: Kameraaufzeichnungen, Zeitraffer und
+Druckdateien. Mit **Löschen …** schaffst du Platz, für einen ganzen Bereich oder einzelne Dateien. FilMaNH fragt
+vorher nach und löscht nur, wenn der Drucker verbunden ist und nicht druckt. System- und Protokolldateien rührt es nie
+an. Zeitraffer deiner Drucke sichert es vorher auf den Rechner, Druckdateien auch, wenn **Druckdateien aufbewahren**
+an ist. Ist die Speichergrenze erreicht, löscht es ohne Sicherung. **in FilMaNH gesichert** heißt: Die Datei liegt
+schon bei dir.
+
+Sonst steuert FilMaNH am Drucker nichts, nur bei manchen Marken schaltet es für das Live-Bild die Kamera ein. Es
+startet keine Drucke und ändert keine Temperaturen.
 
 ### Snapmaker U1
 
 ![Snapmaker U1](bilder/10d-u1.png)
 
-FilMaNH liest auch den Snapmaker U1, mit Original- und mit Extended Firmware. Die Suche findet ihn über mDNS, auch in
-einem anderen Netz, wenn der Router mDNS weiterreicht; sonst die IP-Adresse eingeben. Einen Zugangscode braucht er
-nicht. Nur wenn der Drucker eine Anmeldung verlangt (Extended Firmware mit „Require Login“), fragt FilMaNH nach dem
-**API-Schlüssel**. Verbunden wird über Port 80 bzw. 7125.
+Der U1 läuft mit der Original-Firmware und mit der Extended Firmware. FilMaNH findet ihn im Netzwerk, sonst hilft
+seine IP-Adresse. Einen Zugangscode braucht er nicht. Nur wenn in der Extended Firmware „Require Login“ an ist, fragt
+FilMaNH nach dem **API-Schlüssel**. Verbunden wird über Port 80 oder 7125.
 
-Die vier Köpfe stehen unter **Köpfe** als **T1** bis **T4**, jeder mit seiner Spule. Snapmaker-Spulen mit Chip legt
-FilMaNH beim Einlegen selbst an, mit Sorte, Farbe und Füllmenge vom Chip. Jedes Filament eines Drucks wird von der
-Spule in dem Kopf gebucht, auf dem es lief. Läuft eine Spule leer und der U1 macht mit einem Kopf mit gleicher Spule
-weiter (Auto-Refill), teilt FilMaNH den Verbrauch auf beide auf. Was lief, während FilMaNH aus war, holt es aus dem
-Druckverlauf des U1 nach: Fertige Drucke werden gebucht, abgebrochene stehen unter **Ende offen**.
+- **Köpfe:** Die vier Köpfe heißen **T1** bis **T4**, jeder mit seiner Spule. Snapmaker-Spulen mit Chip legt FilMaNH
+  beim Einlegen selbst an.
+- **Buchen:** Jedes Filament wird von der Spule in dem Kopf abgezogen, der es gedruckt hat. Macht der U1 mit einem
+  anderen Kopf weiter, weil eine Spule leer ist (Auto-Refill), teilt FilMaNH den Verbrauch auf beide auf.
+- **Drucke, während FilMaNH aus war,** holt es aus dem Druckverlauf des U1. Fertige werden gebucht, abgebrochene stehen
+  unter [Ende offen](#ende-offen).
+- **Live:** Mit der Extended Firmware flüssig mit 25 Bildern pro Sekunde, mit der Original-Firmware etwa ein Bild pro
+  Sekunde.
+- **Zeitraffer** holt FilMaNH vom U1 nicht.
 
-Ist am U1 Spoolman eingerichtet (Extended Firmware, eigener Spoolman-Server), meldet er je Kopf die Spoolman-Spule.
-FilMaNH nimmt dann die aus Spoolman übernommene Spule in den Kopf; eine, die es noch nicht kennt, liest es über den
-Drucker aus Spoolman und legt sie an, wie Spulen mit Chip. Ist FilMaNH mit demselben Spoolman verbunden
-(Einstellungen › Daten › **Spoolman**), meldet der U1 seinen Verbrauch selbst an Spoolman; FilMaNH bucht den Druck aus
-der Druckdatei und überträgt ihn nicht noch einmal. NFC-Aufkleber, die du in FilMaNH einer Spule zuordnest, stehen
-dann auch in Spoolman, wo die Extended Firmware sie sucht. Ohne Verbindung ändert FilMaNH in Spoolman nichts.
-
-**Live** zeigt mit der Extended Firmware das Video der Kamera flüssig (25 Bilder pro Sekunde); mit der Original-Firmware
-etwa ein Bild pro Sekunde, dafür fordert FilMaNH die Kamera an, solange das Bild offen ist. **Licht**
-schaltet die Kammerbeleuchtung, **Speicher** zeigt die Druckdateien auf dem U1 und löscht sie auf Wunsch. Zeitraffer
-holt FilMaNH vom U1 nicht.
+**Mit Spoolman:** Meldet dein U1 seine Spulen an Spoolman (Extended Firmware), übernimmt FilMaNH sie je Kopf. Spulen,
+die es noch nicht kennt, legt es an. Ist FilMaNH selbst mit demselben Spoolman verbunden, zählt der Verbrauch trotzdem
+nur einmal. NFC-Aufkleber, die du in FilMaNH zuordnest, stehen dann auch in Spoolman, wo die Extended Firmware sie
+sucht. Wie du die Verbindung einrichtest, steht unter [Spoolman](#spoolman).
 
 ### Weitere Drucker (experimentell)
 
-FilMaNH liest auch Klipper-Drucker, Creality, Prusa, Anycubic, Elegoo und Flashforge. Diese Anbindungen sind nach den Quellen offener Projekte gebaut
-und im Simulator geprüft, aber noch an keinem echten Gerät erprobt; solche Drucker tragen den Hinweis **experimentell**.
-Eine kurze [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues) hilft.
+FilMaNH liest auch Klipper-Drucker, Creality, Prusa, Anycubic, Elegoo und Flashforge. Diese Anbindungen sind nach den
+Quellen offener Projekte gebaut und im Simulator geprüft, aber noch an keinem echten Gerät erprobt. Hast du so einen
+Drucker? Dann hilft uns eine kurze [Rückmeldung](https://github.com/NikolausH76/FilMaNH/issues).
 
-- **Klipper** (Moonraker, z.B. Qidi, Sovol, Elegoo Neptune 4, Voron): Die Suche findet ihn über Port 7125, einen
-  Zugangscode braucht er nicht. Nach einem **API-Schlüssel** fragt FilMaNH nur, wenn der Drucker eine Anmeldung
-  verlangt. Als Name schlägt es den Rechnernamen des Druckers vor. Ein Extruder ist die externe Spule, mehrere stehen
-  unter **Köpfe**; Mehrfarbsysteme erscheinen als **MMU** (Happy Hare), **AFC** oder **QIDI Box**. **Licht** gibt es,
-  wenn am Drucker ein Ausgang oder eine LED als Licht benannt ist (z.B. `caselight`); **Live** zeigt die erste Kamera,
-  die Moonraker kennt. Spoolman am Drucker gilt wie beim U1.
-- **Creality** (K1-Familie, K2-Familie mit CFS, Hi, Ender-3 V3, K3): über den WebSocket des Druckers, ohne Anmeldung und
-  ohne Einstellung am Drucker. Die Plätze im CFS heißen **A** bis **D** wie am Drucker. Den Verbrauch nimmt FilMaNH aus
-  der Dateiliste des Druckers, den G-Code selbst gibt er nicht heraus; abgebrochene Drucke schätzt es über den
-  Fortschritt. **Live** gibt es nur mit älterer Firmware (Standbilder), neuere hat nur WebRTC.
-- **Prusa** (MK3.5, MK3.9, MK4/MK4S, MINI, XL, CORE One) über PrusaLink: FilMaNH fragt nach dem **Passwort**, es steht
-  am Drucker unter **Einstellungen › Netzwerk › PrusaLink**. Die Seriennummer kennt FilMaNH erst danach. Der MMU3
-  erscheint als **MMU**, der XL unter **Köpfe**. PrusaLink hat weder Kamera noch Licht; abgebrochene Drucke bucht
-  FilMaNH nach der Druckzeit.
-- **Anycubic** (Kobra 3, Kobra 4, Kobra S1, Kobra X): nur im **LAN-Modus**, einzuschalten am Drucker unter
-  **Einstellungen › Netzwerk › LAN-Modus**; einen Zugangscode braucht er nicht. Im LAN-Modus gehen die Anycubic-App und
-  das Drucken über die Cloud nicht; mit neuerer Firmware nimmt er den Drucker auch aus deinem Anycubic-Konto, und dort
-  bleibt er nach dem Ausschalten entfernt. Die Plätze erscheinen als **ACE 1** mit **Slot 1** bis **4**, ohne ACE als
-  externe Spule. Den Verbrauch meldet der Drucker, oft erst nach dem Ende; abgebrochene Drucke schätzt FilMaNH über die
-  Schicht. **Licht** gibt es am Kobra S1. Für das **Live-Bild** schaltet FilMaNH die Kamera ein und danach wieder aus;
-  solange macht der Drucker sein Licht an, und bis zum ersten Bild dauert es einige Sekunden. Kobra 2 und ältere gehen
-  nicht.
-- **Elegoo** (Centauri Carbon): ohne Anmeldung, am Drucker ist nichts einzustellen. Die vier Plätze des Canvas erscheinen
-  als **Canvas** mit **Slot 1** bis **4**, ohne Canvas hängt die Spule extern. Im Druck gibt der Drucker die Druckdatei
-  nicht heraus: Gramm und Buchung kommen kurz nach dem Ende, abgebrochene Drucke bis zur letzten Schicht. Bei Dateien
-  vom USB-Stick trägst du den Verbrauch von Hand ein. **Licht** und **Live** gehen; für das Bild hat der Drucker nur
-  wenige Plätze – bleibt es aus, schließe andere Programme, die es zeigen.
-- **Elegoo Centauri Carbon 2**: nur im **LAN-Modus**, einzuschalten am Drucker unter **Einstellungen › Netzwerk ›
-  LAN-Modus**. Ist dort ein **Zugangscode** vergeben, fragt FilMaNH danach. Im LAN-Modus gehen die Elegoo-App und das
-  Drucken über die Cloud nicht. Canvas, Verbrauch, **Licht** und **Live** wie beim Centauri Carbon. Lief ein Druck,
-  während FilMaNH aus war, und wurde abgebrochen, steht er unter **Ende offen**: Wie weit er kam, sagt der Drucker
-  nicht.
-- **Flashforge** (Adventurer 5M und 5M Pro, AD5X, Creator 5 und 5 Pro, Guider 4): meist nur im **LAN-Modus**,
-  einzuschalten am Drucker in den Netzwerk-Einstellungen. Dort steht auch der **Zugangscode** („Check Code“, acht
-  Zeichen aus Ziffern und Kleinbuchstaben). Im LAN-Modus gehen die Flashforge-App und das Drucken über die Cloud nicht.
-  Die Plätze des AD5X erscheinen als **IFS** mit **Slot 1** bis **4**, der Halter daneben als externe Spule; der Creator
-  5 steht unter **Köpfe**. Nur der AD5X nennt die Gramm je Filament, die anderen die Summe: Kommt am Creator 5 mehr als
-  eine Spule in Frage, trägst du den Verbrauch von Hand ein. Abgebrochene Drucke schätzt FilMaNH über den Fortschritt.
-  **Licht** gibt es am 5M Pro und am Creator 5, **Live** nur, wenn der Drucker eine Kamera hat.
+**Das brauchst du:**
 
-Läuft die Kamera bei Elegoo oder Flashforge nicht, schaltet FilMaNH sie für **Live** ein und danach wieder aus.
+| Marke | Modelle | Am Drucker einschalten | FilMaNH fragt nach |
+|---|---|---|---|
+| Klipper | alle mit Moonraker, z.B. Qidi, Sovol, Voron, Elegoo Neptune 4 | nichts | API-Schlüssel, falls eine Anmeldung nötig ist |
+| Creality | K1- und K2-Familie, Hi, Ender-3 V3, K3 | nichts | nichts |
+| Prusa | MK3.5, MK3.9, MK4/MK4S, MINI, XL, CORE One | nichts | Passwort unter **Einstellungen › Netzwerk › PrusaLink** |
+| Anycubic | Kobra 3, Kobra 4, Kobra S1, Kobra X | **LAN-Modus** | nichts |
+| Elegoo | Centauri Carbon | nichts | nichts |
+| Elegoo | Centauri Carbon 2 | **LAN-Modus** | Zugangscode, falls vergeben |
+| Flashforge | Adventurer 5M und 5M Pro, AD5X, Creator 5 und 5 Pro, Guider 4 | meist **LAN-Modus** | Zugangscode („Check Code“, 8 Zeichen) |
 
-Außer bei Flashforge zeigt **Speicher** die Druckdateien und löscht sie auf Wunsch, nie während eines Drucks. Was lief,
-während FilMaNH aus war, holt es bei Klipper, Creality und Elegoo aus dem Druckverlauf des Druckers nach; Prusa,
-Anycubic und Flashforge führen keinen.
+**Vorsicht beim LAN-Modus:** Solange er an ist, gehen die App des Herstellers und das Drucken über seine Cloud nicht.
+Mit neuerer Firmware nimmt Anycubic den Drucker dabei auch aus deinem Konto, und dort bleibt er entfernt, wenn du den
+Modus wieder ausschaltest. Du findest ihn am Drucker unter **Einstellungen › Netzwerk › LAN-Modus**, bei Flashforge in
+den Netzwerk-Einstellungen. Dort steht auch der Check Code.
+
+**Das bekommst du** (ohne Wechselsystem heißt der Platz **extern**):
+
+| Marke | Plätze | Verbrauch | Licht | Live |
+|---|---|---|---|---|
+| Klipper | **Köpfe**, **MMU** (Happy Hare), **AFC**, **QIDI Box** | aus der Druckdatei | wenn ein Ausgang als Licht benannt ist, z.B. `caselight` | erste Kamera in Moonraker |
+| Creality | CFS mit **A** bis **D** | aus der Dateiliste des Druckers | wenn der Drucker eins meldet | nur ältere Firmware, Standbilder |
+| Prusa | **MMU**, beim XL **Köpfe** | aus der Druckdatei | nein | nein |
+| Anycubic | **ACE** mit **Slot 1** bis **4** | vom Drucker, oft erst nach dem Ende | nur Kobra S1 | ja, nach einigen Sekunden |
+| Elegoo | **Canvas** mit **Slot 1** bis **4** | kurz nach dem Ende | ja | ja |
+| Flashforge | AD5X: **IFS** mit **Slot 1** bis **4**, Creator 5: **Köpfe** | vom Drucker | 5M Pro und Creator 5 | wenn eine Kamera da ist |
+
+Gut zu wissen:
+
+- **Abgebrochene Drucke** schätzt FilMaNH, wenn der Drucker keine Schicht meldet: bei Creality und Flashforge nach dem
+  Fortschritt, bei Prusa nach der Druckzeit.
+- **Von Hand eintragen** musst du den Verbrauch bei Elegoo für Dateien vom USB-Stick und am Creator 5, wenn mehr als
+  eine Spule in Frage kommt. Er nennt nur die Summe.
+- **War FilMaNH aus,** holt es Drucke bei Klipper, Creality und Elegoo aus dem Verlauf des Druckers nach. Prusa,
+  Anycubic und Flashforge führen keinen. Ein abgebrochener Druck am Centauri Carbon 2 steht danach unter [Ende
+  offen](#ende-offen).
+- **Kamera:** Ist sie bei Anycubic, Elegoo oder Flashforge aus, schaltet FilMaNH sie für das Live-Bild ein und danach
+  wieder aus. Der Anycubic macht dabei sein Licht an. Bleibt das Bild bei Elegoo aus, schließ andere Programme, die es
+  zeigen. Der Drucker lässt nur wenige Zuschauer zu.
+- **Speicher** zeigt und löscht Druckdateien bei allen außer Flashforge, nie während eines Drucks.
+- **Spoolman** an einem Klipper-Drucker funktioniert wie beim [U1](#snapmaker-u1).
+- Kobra 2 und ältere Anycubic-Drucker gehen nicht.
 
 ### Spule zuordnen
 
 ![Spule zuordnen](bilder/12-zuordnen.png)
 
-Ein Klick auf einen Slot fragt **Welche Spule steckt in diesem Slot?** Darüber steht, was FilMaNH zugeordnet hat und
-was der Drucker meldet. Die Liste zeigt zuerst die Spulen, die dazu passen, dann die, die in keinem Drucker stecken,
-zuletzt die aus anderen Slots – jeweils mit Nummer, Lagerort bzw. Slot und Rest. Eine Spule aus einem anderen Slot
-wechselt hierher. **Slot ist leer** löst die Zuordnung.
+Klick auf einen Slot, und FilMaNH fragt: **Welche Spule steckt in diesem Slot?** Passende Spulen stehen oben, dann die
+freien, zuletzt die aus anderen Slots. Wählst du eine aus einem anderen Slot, zieht sie hierher um. **Slot ist leer**
+löst die Zuordnung.
 
-Fehlt die Spule noch im Bestand, legt **Neue Spule …** sie an und ordnet sie gleich diesem Slot zu – bei laufendem
-Druck gilt sie für ihn. Die Suche beginnt mit Material und Farbe vom Drucker bzw. aus der Druckdatei.
+Kennt FilMaNH die Spule noch nicht, legt **Neue Spule …** sie an und ordnet sie gleich zu. Das klappt auch, während
+der Druck schon läuft.
 
 ### Abgleich mit dem Drucker
 
 ![Abgleich](bilder/11b-abgleich.png)
 
-Jeder Bambu-Drucker meldet je Slot, was eingestellt ist (Material, Farbe, bei Bambu-Spulen der RFID-Chip) und ob
-Filament steckt. FilMaNH vergleicht das mit der zugeordneten Spule, auch ohne laufenden Druck:
+Bambu-Drucker melden, was in ihren Slots eingestellt ist. Passt das nicht zu deinen Spulen, fragt FilMaNH nach. Die
+Knöpfe sind schon die Antworten:
 
-- **Welche Spule steckt drin?** Der Drucker meldet anderes Material, eine deutlich andere Farbe oder einen anderen
-  RFID-Chip als die zugeordnete Spule – oder es ist noch keine zugeordnet. Darunter steht, was **In FilMaNH**
-  zugeordnet ist und was der **Drucker meldet**. Die Knöpfe sind die Antworten: **#… steckt drin** für die bisherige
-  Spule oder die eine, die zur Meldung passt; **Andere Spule …** bzw. **Spule wählen …** öffnet die Auswahl.
-- **… ist leer. … herausgenommen?** Der Slot ist laut Drucker leer. **Ja, herausgenommen** löst die Zuordnung,
-  **Steckt noch drin** behält sie (z.B. wenn nur das Filament ausgefahren ist).
+- **Welche Spule steckt drin?** Material, Farbe oder RFID-Chip sind anders als bei der zugeordneten Spule, oder es ist
+  noch keine zugeordnet. Klick auf **#… steckt drin** oder such mit **Andere Spule …** die richtige.
+- **… ist leer. … herausgenommen?** Der Drucker sieht kein Filament mehr. **Ja, herausgenommen** löst die Zuordnung,
+  **Steckt noch drin** behält sie, z.B. wenn nur das Filament ausgefahren ist.
 
-Ohne Bambu-Chip sieht der Drucker die Farbe nicht: Er meldet, was für den Slot am Drucker oder in Bambu Studio
-eingestellt ist (**am Drucker eingestellt**). Das kann von der eingelegten Spule abweichen – gedruckt wird trotzdem,
-was im Slot steckt.
-
-Eine Antwort gilt, bis der Drucker etwas anderes meldet; ebenso eine Zuordnung von Hand. Zugeordnet wird nur auf Klick
-– automatisch nur Bambu-Spulen mit RFID, denn nur deren Kennung ist eindeutig.
+Bei Spulen ohne Bambu-Chip kann der Drucker die Farbe nicht sehen. Er meldet dann nur, was am Drucker oder im Slicer
+eingestellt wurde. Deine Antwort gilt, bis er etwas Neues meldet.
 
 ### Wartung
 
 ![Wartung](bilder/10b-wartung.png)
 
-Auf der Druckerseite steht der Wartungsplan: jede Aufgabe mit ihrem Abstand in Druckstunden oder Tagen, Wochen bzw.
-Monaten und dem, was bis zur nächsten bleibt. Die Druckstunden zählt FilMaNH aus den erfassten Drucken, ohne Pausen. Beim ersten
-Mal legt es Vorschläge für das Modell an:
+Auf der Seite des Druckers steht sein Wartungsplan. FilMaNH zählt die Druckstunden mit und erinnert dich, wenn etwas
+fällig ist. Zum Start schlägt es passend zum Modell vor:
 
-- **Düse prüfen, Hotend reinigen:** alle 200 Druckstunden
-- **Führungen reinigen und ölen** und **Z-Spindeln schmieren:** alle 3 Monate
-- **Riemenspannung prüfen:** alle 6 Monate
-- **Kohlefaserstangen reinigen** (X1 und P1): alle 30 Tage
-- **Luftfilter prüfen** (geschlossene Drucker): alle 6 Monate
+| Aufgabe | Abstand |
+|---|---|
+| Düse prüfen, Hotend reinigen | alle 200 Druckstunden |
+| Führungen reinigen und ölen, Z-Spindeln schmieren | alle 3 Monate |
+| Riemenspannung prüfen | alle 6 Monate |
+| Kohlefaserstangen reinigen (X1 und P1) | alle 30 Tage |
+| Luftfilter prüfen (geschlossene Drucker) | alle 6 Monate |
 
-**Erledigt** zählt ab jetzt neu. **Ändern** passt Name und Abstand an oder löscht die Aufgabe, **Aufgabe hinzufügen**
-legt eigene an. Fällige Aufgaben stehen auch in der Übersicht, dort ebenfalls mit **Erledigt**.
+**Erledigt** zählt von vorn. **Ändern** passt eine Aufgabe an oder löscht sie, **Aufgabe hinzufügen** legt eigene an.
 
 ## 7. Druckdatei prüfen
 
 ![Druckdatei prüfen](bilder/13-druckdatei.png)
 
-Vor dem Druck klären, ob das Filament reicht: In Bambu Studio oder OrcaSlicer die geslicte Platte als `.gcode.3mf`
-exportieren und auf das FilMaNH-Fenster ziehen oder über **Druckdatei prüfen** auswählen. FilMaNH zeigt je Filament,
-welche Spulen reichen, und schätzt die Kosten (Material, Strom, Maschine). Dauern Drucke auf diesem Drucker erfahrungsgemäß
-länger oder kürzer, als der Slicer sagt, steht die erwartete Dauer vor der des Slicers. Reicht keine Spule allein, aber zwei
-gleiche zusammen, steht **reicht zusammen** mit beiden Nummern. Ist das Filament abrasiv und die Düse aus Edelstahl
-oder Messing, steht eine Warnung dabei. **Verkaufspreis** (aufklappen) rechnet aus den Kosten einen Preis wie bei den
-[Projekten](#10-projekte). Hat die Datei mehrere Platten, lässt sich oben die Platte wählen.
+Reicht das Filament? Das klärst du vor dem Druck: Exportiere die geslicte Platte in Bambu Studio oder OrcaSlicer als
+`.gcode.3mf` und zieh die Datei auf das FilMaNH-Fenster. Oder klick auf **Druckdatei prüfen**.
 
-**Einplanen …** übernimmt die Datei in den [Druckplan](#8-druckplan).
+FilMaNH zeigt dir, welche Spulen reichen, was der Druck ungefähr kostet und wie lange er dauert. Dauern Drucke auf
+diesem Drucker erfahrungsgemäß anders, als der Slicer sagt, steht die erwartete Dauer vor seiner Angabe.
+
+Steht da **reicht zusammen**, reicht keine Spule allein, aber zwei gleiche nacheinander. Hat die Datei mehrere Platten,
+wählst du sie oben. **Verkaufspreis** rechnet aus, was du für das Teil nehmen könntest, siehe
+[Projekte](#10-projekte). **Einplanen …** übernimmt den Druck in den Druckplan.
 
 ## 8. Druckplan
 
 ![Druckplan](bilder/57-druckplan.png)
 
-Der Druckplan verteilt Drucke auf deine Drucker und zeigt, was als Nächstes dran ist. FilMaNH plant nur; gestartet
-wird wie bisher im Slicer oder am Drucker.
+Der Druckplan verteilt deine Drucke auf die Drucker und sagt dir, was als Nächstes dran ist. FilMaNH plant nur.
+Gestartet wird wie bisher im Slicer oder am Drucker.
+
+**Einen Druck einplanen:** Zieh die geslicte Datei (`.gcode.3mf`) auf die Seite oder klick auf **Druck einplanen …**.
 
 ![Druck einplanen](bilder/58-einplanen.png)
 
-**Druck einplanen …** nimmt eine geslicte Datei (`.gcode.3mf` aus Bambu Studio oder OrcaSlicer); auf dieser Seite
-lässt sie sich auch ins Fenster ziehen. Dazu **Anzahl**, **Fertig bis**, **Auftrag** (setzt den Liefertermin, 18 Uhr)
-und **Darf über Nacht laufen**. Darunter steht sofort, auf welchen Drucker und wann der Druck käme, ob er rechtzeitig
-fertig wird und ob das Filament reicht. **Nur vormerken** legt ihn ohne Zeit ab; ohne Datei geht das nur mit einem
-Namen.
+Sag FilMaNH, wie oft, bis wann, für welchen Auftrag und ob der Druck **über Nacht laufen** darf. Sofort siehst du, auf
+welchem Drucker und wann er dran wäre, ob er rechtzeitig fertig wird und ob das Filament reicht. Hast du noch keine
+Datei, legt **Nur vormerken** ihn mit einem Namen ab.
 
-- **Als Nächstes**: je Drucker der nächste Druck und ob sein Filament eingelegt ist. **Öffnen** öffnet die Datei im
-  Slicer, **Einkauf** steht da, wenn Filament fehlt.
-- **Zeitstrahl**: eine Zeile je Drucker, die Ruhezeit schraffiert, Liefertermine gestrichelt. Einen Druck ziehen
-  verschiebt ihn, auch auf einen anderen passenden Drucker; er bleibt dann dort, bis du **Automatisch einplanen**
-  wählst. **Liste** zeigt dasselbe nach Tagen.
-- **Filament für den Plan**: was alle geplanten Drucke zusammen brauchen, ob es reicht und was danach übrig ist.
-- **Noch nicht eingeplant**: Vorgemerktes. **Datei wählen …** ergänzt die Druckdatei, **Einplanen** gibt dem Druck
-  eine Zeit.
+**Auf der Seite** findest du:
 
-Ein Rechtsklick auf einen Druck bietet **Im Slicer öffnen**, **Bearbeiten …**, **Als gedruckt abhaken**, **Nur diesen
-Druck entfernen** (bei mehreren gleichen) und **Aus dem Plan entfernen**.
+- **Als Nächstes:** Je Drucker der nächste Druck und ob sein Filament schon eingelegt ist. **Öffnen** öffnet ihn im
+  Slicer.
+- **Zeitstrahl:** Eine Zeile je Drucker. Zieh einen Druck an eine andere Stelle oder auf einen anderen passenden
+  Drucker. Dort bleibt er, bis du ihn mit rechts anklickst und **Automatisch einplanen** wählst. **Liste** zeigt
+  dasselbe nach Tagen.
+- **Filament für den Plan:** Was alle Drucke zusammen brauchen und ob es reicht.
+- **Noch nicht eingeplant:** Alles Vorgemerkte. **Datei wählen …** ergänzt die Druckdatei, **Einplanen** gibt ihm eine
+  Zeit.
+
+Ein Rechtsklick auf einen Druck bietet alles Weitere, z.B. **Bearbeiten …**, **Als gedruckt abhaken** und **Aus dem
+Plan entfernen**.
 
 **So wird verteilt:** Eine Datei kommt nur auf Drucker des Modells, für das sie geslict ist. Drucke mit Termin gehen
-vor. In der Ruhezeit beginnt kein Druck, ein langer darf aber hineinlaufen. Sonst kommt zuerst, wessen Filament schon
-eingelegt ist und wonach der Drucker am kürzesten stillsteht. Läuft ein Druck länger oder kommt einer dazu, rechnet
-FilMaNH neu.
+vor. In der Ruhezeit beginnt keiner, ein langer darf aber hineinlaufen. Danach zählt, wessen Filament schon eingelegt
+ist und wo der Drucker am kürzesten stillsteht. Verzögert sich etwas, rechnet FilMaNH neu. Ruhezeit und Zeit zum
+Wechseln stellst du unter [Einstellungen › Drucker](#drucker) ein.
 
-**Abgehakt wird von selbst:** Startest du einen geplanten Druck, erkennt FilMaNH ihn am Namen oder an Dauer und
-Gewicht. Ist er fertig, verschwindet er aus dem Plan; wird er abgebrochen, wird er neu eingeplant. Ist ein Druck zu
-Ende, nennt die Mitteilung den nächsten.
+**Abgehakt wird von selbst:** Startest du einen geplanten Druck, erkennt FilMaNH ihn und nimmt ihn aus dem Plan, sobald
+er fertig ist. Bricht er ab, plant es ihn neu ein. Die Mitteilung am Ende eines Drucks nennt dir gleich den nächsten.
 
 ## 9. Verlauf
 
 ![Verlauf](bilder/14-verlauf.png)
 
-Jeder Druck mit Bild, Drucker, Uhrzeit, Dauer, Verbrauch und Kosten; gibt es ein Foto vom fertigen Teil, steht es
-statt der Vorschau. Ein Klick auf das Bild zeigt den Druck in 3D. Filter nach Zeitraum, Ergebnis (Fertig,
-Abgebrochen, Läuft oder offen, Nicht gebucht), Drucker und Material, Suche, Brutto oder Netto. **CSV** exportiert die
-Liste. Unten blättern, wahlweise **10**, **25** oder **50 je Seite**.
-Je Tag stehen rechts Menge und Kosten zusammen.
+Alle Drucke, Tag für Tag, mit Verbrauch und Kosten. Klick auf das Bild, um den Druck in 3D zu sehen, oder auf die Zeile
+für alle Einzelheiten. Oben filterst du nach Zeitraum, Ergebnis, Drucker und Material. **CSV** exportiert die Liste für
+Excel und Co.
 
-**Löschen:** Drucke anhaken (das Kästchen über der Liste wählt alle der Seite), dann **Löschen** und **Wirklich
-löschen**. Eintrag, Druckdatei, Fotos und Zeitraffer verschwinden; der Verbrauch bleibt auf den Spulen gebucht.
-Laufende Drucke lassen sich nicht löschen.
+**Löschen:** Hak die Drucke an, dann **Löschen** und **Wirklich löschen**. Druckdatei, Fotos und Zeitraffer gehen mit.
+Der Verbrauch bleibt auf den Spulen gebucht.
 
 ### Druck im Detail
 
 ![Druck](bilder/15-druck.png)
 
-- **Foto:** das letzte Bild des Zeitraffers, wenn beim Senden des Drucks „Zeitraffer“ eingeschaltet war. Ohne
-  Zeitraffer das letzte Bild der Kameraaufzeichnung, falls der Drucker während des Drucks aufzeichnet (z.B. P2S).
-  **3D** (in den Farben der Spulen) und **Bild** zeigen die Druckdatei.
-- **Eigene Fotos:** darunter beliebig viele – mit **+** oder indem du Bilder ins Fenster ziehst. Ohne Bild aus
-  Zeitraffer oder Kamera steht das erste groß. Ein Klick öffnet die große Ansicht: **←** **→** blättern, **Esc**
-  schließt, **Löschen** entfernt das Foto.
-- **Zeitraffer** abspielen. Mit **Zeitraffer herunterladen** (Einstellungen › Erfassung) liegt er nach dem Druck auf
-  dem Rechner, sonst kommt er beim Abspielen vom Drucker. **Speichern …** sichert ihn; auf dem Mac wird ein AVI dabei
-  zu einer `.mov`, die QuickTime abspielt. War der Zeitraffer beim Drucken aus, steht das hier. Sonst holt
-  **Zeitraffer suchen** ihn (oder das letzte Bild der Kameraaufzeichnung) nachträglich vom Drucker.
-- **Filament** je Spule mit Menge (davon Spülen) und Kosten; **Kosten** aufgeschlüsselt nach Material, Strom und
-  Maschine, netto und brutto. Während des Drucks stehen die aus der Druckdatei geschätzten Kosten da. Hat eine Spule
-  keinen Preis, steht **Preis fehlt** bzw. „+ ?“ hinter dem bekannten Betrag (auch im Verlauf), darunter die Spule
-  mit Link.
-- **Spule im Druck gewechselt** (z.B. auf die Ersatzspule im AMS): Das Filament steht mit seinen Abschnitten je Spule
-  und Schicht da; gebucht wird je Abschnitt.
-- **Im Slicer öffnen** öffnet die aufbewahrte Druckdatei mit dem Programm, das das System für 3MF-Dateien nimmt, z.B.
-  Bambu Studio oder OrcaSlicer. Stammt das Modell von MakerWorld, führt **MakerWorld** dorthin.
-- **Projekt:** den Druck einem [Projekt](#10-projekte) zuordnen oder mit **Neues Projekt …** eines anlegen;
-  abgeschlossene Projekte stehen nicht zur Auswahl. **Verkaufspreis** (aufklappen) rechnet den Preis für diesen
-  Druck. Darunter eine **Notiz**.
-- Menü **…**: **Als Ausschuss markieren** (Teil unbrauchbar – zählt in der Auswertung als Fehldruck; **Kein
-  Ausschuss** hebt das auf), **Buchung zurücknehmen** (danach bucht FilMaNH erst wieder auf **Buchen**) und, solange
-  nicht gebucht ist, **Druckdatei neu suchen**.
-- Jede Druckdatei prüft FilMaNH am Inhalt: Schichtzahl und die Filamente, die der Drucker tatsächlich nutzt. Eine
-  ältere Datei gleichen Namens wird so nicht verwendet.
-- **Nicht gebucht – Spule wählen.** erscheint, wenn für ein Filament keine eingetragene Spule in Frage kommt (im Slot,
-  aus dem gedruckt wurde, ist keine) oder die Spule erst nach dem Druck in den Slot kam (sie könnte schon für den
-  nächsten Druck sein). Die Spule wählst du selbst und klickst **Buchen**.
-- Ältere Drucker wie P1S und A1 mini melden nur beim Druckstart, aus welchem Slot gedruckt wird. Lief FilMaNH da
-  nicht, bucht es auf die eingetragene Spule mit gleichem Material und gleicher Farbe. Stimmt sie nicht: im Menü **…**
-  **Buchung zurücknehmen**, die richtige Spule wählen und **Buchen**.
-- **Druckdatei nicht verfügbar** oder ohne Filamentangaben: **Verbrauch eintragen …** – je Zeile Spule und Gramm,
-  **Weitere Spule** für mehrere, dann **Buchen**. Bei Bambu-Spulen schlägt FilMaNH die Menge aus der RFID-Anzeige vor
-  („laut RFID, grob“).
-- **Spule leer gelaufen:** Meldet der Drucker im Druck „aufgebraucht“, setzt FilMaNH die Spule auf 0 g und nimmt sie
-  aus dem Slot. Den Rest des Drucks liefert die nächste Spule – die Ersatzspule im AMS oder die, die du dem Slot
-  zuordnest. Ist sie FilMaNH unbekannt (ohne RFID nachgefüllt), fragt es nach ihr und bucht, sobald sie zugeordnet ist
-  (**Spule zuordnen** am Abschnitt). Lief FilMaNH beim Nachfüllen nicht, teilt es beim Buchen: Die alte Spule hat
-  geliefert, was sie zu Druckbeginn noch hatte. Zeigt eine leer gelaufene Spule doch noch Rest, setzt **Rest auf 0
-  setzen** ihn auf 0.
-- Hat der Drucker Objekte übersprungen, ist trotzdem die volle Menge der Druckdatei gebucht; Wiegen macht den Bestand
-  wieder genau.
-- Bei Abbrüchen steht der Grund oben. Alle Fehlermeldungen des Druckers während des Drucks stehen unter **Meldungen
-  des Druckers**.
+**Bilder.** Das große Foto ist das letzte Bild des Zeitraffers. Dafür muss **Zeitraffer** beim Senden des Drucks an
+gewesen sein. Drucker wie der P2S zeichnen auch ohne Zeitraffer auf, dann nimmt FilMaNH das letzte Bild davon. Eigene
+Fotos ziehst du ins Fenster oder fügst sie mit **+** hinzu. **3D** zeigt das Modell in den Farben deiner Spulen.
+
+**Zeitraffer.** Du kannst ihn abspielen und mit **Speichern …** sichern, am Mac gleich in einem Format, das QuickTime
+abspielt. Fehlt er noch, holt **Zeitraffer suchen** ihn vom Drucker.
+
+**Filament und Kosten.** Du siehst je Spule Menge, Spülabfall und Kosten, aufgeteilt in Material, Strom und Maschine.
+Steht **Preis fehlt** da, hat eine Spule keinen Preis. Der Link daneben führt zu ihr.
+
+**Was du sonst tun kannst:**
+
+- **Im Slicer öffnen** öffnet die aufbewahrte Druckdatei. Stammt das Modell von MakerWorld, führt **MakerWorld**
+  dorthin.
+- **Projekt** ordnet den Druck einem [Projekt](#10-projekte) zu, **Verkaufspreis** rechnet einen Preis für ihn aus.
+- **Als Ausschuss markieren** (Menü **…**): Das Teil ist unbrauchbar und zählt in der Auswertung als Fehldruck.
+- **Buchung zurücknehmen** (Menü **…**) gibt den Verbrauch zurück auf die Spulen. Danach bucht FilMaNH erst wieder, wenn
+  du auf **Buchen** klickst.
+
+#### Wenn etwas nicht stimmt
+
+**Nicht gebucht – Spule wählen.** FilMaNH weiß nicht, von welcher Spule es abziehen soll. Entweder war im Slot keine
+eingetragen, oder sie kam erst nach dem Druck hinein. Wähl die richtige und klick auf **Buchen**.
+
+**Auf die falsche Spule gebucht.** Im Menü **…** **Buchung zurücknehmen**, die richtige Spule wählen, **Buchen**. Das
+kann bei älteren Druckern wie P1S und A1 mini passieren. Sie melden nur beim Start, aus welchem Slot sie drucken. Lief
+FilMaNH da noch nicht, nimmt es die eingetragene Spule mit gleichem Material und gleicher Farbe.
+
+**Druckdatei nicht verfügbar.** Mit **Verbrauch eintragen …** trägst du Spule und Gramm selbst ein. Bei Bambu-Spulen
+schlägt FilMaNH eine Menge aus der RFID-Anzeige vor, die ist aber grob. **Druckdatei neu suchen** im Menü **…**
+versucht es noch einmal.
+
+**Die Spule lief leer.** Meldet der Drucker sie als aufgebraucht, setzt FilMaNH sie auf 0 g und nimmt sie aus dem Slot.
+Den Rest des Drucks bucht es von der nächsten: der Ersatzspule im AMS oder der, die du einlegst und zuordnest. Zeigt die
+leere Spule noch einen Rest, hilft **Rest auf 0 setzen**.
+
+**Spule im Druck gewechselt.** Dann steht das Filament in Abschnitten da, je Spule mit ihren Schichten. Jeder Abschnitt
+wird einzeln gebucht.
+
+**Objekte übersprungen.** Gebucht ist trotzdem die volle Menge der Druckdatei. Einmal wiegen, und der Bestand stimmt.
+
+**Der Druck brach ab.** Der Grund steht oben, alle Fehler des Druckers unter **Meldungen des Druckers**.
 
 ### Ende offen
 
 ![Ende offen](bilder/16-druck-offen.png)
 
-Konnte FilMaNH das Ende eines Drucks nicht beobachten und auch später nicht sicher klären: **Fertig gedruckt**
-oder **Abgebrochen …** mit der Schicht wählen, wo nötig auch die Spule. Danach wird gebucht. Hat FilMaNH den Druck
-nur als Datei auf der Speicherkarte gefunden (der Rechner war aus), gibt es zusätzlich **Nicht gedruckt**.
+Manchmal weiß FilMaNH nicht, wie ein Druck ausging, zum Beispiel weil der Rechner aus war. Dann fragt es dich:
+**Fertig gedruckt** oder **Abgebrochen …** mit der Schicht. Danach wird gebucht. Hat es den Druck nur als Datei auf der
+Speicherkarte gefunden, gibt es auch **Nicht gedruckt**.
 
-Drucke, die ganz liefen, während FilMaNH aus war, findet es nur über ihre Datei auf der Speicherkarte bzw. dem
-USB-Stick des Druckers. Steckt keins von beiden im Drucker, sagt das die Druckerseite; **Im Hintergrund weiterlaufen**
-schaltet dort **Mit dem Rechner starten** und **Beim Schließen weiterlaufen** ein.
+Damit das selten passiert, lass FilMaNH im Hintergrund laufen. Drucke, die komplett ohne FilMaNH liefen, findet es bei
+Bambu-Druckern nur über die Speicherkarte oder den USB-Stick im Drucker. Steckt keins von beiden, sagt es die Seite des
+Druckers.
 
 ## 10. Projekte
 
 ![Projekte](bilder/17a-projekte.png)
 
-Ein Projekt fasst Drucke für einen Auftrag oder Kunden zusammen, mit Summen für Filament, Zeit und Kosten.
-**Neues Projekt** legt eines an. Drucke kommen über **Drucke hinzufügen** dazu oder im Druck unter **Projekt**.
+Ein Projekt fasst Drucke zusammen, die zusammengehören, etwa alle Teile einer Lampe. Du siehst Filament, Zeit und
+Kosten auf einen Blick und bekommst einen Verkaufspreis dazu.
+
+**Neues Projekt** legt eins an. Drucke fügst du mit **Drucke hinzufügen** dazu, oder du wählst das Projekt im Druck
+selbst.
 
 ![Projekt](bilder/17b-projekt.png)
 
-- **Name**, **Kunde** und **Notiz**.
-- **Drucke** mit Datum, Drucker, Menge und Kosten; abgebrochene und Ausschuss sind markiert. **×** nimmt einen Druck
-  wieder heraus.
-- **Zukaufteile:** was dazukommt, ohne gedruckt zu sein – z.B. LED-Leiste, Schrauben, Versand. **Zukaufteil hinzufügen**
-  mit **Name**, **Menge** und **Stückpreis brutto** oder **netto**, je nachdem, wie die Beträge gerade angezeigt
-  werden. Ein Klick auf die Zeile ändert sie, **×** entfernt sie. **Gesamtkosten** zählt Drucke und Zukaufteile zusammen.
-  **Foto hinzufügen …** (Kamerasymbol) hängt Fotos an, z.B. vom Teil oder vom Beleg; Bilder lassen sich auch auf die
-  Zeile ziehen. Sie stehen zusätzlich unter **Fotos**; ein entferntes Zukaufteil lässt seine Fotos im Projekt.
-- **Verkaufspreis:** die Druckkosten (Material, Strom, Maschine) plus **Arbeitszeit** zum Stundensatz aus
-  Einstellungen › Kosten, darauf der **Zuschlag für Fehldrucke** und darauf der **Aufschlag** – netto, brutto und je
-  **Stück**. Der Aufschlag gilt je Projekt; leer bleibt die Vorgabe aus den Einstellungen. Gehören Fehldrucke (abgebrochen oder Ausschuss) zum Projekt, stecken sie schon in den Druckkosten; der Zuschlag wird um sie kleiner. Zukaufteile kommen ohne Zuschlag für Fehldrucke dazu; den Aufschlag bekommen sie nur mit Häkchen bei
-  **Aufschlag** (ohne z.B. für den Versand). **Als Artikel anlegen …** macht daraus einen [Artikel](#artikel) für
-  Angebote und Rechnungen; die Artikel des Projekts stehen darunter mit Preis.
-- **Angebot** und **Rechnung** oben legen einen Entwurf mit dem Verkaufspreis an. Rechts stehen der **Auftrag**, zu dem
-  das Projekt gehört ([Aufträge](#aufträge)), und die **Belege** des Projekts.
-- **Fotos:** eigene Fotos des Projekts und die seiner Drucke, mit Link zum Druck. **Foto hinzufügen …** oder Bilder
-  ins Fenster ziehen; ein Klick öffnet die große Ansicht.
-- **CSV** exportiert die Drucke, **Drucken …** eine Übersicht als A4-Seite mit Zukaufteilen, Summe und Verkaufspreis (im Druckdialog
-  auch als PDF).
-- **Abschließen** markiert das Projekt als abgeschlossen, **Wieder öffnen** hebt das auf. **Projekt löschen** löscht
-  nur das Projekt und seine Fotos; die Drucke bleiben.
+**Zukaufteile** sind alles, was nicht aus dem Drucker kommt: LED-Leiste, Schrauben, Versand. Mit **Zukaufteil
+hinzufügen** trägst du Name, Menge und Stückpreis ein. Fotos vom Teil oder vom Beleg ziehst du auf die Zeile.
+**Gesamtkosten** zählt Drucke und Zukaufteile zusammen.
+
+**Der Verkaufspreis** entsteht so:
+
+1. Druckkosten aus Material, Strom und Maschine
+2. plus deine **Arbeitszeit** mal Stundensatz
+3. plus **Zuschlag für Fehldrucke**. Liegen im Projekt schon Fehldrucke, sind ihre Kosten bereits dabei, und der
+   Zuschlag wird entsprechend kleiner.
+4. plus **Aufschlag**, dein Gewinn
+
+Zukaufteile kommen ohne Zuschlag für Fehldrucke dazu. Den Aufschlag bekommen sie nur mit Häkchen, beim Versand lässt du
+es zum Beispiel weg. Stundensatz und Vorgaben stehen unter [Einstellungen › Kosten](#kosten). Den Aufschlag kannst du je
+Projekt ändern.
+
+**Weiter damit:** **Angebot** und **Rechnung** legen einen Entwurf mit diesem Preis an, **Als Artikel anlegen …** macht
+einen [Artikel](#artikel) daraus. **Drucken …** gibt eine Übersicht auf A4 aus, **CSV** exportiert die Drucke.
+
+**Fertig?** **Abschließen** legt das Projekt zur Seite, **Wieder öffnen** holt es zurück. **Projekt löschen** entfernt
+nur das Projekt und seine Fotos. Die Drucke bleiben.
 
 ## 11. Modelle
 
 ![Modelle](bilder/17-modelle.png)
 
-Dein Katalog: alle eigenen Druckmodelle an einem Ort, dazu die Modelle aus dem Verlauf. Jede Kachel zeigt das Bild,
-bei geslicten Dateien auch die Druckzeit und ob das Filament reicht.
+Dein Katalog: alle Druckmodelle von deiner Festplatte an einem Ort, mit Bild. Bei geslicten Dateien siehst du gleich,
+wie lange der Druck dauert und ob das Filament reicht. Was du schon gedruckt hast, ist auch dabei.
 
-**Hinzufügen:** Ordner oder Dateien ins Fenster ziehen, oder **Hinzufügen …** › **Ordner …** bzw. **Einzelne Dateien
-…**. FilMaNH liest 3MF, STL, STEP und OBJ.
+**Modelle hinzufügen:** Zieh Ordner oder Dateien ins Fenster oder klick auf **Hinzufügen …**. FilMaNH liest 3MF, STL,
+STEP und OBJ. **Die Dateien bleiben, wo sie sind.** FilMaNH verschiebt und löscht dort nichts.
 
-- Die Dateien bleiben, wo sie sind. FilMaNH liest sie nur und verschiebt oder löscht dort nichts.
 - **Unterordner als Sammlungen übernehmen** macht aus jedem Unterordner eine Sammlung.
-- **Neue Dateien im Ordner von selbst aufnehmen**: FilMaNH sieht beim Start und alle zehn Minuten nach. Sofort geht es
-  unten bei **Ordner** im Menü **…** mit **Jetzt durchsuchen**; **Aus dem Katalog nehmen** entfernt dort nur den
-  Eintrag, nicht die Dateien.
-- Dateien, die nur in der Cloud liegen (z.B. iCloud, OneDrive), stehen im Katalog, werden aber nicht heruntergeladen.
-  Bild und Angaben kommen, sobald sie auf dem Rechner sind.
+- **Neue Dateien im Ordner von selbst aufnehmen** schaut beim Start und alle zehn Minuten nach. Sofort geht es unten bei
+  **Ordner** im Menü **…** mit **Jetzt durchsuchen**. **Aus dem Katalog
+  nehmen** entfernt dort nur den Eintrag, der Ordner selbst bleibt.
+- Dateien, die nur in iCloud oder OneDrive liegen, stehen im Katalog, werden aber nicht heruntergeladen. Ihr Bild
+  erscheint, sobald sie auf dem Rechner sind.
 
-**Finden und ordnen:** Oben stehen die **Sammlungen**. Darunter filterst du nach **Favoriten**, **Will ich drucken**,
-**Nie gedruckt** und **Filament reicht**, dazu nach Schlagwort und Drucker. Rechtsklick auf ein Modell: einplanen,
-merken, in eine Sammlung legen, **Mehrere auswählen** oder **Ausblenden**.
+**Finden:** Filter wie **Favoriten**, **Will ich drucken**, **Nie gedruckt** und **Filament reicht** stehen oben,
+darüber deine **Sammlungen**. Mit einem Rechtsklick auf ein Modell merkst du es, legst es in eine Sammlung, planst es
+ein oder blendest es aus. **Mehrere auswählen** macht das für viele auf einmal.
 
 ![Modell](bilder/18-modell.png)
 
-Links stehen Bild, Schlagworte, Sammlungen, Notiz und Herkunft (z.B. der Link zur Seite, von der das Modell stammt),
-rechts Drucke, Kosten und Dauer.
+**Ein Modell öffnen:** Links findest du Bild, Schlagworte, Notiz und die Herkunft, etwa den Link zur Seite, von der es
+stammt. Rechts stehen deine Drucke davon mit Kosten und Dauer.
 
-- **Drucken**: jede geslicte Datei mit Druckzeit, Gewicht, ungefähren Kosten und ob das Filament reicht. **Einplanen
-  …** setzt sie in den [Druckplan](#8-druckplan), **Im Slicer öffnen** öffnet sie. Ohne Slicen gibt es keine Druckzeit
-  und keine Kosten.
-- **Dateien**: **Datei anhängen …** (oder Dateien ins Fenster ziehen) legt eine Kopie im Datenordner von FilMaNH ab.
-  Zuletzt im Slicer geöffnete Dateien schlägt FilMaNH zum **Anhängen** vor. **3D** zeigt bei STL und 3MF das echte
-  Modell.
-- Menü **…**: **Umbenennen**, **Mit anderem Modell zusammenführen** (z.B. für zwei Versionen) und **Ausblenden**.
-  **Abtrennen** an einem Druck löst ihn aus diesem Modell.
+- **Drucken** zeigt jede geslicte Datei. **Einplanen …** setzt sie in den [Druckplan](#8-druckplan), **Im Slicer
+  öffnen** öffnet sie. Ungeslicte Dateien haben noch keine Druckzeit und keine Kosten.
+- **Dateien** nimmt weitere Dateien auf, z.B. das Projekt aus dem Slicer. Angehängte legt FilMaNH als Kopie ab. Was du
+  zuletzt im Slicer offen hattest, schlägt es zum **Anhängen** vor.
+- Im Menü **…** legt **Mit anderem Modell zusammenführen** zwei Versionen zusammen. **Abtrennen** löst einen Druck, der
+  nicht dazugehört.
 
-An der Station und in den Handy-Apps siehst du den Katalog, markierst Modelle und planst sie ein. Hinzufügen und
-Ordnen geht am Rechner.
+An der Station und in den Handy-Apps siehst du den Katalog, merkst Modelle und planst sie ein. Hinzufügen und ordnen
+geht am Rechner.
 
 ### Kaputte Modelle reparieren
 
 ![Modell reparieren](bilder/18b-reparieren.png)
 
-FilMaNH prüft STL- und 3MF-Dateien, die noch nicht geslict sind, auf Fehler. Stört einer beim Slicen, steht er im
-Katalog, z.B. **3 Löcher** oder **unvollständig**, und der Filter **Defekt** zeigt alle davon. Kleinigkeiten, mit denen
-Slicer zurechtkommen, stehen nur bei der Datei (**kleine Fehler, druckbar**).
+Manche Modelle aus dem Netz haben Löcher oder andere Fehler. FilMaNH prüft STL- und 3MF-Dateien und zeigt im Katalog,
+was beim Slicen stören würde, z.B. **3 Löcher**. Der Filter **Defekt** listet alle davon. **Kleine Fehler, druckbar**
+kannst du ignorieren.
 
-- **Reparieren …** neben der Datei zeigt das Modell vorher und nachher. Ziehen dreht beide, das Mausrad zoomt.
-- **Speichern** legt eine neue Datei neben das Original, z.B. „Badeente repariert.stl“. Das Original bleibt, wie es ist.
-- In 3MF-Projekten bleiben Platten, Bemalung und Einstellungen erhalten. Nur aus Projekten von PrusaSlicer wird eine
-  STL.
-- Fehlt viel, z.B. die Rückseite bei einem 3D-Scan, schätzt FilMaNH die Fläche und zeigt sie orange. Sieh dir das
-  Ergebnis dann genau an.
+1. Öffne das Modell und klick bei der Datei auf **Reparieren …**.
+2. Vergleich vorher und nachher. Ziehen dreht beide Ansichten, das Mausrad zoomt.
+3. **Speichern** legt eine neue Datei neben das Original, z.B. „Badeente repariert.stl“. Das Original bleibt, wie es
+   ist.
 
+Fehlt viel, z.B. die Rückseite bei einem 3D-Scan, schätzt FilMaNH die Fläche und zeigt sie orange. Sieh dir das Ergebnis
+dann genau an.
+
+In 3MF-Projekten bleiben Platten, Bemalung und Einstellungen erhalten. Nur aus PrusaSlicer-Projekten wird eine STL.
 Repariert wird auf deinem Rechner, hochgeladen wird nichts.
 
 ## 12. Auswertung
 
 ![Auswertung](bilder/19-auswertung.png)
 
-Filter nach Drucker (bei mehreren) und Zeitraum (**30 Tage**, das laufende Jahr, **Alles**), Brutto oder Netto.
-Ausschuss sind nach der ersten Schicht abgebrochene und als Ausschuss markierte Drucke. Von der Speicherkarte
-übernommene frühere Drucke zählen nicht.
+Wohin geht das Filament, und was kostet es? Oben wählst du Drucker und Zeitraum. Klickst du bei **Kosten je Monat** auf
+einen Monat, zeigt die ganze Seite nur ihn. **Zurück** führt wieder heraus.
 
-- **Kennzahlen:** Drucke, Filament, Kosten mit der Änderung zum Vorzeitraum (die 30 Tage davor, dieselbe Zeit im
-  Vorjahr bzw. der Vormonat), Ausschuss und **Spülabfall**: beim Farbwechsel gespültes Filament (auch im Spülturm),
-  seine Kosten und sein Anteil am Filament. Sind nicht alle Drucke gebucht oder fehlen Preise, steht das unter den
-  Kosten.
-- **Kosten je Monat:** die letzten 12 Monate. Ein Klick auf einen Monat zeigt seine Tage, und die ganze Seite gilt
-  dann für diesen Monat; **Zurück** führt zum vorigen Zeitraum.
-- **Filament je Monat:** die Menge in den gedruckten Farben, bei gewähltem Monat je Tag.
-- **Wofür das Geld geht:** Material, Spülabfall, Strom und Maschine (Anschaffung der Drucker) als Anteile der Kosten.
-- **Je Material**, **Je Drucker**, die teuersten **Modelle** und **Spülabfall je Modell**.
+- **Kennzahlen** vergleichen mit dem Zeitraum davor. **Ausschuss** sind Drucke, die nach der ersten Schicht abgebrochen
+  oder von dir als Ausschuss markiert wurden. **Spülabfall** ist das Filament, das beim Farbwechsel verloren geht, samt
+  Spülturm.
+- **Wofür das Geld geht** teilt die Kosten auf: Material, Spülabfall, Strom und Maschine.
+- **Je Material**, **Je Drucker**, die teuersten **Modelle** und **Spülabfall je Modell** zeigen, wo sich Sparen lohnt.
 
 ![Farben und Druckzeiten](bilder/19b-auswertung-zeiten.png)
 
-- **Farben:** die meistgedruckten Farben, je mehr Gramm, desto breiter; beim Darüberfahren Filament und Menge.
-- **Wann gedruckt wird:** Druckstunden nach Wochentag und Uhrzeit (je kräftiger, desto mehr) und die **Auslastung**
-  je Drucker: Druckstunden im Verhältnis zu den Stunden des Zeitraums.
-- **Abbruchgründe:** die häufigsten Meldungen abgebrochener Drucke.
+- **Farben:** Was du am meisten druckst. Je mehr Gramm, desto breiter.
+- **Wann gedruckt wird:** Druckstunden nach Wochentag und Uhrzeit, dazu die **Auslastung** jedes Druckers.
+- **Abbruchgründe:** Die häufigsten Meldungen abgebrochener Drucke.
 
 ![Feuchte und Schätzung](bilder/19c-auswertung-feuchte.png)
 
-- **Feuchte und Fehldrucke:** Anteil der Fehldrucke nach der Feuchte im AMS beim Druckstart und danach, ob alle
-  Spulen des Drucks in den 7 Tagen davor getrocknet wurden. Erst ab 20 Drucken mit Messwert, jede Zeile ab 5 Drucken.
-  Drucke von der externen Spule haben keinen Messwert. Abschaltbar unter Einstellungen › Erfassung.
-- **Schätzung und Wirklichkeit:** wie viel länger oder kürzer normal beendete Drucke dauerten als vom Slicer
-  vorhergesagt (Median, ab 3 Drucken je Drucker), und um wie viel gewogene Spulen vom Gewicht laut Slicer abweichen
-  (je Filament, aus allen Wiegungen).
-- **Je Monat** bzw. **Je Tag:** die Zahlen hinter dem Diagramm.
-- **Lager:** der aktuelle Bestand, unabhängig vom Zeitraum: Wert der Restmengen, Spulen ohne Verbrauch seit über
-  6 Monaten und Spulen, die seit über 60 Tagen offen und seitdem nicht getrocknet sind.
+- **Feuchte und Fehldrucke:** Gehen bei feuchtem Filament mehr Drucke schief? Die Antwort gibt es ab 20 Drucken mit
+  Messwert aus dem AMS. Abschalten kannst du das unter Einstellungen › Erfassung.
+- **Schätzung und Wirklichkeit:** Wie weit der Slicer bei Zeit und Gewicht danebenliegt.
+- **Lager:** Was dein Bestand wert ist, welche Spulen seit über 6 Monaten niemand angefasst hat und welche seit über 60
+  Tagen offen und ungetrocknet sind. Das gilt immer für heute, egal welcher Zeitraum gewählt ist.
+
+Frühere Drucke, die du von der Speicherkarte übernommen hast, zählen hier nicht mit.
 
 ## 13. Einkauf
 
 ![Einkauf](bilder/20-einkauf.png)
 
-Für ein Filament einen **Mindestbestand** in Spulen festlegen (unter Spule › Bearbeiten oder hier unter **Fast leer,
-ohne Mindestbestand**). Fällt der Bestand darunter, steht es unter **Nachkaufen**, mit Händler und letztem Preis;
-fast leere Spulen zählen dabei nicht mit. **Gekauft** legt die neue Spule mit den Daten des letzten Kaufs an.
-**Liste kopieren** kopiert die Einkaufsliste. Sterne zeigen deine Bewertung des Filaments.
+Damit dir nicht mitten im Projekt das Filament ausgeht: Leg für ein Filament einen **Mindestbestand** in Spulen fest,
+entweder hier oder unter Spule › Bearbeiten.
 
-**Bald leer** zeigt Filamente, die nach dem Verbrauch der letzten 90 Tage in weniger als 4 Wochen aufgebraucht sind,
-auch ohne Mindestbestand. Bei jedem Filament steht, wie lange der Bestand noch ungefähr reicht.
-
-**Fast leer, ohne Mindestbestand** listet fast leere Spulen, deren Filament keinen Mindestbestand hat; dort lässt er
-sich gleich eintragen.
+- **Nachkaufen:** Filamente unter ihrem Mindestbestand, mit Händler und letztem Preis. Fast leere Spulen zählen nicht
+  als Bestand. **Gekauft** legt die neue Spule gleich an, **Liste kopieren** kopiert die Liste zum Mitnehmen.
+- **Bald leer** zeigt Filamente, die bei deinem Verbrauch der letzten 90 Tage keine 4 Wochen mehr reichen, auch ohne
+  Mindestbestand.
+- **Fast leer, ohne Mindestbestand:** Hier trägst du ihn gleich nach.
 
 ## 14. Verkauf
 
-Kunden, Artikel und Aufträge, dazu Angebote, Auftragsbestätigungen, Lieferscheine, Proformarechnungen, Rechnungen und
-Rechnungskorrekturen mit eigenem Briefkopf, für Firmen in Deutschland und Österreich. Jede Rechnung ist zugleich eine
-E-Rechnung (ZUGFeRD, Profil EN 16931): ein PDF/A mit eingebetteten Rechnungsdaten, das Menschen lesen und
-Buchhaltungsprogramme einlesen. Dazu Zahlungen und Kontoauszüge, Mahnungen, Ausgaben, Umsatz, die Meldungen zur
-Umsatzsteuer und das Archiv für die Betriebsprüfung. FilMaNH erstellt die Belege und bereitet die Zahlen auf;
-Buchführung und Steuererklärung bleiben bei dir oder deinem Steuerbüro.
+Wer Drucke verkauft, schreibt hier Angebote und Rechnungen, behält Zahlungen im Blick und bereitet die Steuer vor.
+Gedacht ist das für Firmen in Deutschland und Österreich. Jede Rechnung ist zugleich eine E-Rechnung (ZUGFeRD, Profil
+EN 16931): ein PDF zum Lesen, mit eingebetteten Daten für Buchhaltungsprogramme.
 
-**Verkauf** erscheint in der Seitenleiste, sobald unter Einstellungen › **Firma** ein Name eingetragen ist. Ist die
-Station das Hauptgerät, liegen Kunden, Aufträge und Belege dort; der Rechner zeigt und bearbeitet sie wie gewohnt.
-Rechnungen ansehen, Zahlungen eintragen, Aufträge und Kunden ansehen und Wiedervorlagen erledigen geht auch in den
-Handy-Apps ([iPhone](iphone.md), [Android](android.md)) und an der [Station](station.md).
+FilMaNH erstellt die Belege und bereitet die Zahlen auf. Buchführung und Steuererklärung bleiben bei dir oder deinem
+Steuerbüro.
+
+### Die erste Rechnung
+
+1. **Firma eintragen:** Einstellungen › **Firma**. Mit dem Namen erscheint **Verkauf** in der Seitenleiste.
+2. **Nummer prüfen:** Hast du bisher mit einem anderen Programm geschrieben, trag unter **Nummern** die nächste freie
+   ein.
+3. **Rechnung anlegen:** In **Rechnungen** auf **+**. Tipp den Namen des Kunden, dann was du verkaufst, Menge und Preis.
+   Rechts siehst du das fertige PDF.
+4. **Ausstellen:** Ab jetzt hat die Rechnung ihre Nummer und lässt sich nicht mehr ändern.
+5. **Verschicken:** Mit **E-Mail** oder als **PDF**. Ist das Geld da, klick auf **Bezahlt …**.
+
+Bei größeren Bestellungen lohnt sich ein [Auftrag](#aufträge). Er hält alles zusammen, vom Angebot über Drucke und
+Lieferschein bis zur Zahlung. Verkaufst du immer wieder dasselbe, leg dafür [Artikel](#artikel) an.
+
+Rechnungen ansehen, Zahlungen eintragen und Wiedervorlagen abhaken kannst du auch am [iPhone](iphone.md), auf
+[Android](android.md) und an der [Station](station.md).
 
 ### Firma
 
 ![Firma](bilder/32-einst-firma.png)
 
-Einstellungen › **Firma:** Name, **Inhaber oder Geschäftsführung**, Anschrift (Deutschland oder Österreich),
-**Handelsregister** und **Kontakt**. Unter **Steuer** **Kleinunternehmer** oder **Mit Umsatzsteuer**, dazu
-**Steuernummer** und **USt-IdNr.** (Österreich: **UID-Nummer**). **Bank** mit IBAN und BIC steht auf jeder Rechnung,
-daneben ein GiroCode, den Banking-Apps einlesen. **PayPal** (E-Mail-Adresse oder paypal.me-Link) nennen Rechnungen und
-Mahnungen als weiteren Zahlungsweg, ohne Konto als einzigen.
+Einstellungen › **Firma** enthält alles, was auf deinen Belegen steht. Rechts siehst du eine Beispielrechnung damit.
 
-Mit Umsatzsteuer stehen unter **Steuer** außerdem die Angaben für Voranmeldung und Meldungen:
-
-- **Versteuerung:** **Soll** (nach vereinbarten Entgelten) oder **Ist** (nach Zahlungseingang, § 20 UStG).
-- **Voranmeldung:** **monatlich**, **vierteljährlich** oder **keine, nur jährlich**.
-- **Dauerfristverlängerung** (nur Deutschland): Die Voranmeldung ist einen Monat später fällig. Bei monatlicher
-  Voranmeldung dazu die festgesetzte **Sondervorauszahlung**; sie wird in der Voranmeldung für Dezember abgezogen
-  (Kz 39).
-- **Zusammenfassende Meldung** (nur Deutschland, mit eigener USt-IdNr.): **monatlich** oder **vierteljährlich**. In
-  Österreich folgt sie dem Zeitraum der Voranmeldung.
-- **Fernverkauf in der EU:** Neue Belege an Kunden ohne USt-IdNr. in anderen EU-Ländern bekommen den Steuerfall
-  **Fernverkauf EU, Steuer des Bestimmungslands** mit den Steuersätzen dieses Landes; gemeldet wird über den
-  One-Stop-Shop (OSS).
-
-Passt eine Angabe nicht mehr zum Umsatz, etwa **Ist** bei mehr als 800.000 € Umsatz im Vorjahr (Österreich
-110.000 €), steht ein Hinweis unter **Steuer** › **Fristen**. Die **EORI-Nummer** (für Ausfuhren) übernimmt jeder
-Beleg, dem du **Versand und Zoll** hinzufügst.
-
-Unter **Zahlung** neben Bank und PayPal:
-
-- **Gläubiger-ID:** für SEPA-Lastschriften; FilMaNH prüft die Prüfziffer. Dazu **Vorlauf der Lastschrift** (2 bis 30
-  Tage, Vorgabe 14): So viele Tage später setzt eine neue Rechnung mit Lastschrift den Tag der Belastung an. Die
-  Rechnung ist zugleich die Vorabankündigung.
-- **Weitere Konten:** **Konto hinzufügen** mit Name und **IBAN (optional)**, z.B. ein Tagesgeldkonto. Neben
-  **Bankkonto**, PayPal und **Kasse** stehen sie zur Wahl, wenn du eine Zahlung einträgst oder einen Kontoauszug
-  einliest; Zahlungen aus einem Kontoauszug mit ihrer IBAN zählen zu diesem Konto.
-
-Weiter unten:
-
-- **Briefkopf:** **Logo** (PNG, JPG oder SVG) und **Farbe** für Name, Titel und Linien; **Schwarz** setzt sie zurück.
-- **Gestaltung:** **Briefbogen gestalten …** öffnet den Editor ([Briefbogen](#briefbogen)).
-- **Texte:** **Textvorlagen** › **Bearbeiten …** öffnet die [Textvorlagen](#textvorlagen); darunter steht, wie viele
-  eigene es gibt.
-- **Nummern:** je Belegart, für Aufträge und für Eingangsrechnungen die nächste Nummer; **Ändern …** legt den Aufbau
-  fest: eine Vorlage wie RE-2026-0001 oder RE-2612-001 oder eigener Text mit **Jahr**, **Jahr, zweistellig**,
-  **Monat** und **Laufende Nummer**, dazu **Stellen**, **Beginnt neu** (**Jedes Jahr**, **Jeden Monat** oder **Nie**)
-  und **Nächste Nummer**. Wer vorher mit einem anderen Programm geschrieben hat, trägt dort die nächste freie Nummer
-  ein. Unter **Änderungen** steht, wann Aufbau oder nächste Nummer geändert wurden – der Nachweis für einen Sprung in
-  den Nummern.
-- **Vorgaben:** **Sprache der Belege**, **Zahlungsziel**, **Skonto** für neue Rechnungen (Satz und Frist in Tagen),
-  wie lange **Angebote gültig** sind, **Mahnfrist** und **Mahngebühr** (ab der 2. Mahnung).
-- **Bruttopreise für Privatkunden:** Neue Belege an Privatkunden beginnen mit Preisen inklusive Umsatzsteuer.
-- **Verzugshinweis für Privatkunden** (nur Deutschland): Rechnungen an Privatkunden tragen den Hinweis nach § 286
-  Abs. 3 BGB. Damit sind auch Privatkunden 30 Tage nach Fälligkeit ohne Mahnung im Verzug.
-
-Rechts steht eine Beispielrechnung mit den aktuellen Angaben.
+- **Anschrift und Kontakt:** Name, Inhaber oder Geschäftsführung, Anschrift, Handelsregister.
+- **Steuer:** **Kleinunternehmer** oder **Mit Umsatzsteuer**, dazu Steuernummer und USt-IdNr. Was du mit Umsatzsteuer
+  sonst noch einstellst, steht unter [Steuer](#steuer).
+- **Bank und PayPal:** Die IBAN steht auf jeder Rechnung, daneben ein GiroCode, den Banking-Apps scannen. Unter
+  **Weitere Konten** trägst du z.B. ein Tagesgeldkonto ein.
+- **Briefkopf:** Logo (PNG, JPG oder SVG) und Farbe. Mehr Gestaltung bietet der [Briefbogen](#briefbogen).
+- **Nummern:** Für jede Belegart die nächste Nummer. **Ändern …** legt den Aufbau fest, z.B. RE-2026-0001, und ob die
+  Zählung jedes Jahr, jeden Monat oder nie neu beginnt. FilMaNH notiert jede Änderung, das ist dein Nachweis für einen
+  Sprung in den Nummern.
+- **Vorgaben:** Sprache, Zahlungsziel, Skonto, Gültigkeit von Angeboten, Mahnfrist und Mahngebühr für neue Belege.
+- **Bruttopreise für Privatkunden:** Neue Belege an Privatleute beginnen mit Preisen inklusive Umsatzsteuer.
+- **Verzugshinweis für Privatkunden** (nur Deutschland): Mit diesem Satz auf der Rechnung sind auch Privatkunden 30 Tage
+  nach Fälligkeit im Verzug, ohne Mahnung (§ 286 Abs. 3 BGB).
 
 ### E-Mail
 
-Unter **Einstellungen › E-Mail** richtest du das Postfach ein, über das FilMaNH Belege, Mahnungen und Mails an Kunden
-verschickt. Ohne Postfach öffnet FilMaNH dafür dein Mailprogramm.
+FilMaNH kann Belege und Mahnungen direkt verschicken. Dafür trägst du unter **Einstellungen › E-Mail** dein Postfach
+ein. Ohne Postfach öffnet sich dein Mailprogramm.
 
-- **E-Mail-Adresse** und **Passwort** eintragen; den **Mailserver** findet FilMaNH bei den meisten Anbietern selbst,
-  mit **Ändern …** trägst du ihn von Hand ein. Einige Anbieter verlangen ein eigenes Passwort für Mailprogramme
-  (App-Passwort), etwa Gmail, iCloud und Yahoo. Adressen von Outlook.com und Hotmail gehen nicht: Microsoft nimmt dort
-  kein Passwort mehr an.
-- **Absendername** steht beim Empfänger vor der Adresse.
-- **Kopie in „Gesendet“ ablegen** legt jede Mail auch im Postfach ab. Mails abgerufen werden nie.
-- **Testmail senden** schickt eine Mail an die eigene Adresse.
-- **Absender je Zweck:** eigene Adressen für **Kontakt**, **Angebote und Aufträge**, **Rechnungen** und **Mahnungen**.
-  Eine Adresse im Feld geht über dasselbe Postfach (der Anbieter muss sie erlauben), **…** daneben richtet ein eigenes
-  Postfach ein. Leer gilt das Postfach oben.
+E-Mail-Adresse und Passwort genügen meist, den **Mailserver** findet FilMaNH selbst. Schick dir dann mit **Testmail
+senden** eine Probe.
 
-Vor dem Senden zeigt ein Fenster **Von**, **An**, **Betreff**, Text und Anhänge. Alles lässt sich ändern, **Kopie**
-fügt weitere Empfänger hinzu, **Datei anhängen …** weitere Dateien. Erst **Senden** verschickt die Mail; **Im
-Mailprogramm öffnen** gibt sie stattdessen dorthin.
+- Einige Anbieter verlangen ein eigenes Passwort für Mailprogramme (App-Passwort), etwa Gmail, iCloud und Yahoo.
+- Adressen von Outlook.com und Hotmail gehen nicht. Microsoft nimmt dort kein Passwort mehr an.
+- **Absender je Zweck:** Rechnungen, Mahnungen, Angebote und Kontakt können eigene Absender haben. Leer gilt das
+  Postfach oben.
+- **Kopie in „Gesendet“ ablegen** legt jede Mail auch in deinem Postfach ab. Abgerufen werden Mails nie.
 
-Das Passwort liegt im Schlüsselbund des Rechners. Ist eine Station Hauptgerät, sendet sie die Mails, und das Passwort
-liegt verschlüsselt auf ihr.
-
-### Briefbogen
-
-![Briefbogen](bilder/33-briefbogen.png)
-
-**Briefbogen gestalten …** zeigt die Seite so, wie sie gedruckt wird, mit Beispielpositionen und deinen Firmendaten.
-Jede Änderung wird sofort gespeichert und gilt für neue Belege; ausgestellte Belege behalten ihr Aussehen.
-
-- **Seite 1** und **Folgeseiten** wechseln die Seite. Das Menü daneben zeigt das Beispiel als andere Belegart oder in
-  einer anderen **Sprache des Belegs**.
-- **Einfügen:** **Text**, **Bild …** (PNG, JPG, WebP oder SVG), **Linie**, **Fläche**, **Fußzeile** und **Logo** (die
-  letzten beiden, solange sie fehlen).
-- Ziehen verschiebt, die Griffe am Rahmen ändern die Größe. Kanten und Mitten rasten an Rändern, Seitenmitte,
-  Anschriftfeld und anderen Elementen ein; mit gedrückter ⌘-Taste (Windows: Strg) frei, mit ⇧ nur waagrecht oder
-  senkrecht. Pfeiltasten schieben um 0,5 mm, mit ⇧ um 5 mm. **Raster** blendet ein 5-mm-Raster ein und rundet auf ganze
-  Millimeter.
-- Doppelklick auf einen Text oder Enter bearbeitet ihn direkt auf der Seite, Esc beendet.
-- **Feld einfügen** setzt Angaben aus den Firmendaten ein, z.B. Telefon oder IBAN; sie folgen jeder Änderung dort. Ein
-  Klick auf das Feld: **Mit Bezeichnung „Tel.“** oder **Entfernen**. Eine Zeile, deren Felder alle leer sind, entfällt.
-- **Ebenen** (links): Was oben steht, liegt vorn; Ziehen ändert die Reihenfolge. Elemente unter **Beleginhalt** liegen
-  hinter Text und Positionen. Das Auge blendet aus, das Schloss sperrt.
-- **Anschriftfeld**, **Infoblock** und **Text und Positionen** stehen fest nach DIN 5008, damit der Fensterumschlag
-  passt. Ein Element, das im Anschriftfeld liegt oder Infoblock oder Text verdeckt, ist rot umrandet.
-- Rechts stehen die Einstellungen des gewählten Elements: Schrift, Größe, Farbe, Ausrichtung, Lage in Millimetern und
-  **Erscheint auf**. Ohne Auswahl: **Anschriftfeld** (**Form A** oder **Form B**), **Falz- und Lochmarken**, Ränder,
-  **Briefpapier**, Schrift und **Akzentfarbe** des Belegs, Aussehen der Positionen.
-- **Vorlage:** **Klassisch**, **Modern**, **Kompakt** oder **Leer** als Ausgangspunkt; Akzentfarbe, Briefpapier und
-  geladene Schriften bleiben.
-- ⌘Z und ⇧⌘Z (Windows: Strg+Z, Strg+Y) nehmen zurück und wiederholen, ⌘D dupliziert, ⌫ bzw. Entf löscht; ⌘+, ⌘− und
-  ⌘0 oder ⌘ mit dem Mausrad zoomen.
-
-**Schriften:** Inter, Source Sans 3, Source Serif 4, IBM Plex Sans, IBM Plex Serif und Lora sind dabei. **Auf diesem
-Rechner** listet die installierten Schriften, die sich einbetten lassen; die gewählte übernimmt FilMaNH, damit jedes
-PDF gleich aussieht. **Schrift laden …** übernimmt TTF- oder OTF-Dateien, auch mehrere Schnitte auf einmal.
-
-**Briefpapier:** Unter **Briefpapier** › **Seite 1** das PDF der Druckerei oder ein Bild in A4 wählen. Seite 2 des PDFs
-gilt für die Folgeseiten, sonst **Wie Seite 1** oder ein eigenes. PDFs übernimmt FilMaNH als Bild mit 300 dpi, damit
-die E-Rechnung gültig bleibt.
-
-**Logo:** **Ersetzen …** beim Logo ändert es auch in den Firmendaten. Ein SVG bleibt Vektorgrafik. Ohne Logo steht der
-Firmenname an seiner Stelle.
-
-### Textvorlagen
-
-![Textvorlagen](bilder/40-textvorlagen.png)
-
-Einstellungen › **Firma** › **Textvorlagen** › **Bearbeiten …**: eigene Texte für **Einleitung** und **Schluss** der
-Belege und für **Betreff** und **Text** der E-Mail. Links stehen die Zwecke: jede Belegart, bei Rechnungen auch
-Anzahlungs-, Teil- und Schlussrechnung, die vier Mahnstufen von **Zahlungserinnerung** bis **Letzte Mahnung** sowie
-**Offene Posten** und **Kontoauszug** (siehe [Kundenakte](#kundenakte)). Unter jedem Zweck stehen die eigenen Vorlagen
-und **Eingebaut**, die Texte, die FilMaNH mitbringt. Das Menü oben wählt die Sprache.
-
-- **+** (**Neue Vorlage**) und **Als eigene Vorlage anlegen** beginnen mit den eingebauten Texten des Zwecks;
-  **Duplizieren** kopiert eine eigene.
-- **Name**, **Gilt für** (der Zweck) und **Sprache**.
-- **Vorgabe für neue Belege:** höchstens eine je Zweck und Sprache; eine neue Vorgabe löst die bisherige ab. Ohne
-  eigene Vorgabe gilt **Eingebaut**.
-- **Beleg:** **Einleitung** und **Schluss**.
-- **E-Mail:** **Betreff** und **Text**. Leer bleiben die eingebauten, deren Text mit der Briefanrede des Kunden
-  beginnt.
-- **Sichern** (bei neuen **Anlegen**), **Verwerfen** und **Löschen …**.
-
-Rechts die **Vorschau** mit den Werten des jüngsten passenden Belegs, dessen Nummer darüber steht; gibt es keinen, mit
-Beispielwerten.
-
-Neue Belege beginnen mit Einleitung und Schluss der Vorgabe ihres Zwecks in der Sprache des Belegs. Im Beleg und unter
-**Mahnen …** wählt das Menü neben **Texte** eine andere Vorlage, sobald es für Zweck und Sprache eigene gibt;
-**Vorgabe** holt die Vorgabe zurück. Die Texte lassen sich danach weiter ändern. **E-Mail** am Beleg nimmt Betreff und
-Text der gewählten Vorlage, sonst der Vorgabe. Mahnungen per E-Mail nehmen die unter **Mahnen …** gewählte Vorlage,
-sonst die Vorgabe ihrer Stufe; Kontoauszüge die Vorgabe ihrer Art.
-
-**Platzhalter:** **{ }** (**Platzhalter einfügen**) setzt einen Platzhalter an die Schreibmarke des zuletzt benutzten
-Felds, in den Textvorlagen ebenso wie im Beleg und unter **Mahnen …**; das Menü zeigt nur, was zum Zweck passt. In der
-Vorschau und beim Ausstellen füllt FilMaNH die Platzhalter mit den Werten des Belegs, danach stehen die Werte fest.
-Eine **Kopie als Entwurf** bekommt wieder die Platzhalter. Ein Platzhalter ohne Wert bleibt leer, ein unbekannter
-steht unverändert da. Groß- und Kleinschreibung zählen nicht, die englischen Namen (`{customer}`, `{due}` …) gehen
-ebenso.
-
-- **Kunde:** `{Anrede}` (Briefanrede ohne Komma, z.B. „Sehr geehrte Frau Dr. Muster“), `{Kunde}`, `{Kundennummer}`,
-  `{Ansprechpartner}` (nur bei Firmen).
-- **Beleg:** `{Nummer}`, `{Datum}`, `{Fällig}` (Rechnungen mit Zahlungsziel; in Mahnungen die Fälligkeit der
-  Rechnung), `{Gültig bis}` (Angebote), `{Betreff}`, `{Bestellnummer}` des Kunden, `{Auftrag}` und `{Projekt}` (aus
-  **Unsere Auftragsnummer** und **Projekt** unter **Bezüge**), `{Leistungszeitraum}`, `{Monat}`, `{Quartal}` und
-  `{Jahr}` der Leistung (ohne Leistungsdatum des Belegdatums), `{Liefertermin}` (Angebot, Auftragsbestätigung,
-  Lieferschein).
-- **Beträge:** `{Betrag}` (zu zahlen; in Mahnungen der offene Rechnungsbetrag), `{Netto}`, `{Offen}` (bei einer
-  ausgestellten Rechnung der offene Rest, in Mahnungen mit Zinsen und Gebühren, im Kontoauszug die Summe),
-  `{Skonto}` (Satz), `{Skontobetrag}` (Betrag nach Abzug), `{Skontodatum}`.
-- **Druck:** `{Material}`, `{Gewicht}` und `{Druckzeit}` der fertigen Drucke ohne Fehldrucke aus dem Projekt des
-  Belegs.
-- **Mahnung:** `{Mahnstufe}`, `{Rechnungen}` (Nummern), `{Mahngebühr}` (mit Pauschale), `{Zinsen}`, `{Frist}` und
-  `{Mehrere}` (nur bei einer Sammelmahnung gesetzt).
-- **Kontoauszug:** `{Zeitraum}`.
-- **Firma:** `{Firma}`, `{Absender}` (Inhaber oder Geschäftsführung, sonst der Firmenname).
-
-Auf dem Beleg steht die Briefanrede ohnehin über der Einleitung; `{Anrede}` ist für den E-Mail-Text gedacht.
-
-**Bedingter Text:** `{wenn Skonto}…{sonst}…{/wenn}` zeigt den ersten Teil, wenn der Platzhalter einen Wert hat, sonst
-den Teil nach `{sonst}`; der darf fehlen. `{wenn nicht Bestellnummer}` kehrt die Bedingung um, Bedingungen lassen sich
-verschachteln. Fällt ein Absatz weg, bleibt keine doppelte Leerzeile. Beispiel: `{wenn Skonto}Bei Zahlung bis
-{Skontodatum} ziehen Sie {Skonto} ab.{sonst}Zahlbar bis {Fällig} ohne Abzug.{/wenn}`. Eine eigene Mahnvorlage gilt für
-einzelne Mahnungen und Sammelmahnungen; `{wenn Mehrere}` unterscheidet sie.
+Vor dem Senden siehst du immer die fertige Mail und kannst alles ändern. Erst **Senden** schickt sie ab. Das Passwort
+liegt im Schlüsselbund des Rechners. Ist eine Station das Hauptgerät, verschickt sie die Mails, und das Passwort liegt
+verschlüsselt auf ihr.
 
 ### Kunden
 
 ![Kunden](bilder/34-kunden.png)
 
-**Kunden** listet Firmen und Privatkunden mit Nummer, Ort, **Letzter Beleg**, **Umsatz** und offenem Betrag, rot bei
-überfälligen Rechnungen; **Firmen**, **Privat** und **Archiv** grenzen ein, ebenso die Schlagworte daneben (ein
-zweiter Klick hebt den Filter auf). Rechtsklick auf ein Schlagwort: **Bearbeiten …** ändert Name und Farbe,
-**Löschen …** entfernt es – beides bei allen Kunden und Aufträgen. Ein Klick auf eine Spaltenüberschrift sortiert, ein zweiter kehrt die Reihenfolge
-um. Das Suchfeld (⌘F bzw. Strg+F) findet Kunden über alle Angaben, auch Kundennummer, E-Mail, USt-IdNr.,
-Ansprechpartner und Schlagworte; Pfeiltasten wählen, Enter öffnet zum Bearbeiten. Oben steht, wie viele Kunden offene
-Rechnungen haben und wie viele Wiedervorlagen fällig sind.
-
-**+** (⌘N bzw. Strg+N) legt einen Kunden an, ein Doppelklick bearbeitet ihn. Die Angaben sind auf Reiter verteilt:
+**+** legt einen Kunden an, ein Doppelklick bearbeitet ihn. Firmen, Privatleute, Archiv und Schlagworte filterst du
+oben. Das Suchfeld findet jede Angabe, auch Ansprechpartner und USt-IdNr.
 
 ![Kunde bearbeiten](bilder/41-kunde-bearbeiten.png)
 
-- **Kunde:** **Firma oder Behörde** mit **Name** oder **Privat** mit **Anrede** (**Frau**, **Herr** oder **ohne**),
-  **Titel**, **Vorname** und **Nachname**; dazu Anschrift, **E-Mail**, **Telefon**, **Mobil**, **Website**, bei Firmen
-  die **USt-IdNr.** und für deutsche Behörden die **Leitweg-ID**. **Schlagworte:** Enter übernimmt eines, bekannte
-  werden vorgeschlagen, die Farbe vergibt FilMaNH. Die **Kundennummer** vergibt FilMaNH, wenn sie leer bleibt.
-- **Ansprechpartner** (nur Firmen): beliebig viele mit Anrede, Titel, Vor- und Nachname, **Funktion oder Abteilung**,
-  E-Mail, Telefon und Mobil. Der **Hauptkontakt** steht in neuen Belegen unter dem Firmennamen, in der Briefanrede und
-  in der E-Rechnung; im Beleg wählt das Feld **Ansprechpartner** einen anderen.
-- **Lieferanschriften:** abweichende Anschriften mit **Bezeichnung** (z.B. Lager) und **Empfänger**. Die mit
-  **Vorgabe für neue Belege** kommt von selbst in neue Belege (außer Rechnungskorrekturen) und steht dort als
-  „Lieferanschrift“; im Beleg wählt **Lieferanschrift** eine andere.
-- **Konditionen:** gelten für neue Belege an diesen Kunden (Liste unten).
-- **Notiz:** nur für dich.
+- **Kunde:** Firma oder privat, Anschrift und Kontakt. Behörden in Deutschland brauchen die **Leitweg-ID**. Die
+  Kundennummer vergibt FilMaNH, wenn du keine einträgst.
+- **Ansprechpartner** (bei Firmen): Der **Hauptkontakt** steht in neuen Belegen und in der Anrede.
+- **Lieferanschriften:** Die mit **Vorgabe für neue Belege** kommt von selbst auf den Beleg.
+- **Konditionen:** Was du mit diesem Kunden vereinbart hast, etwa Zahlungsziel, Skonto, Rabatt, netto oder brutto. Neue
+  Belege übernehmen es.
+- **Notiz:** Nur für dich.
 
-Unter **Konditionen**:
+Einige Konditionen haben es in sich:
 
-- **Sprache der Belege** und **Zahlungsziel:** **wie Firma** bzw. leer gilt die Vorgabe aus Einstellungen › **Firma**.
-- **Skonto:** **wie Firma**, **kein Skonto** oder **eigenes** mit **Satz** und **Frist**. Nur für Rechnungen und nur,
-  wenn die Frist ins Zahlungsziel passt.
-- **Rabatt** in Prozent auf den ganzen Beleg, außer auf Lieferscheinen.
-- **Preise:** **wie Firma**, **netto** oder **brutto**.
-- **Steuerfall:** **automatisch** (nach Land und USt-IdNr.) oder immer derselbe, z.B. Steuerschuldnerschaft des
-  Leistungsempfängers.
-- **Zahlungsart:** **Überweisung** oder **Lastschrift**. Mit Lastschrift trägt eine neue Rechnung das aktive
-  SEPA-Mandat des Kunden ein (siehe [Kundenakte](#kundenakte)), ohne Skonto. Dafür braucht es die **Gläubiger-ID** in
-  den Firmendaten; fehlt sie, steht ein Hinweis darunter.
-- **Versand:** **E-Mail mit XRechnung** legt beim Senden per E-Mail die XRechnung bei. Im ausgestellten, noch nicht
-  versendeten Beleg ist der passende Knopf hervorgehoben: **E-Mail** bei **E-Mail** und **E-Mail mit XRechnung**, **PDF**
-  bei **Post**; bei Post bietet FilMaNH nach dem Sichern des PDF **Als versendet markieren** an.
-- **Rechnungs-E-Mail** und **Kopie an** (mehrere mit Komma): Rechnungen, Rechnungskorrekturen, Mahnungen und
-  Kontoauszüge gehen an diese Adresse statt an die allgemeine, in Kopie an die weiteren. Andere Belege gehen an den
-  Ansprechpartner des Belegs, wenn er eine E-Mail-Adresse hat.
-- **Briefanrede:** Leer bildet FilMaNH sie in der Sprache des Belegs aus Anrede, Titel und Nachname des Privatkunden
-  bzw. des Hauptkontakts, z.B. „Sehr geehrte Frau Dr. Muster,“; ohne Anrede „Guten Tag Erika Muster,“, bei Firmen ohne
-  Ansprechpartner „Sehr geehrte Damen und Herren,“. Das Feld zeigt sie grau. Sie steht über der Einleitung jedes
-  Belegs und am Anfang der eingebauten E-Mail-Texte.
-- **Mahnsperre** mit **Grund** und auf Wunsch **Bis**: Solange sie gilt, lassen sich Rechnungen des Kunden nicht
-  mahnen; unter **Zahlungen** › **Mahnlauf** sind sie mit **Mahnsperre** markiert und nicht wählbar.
+- **Zahlungsart Lastschrift** trägt das SEPA-Mandat des Kunden in neue Rechnungen ein, ohne Skonto, siehe
+  [Lastschriften](#lastschriften).
+- **Versand** merkt sich, ob der Kunde Post, E-Mail oder **E-Mail mit XRechnung** möchte, und hebt im Beleg den
+  passenden Knopf hervor.
+- **Rechnungs-E-Mail** und **Kopie an** gelten für Rechnungen, Korrekturen, Mahnungen und Kontoauszüge. Alles andere
+  geht an den Ansprechpartner.
+- **Briefanrede** bildet FilMaNH selbst, z.B. „Sehr geehrte Frau Dr. Muster,“. Nur wenn sie anders lauten soll, trägst
+  du etwas ein.
+- **Mahnsperre** nimmt den Kunden vom Mahnen aus, auf Wunsch bis zu einem Datum.
 
-E-Mail-Adressen, USt-IdNr., PLZ und Leitweg-ID prüft FilMaNH beim Verlassen des Felds; gibt es schon einen Kunden mit
-gleichem Namen, gleicher E-Mail oder USt-IdNr., steht ein Hinweis darunter.
+**USt-IdNr. prüfen:** **Prüfen** fragt beim EU-Dienst VIES nach, ob die Nummer gültig ist. Nur auf deinen Klick, dabei
+gehen sie und deine eigene Nummer an die EU. Mit eigener USt-IdNr. bekommst du eine **Bestätigungsnummer** als Nachweis.
 
-**Prüfen** neben der USt-IdNr. fragt die EU (VIES), ob die Nummer gültig ist – nur auf Klick, dabei gehen die Nummer
-und, wenn eingetragen, die eigene USt-IdNr. an die EU. Das Ergebnis steht mit Datum beim Kunden; der Tooltip zeigt
-Name und Anschrift laut Register und, mit eigener USt-IdNr., die **Bestätigungsnummer** als Nachweis. Ändert sich die
-Nummer, gilt die Prüfung nicht mehr.
+**Kunden übernehmen:** Im Menü **…** oben liest **Importieren …** eine CSV-Datei (z.B. aus Lexware Office, sevdesk oder
+Excel) oder eine vCard. In der **Vorschau** siehst du, was ankommt. Kunden, die es schon gibt, bleiben weg, außer du
+hakst sie an. Exportieren geht dort ebenso.
 
-**Importieren und exportieren** (…) oben: **Importieren …** liest Kunden aus einer CSV-Datei (etwa aus Lexware Office,
-sevdesk oder Excel) oder einer vCard aus dem Adressbuch. Trennzeichen und Zeichensatz erkennt FilMaNH, die Spalten
-ordnet es nach ihren Überschriften zu, auch Anrede, Titel, Vor- und Nachname (bei Firmen als Hauptkontakt),
-Rechnungs-E-Mail, Mobil, Website, Zahlungsziel und Schlagworte; unter **Spalten** lässt sich das ändern. Die
-**Vorschau** zeigt, was übernommen wird, und markiert Kunden, die **schon vorhanden** sind (gleicher Name, gleiche
-E-Mail oder USt-IdNr.) – sie bleiben weg, außer man nimmt sie ausdrücklich mit. **Als CSV exportieren …** und **Als
-vCard exportieren …** sichern die gezeigten Kunden mit denselben Angaben; die vCard trägt Kundennummer, USt-IdNr.,
-Leitweg-ID und Rechnungs-E-Mail als eigene Felder.
-
-Rechts steht die [Kundenakte](#kundenakte) mit **Angebot** und **Rechnung** für diesen Kunden. **Mehr** (…) daneben
-und der Rechtsklick auf einen Kunden bieten **Bearbeiten …**, **E-Mail schreiben**, **Kontoauszug …**, bei offenen
-Rechnungen **Forderungsaufstellung …**, **Zusammenführen …**, **Archivieren** bzw. **Aus dem Archiv holen**,
-**Datenauskunft exportieren …** und je nach Stand **Sperren (Datenschutz) …**, **Anonymisieren …** oder **Löschen …**;
-der Rechtsklick außerdem **Neues Angebot** und **Neue Rechnung**. **Zusammenführen …** räumt doppelt angelegte Kunden
-auf: Belege, Aufträge, Projekte, Aktivitäten, SEPA-Mandate und bekannte Konten wechseln zum gewählten Kunden, fehlende Angaben, Ansprechpartner,
-Lieferanschriften und Schlagworte werden dort ergänzt, der doppelte wird gelöscht. Kunden mit Belegen lassen sich nur
-archivieren oder zusammenführen, nicht löschen.
-
-Im Projekt schlägt das Feld **Kunde** die Kunden vor. **Angebot** und **Rechnung** oben im Projekt legen einen Entwurf
-mit dem Verkaufspreis des Projekts an; unter **Belege** stehen alle Belege des Projekts.
+**Doppelt angelegt?** **Zusammenführen …** im Menü **…** des Kunden verschiebt Belege, Aufträge und alles andere zum
+richtigen und löscht den doppelten. Kunden mit Belegen lassen sich sonst nur archivieren.
 
 ### Kundenakte
 
 ![Kundenakte](bilder/39-kundenakte.png)
 
-Rechts neben der Kundenliste steht die Akte des gewählten Kunden. Oben die Schlagworte und, wenn gesetzt,
-**Mahnsperre** (der Tooltip nennt den Grund) oder **Gesperrt bis …**. Darunter die Kennzahlen aus Belegen in der
-Währung der Einstellungen:
+Klick einen Kunden an, und rechts steht seine Geschichte: Umsatz, offene Beträge, wie schnell er zahlt, dazu
+Ansprechpartner, Aufträge, Belege und Zahlungen. Ein Klick öffnet jeden Eintrag. Das **Änderungsprotokoll** hält fest,
+wann welche Angabe geändert wurde.
 
-- **Umsatz** im laufenden Jahr und **Umsatz gesamt:** netto aus Rechnungen abzüglich Rechnungskorrekturen.
-- **Offen** und **Überfällig** (rot).
-- **Ø Zahlungsdauer:** Tage vom Rechnungsdatum bis zur letzten Zahlung, im Schnitt über die bezahlten Rechnungen.
-- **Letzte Zahlung** und, nach einer Überzahlung, **Guthaben**.
+**Aktivitäten:** Notiere Anrufe, Mails und Treffen mit **+**. Eine **Wiedervorlage** erinnert dich an einem bestimmten
+Tag. Ist sie fällig, steht sie auch in der Übersicht unter **Zu erledigen**.
 
-Es folgen die Angaben mit **Rechnungs-E-Mail**, dem Ergebnis der letzten Prüfung der USt-IdNr. und **Konditionen**;
-E-Mail-Adressen und Telefonnummern lassen sich anklicken. Dann **Ansprechpartner** mit **Hauptkontakt**,
-**Lieferanschriften** mit **Vorgabe**, **SEPA-Mandate**, **Bekannte Konten**, **Aktivitäten**, **Aufträge**,
-**Belege** mit Entwürfen und Stand, **Zahlungen** (die letzten fünf, **Alle … anzeigen** zeigt alle) und das
-**Änderungsprotokoll**. Ein Klick auf einen Auftrag, Beleg oder eine Zahlung öffnet sie.
+**Bekannte Konten:** FilMaNH merkt sich, von welcher IBAN ein Kunde zahlt, und erkennt ihn im nächsten Kontoauszug
+daran. **Vergessen** entfernt eine.
 
-- **SEPA-Mandate:** erscheinen mit Zahlungsart Lastschrift. **+** (**SEPA-Mandat hinzufügen**): **Mandatsreferenz**
-  (vorgeschlagen aus Kundennummer und laufender Nummer, z.B. K-1001-01; bis 35 Zeichen ohne Leerzeichen, eindeutig),
-  **Unterschrieben am**, **Kontoinhaber**, **IBAN**, **BIC**, **Basislastschrift** oder **Firmenlastschrift** und
-  **Wiederkehrend** (aus: einmalig). Stand: **aktiv**, **verbraucht** (ein einmaliges nach seiner Lastschrift),
-  **verfallen** (36 Monate ohne Lastschrift) oder **widerrufen**. Neue Rechnungen nehmen das neueste aktive Mandat;
-  mit einem Mandat, das nicht mehr aktiv ist, lässt sich keine Rechnung ausstellen. Ein unbenutztes Mandat lässt sich
-  mit **Bearbeiten …** ändern oder **Löschen**, ein benutztes nur **Widerrufen**; für neue Angaben legst du ein neues
-  an.
-- **Bekannte Konten:** IBANs, von denen der Kunde gezahlt hat. FilMaNH merkt sie sich beim Zuordnen eines
-  Kontoauszugs und erkennt den Kunden daran wieder; **Vergessen** entfernt eine.
-- **Aktivitäten:** **+** (**Aktivität erfassen**) hält eine **Notiz**, einen **Anruf**, eine **E-Mail**, ein
-  **Treffen** oder eine **Wiedervorlage** mit Datum und Text fest. Eine Wiedervorlage hat dazu den Tag, an dem sie
-  fällig ist, und ein Kästchen zum Abhaken; fällige stehen rot. Ein Klick auf den Text ändert einen Eintrag, ×
-  löscht ihn. Fällige Wiedervorlagen aller
-  Kunden stehen außerdem in der Übersicht unter **Zu erledigen** (die ersten drei; **Anzeigen** öffnet den Kunden),
-  oben in **Kunden** und unter **Umsatz** › **Kennzahlen**.
-- **Änderungsprotokoll:** klappt auf und zeigt, wann welches Feld von welchem auf welchen Wert geändert wurde, dazu
-  Anlegen, Archivieren, Zusammenführen, Mandate und Sperren. Es lässt sich nicht ändern.
+**Kontoauszug …** (Menü **…**) stellt dem Kunden seine Rechnungen auf deinem Briefbogen zusammen. **Offene Posten**
+zeigt, was noch zu zahlen ist, **Zeitraum** alle Bewegungen mit Saldo. Du sicherst ihn als PDF oder schickst ihn per
+E-Mail. Belege in fremder Währung sind nicht dabei.
 
-**Kontoauszug …** (unter **Mehr** oder im Rechtsklick) stellt die Rechnungen eines Kunden mit deinem Briefbogen und in
-seiner Sprache zusammen, links die Auswahl, rechts das PDF:
+**Datenschutz:** Auch das steht im Menü **…**.
 
-- **Offene Posten:** alle offenen Rechnungen bis heute mit Fälligkeit, Betrag und offenem Rest, überfällige mit der
-  Zahl der Tage; Guthaben aus Überzahlungen werden abgezogen. Darunter die Summe, bei Euro und eingetragener IBAN mit
-  GiroCode.
-- **Zeitraum** mit **Von** und **Bis** (vorgegeben 1. Januar bis heute): Rechnungen, Korrekturen, Zahlungen und
-  Ausgleiche mit Soll, Haben und Saldo, beginnend mit dem Saldo am ersten Tag.
-
-**Als PDF sichern …** oder **Per E-Mail senden**: eine neue Mail an die Rechnungs-E-Mail mit Kopie und dem PDF im
-Anhang. Einleitung, Schluss und E-Mail kommen aus den [Textvorlagen](#textvorlagen) **Offene Posten** bzw.
-**Kontoauszug**. Belege in anderer Währung als der aus den Einstellungen sind nicht dabei.
-
-**Datenschutz:**
-
-- **Datenauskunft exportieren …** (Art. 15 DSGVO): eine ZIP-Datei mit `Stammdaten.json` (Stammdaten mit
-  Ansprechpartnern und Lieferanschriften, Mandate, Aktivitäten, Änderungsprotokoll), `Stammdaten.csv`, allen
-  ausgestellten Belegen und Mahnungen als PDF und `Auskunft.txt` mit Verantwortlichem, Zwecken, Rechtsgrundlagen,
-  Empfängern, Speicherdauer und Rechten. Für Kunden mit anderer Sprache als Deutsch ist der Text englisch.
-- **Sperren (Datenschutz) …** (Art. 18 DSGVO, § 35 Abs. 3 BDSG): für Kunden, deren Belege noch aufzubewahren sind.
-  Telefon, Mobil, E-Mail-Adressen, Website, Notiz, Briefanrede, Ansprechpartner, Lieferanschriften, Schlagworte,
-  Mahnsperre und Aktivitäten werden sofort gelöscht. Name, Anschrift und Belege bleiben bis zum Ende der längsten
-  Aufbewahrungsfrist; so lange steht der Kunde gesperrt im **Archiv**, nur lesbar und in keiner Auswahl. **Sperre
-  aufheben** hebt das auf; Gelöschtes bleibt gelöscht.
-- **Anonymisieren …:** erst, wenn alle Aufbewahrungsfristen abgelaufen sind. Löscht endgültig alle Belege des Kunden
-  mit Zahlungen, Mahnungen und Dateien, seine Aktivitäten, Mandate und das Änderungsprotokoll; vom Kunden bleibt nur
-  die Kundennummer.
-- **Löschen …:** nur für Kunden ohne ausgestellte Belege; Entwürfe bleiben ohne Kunden erhalten.
-
-Die Fristen sind dieselben wie bei **Aufbewahren bis** im Beleg: in Deutschland 8 Jahre für Rechnungen und
-Korrekturen, 6 Jahre für Angebote, Auftragsbestätigungen und Proformarechnungen, in Österreich 7 Jahre, jeweils ab
-Ende des Jahres.
+- **Datenauskunft exportieren …** (Art. 15 DSGVO): Alle Daten und Belege des Kunden als ZIP, dazu ein Text mit den
+  Pflichtangaben.
+- **Sperren (Datenschutz) …:** Möchte ein Kunde gelöscht werden, dessen Belege du noch aufbewahren musst, löscht das
+  sofort alles, was nicht auf den Belegen steht. Der Rest bleibt gesperrt im Archiv, bis die Frist abläuft. **Sperre
+  aufheben** gibt ihn wieder frei, Gelöschtes kommt aber nicht zurück.
+- **Anonymisieren …:** erst, wenn alle Aufbewahrungsfristen abgelaufen sind. Dann verschwinden Belege, Zahlungen und
+  Protokoll endgültig, nur die Kundennummer bleibt. Die Fristen stehen unter [Archiv](#archiv).
+- **Löschen …:** Nur für Kunden ohne ausgestellte Belege.
 
 ### Artikel
 
 ![Artikel](bilder/42-artikel.png)
 
-**Artikel** in der Seitenleiste führt Waren und Leistungen, die immer wieder auf Belegen stehen, mit **Nummer**,
-**Kategorie**, **Preis** je Einheit, **Marge** und wie oft sie in Belegen stehen (**Verwendet**, der Tooltip nennt das
-Datum der letzten Verwendung); Artikel mit Staffelpreisen tragen **Staffel**, solche aus einem Projekt **Projekt**.
-**Aktiv** und **Archiv** wechseln die Liste, die Kategorien daneben grenzen ein; oben steht die Zahl der Artikel und
-der Preis-Checks. Spalten sortieren wie bei den Kunden. Das Suchfeld (⌘F bzw. Strg+F)
-findet Artikel auch über Beschreibung, EAN/GTIN, Warennummer, Lagerplatz und Notiz; Pfeiltasten wählen, Enter oder
-Doppelklick öffnet die Seite des Artikels.
+Was du öfter verkaufst, legst du mit **+** als Artikel an: Name, Preis, Einheit, fertig. Tippst du später im Beleg
+seinen Namen, seine Nummer oder EAN, übernimmt FilMaNH alles.
 
-**+** (⌘N bzw. Strg+N) legt einen Artikel an:
+- **Staffelpreise:** Ab einer bestimmten Menge gilt ein anderer Preis. Im Beleg passt er sich der Menge an, solange du
+  ihn nicht selbst änderst.
+- **Kosten je Einheit:** Daraus rechnet FilMaNH die **Marge**. Liegt der Preis unter den Kosten, steht **unter Kosten**
+  da. **Preis-Check** heißt: Der Aufschlag aus Einstellungen › Kosten wird nicht erreicht.
+- **EAN, Warennummer, Ursprungsland:** Für E-Rechnung und Zoll.
 
-- **Name**, **Artikelnummer**, **Kategorie** (schlägt vorhandene vor) und **Beschreibung**. Bleibt die Nummer leer,
-  vergibt FilMaNH die nächste freie (höchste vorhandene plus eins, anfangs A-1001); jede Nummer gibt es nur einmal.
-- **Preis** mit **netto** oder **brutto**, **Einheit** und **Umsatzsteuer**.
-- **Staffelpreise:** **Staffel hinzufügen** legt fest, ab welcher Menge ein anderer Preis je Einheit gilt, in
-  derselben Preisangabe wie **Preis**. Es gilt die größte erreichte Staffel.
-- **Kosten je Einheit (netto):** daraus die **Marge** vom Nettopreis.
-- **EAN/GTIN** (FilMaNH prüft die Prüfziffer), **Warennummer** (Zolltarifnummer, nur Ziffern, z.B. 3926 90 97) und
-  **Ursprungsland** für E-Rechnung, Proformarechnung und Zoll.
-- **Notiz:** nur für dich, nicht auf Belegen.
+**Aus einem Projekt:** **Als Artikel anlegen …** im Projekt übernimmt Verkaufspreis und Selbstkosten je Stück. Die
+Kosten folgen dem Projekt danach von selbst, etwa wenn Drucke dazukommen. Warte damit, bis alle Drucke gebucht sind
+und alle Spulen einen Preis haben. Sonst fehlen die Kosten und der Preis wird zu niedrig.
 
-**Preis-Check:** Liegt der Preis oder ein Staffelpreis unter den Kosten, steht **unter Kosten** an der Marge, in der
-Liste ist sie rot. Deckt er die Kosten plus den **Aufschlag** aus Einstellungen › Kosten nicht, steht **Preis-Check**
-daneben, in der Liste ist die Marge orange.
+**Aus einer Liste:** **Importieren …** im Menü **…** oben liest eine CSV-Datei. Nur die Spalte **Name** ist Pflicht.
+Staffelpreise stehen als „Menge: Preis“, mehrere mit „|“ getrennt, z.B. „10: 11,50 | 50: 10“. Was sich nicht lesen
+lässt, zeigt die **Vorschau**. Schon vorhandene Artikel bleiben weg, außer du hakst sie an.
 
-Der Rechtsklick auf einen Artikel bietet **Bearbeiten …**, **Duplizieren …** (Kopie mit neuer Nummer), **Etikett …**,
-**Projekt öffnen** (bei Artikeln aus einem Projekt), **Archivieren** bzw. **Aus dem Archiv holen** und **Löschen …**.
-Löschen lassen sich nur Artikel, die in keinem Beleg stehen; die übrigen archiviert man. Archivierte Artikel schlägt
-FilMaNH nicht mehr vor.
-
-**Importieren und exportieren** (…) oben: **Importieren …** liest Artikel aus einer CSV-Datei (etwa aus Lexware
-Office, sevdesk oder Excel).
-Trennzeichen und Zeichensatz erkennt FilMaNH, die Spalten ordnet es nach ihren Überschriften zu; unter **Spalten**
-lässt sich das ändern, eine Spalte muss **Name** sein. Einheiten dürfen als Wort dastehen („Stück“, „Std.“, „pcs“),
-Steuersätze als „19“ oder „19 %“. Die **Vorschau** zeigt, was übernommen wird. Zeilen ohne Name oder mit unbekannter
-Einheit, unbekanntem Steuersatz, ungültigem Preis oder unbekanntem Land bleiben weg, ebenso Artikel, die **schon
-vorhanden** sind (gleiche Nummer oder gleicher Name) – außer man nimmt sie ausdrücklich mit, dann mit neuer Nummer.
-Staffelpreise stehen in einer Spalte **Staffelpreise** als „Menge: Preis“, mehrere mit „|“ getrennt (z. B.
-„10: 11,50 | 50: 10“). **Als CSV exportieren …** sichert die gezeigten Artikel samt Staffelpreisen.
-
-**Aus einem Projekt:** Im Projekt unter **Verkaufspreis** legt **Als Artikel anlegen …** einen Artikel mit dem Namen
-des Projekts an. Preis ist der Verkaufspreis netto je **Stück**, Kosten sind die Selbstkosten je Stück ohne Aufschlag
-– sofern alle Drucke gebucht sind und alle Spulen einen Preis haben. Danach folgen die Kosten des Artikels dem
-Projekt (neue Drucke, Preise, Arbeitszeit). Das Projekt listet seine Artikel mit Preis und
-Preis-Check nach dem Aufschlag des Projekts; **Projekt öffnen** im Rechtsklick auf den Artikel führt zurück.
-
-**In Belegen:** Beim Tippen der Bezeichnung einer Position stehen passende Artikel oben (gesucht in Name, Nummer,
-EAN/GTIN, Kategorie und Beschreibung), darunter Positionen früherer Belege; ↓ und Enter oder ein Klick übernehmen.
-Ein Artikel bringt Bezeichnung, Beschreibung (wenn noch leer), Einheit, Steuersatz, Preis, Artikelnummer, EAN/GTIN,
-Warennummer und Ursprungsland mit. Den Preis rechnet FilMaNH auf die Preisangabe des Belegs (netto oder brutto) um;
-bei Staffelpreisen folgt er der Menge, solange du ihn nicht von Hand änderst. Für eine Position ohne Artikel legt
-**Mehr** (…) neben ihr oder der Rechtsklick mit **Als Artikel anlegen …** einen an, vorbelegt mit ihren Angaben;
-danach gehört die Position zu ihm. Die Positionen eines Auftrags schlagen Artikel ebenso vor, dort mit Nettopreisen.
-
-Die Befehlspalette (⌘K bzw. Strg+K) findet Artikel nach Name, Nummer, Kategorie und EAN/GTIN und bietet
-**Neuer Artikel**.
+Artikel, die in einem Beleg stehen, lassen sich nicht löschen, nur archivieren. FilMaNH schlägt sie dann nicht mehr vor.
 
 #### Bestand und Lagerplatz
 
 ![Artikel mit Bestand](bilder/63-artikel-bestand.png)
 
-Wer auf Vorrat druckt, schaltet auf der Seite eines Artikels mit **Bestand führen …** den Bestand ein und gibt an, wie
-viele gerade da sind. Artikel ohne Bestand, etwa Leistungen, bleiben, wie sie sind.
+Du druckst auf Vorrat? Öffne den Artikel und klick auf **Bestand führen …**. FilMaNH weiß dann, wie viele fertig sind
+und wo sie liegen. Für Leistungen lässt du es einfach aus.
 
-- **Entnehmen …**, **Einlagern …** und **Zählen …** ändern den Bestand, auf Wunsch mit **Notiz**. **Zählen …** setzt ihn
-  auf die gezählte Menge.
-- **Lagerplatz** und **Mindestbestand** öffnen sich mit einem Klick darauf. Der Lagerplatz ist freier Text und schlägt
-  vorhandene Plätze vor.
-- Der **Verlauf** zeigt jede Bewegung mit dem Bestand danach. **Rückgängig** nimmt eine mit einer Gegenbuchung zurück.
-- **Mehr** (…) › **Bestand nicht mehr führen …** beendet es, der Verlauf bleibt.
+- **Entnehmen …** und **Einlagern …** ändern den Bestand, **Zählen …** setzt ihn auf die gezählte Menge. Vertan? Im
+  **Verlauf** nimmt **Rückgängig** eine Buchung zurück.
+- **Lagerplatz** und **Mindestbestand** änderst du mit einem Klick darauf.
 
-**Nachdrucken:** **Druckdatei verknüpfen …** wählt ein Modell aus dem [Katalog](#11-modelle) oder aus dem Verlauf, auf
-Wunsch nur eine Platte, und die **Menge je Druck**. Ein Artikel kann mehrere Druckdateien haben. **Einplanen …** legt
-den Druck in den [Druckplan](#8-druckplan), so oft, dass der Mindestbestand wieder erreicht ist. Liegt ein Artikel
-unter dem Mindestbestand, steht er in der Liste unter **Nachdrucken**.
+**Vieles bucht FilMaNH selbst:**
 
-**Von selbst** ändert sich der Bestand so:
+- Ein fertiger Druck kommt ins Lager, wenn seine Druckdatei mit dem Artikel verknüpft ist. Abgebrochene Drucke und
+  Ausschuss zählen nicht. Abschalten kannst du das mit **Fertige Drucke von selbst einlagern**.
+- Ein ausgestellter Lieferschein nimmt die Artikel heraus, eine Rechnung nur, was noch kein Lieferschein erfasst hat.
+  Ein Storno bucht zurück.
+- Reicht der Bestand nicht, kannst du trotzdem ausstellen. Er steht dann im Minus.
 
-- Ein fertiger Druck einer verknüpften Druckdatei lagert die Menge je Druck ein (abschaltbar mit **Fertige Drucke von
-  selbst einlagern**). Abgebrochene Drucke und Ausschuss zählen nicht; wird ein Druck später zum Ausschuss, geht seine
-  Menge wieder ab.
-- Ein ausgestellter Lieferschein nimmt die Artikel heraus, eine Rechnung nur, was noch kein Lieferschein herausgenommen
-  hat. Entwürfe ändern nichts, ein Storno bucht zurück.
-- Reicht der Bestand nicht, lässt sich der Beleg trotzdem ausstellen; der Bestand steht dann im Minus.
+**Nachdrucken:** Mit **Druckdatei verknüpfen …** sagst du FilMaNH, welche Datei zum Artikel gehört und wie viele Stück
+ein Druck ergibt. Fällt der Bestand unter das Minimum, steht der Artikel unter **Nachdrucken**. **Einplanen …** legt
+so viele Drucke in den [Druckplan](#8-druckplan), dass es wieder reicht.
 
-**Etikett …** druckt ein Etikett mit Name und Nummer, auf Wunsch mit **Preis**, **Lagerplatz**, **QR-Code**,
-**Beschreibung** und **Strichcode (EAN)**. Drucker und Vorlagen sind dieselben wie bei den [Spulen](#etiketten). Wer den
-QR-Code oder die EAN scannt, landet beim Artikel – am Rechner, an der Station und in den Handy-Apps.
+**Etikett …** druckt Name und Nummer, auf Wunsch mit Preis, Lagerplatz, QR-Code und Strichcode. Wer den Code am Rechner,
+an der Station oder mit dem Handy scannt, landet beim Artikel. Drucker und Vorlagen sind dieselben wie bei den
+[Spulen](#etiketten).
 
 ![Etikett für einen Artikel](bilder/64-artikel-etikett.png)
 
@@ -1247,1316 +964,929 @@ QR-Code oder die EAN scannt, landet beim Artikel – am Rechner, an der Station 
 
 ![Aufträge](bilder/43-auftraege.png)
 
-Ein Auftrag hält zusammen, was zu einer Bestellung gehört: Angebote, Auftragsbestätigung, Lieferscheine, Rechnungen,
-Projekte mit ihren Drucken, Zeiten und Dateien. **Aufträge** in der Seitenleiste zählt die offenen, rot, sobald einer
-seinen Liefertermin überschritten hat.
+Ein Auftrag hält alles zusammen, was zu einer Bestellung gehört: Angebot, Drucke, Lieferschein, Rechnung, Arbeitszeit
+und Dateien. Du siehst jederzeit, was fertig ist, was noch geliefert und was noch berechnet werden muss.
 
-Oben stehen **Auftragsbestand** (was beauftragte Aufträge noch zu berechnen haben), **In Aussicht** (Wert der
-Anfragen und Angebote), **Offene Forderungen** (unbezahlte Rechnungen aller Aufträge) und **Termin überschritten**.
-**Offen** zeigt alle laufenden Aufträge, daneben jeder vorkommende Status mit Anzahl, **Abgeschlossen** die
-bezahlten, stornierten und verlorenen; die Schlagworte darunter grenzen ein.
+**+** legt einen Auftrag an, Titel, Kunde und Liefertermin genügen. Eine **Priorität** hebt eilige hervor. Hast du
+schon ein Angebot ausgestellt, macht **Auftrag anlegen** in dessen Menü **…** einen Auftrag daraus. Bedarfs- und
+Alternativpositionen kommen nicht mit.
 
-Die Liste zeigt **Nummer**, **Auftrag** mit Priorität (! hoch, !! dringend), Schlagworten und einer Uhr, solange eine
-Zeit läuft, **Kunde**, **Termin** (rot, wenn überschritten), **Wert** netto, **Zu berechnen** und **Status**, bei
-Teillieferungen mit **teilgeliefert**. Vorgabe ist die Sortierung nach Termin; Spalten sortieren wie bei den Kunden.
-Das Suchfeld (⌘F bzw. Strg+F) findet Aufträge auch über Bestellnummer, Notiz, Schlagworte und Positionen;
-Pfeiltasten wählen, Enter oder Doppelklick öffnet. Der Rechtsklick bietet **Öffnen**, **Als storniert markieren**,
-**Als verloren markieren** (bei Anfragen und Angeboten), **Status aus den Belegen** (nach einer Änderung von Hand)
-und **Löschen …**. Löschen geht nur ohne ausgestellte Belege; Entwürfe und Projekte bleiben, nur ohne Auftrag.
+Die Liste ist nach Liefertermin sortiert, überschrittene Termine sind rot. Oben stehen vier Zahlen:
 
-**+** (⌘N bzw. Strg+N) legt einen Auftrag an: **Titel**, **Kunde** (ein neuer Name lässt sich gleich als Kunde
-anlegen) und **Liefertermin**; **Anlegen** öffnet ihn. Die Nummer vergibt FilMaNH sofort aus einem eigenen
-Nummernkreis, Vorgabe AU-2026-0001, einstellbar unter Einstellungen › **Firma** › **Nummern** (**Auftrag**).
+- **Auftragsbestand:** Was du für beauftragte Aufträge noch berechnen kannst
+- **In Aussicht:** Der Wert deiner Anfragen und Angebote
+- **Offene Forderungen:** Was dir Kunden noch schulden
+- **Termin überschritten:** Was dringend ist
 
-Aus einem ausgestellten Angebot oder einer Auftragsbestätigung entsteht ein Auftrag mit **Auftrag anlegen** unter
-**Mehr** (…) im Beleg oder im Rechtsklick in der Liste. Er übernimmt den Betreff als Titel, Kunde, Ansprechpartner,
-Bestellnummer, Lieferanschrift, Projekt- und Vertragsnummer, das Leistungsdatum als Liefertermin und die Positionen
-mit Nettopreisen, ohne Bedarfs- und Alternativpositionen; der Beleg gehört danach zum Auftrag. Gehört ein Beleg
-schon zu einem Auftrag, steht dort **Auftrag öffnen**.
-
-Aufträge stehen außerdem in der Kundenakte (mit Status), im Projekt rechts unter **Auftrag** und im Beleg unter
-**Auftrag**. Die Befehlspalette (⌘K bzw. Strg+K) bietet **Neuer Auftrag** und findet Aufträge nach Nummer, Titel,
-Kunde, Bestellnummer und Schlagwort. Die Übersicht meldet Aufträge, die in den nächsten 7 Tagen fällig oder schon
-überfällig und noch nicht geliefert sind.
+Löschen lässt sich ein Auftrag nur, solange kein Beleg ausgestellt ist. Sonst markierst du ihn mit einem Rechtsklick als
+storniert oder verloren.
 
 #### Im Auftrag
 
 ![Auftrag](bilder/44-auftrag.png)
 
-Jede Änderung wird sofort gesichert.
+Jede Änderung ist sofort gesichert. Unter **Positionen** steht, was der Kunde bestellt hat. Zwei Balken zeigen je
+Position, wie viel geliefert und wie viel berechnet ist. Führst du für einen Artikel [Bestand](#bestand-und-lagerplatz),
+siehst du auch, was auf Lager liegt und was noch fehlt. **Einplanen …** druckt den Rest nach.
 
-- **Titel**, **Kunde**, **Ansprechpartner** (einer des Kunden oder **Vorgabe des Kunden**), **Bestellnummer des
-  Kunden**, **Eingang**, **Liefertermin** und **Priorität** (**Normal**, **Hoch**, **Dringend**).
-- **Schlagworte:** eintippen und Enter; Aufträge und Kunden teilen sich die Schlagworte, neue bekommen eine Farbe.
-- **Notiz:** nur für dich.
-- **Weitere Angaben:** **Lieferanschrift** (wenn der Kunde welche hat), **Stundensatz für Zeiten** (leer gilt der
-  **Stundensatz für deine Arbeit** aus Einstellungen › Kosten), **Projektnummer (für E-Rechnungen)** und
-  **Vertragsnummer**.
+**Der Status läuft mit.** Du musst ihn nicht pflegen, er folgt Belegen, Drucken und Zeiten:
 
-Darunter **Auftragswert** (die Positionen netto; ohne Positionen die Auftragsbestätigung, sonst das jüngste nicht
-abgelehnte Angebot), **Berechnet** (Rechnungen samt Anzahlungen abzüglich Korrekturen, netto), **Bezahlt** mit dem
-offenen Betrag und **Noch zu berechnen**.
+| Status | Das ist passiert |
+|---|---|
+| **Anfrage** | noch kein Beleg ausgestellt |
+| **Angeboten** | ein Angebot ist ausgestellt |
+| **Beauftragt** | Angebot angenommen, Auftragsbestätigung oder erste Rechnung ausgestellt |
+| **In Arbeit** | es wurde gedruckt, Zeit erfasst oder ein Teil geliefert oder berechnet |
+| **Fertig** | alle Projekte des Auftrags sind abgeschlossen |
+| **Geliefert** | alle Positionen sind geliefert |
+| **Berechnet** | alle Positionen sind berechnet |
+| **Bezahlt** | alles ist berechnet und keine Rechnung mehr offen |
+| **Verloren** | alle Angebote sind abgelehnt |
 
-**Status:** Er folgt den Belegen, Drucken und Zeiten des Auftrags:
+Ein Klick auf den Status setzt ihn von Hand, auch auf **Storniert**. Ein Punkt dahinter zeigt das an. **Status aus den
+Belegen** lässt ihn wieder mitlaufen.
 
-- **Anfrage:** noch kein Beleg ausgestellt.
-- **Angeboten:** ein Angebot ist ausgestellt.
-- **Beauftragt:** Auftragsbestätigung ausgestellt, Angebot angenommen oder eine Rechnung ausgestellt, auch eine
-  Anzahlungsrechnung.
-- **In Arbeit:** ein Druck in einem Projekt des Auftrags, eine erfasste Zeit, eine Teillieferung oder eine Rechnung
-  außer der Anzahlung.
-- **Fertig:** Die Projekte haben Drucke, keiner läuft, und alle Projekte sind abgeschlossen.
-- **Geliefert:** Alle Positionen sind geliefert.
-- **Berechnet:** Alle Positionen sind berechnet.
-- **Bezahlt:** Alles ist berechnet und keine Rechnung mehr offen.
-- **Verloren:** Alle Angebote sind abgelehnt.
-
-Ein Klick auf den Status oben setzt ihn von Hand, auch auf **Storniert** oder **Verloren**; ein Punkt hinter dem
-Status zeigt das an. Er bleibt dann stehen, bis **Status aus den Belegen (…)** ihn wieder folgen lässt. Jeder Wechsel
-steht im Verlauf.
-
-**Positionen** mit **Bezeichnung**, Beschreibung, **Menge**, **Einheit**, **Einzelpreis netto**, **USt** und
-**Gesamt**; die Bezeichnung schlägt Artikel und frühere Positionen vor wie im Beleg. **Position hinzufügen** fügt eine
-an. Unter **Stand** zeigen zwei Balken, wie viel geliefert (ausgestellte Lieferscheine) und wie viel berechnet ist
-(Rechnungen abzüglich Korrekturen). Gelieferte oder berechnete Positionen lassen sich nicht mehr entfernen. Den Stand
-je Position führen die Belege, die im Auftrag über **Beleg** entstehen, und ihre Folgebelege. Bei Artikeln mit
-[Bestand](#bestand-und-lagerplatz) steht darunter, wie viele auf Lager liegen, wo, und wie viele noch fehlen;
-**Einplanen …** druckt die fehlenden nach.
-
-**Mehr** (…) oben: **Projekt anlegen**, **Belege zuordnen …** und, solange kein Beleg ausgestellt ist,
-**Auftrag löschen …**.
+Ohne Positionen nimmt der **Auftragswert** die Auftragsbestätigung oder das jüngste Angebot, das nicht abgelehnt ist.
 
 #### Belege aus dem Auftrag
 
-**Beleg** (oben oder unter **Belege**) legt einen Entwurf an und öffnet ihn:
+**Beleg** legt den nächsten Entwurf an und füllt ihn mit dem, was noch offen ist:
 
-- **Angebot** und **Auftragsbestätigung:** alle Positionen, der Liefertermin als Leistungsdatum.
-- **Lieferschein:** was noch nicht geliefert ist.
-- **Rechnung über das Offene:** was noch nicht berechnet ist.
-- **Anzahlungsrechnung …:** **Anteil** vom Auftragswert (Vorgabe 30 %) oder **Betrag netto**; **Entwurf anlegen**
-  schreibt „Anzahlung zu Auftrag …“ als Position, aufgeteilt nach den Steuersätzen der Positionen.
-- **Teilrechnung …:** Die offenen Positionen sind angehakt, mit **Summe netto**; **Entwurf anlegen** berechnet, was
-  von den gewählten noch offen ist.
-- **Schlussrechnung** (sobald eine Anzahlungsrechnung ausgestellt ist): was noch nicht berechnet ist, die
-  ausgestellten Anzahlungsrechnungen des Auftrags abgesetzt (§ 14 Abs. 5 UStG, siehe [Angebote und
-  Rechnungen](#angebote-und-rechnungen)).
-- **Proformarechnung:** was noch nicht berechnet ist.
+- **Angebot** und **Auftragsbestätigung:** alle Positionen
+- **Lieferschein:** was noch nicht geliefert ist
+- **Rechnung über das Offene** und **Proformarechnung:** was noch nicht berechnet ist
+- **Anzahlungsrechnung …:** ein Anteil (vorgeschlagen 30 %) oder ein fester Betrag
+- **Teilrechnung …:** die Positionen, die du anhakst
+- **Schlussrechnung:** der Rest, die Anzahlungen schon abgezogen
 
-Jeder Beleg übernimmt Kunde, Ansprechpartner, Lieferanschrift, den Titel als Betreff, Bestellnummer, Auftragsnummer,
-Projekt- und Vertragsnummer und das erste Projekt des Auftrags. Ist schon alles geliefert bzw. berechnet, meldet
-FilMaNH das, statt einen leeren Beleg anzulegen. Folgebelege aus einem Beleg des Auftrags, etwa die Rechnung aus der
-Auftragsbestätigung, gehören ebenfalls dazu.
-
-**Belege** listet alle Belege des Auftrags mit Status und Betrag und nennt die Entwürfe; eine Sammelrechnung über
-mehrere Aufträge trägt **Sammelrechnung**. Der Rechtsklick bietet **Öffnen**, bei einem Lieferschein im Entwurf
-**Materialnachweis anhängen** und **Aus dem Auftrag nehmen**. **Belege zuordnen …** nimmt vorhandene Belege ohne
-Auftrag auf, die zum selben Kunden gehören; sie zählen in den Summen, den Stand je Position ändern sie nicht.
-**Eingangsrechnung erfassen** legt eine Ausgabe für diesen Auftrag an; Eingangsrechnungen stehen dann unter
-**Eingangsrechnungen** und zählen in der Nachkalkulation.
+Kunde, Bestellnummer, Lieferanschrift und Projekt kommen mit. Hast du schon Belege ohne Auftrag geschrieben, holt sie
+**Belege zuordnen …** im Menü **…** dazu. Sie zählen in den Summen mit, ändern aber den Stand der Positionen nicht.
+**Eingangsrechnung erfassen** ordnet dem Auftrag eine Ausgabe zu.
 
 #### Fertigung und Zeiten
 
-**Fertigung** zeigt die Projekte des Auftrags mit dem Stand ihrer Drucke (etwa „2 von 3 fertig · 1 läuft“) und oben
-die Zahl der Drucke. **Projekt anlegen** legt ein Projekt mit Titel und Kunde des Auftrags an und öffnet es;
-**Projekt zuordnen …** nimmt ein offenes Projekt auf, das noch zu keinem Auftrag gehört. Ein Projekt gehört zu
-höchstens einem Auftrag; **×** nimmt es heraus. Sind schon Drucke fertig, andere noch nicht, und ist noch nicht alles
-geliefert, steht **Teillieferung möglich** daneben.
+**Fertigung** zeigt die [Projekte](#10-projekte) des Auftrags und wie weit ihre Drucke sind. **Projekt anlegen**
+beginnt ein neues, **Projekt zuordnen …** nimmt ein vorhandenes. Sind die ersten Teile fertig, steht **Teillieferung
+möglich** da.
 
-**Zeiten:** **Tätigkeit** eintippen und **Starten**. Die Stoppuhr zählt weiter, auch wenn du die Seite verlässt oder
-FilMaNH beendest; **Stoppen** rundet auf volle Minuten auf. Je Auftrag läuft höchstens eine. **Zeit erfassen** trägt
-nachträglich ein: Datum, **Tätigkeit**, **Dauer** (1:30, 1,5 h oder Minuten), **abrechenbar** und **Stundensatz**,
-vorgegeben aus dem Auftrag bzw. den Einstellungen. Ein Doppelklick ändert einen Eintrag, **×** entfernt ihn.
+**Zeiten:** Tipp die Tätigkeit ein und klick auf **Starten**. Die Stoppuhr läuft weiter, auch wenn du FilMaNH beendest.
+**Stoppen** rundet auf volle Minuten auf. Vergessen? **Zeit erfassen** trägt nach.
 
-**Abrechnen (…)** macht aus allen offenen abrechenbaren Zeiten eine Rechnung im Entwurf: je Tätigkeit und Stundensatz
-eine Position in Stunden (ohne Tätigkeit „Arbeitszeit“), als Leistungszeitraum der erste bis letzte Tag. Abgerechnete
-Zeiten zeigen ihre Rechnung und lassen sich nicht mehr ändern; wird der Entwurf gelöscht, sind sie wieder offen.
+**Abrechnen** macht aus allen offenen abrechenbaren Zeiten eine Rechnung im Entwurf, je Tätigkeit eine Position.
+Löschst du den Entwurf, sind die Zeiten wieder offen.
 
 #### Nachkalkulation
 
 ![Nachkalkulation](bilder/45-nachkalkulation.png)
 
-**Nachkalkulation** stellt **Plan** und **Tatsächlich** gegenüber:
+Hat sich der Auftrag gelohnt? **Nachkalkulation** stellt **Plan** und **Tatsächlich** gegenüber:
 
-- **Erlös netto:** geplant der Auftragswert, tatsächlich das Berechnete.
-- Abzüglich **Material** (samt Fehldrucken) und **Strom und Maschine** aus den Drucken der Projekte, **Zukaufteile**
-  der Projekte und **Eingangsrechnungen** zum Auftrag (netto, für Kleinunternehmer brutto): **Deckungsbeitrag I**.
-- Abzüglich **Arbeit in Projekten** und **Zeiten am Auftrag**: **Deckungsbeitrag II**.
-- **Kosten:** im Plan aus den Kosten der Artikel in den Positionen – nur, wenn jede Position einen Artikel mit Kosten
-  hat.
-- **Marge:** Deckungsbeitrag geteilt durch den Erlös.
+- **Deckungsbeitrag I:** Erlös minus Material, Strom, Maschine, Zukaufteile und Eingangsrechnungen
+- **Deckungsbeitrag II:** davon noch deine Arbeit abgezogen, mit dem **Stundensatz für deine Arbeit** aus den
+  Einstellungen
+- **Marge:** was vom Erlös übrig bleibt
 
-Arbeit und Zeiten kosten den **Stundensatz für deine Arbeit** aus den Einstellungen, auch nicht abrechenbare Zeiten;
-ohne Stundensatz zählt Arbeitszeit nicht als Kosten. **Kosten über Plan** erscheint, wenn die Kosten den Plan um mehr
-als 10 % übersteigen, **Verlust**, wenn der tatsächliche Deckungsbeitrag unter null liegt. Sind nicht alle Drucke
-gebucht oder haben nicht alle Spulen einen Preis, steht „Unvollständig“ darunter. Den Deckungsbeitrag aller Aufträge
-zeigt [Umsatz](#umsatz).
+**Kosten über Plan** erscheint bei mehr als 10 % über dem Plan. Steht **Unvollständig** da, sind nicht alle Drucke gebucht,
+oder eine Spule hat keinen Preis. Plankosten gibt es nur, wenn jede Position ein Artikel mit Kosten ist.
 
 #### Dateien und Verlauf
 
-**Dateien:** **Datei hinzufügen …** hängt Zeichnungen, 3D-Dateien, Fotos oder die Bestellung des Kunden an, bis 25 MB
-je Datei. Sie liegen in der Datenbank und damit in jeder Sicherung. **Sichern …** legt eine Kopie ab, **×** entfernt
-die Datei.
-
-**Verlauf:** wann der Auftrag angelegt wurde, jeder Statuswechsel (automatisch oder von Hand), Belege, Projekte und
-Dateien, die dazukamen oder herausgenommen wurden, und abgerechnete Zeiten. Er lässt sich nicht ändern.
+**Dateien** nimmt Zeichnungen, 3D-Modelle, Fotos oder die Bestellung auf, bis 25 MB je Datei. Sie sind in jeder
+Sicherung dabei. Der **Verlauf** hält fest, was wann passiert ist, und lässt sich nicht ändern.
 
 #### Sammelrechnung
 
-Mehrere Lieferscheine eines Kunden, auch aus verschiedenen Aufträgen, lassen sich in einer Rechnung berechnen. In
-**Angebote** bietet der Rechtsklick auf einen ausgestellten, noch nicht berechneten Lieferschein **Sammelrechnung …**:
-Der Dialog zeigt alle noch nicht berechneten Lieferscheine dieses Kunden, der gewählte ist angehakt.
-**Rechnung anlegen** macht daraus eine Rechnung im Entwurf: je Lieferschein eine Überschrift „Lieferschein … vom …“
-mit seinen Positionen und, bei mehreren Positionen, einer Zwischensumme. Leistungszeitraum ist der Tag des ersten bis
-zum Tag des letzten Lieferscheins; Bestellnummer und Lieferanschrift kommen vom ersten. Jeder beteiligte Auftrag
-zählt seinen Anteil.
-
-Berechnete Lieferscheine tragen in der Liste **berechnet**, auch nach **Rechnung erstellen** aus einem Lieferschein.
-Wird die Rechnung gelöscht oder storniert, sind sie wieder offen.
+Mehrere Lieferscheine, eine Rechnung: Klick in **Angebote** mit rechts auf einen ausgestellten Lieferschein und wähle
+**Sammelrechnung …**. Hak die Lieferscheine an, die mitkommen sollen, auch aus anderen Aufträgen desselben Kunden.
+**Rechnung anlegen** macht daraus einen Entwurf, gegliedert nach Lieferscheinen. Sie tragen danach **berechnet**.
+Löschst oder stornierst du die Rechnung, sind sie wieder offen.
 
 #### Materialnachweis
 
-Zu einem Lieferschein, der zu einem Auftrag oder Projekt gehört, zeigt der Materialnachweis, womit gedruckt wurde: je
-fertigem Druck der Projekte (ohne Fehldrucke) Teil, Datum, Drucker, Hersteller, Material und Farbe, Spule, **Charge**
-und Verbrauch in Gramm, am Ende die Summe je Material. Das PDF trägt den Briefbogen, die Nummer des Lieferscheins und
-den Auftrag; die Charge kommt aus den Angaben der Spule.
-
-Im Lieferschein-Entwurf unter **Materialnachweis**: **Anhängen** legt ihn als Anlage an den Lieferschein (ein älterer
-Nachweis wird ersetzt), **Sichern …** speichert ihn als PDF. Bei einem ausgestellten Lieferschein:
-**Mehr** (…) › **Materialnachweis sichern …**.
+Braucht dein Kunde einen Nachweis, womit gedruckt wurde? Für Lieferscheine zu einem Auftrag oder Projekt listet
+FilMaNH je Druck Teil, Datum, Drucker, Material, Farbe, Spule und **Charge** auf. Im Entwurf hängt **Anhängen** ihn an
+den Lieferschein, **Sichern …** speichert ihn als PDF. Beim ausgestellten Lieferschein findest du ihn im Menü **…**.
+Die Charge kommt aus den Angaben deiner Spule.
 
 ### Angebote und Rechnungen
 
 ![Rechnungen](bilder/35-rechnungen.png)
 
-**Angebote** zeigt Angebote, Auftragsbestätigungen, Lieferscheine und Proformarechnungen, **Rechnungen** die
-Rechnungen und Rechnungskorrekturen, jeweils mit Summen, Filter und Jahr. Filter in **Rechnungen**: **Alle**,
-**Offen**, **Überfällig**, **Zu mahnen**, **Bezahlt**, **Entwürfe** und **Serien** (siehe
-[Serienrechnungen](#serienrechnungen)); in **Angebote**: **Alle**, **Offen**, **Angenommen** und **Entwürfe**.
-Spalten: **Nummer**, **Kunde**, **Datum**, **Fällig** bzw. **Gültig bis**, **Betrag** und **Status**. Neben dem Kunden
-stehen die Belegart (etwa Lieferschein oder Schlussrechnung), der Betreff und bei Lieferscheinen, die schon in einer
-Rechnung stehen, „berechnet“. Spalten sortieren wie bei den Kunden; die Suche findet auch Beträge und Kundennummern,
-unter der Liste stehen Anzahl, Summe und offener Betrag der gezeigten Belege.
-
-Der Rechtsklick auf einen Beleg bietet **Öffnen**, **PDF sichern …**, **Per E-Mail senden …**,
-**Zahlung eintragen …**, **Mahnen …**, **Kopie als Entwurf**, **Auftrag öffnen** bzw. **Auftrag anlegen** (siehe
-[Aufträge](#aufträge)), bei Entwürfen **Entwurf löschen** und bei ausgestellten Belegen **Stornieren**. Bei einem
-Lieferschein fasst **Sammelrechnung …** ihn mit weiteren offenen Lieferscheinen desselben Kunden zu einer Rechnung
-zusammen (**Rechnung anlegen**): je Lieferschein eine Überschrift, bei mehreren Positionen eine Zwischensumme, als
-Leistungszeitraum der erste bis letzte Lieferschein. Die Lieferscheine gelten dann als berechnet, bis die Rechnung
-gelöscht oder storniert ist.
-
-Neben dem Status einer gemahnten Rechnung steht die letzte Mahnstufe, bei einer Überzahlung „Guthaben“; **Zu mahnen**
-zeigt überfällige Rechnungen, deren letzte Mahnfrist verstrichen ist. **+** wählt die Belegart: in **Angebote**
-**Neues Angebot**, **Neue Auftragsbestätigung**, **Neuer Lieferschein** oder **Neue Proformarechnung**, in
-**Rechnungen** **Neue Rechnung** oder **Neue Serie …**. ⌘N bzw. Strg+N beginnt gleich ein Angebot bzw. eine Rechnung.
-Rechnungskorrekturen entstehen aus einer Rechnung.
+**Angebote** enthält alles vor der Rechnung: Angebote, Auftragsbestätigungen, Lieferscheine und Proformarechnungen.
+**Rechnungen** enthält Rechnungen, Korrekturen und Serien. **+** legt an, ein Klick mit rechts zeigt, was mit einem
+Beleg geht. **Zu mahnen** zeigt überfällige Rechnungen, bei denen auch die letzte Mahnfrist vorbei ist.
 
 #### Entwurf
 
 ![Neue Rechnung](bilder/36-rechnung.png)
 
-Ein neuer Beleg ist ein **Entwurf** und wird beim Tippen gespeichert; rechts steht die Vorschau des PDFs.
+Ein neuer Beleg ist ein **Entwurf**. Er wird beim Tippen gespeichert, rechts siehst du das PDF. Du kannst ihn jederzeit
+ändern oder löschen.
 
-- **Kunde:** Tippen sucht nach Name, Nummer, Ort oder E-Mail, ohne Eingabe stehen die zuletzt genutzten Kunden oben;
-  ein neuer Name lässt sich gleich als Kunde anlegen. **Ohne Kundendaten** trägt die Anschrift nur im Beleg ein, **Für
-  diesen Beleg ändern** passt sie nur hier an. Der Beleg übernimmt Anschrift, Steuerfall, Sprache und Zahlungsziel des
-  Kunden und seine Konditionen: Skonto, Rabatt, Netto- oder Bruttopreise, die Lieferanschrift mit **Vorgabe für neue
-  Belege** und bei Zahlung per Lastschrift das gültige Mandat. Ein anderer Kunde setzt sie neu.
-- **Ansprechpartner** (Firmen mit Ansprechpartnern): einer davon oder **ohne**. Er steht in der Anschrift und in der
-  E-Rechnung; die E-Mail zu Angeboten, Auftragsbestätigungen, Lieferscheinen und Proformarechnungen geht an seine
-  Adresse.
-- **Datum:** Rechnungen und Korrekturen tragen das Datum des Ausstellens; ein älterer Entwurf rückt auf heute, das
-  Zahlungsziel und der Tag der Lastschrift mit. Angebote, Auftragsbestätigungen, Lieferscheine und Proformarechnungen lassen sich frei datieren.
-  **Leistungsdatum** als **Tag** oder **Zeitraum** (beim Lieferschein **Lieferdatum**), bei Angeboten **Gültig** in
-  Tagen.
-- **Art** (Rechnung): **Rechnung**, **Anzahlungsrechnung**, **Teilrechnung** oder **Schlussrechnung** (siehe
-  [Anzahlung und Schlussrechnung](#anzahlung-und-schlussrechnung)).
-- **Zahlung** (Rechnung): **Noch offen** mit **Zahlbar** in Tagen und bei Bedarf **Skonto** mit Satz und Frist; die
-  Rechnung nennt Datum und Betrag mit Abzug. Schon bezahlt: **Bar erhalten, in der Kasse erfasst**, **Per Karte
-  erhalten**, **Online erhalten, z. B. PayPal** oder **Per Überweisung erhalten** – die Rechnung bestätigt dann den
-  Erhalt statt ein Zahlungsziel zu nennen und ist mit dem Ausstellen bezahlt. Bar steht die Zahlung danach mit dem
-  Konto **Kasse** an der Rechnung. FilMaNH ist keine Kasse und führt kein Kassenbuch: Bareinnahmen erfasst du in
-  deiner Kasse, die Rechnung hält nur fest, dass das Geld dort angekommen ist.
-- **Verzugshinweis** (Rechnung an Privatkunden in Deutschland): der Hinweis nach § 286 Abs. 3 BGB, vorgegeben aus den
-  Firmendaten, hier für diese Rechnung abschaltbar.
-- **Betreff**, **Bestellnummer** des Kunden, **Steuer** (mit Umsatzsteuer, Kleinunternehmer, innergemeinschaftliche
-  Lieferung, Steuerschuldnerschaft des Leistungsempfängers, Ausfuhr oder **Leistung außerhalb der EU, nicht
-  steuerbar**, etwa eine Konstruktion für eine Firma in der Schweiz, oder **Fernverkauf EU, Steuer des
-  Bestimmungslands** – der passende Hinweis kommt auf den Beleg), **Sprache** und **Projekt**.
-- **Preise:** **Netto** oder **Brutto**. Mit Brutto gibt man Preise inklusive Umsatzsteuer ein; der Betrag bleibt auf
-  den Cent stehen, der Beleg zeigt darunter Netto und enthaltene Umsatzsteuer. Beim Umschalten rechnet FilMaNH die
-  Preise um.
+- **Kunde:** Tipp Name, Nummer oder Ort. Einen neuen legst du gleich mit an. **Ohne Kundendaten** schreibt die Anschrift
+  nur in diesen Beleg. Mit dem Kunden kommen seine Konditionen.
+- **Datum:** Rechnungen tragen immer den Tag, an dem du sie ausstellst. **Leistungsdatum** ist ein Tag oder ein
+  Zeitraum.
+- **Zahlung:** **Noch offen** mit Zahlungsziel und auf Wunsch Skonto. Hat der Kunde schon bezahlt, wähl den Weg, dann
+  bestätigt die Rechnung den Erhalt.
+- **Steuer:** FilMaNH wählt den Steuerfall nach Land und USt-IdNr. und schreibt den passenden Hinweis auf den Beleg,
+  z.B. bei Lieferungen in die EU, Steuerschuldnerschaft des Leistungsempfängers oder Ausfuhr. Ware in Länder außerhalb
+  der EU, auch in die Schweiz, ist eine Ausfuhr. Für reine Leistungen dorthin, z.B. eine Konstruktion, wähl **Leistung
+  außerhalb der EU, nicht steuerbar**.
+- **Preise:** **Netto** oder **Brutto**. Beim Umschalten rechnet FilMaNH um.
 
-**Fernverkauf in der EU (OSS):** Ist unter Einstellungen › **Firma** der Schalter **Fernverkauf in der EU** an (nur
-mit Umsatzsteuer), gibt es den Steuerfall **Fernverkauf EU, Steuer des Bestimmungslands**; neue Belege an Kunden ohne
-USt-IdNr. in einem anderen EU-Land beginnen damit. Die Positionen nehmen die Steuersätze des Bestimmungslands, ein
-Satz, den es dort nicht gibt, wird zu dessen Regelsatz. Firmen mit USt-IdNr. bekommen stattdessen eine
-innergemeinschaftliche Lieferung. Lieferschwelle und Meldung stehen unter **Steuer** › **OSS**.
+**Bar bezahlt?** FilMaNH ist keine Kasse und führt kein Kassenbuch. Bareinnahmen erfasst du in deiner Kasse. Die
+Rechnung hält nur fest, dass das Geld dort angekommen ist.
 
 #### Positionen
 
 ![Angebot mit Überschrift und Bedarfsposition](bilder/46-angebot-positionen.png)
 
-- **Positionen** mit **Menge**, **Einheit**, **Einzelpreis netto** (bzw. **Einzelpreis brutto**) und bei Bedarf
-  eigenem Steuersatz; **Rabatt** unter den Summen gilt für alles. Enter im Preis der letzten Position beginnt eine
-  neue. **Mehr** (…) neben einer Position oder der Rechtsklick: **Nach oben**, **Nach unten**, **Duplizieren**,
-  **Position darunter einfügen** und **Position entfernen**; eine entfernte Position holt **Widerrufen** zurück.
-- **Vorschläge:** Beim Tippen der Bezeichnung schlägt FilMaNH zuerst Artikel vor (Name, Nummer oder EAN), dann
-  Positionen früherer Belege mit Einheit und Preis; ↓ und Enter übernehmen. Ein Artikel bringt Preis, Einheit,
-  Steuersatz, Artikelnummer, GTIN, Warennummer und Ursprung mit; bei Staffelpreisen folgt der Preis der Menge, solange
-  er nicht von Hand geändert ist. **Als Artikel anlegen …** im Menü macht aus der Position einen Artikel (siehe
-  [Artikel](#artikel)).
-- **Weitere Zeilen** (⌄ neben **Position hinzufügen**) oder **Überschrift darunter einfügen**, **Text darunter
-  einfügen**, **Zwischensumme darunter einfügen** und **Seitenumbruch darunter einfügen** im Menü: Eine
-  **Überschrift** gliedert die Positionen, ein **Text** steht als Absatz ohne Preis, eine **Zwischensumme** addiert
-  die Positionen seit der letzten Überschrift oder Zwischensumme, ein **Seitenumbruch** beginnt im PDF eine neue
-  Seite. Nummern bekommen nur Positionen. **Zeile entfernen** löscht eine solche Zeile.
-- **Rabatt, Artikelnummer …** im Menü einer Position öffnet **Rabatt** in Prozent nur für diese Position,
-  **Artikelnummer**, **GTIN**, **Warennummer** (Zolltarifnummer) und **Ursprung** (Land). Rabatt, Artikelnummer,
-  Warennummer und Ursprung stehen auf dem Beleg unter der Bezeichnung, alles zusammen in der E-Rechnung. **Weitere
-  Angaben entfernen** löscht diese Angaben wieder.
-- **Bedarfsposition** (auf Wunsch zusätzlich) und **Alternativposition** (statt einer anderen) gibt es nur im Angebot,
-  im Menü einer Position; **Feste Position** nimmt das zurück. Sie zählen nicht zur Summe: Der Beleg zeigt sie mit
-  „(optional)“ bzw. „(Alternative)“ und grauem Betrag, darunter den Hinweis, dass sie nicht in der Summe enthalten
-  sind. Wird aus dem Angebot eine Auftragsbestätigung, ein Lieferschein, eine Rechnung oder eine Proformarechnung,
-  fragt FilMaNH **Welche Bedarfs- und Alternativpositionen übernehmen?**: Die angehakten werden feste Positionen, die
-  übrigen fallen weg. **Kopie als Entwurf** behält sie.
-- **Texte:** **Einleitung** und **Schluss**. Gibt es unter Einstellungen › **Firma** › **Textvorlagen** eigene
-  Vorlagen für diese Belegart und Sprache, wählt das Menü daneben eine davon oder die **Vorgabe**; sie gilt auch für
-  die E-Mail. **{ }** fügt einen Platzhalter ein, etwa `{Anrede}` oder `{Fällig}`; gefüllt wird er beim Ausstellen.
+Beim Tippen schlägt FilMaNH Artikel und frühere Positionen vor, ↓ und Enter übernehmen. Enter im Preis der letzten Zeile
+beginnt die nächste.
+
+Das Menü **…** neben jeder Position bietet mehr:
+
+- **Rabatt, Artikelnummer …:** Rabatt nur für diese Position, dazu Angaben für E-Rechnung und Zoll. Ein **Rabatt** unter
+  den Summen gilt für den ganzen Beleg.
+- **Überschrift, Text, Zwischensumme, Seitenumbruch:** Gliedern längere Belege.
+- **Bedarfsposition** (auf Wunsch zusätzlich) und **Alternativposition** (statt einer anderen): Nur im Angebot. Der
+  Kunde sieht den Preis, in der Summe zählen sie nicht. Machst du aus dem Angebot eine Rechnung, fragt FilMaNH, welche
+  davon dazugehören.
+- **Als Artikel anlegen …:** Merkt sich die Position fürs nächste Mal.
+
+**Texte:** Einleitung und Schluss kommen aus den [Textvorlagen](#textvorlagen) und lassen sich im Beleg ändern.
 
 #### Weitere Angaben
 
-**Angabe hinzufügen** unter den Texten ergänzt den Entwurf; × entfernt eine Angabe wieder.
+**Angabe hinzufügen** unter den Texten holt dazu, was nicht jeder Beleg braucht:
 
-- **Lieferanschrift:** abweichende Anschrift, auf Wunsch über **Anschrift des Kunden wählen …** aus den
-  Lieferanschriften des Kunden. Sie steht auf dem Beleg unter dem Titel und in der E-Rechnung.
-- **Bezüge:** **Unsere Auftragsnummer**, **Projekt**, **Vertrag** und bei Rechnungen und Korrekturen **Lieferschein**;
-  sie stehen im Infoblock und in der E-Rechnung.
-- **Fremdwährung:** **Währung** (etwa CHF, USD oder GBP) und **Kurs** als „1 EUR = …“ mit **Quelle**. Rechnungen,
-  Korrekturen und Proformarechnungen mit Umsatzsteuer brauchen den Kurs; der Beleg nennt ihn und die Umsatzsteuer
-  zusätzlich in Euro (§ 16 Abs. 6 UStG). GiroCode, Lastschrift und Kleinbetragsrechnung gibt es nur in Euro.
-- **SEPA-Lastschrift** (Rechnung mit **Noch offen**): **Mandatsreferenz**, **Mandat vom**, **Kontoinhaber**, IBAN,
-  BIC, **Einzug am** (vorgeschlagen: Belegdatum plus **Vorlauf der Lastschrift** aus Einstellungen › **Firma**),
-  **Firmenlastschrift** und **Gläubiger-ID** aus den Firmendaten. Die Rechnung kündigt den Einzug mit Betrag, Tag,
-  gekürzter IBAN, Mandatsreferenz und Gläubiger-ID an, ohne GiroCode. Zahlt der Kunde per Lastschrift und hat ein
-  gültiges Mandat, steht es in neuen Rechnungen für ihn schon drin (mit Gläubiger-ID in den Firmendaten). Die Datei
-  für die Bank entsteht unter [Zahlungen](#zahlungen).
-- **Versand und Zoll:** **Versandart**, **Sendungsnummer**, **Packstücke**, **Gewicht** netto und brutto in kg,
-  **Incoterms** mit Ort, **Grund der Ausfuhr** und **EORI-Nummer** (aus den Firmendaten). Sie stehen in einer Zeile
-  unter den Positionen. Ein Lieferschein übernimmt sie aus dem Beleg, aus dem er entsteht, und gibt sie an die
-  Rechnung daraus weiter.
-- **Anlagen:** **Datei anhängen …** nimmt PDF, PNG, JPEG, CSV, XLSX oder ODS, höchstens 20 Dateien, je Datei bis
-  10 MB, zusammen bis 20 MB. Der Beleg nennt sie unter den Positionen; beim Ausstellen bettet FilMaNH sie ins PDF ein,
-  bei Rechnungen und Korrekturen auch in die E-Rechnung.
+- **Lieferanschrift**, wenn sie abweicht
+- **Bezüge:** Auftragsnummer, Projekt, Vertrag oder Lieferschein
+- **Fremdwährung:** Währung und Kurs mit Quelle. Die Umsatzsteuer steht dann zusätzlich in Euro auf dem Beleg (§ 16
+  Abs. 6 UStG). GiroCode, Lastschrift und Kleinbetragsrechnung gibt es nur in Euro.
+- **SEPA-Lastschrift**, siehe [Lastschriften](#lastschriften)
+- **Versand und Zoll:** Versandart, Sendungsnummer, Gewicht, Incoterms, EORI-Nummer
+- **Anlagen:** PDF, Bilder, CSV, XLSX oder ODS. Höchstens 20 Dateien, je 10 MB, zusammen 20 MB. Sie stecken danach im
+  PDF und in der E-Rechnung.
 
 #### Anzahlung und Schlussrechnung
 
-**Art** im Entwurf einer Rechnung; Einleitung und Schluss wechseln mit, solange sie nicht geändert sind. Anzahlungs-,
-Teil- und Schlussrechnungen teilen sich den Nummernkreis der Rechnungen. Aus einem Auftrag entstehen sie direkt (siehe
-[Aufträge](#aufträge)).
+Bei größeren Aufträgen rechnest du in Etappen ab. Im Entwurf wählst du die **Art**, aus einem
+[Auftrag](#belege-aus-dem-auftrag) entstehen diese Rechnungen direkt.
 
-- **Anzahlungsrechnung:** vor der Leistung; der Beleg vermerkt, dass mit der Schlussrechnung abgerechnet wird.
-- **Teilrechnung:** für einen fertigen Teil der Leistung; sie wird in der Schlussrechnung nicht abgezogen.
-- **Schlussrechnung:** **Anzahlung absetzen …** unter den Summen wählt ausgestellte Anzahlungsrechnungen desselben
-  Kunden in derselben Währung. Der Beleg zieht jede mit Nummer, Datum, Netto und Umsatzsteuer ab und nennt
-  **Noch zu zahlen**; Skonto, GiroCode, Lastschrift und E-Rechnung beziehen sich auf diesen Rest. Eine
-  Schlussrechnung wird als **Noch offen** ausgestellt.
+- **Anzahlungsrechnung:** Geld vor der Leistung.
+- **Teilrechnung:** Für einen Teil, der schon fertig ist. In der Schlussrechnung wird sie nicht abgezogen.
+- **Schlussrechnung:** **Anzahlung absetzen …** zieht die Anzahlungen mit Nummer, Datum und Steuer ab. **Noch zu
+  zahlen** nennt den Rest.
 
 #### Proformarechnung und Lieferschein
 
-- **Proformarechnung:** steht in **Angebote**, mit eigenem Nummernkreis (Vorgabe PF-2026-0001). Sie trägt den Hinweis
-  „keine Rechnung im Sinne des Umsatzsteuergesetzes, nur für Zollzwecke, nicht zahlbar“, hat kein Zahlungsziel und
-  keine E-Rechnung. Angaben für den Zoll: **Versand und Zoll** unter **Angabe hinzufügen** und je Position Warennummer
-  und Ursprung. Aus einem Angebot oder einer Auftragsbestätigung **Proformarechnung erstellen**, aus ihr **Rechnung
-  erstellen** oder **Lieferschein erstellen**.
-- **Lieferschein:** Positionen und Mengen ohne Preise, Rabatte, Zwischensummen und Summen, dazu **Lieferdatum** und,
-  wenn eingetragen, **Versand und Zoll**. Die Preise im Entwurf gehen in die Rechnung daraus über. Gehört der
-  Lieferschein zu einem Auftrag oder Projekt, hängt **Anhängen** in der Zeile **Materialnachweis** den Nachweis an
-  (Hersteller, Material, Farbe, Charge und Spule je gedrucktem Teil), **Sichern …** speichert ihn als PDF.
+**Proformarechnung:** Für den Zoll, nicht zum Bezahlen. Sie hat eine eigene Nummer und keine E-Rechnung. Trag **Versand
+und Zoll** ein und je Position Warennummer und Ursprung.
+
+**Lieferschein:** Positionen und Mengen ohne Preise. Hast du im Entwurf welche eingetragen, übernimmt sie später die
+Rechnung.
 
 #### Ausstellen
 
-**Vor dem Ausstellen** listet, was noch fehlt, z.B. die USt-IdNr. des Kunden bei einer Lieferung in die EU. Eine
-Kleinbetragsrechnung bis 250 € brutto (Österreich 400 €) braucht keinen Empfänger; ohne Empfänger trägt sie keine
-E-Rechnungsdaten. Das gilt nur in Euro und mit **Mit Umsatzsteuer** oder **Kleinunternehmer, ohne Umsatzsteuer**,
-nicht für Schlussrechnungen, Lastschriften und Fernverkäufe (OSS, § 33 S. 3 UStDV).
+**Vor dem Ausstellen** listet auf, was noch fehlt, z.B. die USt-IdNr. bei einer Lieferung in die EU.
 
-**Ausstellen** zeigt zur Kontrolle Nummer, Empfänger, Datum, Betrag und Zahlung, vergibt dann die Nummer und schreibt
-den Beleg fest: Danach lässt er sich weder ändern noch löschen. Dabei füllt FilMaNH die Platzhalter in Einleitung und
-Schluss und legt das PDF im Briefbogen von heute ab, bei Rechnungen und Korrekturen mit E-Rechnung; Anlagen sind
-eingebettet. Eine schon bezahlte Rechnung bekommt ihre Zahlung gleich dazu. Ein Lastschriftmandat aus der Kundenakte
-muss noch gültig sein. Wird aus einem Angebot eine Auftragsbestätigung oder Rechnung ausgestellt, steht das Angebot
-auf **Angenommen**. Eine falsche Rechnung korrigiert eine **Rechnungskorrektur**; deckt sie den ganzen Betrag, steht
-die Rechnung auf **Storniert** (siehe [Stornieren](#stornieren)).
+**Ausstellen** zeigt zur Kontrolle Nummer, Empfänger, Datum und Betrag. Danach ist der Beleg fest: Er lässt sich weder
+ändern noch löschen, und das PDF bleibt, wie es ist. Hast du dich vertan, hilft [Stornieren](#stornieren).
+
+**Kleinbetragsrechnungen** bis 250 € brutto (Österreich 400 €) brauchen keinen Empfänger. Ohne ihn enthalten sie keine
+E-Rechnung. Das gilt nur in Euro und nur mit Umsatzsteuer oder als Kleinunternehmer, nicht für steuerfreie Lieferungen
+ins Ausland, Schlussrechnungen, Lastschriften und Fernverkäufe.
 
 #### Ausgestellte Belege
 
-- **PDF** sichert das PDF.
-- **E-Mail** öffnet die fertige Mail mit Betreff und Text aus der Textvorlage in der Sprache des Belegs und dem PDF im
-  Anhang; **Senden** verschickt sie über dein [Postfach](#e-mail) und markiert den Beleg als versendet. Rechnungen und
-  Korrekturen gehen an die Rechnungs-E-Mail des Kunden mit ihren Kopie-Empfängern, andere Belege an den gewählten
-  Ansprechpartner, sonst an die E-Mail des Kunden. Behörden und Kunden mit Versand **E-Mail mit XRechnung** bekommen
-  zusätzlich die XRechnung. Ohne Postfach öffnet sich dein Mailprogramm, abschicken musst du dort selbst; kann es
-  keinen Anhang übernehmen, öffnet sich eine leere Mail und der Ordner mit der Datei.
-- **Bezahlt …** trägt eine Zahlung mit Datum, Betrag, **Zahlungsweg** und **Konto** ein, auch Teilzahlungen; in der
-  Skontofrist schlägt **Mit Skonto: …** den Betrag mit Abzug vor. Geht er bis zur Frist ein, ist die Rechnung bezahlt.
-  Ist nach dem Zahlungsziel noch etwas offen, steht die Rechnung auf **Überfällig**; ein Angebot nach seinem Ablauf
-  auf **Abgelaufen**.
-- **Mahnen …** erscheint, sobald eine Rechnung überfällig ist (siehe [Mahnungen](#mahnungen)).
-- Unter **Mehr** (…): aus einem Angebot **Auftragsbestätigung erstellen**, **Lieferschein erstellen**, **Rechnung
-  erstellen** oder **Proformarechnung erstellen** (aus einer Auftragsbestätigung die letzten drei), aus einem
-  Lieferschein **Rechnung erstellen**, aus einer Rechnung **Rechnungskorrektur erstellen** oder **Lieferschein
-  erstellen**; außerdem **Kopie als Entwurf**, bei Rechnungen der Art **Rechnung** **Als Serie anlegen …** (siehe
-  [Serienrechnungen](#serienrechnungen)), bei Rechnungen und Korrekturen **XRechnung sichern …**, bei Lieferscheinen
-  **Materialnachweis sichern …**, bei Angeboten und Auftragsbestätigungen **Auftrag anlegen**, bei Angeboten
-  **Angenommen**, **Abgelehnt** und **Wieder offen**, **Als versendet markieren**, **Mahnen …**, **Ausgleich ohne
-  Zahlung …**, bei einem Guthaben **Guthaben erstatten …** und **Mit anderer Rechnung verrechnen …** (siehe
-  [Zahlungen](#zahlungen)) und zuletzt **Stornieren**.
-- **Verlauf:** wann der Beleg ausgestellt, versendet, bezahlt, gemahnt oder storniert wurde und welche Folgebelege
-  daraus entstanden sind, dazu Serie, Auftrag und eingereichte Lastschriften. Er lässt sich nicht ändern.
-- **Notiz:** nur für dich, nicht auf dem Beleg.
-- **Aufbewahren bis:** Ende der gesetzlichen Frist – in Deutschland 8 Jahre für Rechnungen und Korrekturen, 6 Jahre
-  für Angebote, Auftragsbestätigungen und Proformarechnungen, in Österreich 7 Jahre, jeweils ab Ende des Jahres.
-  Lieferscheine müssen in Deutschland nur bis zur Rechnung aufbewahrt werden und haben keine Angabe. Löschen lassen
-  sich ausgestellte Belege ohnehin nicht.
+- **PDF** sichert den Beleg.
+- **E-Mail** öffnet die fertige Mail mit dem PDF im Anhang. Behörden und Kunden mit **E-Mail mit XRechnung** bekommen
+  die XRechnung dazu.
+- **Bezahlt …** trägt die [Zahlung](#zahlungen-an-der-rechnung) ein, auch in Teilen.
+- **Mahnen …** erscheint, sobald eine Rechnung überfällig ist, siehe [Mahnungen](#mahnungen).
+
+Im Menü **…** machst du aus einem Beleg den nächsten: aus dem Angebot eine Auftragsbestätigung oder Rechnung, aus der
+Rechnung einen Lieferschein. Dort findest du auch **Kopie als Entwurf**, **XRechnung sichern …** und bei Angeboten
+**Angenommen** und **Abgelehnt**. Stellst du aus einem Angebot eine Auftragsbestätigung oder Rechnung aus, gilt es von
+selbst als angenommen.
+
+Der **Verlauf** zeigt, wann der Beleg ausgestellt, versendet, bezahlt oder gemahnt wurde. **Aufbewahren bis** nennt das
+Ende der gesetzlichen Frist, siehe [Archiv](#archiv).
 
 ### Stornieren
 
-Ausgestellte Belege werden nie gelöscht, ihre Nummern bleiben lückenlos. **Stornieren** unter **Mehr** (…) oder im
-Rechtsklick:
+Ausgestellte Belege werden nie gelöscht, ihre Nummern bleiben lückenlos. Stattdessen gibt es **Stornieren** im Menü
+**…**.
 
-- **Rechnung:** **Stornieren …** zeigt Nummer der Korrektur, Kunde und Betrag; **Grund** ist freiwillig und steht auf
-  der Korrektur. **Rechnung stornieren** stellt sofort eine Rechnungskorrektur über den ganzen Betrag mit Bezug auf die
-  Rechnung aus; die Rechnung steht danach auf **Storniert**. Schon Gezahltes steht auf der Korrektur als Erstattung,
-  **Erstattet …** trägt die Rückzahlung ein. Gibt es zur Rechnung schon eine Korrektur über einen Teil, wird der Rest
-  ebenfalls als **Rechnungskorrektur** erfasst. Zusammen dürfen die Korrekturen den Rechnungsbetrag nicht übersteigen.
-- **Angebot, Auftragsbestätigung, Lieferschein, Proformarechnung:** stehen danach auf **Storniert**. **Widerrufen** in
-  der Meldung stellt den Stand davor wieder her, **Wieder offen** unter **Mehr** setzt den Beleg auf offen.
+- **Rechnung:** FilMaNH stellt sofort eine Rechnungskorrektur über den ganzen Betrag aus. Hat der Kunde schon gezahlt,
+  steht das als Erstattung darauf. **Erstattet …** trägt ein, dass du das Geld zurückgegeben hast.
+- **Nur ein Teil ist falsch?** **Rechnungskorrektur erstellen** im Menü **…** korrigiert einzelne Positionen.
+- **Anzahlungsrechnung:** Hat eine Schlussrechnung sie schon abgezogen, stornierst du zuerst diese.
+- **Angebot, Auftragsbestätigung, Lieferschein und Proformarechnung** stehen danach auf **Storniert**. **Wieder offen**
+  macht das rückgängig.
 
 ### Serienrechnungen
 
 ![Serie](bilder/47-serien.png)
 
-Wiederkehrende Rechnungen, etwa für einen Wartungsvertrag, legt FilMaNH nach Plan an. **Rechnungen** › **Serien**
-listet sie mit **Kunde**, **Rhythmus**, **Nächste** (Termin), **Betrag** je Rechnung und **Status** (**läuft**,
-**pausiert**, **beendet**), darunter die laufenden Serien netto im Monat. Daneben stehen Entwürfe, die noch zu prüfen
-sind, und **Problem**, wenn die letzte Rechnung nicht ausgestellt werden konnte.
+Für alles, was regelmäßig kommt, etwa einen Wartungsvertrag. Am schnellsten geht es mit einer Rechnung, die es schon
+gibt: im Menü **…** **Als Serie anlegen …**. Leer beginnst du in **Rechnungen** mit **+** › **Neue Serie …**.
 
-Eine Serie entsteht aus einer ausgestellten Rechnung mit **Mehr** (…) › **Als Serie anlegen …** – eine Kopie der
-Rechnung mit ihren Anlagen wird zur Vorlage – oder leer über **+** › **Neue Serie …** in **Rechnungen** (auch in der
-Befehlspalette, ⌘K) mit **Kunde**; die Positionen kommen dann über **Vorlage bearbeiten** hinein:
+Leg fest, wie oft, ab wann und bis wann. Rechts siehst du die nächsten Termine. Wichtig ist diese Wahl:
 
-- **Name**, vorgeschlagen aus Betreff oder Kunde.
-- **Rhythmus:** **Wöchentlich**, **Alle 2 Wochen**, **Alle 4 Wochen**, **Monatlich**, **Alle 2 Monate**,
-  **Vierteljährlich**, **Halbjährlich** oder **Jährlich**. Beginnt die Serie am Monatsletzten, bleibt jeder Termin am
-  Monatsletzten.
-- **Erster Termin:** vorgeschlagen der nächste Monatserste. Liegt er zurück, entsteht nur die Rechnung für den
-  laufenden Zeitraum, nicht für alle vergangenen.
-- **Ende:** **Offen**, **Am Datum** mit **Letzter Termin** oder **Nach Anzahl** mit der Zahl der **Rechnungen**.
-- **Leistungszeitraum:** **Ab dem Termin (im Voraus)** – vom Termin bis vor den nächsten –, **Bis zum Termin
-  (nachträglich)** – vom vorigen Termin bis vor diesen – oder **Am Rechnungsdatum**.
-- **Fällige Rechnungen:** **Als Entwurf prüfen** oder **Gleich ausstellen**.
-- **Notiz:** nur für dich.
+- **Als Entwurf prüfen:** Du siehst jede Rechnung, bevor sie rausgeht.
+- **Gleich ausstellen:** FilMaNH stellt sie selbst aus.
 
-Rechts stehen unter **Nächste Termine** die nächsten fünf Termine mit Leistungszeitraum; liegt der erste heute oder
-davor, steht dort „Die erste Rechnung entsteht sofort.“ `{Leistungszeitraum}`, `{Monat}`, `{Quartal}` und `{Jahr}` in
-Betreff und Positionen der Vorlage füllt FilMaNH mit dem Zeitraum der jeweiligen Rechnung: „Wartung {Monat}“ wird zu
-„Wartung Dezember 2026“, `{Quartal}` zu „4. Quartal 2026“. Monat, Quartal und Jahr richten sich nach dem Beginn des
-Leistungszeitraums. Platzhalter in Einleitung und Schluss füllt das Ausstellen.
+Schreib `{Monat}`, `{Quartal}`, `{Jahr}` oder `{Leistungszeitraum}` in Betreff oder Positionen, und FilMaNH setzt den
+Zeitraum ein. Aus „Wartung {Monat}“ wird „Wartung Dezember 2026“.
 
-Fällige Termine legt FilMaNH 90 Sekunden nach dem Start und dann stündlich an, je Termin eine Rechnung. Sie trägt das
-Datum des Tages, an dem sie entsteht, und ein Zahlungsziel mit so vielen Tagen wie in der Vorlage. Anschrift und
-Lastschriftmandat kommen jedes Mal frisch aus den Kundendaten, Ansprechpartner, Lieferanschrift und Anlagen aus der
-Vorlage. War FilMaNH aus, holt es verpasste Termine nach, je Serie bis zu 24 auf einmal, den Rest eine Stunde später.
-Scheitert mit **Gleich ausstellen** das Ausstellen, bleibt die Rechnung als Entwurf und die Serie zeigt **Zuletzt
-nicht ausgestellt** mit dem Grund. Lässt sich aus der Vorlage keine Rechnung anlegen, etwa weil der Kunde gesperrt
-ist, hält FilMaNH die Serie an (**Angehalten**).
+**War FilMaNH aus,** holt es verpasste Termine nach. Anschrift und Lastschriftmandat kommen jedes Mal frisch vom Kunden.
+Klappt etwas nicht, bleibt die Rechnung ein Entwurf, oder die Serie hält an. Beides meldet die Übersicht.
 
-Die Seite einer Serie zeigt **Nächste Rechnung**, Betrag je Rechnung, **Angelegt** und **Ausgestellt**, darunter die
-**Rechnungen** der Serie, **Nächste Termine**, **Einstellungen** (**Ändern …**) und den **Verlauf**.
-
-- **Vorlage bearbeiten** öffnet die Vorlage wie einen Entwurf, ohne Datum und Leistungsdatum; sie wird nie
-  ausgestellt.
-- **Jetzt anlegen** zieht den nächsten Termin vor; der übernächste rückt nach.
-- **Pausieren** überspringt die Termine bis **Fortsetzen**; fortgesetzt wird ab heute.
-- **Mehr** (…): **Einstellungen …**, **Beenden** und **Serie löschen …**. Löschen entfernt die Vorlage; angelegte
-  Rechnungen bleiben, offene Entwürfe als gewöhnliche Entwürfe.
-- Ändern sich **Erster Termin** (dann **Termine ab**) oder **Rhythmus** einer Serie mit Rechnungen, geht es ab heute
-  im neuen Takt weiter. Ein späteres **Ende** setzt eine beendete Serie fort.
-
-Entwürfe aus Serien zählen am Menüpunkt **Rechnungen** mit. Die Übersicht meldet Serienrechnungen zum Prüfen
-(**Prüfen**) und angehaltene Serien (**Ansehen**); der Menüpunkt wird dann rot. Mit **Mitteilungen** (Einstellungen ›
-**Allgemein**) kommt eine Mitteilung, wenn Rechnungen angelegt wurden oder eine Serie angehalten ist. Ist die Station
-das Hauptgerät, legt sie die fälligen Rechnungen an und meldet sie an der Station und in den Handy-Apps; der Rechner
-zeigt und bearbeitet die Serien wie gewohnt.
+Auf der Seite der Serie änderst du die Vorlage und die Einstellungen. **Jetzt anlegen** zieht den nächsten Termin vor,
+**Pausieren** überspringt Termine bis **Fortsetzen**. Löschst du die Serie, bleiben ihre Rechnungen erhalten.
 
 ### Zahlungen
 
 ![Zahlungen](bilder/48-zahlungen.png)
 
-**Zahlungen** in der Seitenleiste hat die Reiter **Kontoauszug**, **Offene Posten**, **Mahnlauf** (siehe
-[Mahnungen](#mahnungen)) und **Lastschriften**. Die Zahl daneben nennt überfällige Rechnungen, für die keine Mahnfrist
-mehr läuft.
+Wer hat bezahlt? Am schnellsten beantwortet das dein Kontoauszug. Die Zahl neben **Zahlungen** in der Seitenleiste nennt
+überfällige Rechnungen, die du mahnen könntest.
 
 #### Kontoauszug
 
-**Kontoauszug einlesen …** übernimmt die Umsätze aus einer Datei des Onlinebankings (bis 60 MB):
+1. Lade den Auszug aus deinem Onlinebanking oder von PayPal herunter. FilMaNH liest **camt.052, camt.053, camt.054**
+   (XML oder ZIP), **MT940** und **CSV** jeder Bank.
+2. Klick auf **Kontoauszug einlesen …**. Bei CSV zeigt dir FilMaNH, wie es die Spalten versteht. Du kannst das ändern.
+3. Zu jedem Umsatz schlägt FilMaNH die passende Rechnung vor. **… sichere Vorschläge übernehmen** ordnet alle mit grünem
+   Punkt auf einmal zu.
 
-- **camt.052, camt.053, camt.054:** als XML oder als ZIP mit mehreren Auszügen. Vorgemerkte Umsätze werden übergangen;
-  Sammelbuchungen mit Einzelposten (z.B. eingezogene Lastschriften) zerlegt FilMaNH in die einzelnen Umsätze.
-- **MT940** (.sta, .mt940, .txt).
-- **CSV** jeder Bank und von PayPal: Trennzeichen, Zeichensatz, Kopfzeile und Spalten erkennt FilMaNH selbst. Im
-  Dialog **Kontoauszug einlesen** lässt sich alles ändern: **Trennzeichen**, **Kopfzeile**, **Konto** (für PayPal
-  **PayPal**), **Währung** und je Feld die Spalte, etwa **Buchungstag**, **Betrag** oder **Soll (Ausgang)** und
-  **Haben (Eingang)**, **Name**, **IBAN** und **Verwendungszweck** (auch aus mehreren Spalten). Darunter stehen die
-  ersten Umsätze so, wie sie eingelesen werden; **Einlesen** übernimmt sie.
+Überschneiden sich zwei Auszüge, kommt trotzdem nichts doppelt hinein. Vorgemerkte Umsätze lässt FilMaNH weg.
 
-Umsätze, die schon da sind, kommen kein zweites Mal hinein, auch wenn sich Auszüge überschneiden; zwei gleiche
-Buchungen am selben Tag bleiben zwei. Die Meldung danach nennt, wie viele neu, schon vorhanden oder vorgemerkt waren.
+Woran FilMaNH eine Zahlung erkennt: an der Rechnungsnummer, am Betrag (auch mit Skonto) und am Konto des Kunden. Es
+erkennt auch Sammelzahlungen, Teilzahlungen, Überzahlungen und Rücklastschriften.
 
-Die Liste zeigt **Offen**, **Zugeordnet**, **Ausgeblendet** oder **Alle** Umsätze mit **Datum**, **Kontoumsatz** (Name
-und Verwendungszweck), **Betrag** und **Zuordnung**. Zu jedem offenen Umsatz sucht FilMaNH Vorschläge und nennt, was
-passt:
+**Kein passender Vorschlag?** **Andere …** oder **Zuordnen …** öffnet den Umsatz. Dort suchst du die Rechnung selbst und
+sagst, was mit einer Differenz passiert: **Rest bleibt offen**, **Rest als Skonto** oder **Rest als Bankgebühr**.
+Privates und Kontogebühren verschwinden mit **Ausblenden**. **Zuordnung aufheben** im Rechtsklick macht einen Fehler
+rückgängig.
 
-- **Rechnungsnummer:** steht im Verwendungszweck; mehrere Nummern ergeben eine **Sammelzahlung**.
-- **Betrag** gleich dem offenen Betrag, oder **Betrag mit Skonto**, wenn der Buchungstag in der Skontofrist liegt.
-- **Bekanntes Konto:** eine IBAN, von der der Kunde schon gezahlt hat, oder die seines SEPA-Mandats; sonst zählt der
-  **Name**.
-- **Sammelzahlung:** der Betrag deckt alles Offene eines Kunden.
-- **Teilzahlung** oder **Überzahlung:** Rechnungsnummer genannt, Betrag anders; verteilt wird nach Fälligkeit.
-- Bei Ausgängen: **Rücklastschrift** (Rückgabegrund der Bank oder „Rücklastschrift“ im Verwendungszweck),
-  **Erstattung** eines Guthabens, Erstattung zu einer **Rechnungskorrektur**, offene Eingangsrechnungen und **Eigene
-  Überweisung** aus einer Überweisungsdatei (siehe [Ausgaben](#ausgaben)).
-
-Sicher (grüner Punkt) ist ein Vorschlag, wenn Rechnungsnummer und Betrag passen oder der Betrag von einem bekannten
-Konto kommt und zu genau einer Rechnung bzw. zu allem Offenen des Kunden passt. Passen zwei Vorschläge gleich gut, ist
-keiner sicher. **… sichere Vorschläge übernehmen** ordnet alle sicheren auf einmal zu.
-
-- **Übernehmen** in der Zeile ordnet den besten Vorschlag zu.
-- **Andere …** bzw. **Zuordnen …** (oder Doppelklick) öffnet **Umsatz zuordnen**: oben die **Vorschläge**, darunter
-  **Von Hand** mit Suche nach Nummer, Name oder Betrag. Eingänge gehen an offene Rechnungen (die des Kunden zuerst)
-  oder Gutschriften von Lieferanten, Ausgänge an Erstattungen, Rücklastschriften oder offene Eingangsrechnungen,
-  jeweils in derselben Währung. Je Rechnung lässt sich der Betrag ändern; was dann fehlt: **Rest bleibt offen**,
-  **Rest als Skonto** oder **Rest als Bankgebühr** (z.B. Gebühren einer Auslandsüberweisung; nicht bei
-  Eingangsrechnungen). **Zuordnen** trägt die Zahlungen ein.
-- **Ausblenden** für Umsätze ohne Rechnung (Kontoführung, Privates); **Wieder zeigen** holt sie zurück.
-- Rechtsklick: zusätzlich **Zuordnung aufheben**, die die eingetragenen Zahlungen wieder entfernt, und **Löschen** für
-  Umsätze ohne Zuordnung.
-
-Jede Zuordnung ist eine Zahlung an der Rechnung mit dem Hinweis „Kontoauszug“. Als **Zahlungsweg** gilt
-**Lastschrift**, wenn ein Mandat oder eine Rückgabe dabei ist, **PayPal** beim Konto PayPal, sonst **Überweisung**;
-als **Konto** das passende aus den **Weiteren Konten** in [Firma](#firma), sonst **Bankkonto**. Die IBAN des Zahlers
-merkt sich FilMaNH beim Kunden (Kundenakte › **Bekannte Konten**, dort **Vergessen**), die eines Lieferanten, wenn
-bei ihm noch keine steht. Eine **Rücklastschrift** bucht die Zahlung auf die Rechnung zurück; die Rechnung ist wieder
-offen. Ein zum Teil zugeordneter Umsatz zeigt, was von ihm noch offen ist.
+Kommt eine **Rücklastschrift**, bucht FilMaNH die Zahlung zurück, und die Rechnung ist wieder offen.
 
 #### Zahlungen an der Rechnung
 
-**Bezahlt …** an der Rechnung oder **Zahlung eintragen …** im Rechtsklick öffnet **Zahlung eintragen**:
+**Bezahlt …** an der Rechnung trägt eine Zahlung von Hand ein. Zahlt der Kunde in der Skontofrist den Betrag mit Abzug,
+gilt die Rechnung als bezahlt.
 
-- **Art:** **Zahlung**, **Bankgebühr**, **Skonto**, **Nachlass**, **Forderungsausfall**; bei überzahlten Rechnungen
-  auch **Erstattung**. Alles außer Zahlung und Erstattung ist ein Ausgleich ohne Geld, höchstens in Höhe des offenen
-  Betrags.
-- **Datum** (nicht in der Zukunft) und **Betrag**; **Mit Skonto: …** setzt vor der ersten Zahlung bis zur Skontofrist
-  den Betrag mit Abzug.
-- **Zahlungsweg** (**Überweisung**, **Lastschrift**, **PayPal**, **Karte**, **Bar**, **Sonstiges**) und **Konto**
-  (**Bankkonto**, **PayPal**, **Kasse** und die **Weiteren Konten**): nur bei Zahlung und Erstattung.
-- **Grund** bei Nachlass und Forderungsausfall (Pflicht), sonst **Notiz**.
+Nicht alles ist eine Zahlung. **Ausgleich ohne Zahlung …** im Menü **…** schließt eine Rechnung, ohne dass Geld kommt:
 
-**Mehr** (…) › **Ausgleich ohne Zahlung …** öffnet denselben Dialog als **Ausgleich eintragen**, mit Skonto
-vorgewählt. Geht in der Skontofrist der Betrag mit Abzug ein, trägt FilMaNH den Rest selbst als Skonto ein; wird die
-Zahlung zurückgebucht, fällt dieses Skonto mit weg. Skonto, Nachlass und Forderungsausfall mindern bei der
-Soll-Versteuerung die Umsatzsteuer im Monat, in dem sie eingetragen sind (§ 17 UStG).
+- **Skonto** und **Bankgebühr** für kleine Differenzen
+- **Nachlass**, wenn du dem Kunden entgegenkommst
+- **Forderungsausfall**, wenn du das Geld nicht mehr bekommst
 
-Unter **Zahlungen** im Beleg steht jede Zahlung mit Datum, Art, Zahlungsweg, Konto und Notiz. **×** entfernt sie
-samt dem dazu gebuchten Skonto; ein zugeordneter Kontoumsatz ist dann wieder offen.
+Bei Nachlass und Forderungsausfall gehört ein Grund dazu. Skonto, Nachlass und Ausfall mindern bei Soll-Versteuerung die
+Umsatzsteuer in dem Monat, in dem du sie einträgst (§ 17 UStG).
 
-Hat der Kunde zu viel gezahlt, steht dort **Guthaben des Kunden**. Unter **Mehr** (…) trägt **Guthaben erstatten …**
-die Rückzahlung ein (höchstens das Guthaben); **Mit anderer Rechnung verrechnen …** öffnet **Guthaben verrechnen**:
-**Rechnung** (offene Rechnungen desselben Kunden in derselben Währung), **Datum**, **Betrag**, dann **Verrechnen**.
-Beide Rechnungen führen die Verrechnung mit Verweis auf die andere. Hat eine Rechnungskorrektur etwas zu erstatten,
-trägt **Erstattet …** die Rückzahlung ein.
+**Zu viel gezahlt?** Das steht als **Guthaben des Kunden** an der Rechnung. Im Menü **…** trägst du ein, dass du es
+zurückgezahlt hast (**Guthaben erstatten …**), oder nimmst es für eine andere Rechnung (**Mit anderer Rechnung
+verrechnen …**).
+
+**Vertippt?** **×** neben der Zahlung entfernt sie wieder.
 
 #### Offene Posten
 
 ![Offene Posten](bilder/49-offene-posten.png)
 
-**Offene Posten** zeigt alle Rechnungen, die zum **Stichtag** offen waren; Zahlungen und Korrekturen zählen bis zu
-diesem Tag. Oben steht die Altersstruktur: **Nicht fällig**, **1–30 Tage**, **31–60 Tage**, **61–90 Tage** und
-**Über 90 Tage** überfällig sowie **Offen insgesamt**; ein Klick auf eine Stufe filtert die Liste. Beträge in anderen
-Währungen stehen nur in der Liste. Sie ist nach Kunden gruppiert, mit **Rechnung**, **Datum**, **Fällig**, **Tage**
-überfällig, **Mahnstufe**, **Betrag** und **Offen**; Doppelklick öffnet die Rechnung.
-
-- **PDF:** die Liste je Kunde mit Altersstruktur, z.B. für den Jahresabschluss.
-- **CSV:** Kunde, Kundennummer, Rechnung, Datum, Fällig, Tage überfällig, Währung, Betrag und Offen.
+Wer schuldet dir was, und seit wann? **Offene Posten** zeigt es nach Kunden sortiert. Ein Klick auf eine Stufe oben,
+z.B. **31–60 Tage**, filtert die Liste. Mit **Stichtag** siehst du den Stand eines früheren Tages, etwa für den
+Jahresabschluss. **PDF** und **CSV** sichern die Liste.
 
 #### Lastschriften
 
-Rechnungen lassen sich per SEPA-Lastschrift einziehen. Dafür braucht es:
+Mit SEPA-Lastschrift ziehst du Rechnungen selbst ein. Einmal einrichten:
 
-- in [Firma](#firma) die **Gläubiger-ID** und die IBAN der Firma; **Vorlauf der Lastschrift** (Vorgabe 14 Tage) legt
-  fest, wie lange nach dem Rechnungsdatum eingezogen wird; beim Ausstellen rückt der Tag mit dem Rechnungsdatum mit.
-- ein Mandat des Kunden (Kundenakte › **SEPA-Mandate**, siehe [Kunden](#kunden)). Neue Rechnungen an einen Kunden mit
-  Mandat tragen die Lastschrift von selbst, ohne Skonto. Sonst kommt sie über **Angabe hinzufügen** ›
-  **SEPA-Lastschrift** dazu: **Mandatsreferenz**, **Mandat vom**, **Kontoinhaber**, IBAN, BIC, **Einzug am**,
-  **Firmenlastschrift** und bei Bedarf eine eigene **Gläubiger-ID**.
+1. Trag unter Einstellungen › **Firma** deine **Gläubiger-ID** ein. Du bekommst sie bei der Bundesbank, in Österreich
+   bei der Nationalbank. **Vorlauf der Lastschrift** legt fest, wie viele Tage nach der Rechnung eingezogen wird, ab
+   Werk 14.
+2. Stell beim Kunden unter **Konditionen** die Zahlungsart auf Lastschrift und trag in seiner Akte unter
+   **SEPA-Mandate** mit **+** das Mandat ein, das er dir unterschrieben hat. Für Firmen gibt es die
+   **Firmenlastschrift**. Nach 36 Monaten ohne Lastschrift verfällt ein Mandat.
 
-Die Rechnung nennt dann Betrag, Tag des Einzugs, IBAN, Mandatsreferenz und Gläubiger-ID; das ist die
-Vorabankündigung.
+Ab dann tragen neue Rechnungen an diesen Kunden die Lastschrift von selbst, ohne Skonto. Die Rechnung kündigt den Einzug
+auch gleich an, eine eigene Vorabankündigung brauchst du nicht.
 
-**Lastschriften** listet die offenen Rechnungen mit Lastschrift: **Rechnung**, **Kunde**, **Einzug am**, **Mandat**
-(Referenz, IBAN, B2B oder CORE, **einmalig** oder **wiederkehrend**) und **Betrag**. Fehlt etwas (Gläubiger-ID, IBAN,
-Mandat; widerrufenes Mandat; andere Währung als Euro), steht der Grund in der Zeile und die Rechnung lässt sich nicht
-wählen. Vorgewählt sind alle übrigen.
+Zum Einziehen gehst du auf Zahlungen › **Lastschriften**. **Lastschriftdatei erstellen …** sichert eine Datei
+(pain.008), die du im Onlinebanking hochlädst. Fehlt einer Rechnung etwas, steht der Grund daneben. Liegt der Tag zu
+früh, nimmt FilMaNH den nächsten Bankarbeitstag.
 
-**Lastschriftdatei erstellen …** sichert eine Datei (pain.008) zum Hochladen ins Onlinebanking. Liegt ein Einzugstag
-zu früh, nimmt FilMaNH den nächsten Bankarbeitstag (ohne Wochenende, Neujahr, Karfreitag, Ostermontag, 1. Mai und
-25./26. Dezember). Mit **Zahlungen zum Einzugstag eintragen** gelten die Rechnungen
-an diesem Tag als bezahlt (Lastschrift, Bankkonto); sonst kommt die Zahlung mit dem Kontoauszug. Darunter:
-
-- **Eingereicht, noch offen:** Rechnungen in einer Datei, die noch nicht bezahlt sind.
-- **Lastschriftdateien:** jede Datei mit **Sichern …** und **Verwerfen …**. Danach lassen sich ihre Rechnungen neu
-  einziehen; schon eingetragene Zahlungen bleiben.
+Mit **Zahlungen zum Einzugstag eintragen** gelten die Rechnungen an diesem Tag als bezahlt. Ohne Häkchen wartet
+FilMaNH auf den Kontoauszug. Hat die Bank die Datei nicht angenommen, hilft **Verwerfen …**. Schon eingetragene
+Zahlungen bleiben dabei stehen: Entferne sie in der Rechnung mit **×**, dann ziehst du neu ein.
 
 ### Mahnungen
 
 ![Mahnen](bilder/37-mahnen.png)
 
-**Mahnen …** öffnet links die Angaben und rechts das Schreiben, wie es gedruckt wird:
+Ist eine Rechnung überfällig, öffnet **Mahnen …** ein fertiges Schreiben. Stufe, neue Frist und Text schlägt FilMaNH
+vor, von der freundlichen **Zahlungserinnerung** bis zur **Letzten Mahnung**. **Erstellen** legt die Mahnung fest ab,
+dann gehst du auf **PDF** oder **E-Mail**.
 
-- **Stufe:** **Zahlungserinnerung**, **1. Mahnung**, **2. Mahnung** oder **Letzte Mahnung**; vorgeschlagen ist die
-  nächste. Einleitung und Schluss wechseln mit, solange sie nicht geändert sind.
-- **Zahlbar bis:** neue Frist, vorgeschlagen mit der **Mahnfrist** aus **Einstellungen › Firma**.
-- **Mahngebühr:** ab der 2. Mahnung die Vorgabe aus den Firmendaten. Gebühr und Pauschale gibt es erst, wenn der
-  Kunde im Verzug ist; die erste Mahnung, die den Verzug erst auslöst, darf nichts kosten.
-- **Verzugszinsen** mit dem gesetzlichen Satz: in Deutschland 9 Prozentpunkte über dem Basiszinssatz zwischen
-  Unternehmen, 5 bei Privatkunden (§ 288 BGB); in Österreich 9,2 Punkte über dem Basiszinssatz vom 1.1. bzw. 1.7.
-  des Halbjahres zwischen Unternehmen (§ 456 UGB), 4 % bei Privatkunden. FilMaNH rechnet je Zeitraum, mit jeder
-  Änderung des Basiszinssatzes und nach jeder Teilzahlung; Rechnungskorrekturen mindern den Betrag von Anfang an.
-  Vorgeschlagen ab: in Deutschland 30 Tage nach der Fälligkeit (nur zwischen Unternehmen), in Österreich der Tag nach
-  der Fälligkeit; nach einer Mahnung der Tag nach ihrer Frist, wenn das früher ist. Bei Privatkunden in Deutschland
-  erst nach einer Mahnung, außer die Rechnung trägt den **Verzugshinweis für Privatkunden** aus **Einstellungen ›
-  Firma** (§ 286 Abs. 3 BGB): dann ebenfalls 30 Tage nach der Fälligkeit. **ab** lässt sich ändern. Fehlt ein neuer
-  Basiszinssatz, weist der Dialog darauf hin; ein Update von FilMaNH bringt ihn mit.
-- **Pauschale 40,00 €:** nur zwischen Unternehmen; die Mahngebühr wird darauf angerechnet (§ 288 Abs. 5 BGB,
-  § 458 UGB).
+Hat der Kunde noch mehr überfällige Rechnungen, hakst du sie an, und alles kommt in ein Schreiben.
 
-Hat der Kunde weitere überfällige Rechnungen, stehen sie unter **Weitere überfällige Rechnungen**. Angehakt kommen sie
-ins selbe Schreiben (Sammelmahnung): jede mit eigenen Zinsen ab ihrem gesetzlichen Beginn und, zwischen Unternehmen,
-eigener Pauschale; die Mahngebühr gibt es einmal. Jede Rechnung führt die Mahnung in ihrem Verlauf.
+**Was du verlangen darfst,** rechnet FilMaNH nach dem Gesetz aus. Du entscheidest, ob du es nimmst:
 
-Unter **Texte** stehen **Einleitung** und **Schluss** des Schreibens. `{ }` (**Platzhalter einfügen**) setzt Werte wie
-`{Rechnungen}`, `{Frist}`, `{Zinsen}` oder `{Mahngebühr}` ein, dazu bedingten Text; `{wenn Mehrere}…{/wenn}` erscheint
-nur in einer Sammelmahnung. Eigene Texte je Stufe legst du unter **Einstellungen › Firma** › **Textvorlagen** an; die
-Vorlage mit **Vorgabe für neue Belege** gilt dann für jede Mahnung dieser Stufe, auch im Mahnlauf. Gibt es eigene
-Vorlagen, wählt **Textvorlage** zwischen ihnen und der **Vorgabe**; die gewählte gilt auch für die E-Mail.
+| | Deutschland | Österreich |
+|---|---|---|
+| **Verzugszinsen** bei Firmen | Basiszins + 9 Punkte (§ 288 BGB) | Basiszins + 9,2 Punkte (§ 456 UGB) |
+| **Verzugszinsen** bei Privatkunden | Basiszins + 5 Punkte | 4 % |
+| Verzug beginnt | 30 Tage nach Fälligkeit oder nach der ersten Mahnung | am Tag nach der Fälligkeit |
+| **Pauschale 40,00 €** | nur bei Firmen (§ 288 Abs. 5 BGB) | nur bei Firmen (§ 458 UGB) |
 
-Darunter stehen Rechnungsbetrag, schon Bezahltes, Zinsen, Gebühren und **Zu zahlen**; das Schreiben trägt dazu einen
-GiroCode. **Erstellen** legt die Mahnung unveränderlich ab. Sie steht dann unter **Mahnungen** im Beleg, mit PDF und
-E-Mail; gesendet oder mit dem Anhang im Mailprogramm gilt sie als versendet. Eine Mahnung ist ein Schreiben, keine
-Rechnung: ohne Umsatzsteuer und ohne E-Rechnung.
+- Privatkunden in Deutschland sind erst nach einer Mahnung in Verzug, außer auf der Rechnung steht der
+  **Verzugshinweis für Privatkunden** (siehe [Firma](#firma)).
+- **Mahngebühr:** Ab der 2. Mahnung schlägt FilMaNH deine Vorgabe vor. Die erste Mahnung, die den Verzug erst auslöst,
+  darf nichts kosten. Auf die Pauschale wird die Gebühr angerechnet.
+- Den Basiszinssatz bringt FilMaNH mit. Fehlt ein neuer, sagt es dir der Dialog, das nächste Update liefert ihn.
 
-**Mahnsperre:** In den Kundendaten unter **Konditionen** stoppt **Mahnsperre** das Mahnen für einen Kunden, mit
-**Grund** (optional) und **Bis** (leer: unbefristet). Solange sie gilt, lässt sich keine Mahnung erstellen; die
-Kundenakte zeigt **Mahnsperre bis …**, im Mahnlauf lassen sich die Rechnungen nicht wählen, und sie zählen nicht
-unter **Zu mahnen**.
+**Einen Kunden nicht mahnen:** Setz in seinen **Konditionen** eine **Mahnsperre**, auf Wunsch mit Enddatum.
 
 #### Mahnlauf
 
 ![Mahnlauf](bilder/50-mahnlauf.png)
 
-**Zahlungen** › **Mahnlauf** sammelt alle überfälligen Rechnungen mit offenem Betrag, nach Kunden gruppiert:
-**Rechnung**, **Fällig** mit den Tagen seither, **Bisher** (letzte Stufe, bei laufender Frist **Frist bis …**),
-**Nächste Stufe** und **Offen**. Angehakt sind alle, deren letzte Mahnfrist verstrichen ist, außer nach einer **Letzten Mahnung** – dann
-ist die [Forderungsaufstellung](#forderungsaufstellung) der nächste Schritt. Rechnungen mit **Mahnsperre** lassen
-sich nicht wählen. Die Übersicht meldet „… Rechnungen zu mahnen“ und führt mit **Mahnlauf**
-hierher.
+Alle auf einmal mahnen: Zahlungen › **Mahnlauf** listet überfällige Rechnungen nach Kunden. Angehakt sind die, deren
+letzte Frist vorbei ist.
 
-- **Je Kunde ein Schreiben** (Vorgabe): die gewählten Rechnungen eines Kunden kommen in eine Sammelmahnung, in der
-  höchsten anstehenden Stufe. Ohne Haken, und bei Rechnungen ohne Kunde aus der Kundenliste, bekommt jede Rechnung
-  ihr eigenes Schreiben.
-- **… Mahnschreiben erstellen** legt alle auf einmal an, mit den Vorgaben des Mahnen-Dialogs: Frist nach der
-  **Mahnfrist**, ab der 2. Mahnung im Verzug Mahngebühr und Verzugszinsen, zwischen Unternehmen in Euro dazu die
-  Pauschale.
-- Danach: **Alle als PDF sichern …** legt alle Schreiben in ein PDF zum Drucken; **E-Mail** öffnet je Schreiben eine
-  Mail mit dem PDF an den Kunden und markiert es als **versendet**. Was nicht erstellt werden konnte, steht mit Grund
-  darunter. **Fertig** zeigt wieder die Liste.
+1. Haken prüfen. **Je Kunde ein Schreiben** fasst mehrere Rechnungen zusammen.
+2. **… Mahnschreiben erstellen**.
+3. **Alle als PDF sichern …** zum Drucken oder **E-Mail** je Schreiben.
+
+Nach einer **Letzten Mahnung** ist nichts mehr angehakt. Dann hilft der nächste Schritt.
 
 #### Forderungsaufstellung
 
-Zahlt ein Kunde trotz Mahnung nicht, bietet in **Kunden** der Rechtsklick auf ihn (oder **Mehr** (…) in seiner Akte)
-**Forderungsaufstellung …**, sobald bei ihm etwas offen ist – für ein Inkassobüro, den Anwalt oder den
-Online-Mahnantrag. Zum **Stand** (Datum) stehen seine überfälligen Rechnungen zur Wahl. Je Rechnung rechnet FilMaNH
-die **Hauptforderung**, **Verzugszinsen** ab dem gesetzlichen Beginn wie beim Mahnen, **Mahnkosten** aus den Mahnungen
-und, zwischen Unternehmen in Euro, die **Pauschale** (Mahnkosten werden darauf angerechnet); darunter **Gesamt**.
+Zahlt jemand trotz Mahnung nicht, brauchen Inkassobüro, Anwalt oder Mahngericht eine Aufstellung. Klick in **Kunden**
+mit rechts auf den Kunden und wähle **Forderungsaufstellung …**. FilMaNH rechnet Hauptforderung, Zinsen, Mahnkosten
+und Pauschale zusammen.
 
-- **Als PDF sichern …** und **Per E-Mail senden:** die Aufstellung mit Anschrift des Kunden, in seiner Sprache.
-- **Text für den Mahnantrag kopieren:** Hauptforderungen, Zinsen (Punkte über dem Basiszinssatz, mit Zeitraum), Kosten
-  und Summe als Text zum Übertragen in den Online-Mahnantrag.
+**Text für den Mahnantrag kopieren** legt die Zahlen in die Zwischenablage, passend für den Online-Mahnantrag.
 
 ### Ausgaben
 
 ![Ausgaben](bilder/51-ausgaben.png)
 
-**Ausgaben** in der Seitenleiste verwaltet Eingangsrechnungen, also Rechnungen deiner Lieferanten. Die Zahl daneben
-nennt Rechnungen zum Überweisen, die überfällig sind, in den nächsten drei Tagen fällig werden oder deren Skonto dann
-abläuft; rot, wenn eine überfällig ist. Die Übersicht meldet sie mit **Zahlen**. Reiter: **Eingangsrechnungen**,
-**Zahlen**, **Lieferanten** und **Einnahmen-Überschuss**.
-
-**Eingangsrechnungen** zeigt oben **Zu zahlen**, **Überfällig** und die Ausgaben des Jahres netto. **Überfällig** sind
-nur Rechnungen, die du selbst überweist; Lastschrift, Karte und PayPal zahlen von selbst. Filter **Alle**, **Offen**,
-**Überfällig**, **Bezahlt**, **Storniert**, dazu das Jahr und **Suchen**; Spalten **Nummer**, **Lieferant**,
-**Datum**, **Fällig**, **Betrag** und **Status** lassen sich sortieren. Markiert sind **Gutschrift**, E-Rechnungen,
-Rechnungen **ohne Beleg** und solche **in Überweisung**. **CSV** sichert die Liste mit allen Beträgen, auch in Euro.
-Der Rechtsklick bietet **Öffnen**, **Zahlung eintragen …** und **Stornieren …**; stornieren lässt sich nur eine
-Rechnung ohne Zahlungen, mit **Grund**. ⌘N bzw. Strg+N beginnt eine neue Eingangsrechnung.
+Hier landen die Rechnungen, die du selbst bekommst: Filament, Ersatzteile, Strom, Software. FilMaNH erinnert dich, bevor
+eine fällig wird oder ein Skonto abläuft.
 
 #### Eingangsrechnung erfassen
 
 ![Eingangsrechnung](bilder/52-ausgabe.png)
 
-Zieh die Rechnung als PDF, E-Rechnung (XML) oder Foto (PNG, JPG, WebP, HEIC) ins Fenster oder wähle **Beleg
-einlesen …**:
+Zieh die Rechnung ins Fenster, als PDF, E-Rechnung oder Foto.
 
-- **E-Rechnungen** (XRechnung und ZUGFeRD bzw. Factur-X, als CII oder UBL, auch die XML in einem ZUGFeRD-PDF) liest
-  FilMaNH ganz: Lieferant mit Anschrift, USt-IdNr. und Bankverbindung, Nummer, Daten, Beträge je Steuersatz,
-  Steuerfall, Zahlungsweg und Skonto. Dabei prüft es Pflichtangaben, Summen und Steuer; Abweichungen stehen oben.
-- **PDF ohne E-Rechnung und Fotos** werden angehängt; die Angaben trägst du ein.
+- **E-Rechnungen** (XRechnung, ZUGFeRD, Factur-X) füllt FilMaNH komplett aus und prüft Pflichtangaben, Summen und
+  Steuer.
+- **Bei anderen PDF und Fotos** tippst du die Angaben ab. Die Datei hängt schon dran.
 
-Ist der Lieferant schon bekannt (gleiche USt-IdNr., IBAN oder gleicher Name), gelten seine Vorgaben; sonst steht
-„Neuer Lieferant: wird beim Sichern angelegt.“ **Eingangsrechnung erfassen** beginnt ohne Datei; die kommt dann mit
-**Beleg …** oder per Ziehen dazu.
+Kennt FilMaNH den Lieferanten, setzt es dessen Vorgaben ein. Neue legt es beim **Erfassen** an. Passt etwas nicht, steht
+es oben, zum Beispiel wenn die Steuer nicht zum Satz passt oder du die Rechnung schon hast.
 
-- **Lieferant:** aus der Liste oder neu; **Bearbeiten …** bzw. **Anlegen …** öffnet seine Daten.
-- **Land** und **USt-IdNr. des Lieferanten** (nötig bei Erwerb und § 13b).
-- **Rechnungsnummer**, **Rechnungsdatum**, **Leistung von**, **Leistung bis**, **Fällig am**.
-- **Gutschrift des Lieferanten:** Geld kommt zurück, statt dass du zahlst.
-- **Betreff** und **Kategorie**, z.B. **Material und Waren**, **Ersatzteile, Werkzeug, Wartung**, **Strom und
-  Energie**, **Software und Abos**, **Geringwertige Wirtschaftsgüter** oder **Anlagegüter**.
-- **Steuerfall:** **Nach Land: …** (gleiches Land wie die Firma: Inland; EU: Erwerb; sonst § 13b) oder fest
-  **Inland mit Vorsteuer**, **Innergemeinschaftlicher Erwerb**, **Steuerschuld des Empfängers (§ 13b UStG)** (in
-  Österreich § 19 UStG), **Einfuhr (Einfuhrumsatzsteuer)** oder **Ohne Vorsteuer**.
-- **Währung**, bei fremder Währung mit **Kurs: 1 EUR =**.
-- **Beträge:** je Zeile **Beschreibung**, **Kategorie** (**wie oben**), **Satz**, **Netto**, **Steuer** und
-  **Brutto**; aus einem Betrag rechnet FilMaNH die anderen. **Weiterer Satz oder Kategorie** fügt eine Zeile an.
-  Darunter stehen **Netto**, **Vorsteuer** (bei Erwerb und § 13b die selbst geschuldete Steuer, zugleich Vorsteuer;
-  bei Einfuhr die Einfuhrumsatzsteuer an den Zoll), **Zu zahlen** und **Offen**.
-- **Zahlung:** **Zahlungsweg** (**Überweisung**, **Lastschrift**, **Karte**, **PayPal**, **Bar**, **Verrechnung**),
-  **Verwendungszweck**, **IBAN**, **BIC**, **Skonto (%)** (höchstens 20) und **Skonto bis** mit dem Abzug.
-- **Auftrag:** die Rechnung zählt in die Nachkalkulation des Auftrags (siehe [Aufträge](#aufträge)); dort legt
-  **Eingangsrechnung erfassen** sie gleich mit Bezug an.
-- **Notiz:** nur für dich.
+- **Kategorie:** Danach sortiert die Einnahmen-Überschuss-Rechnung, z.B. **Material und Waren** oder **Software und
+  Abos**. **Geringwertige Wirtschaftsgüter** gehen bis 800 € netto (Österreich 1.000 €), darüber sind es
+  **Anlagegüter**.
+- **Steuerfall:** Mit **Nach Land: …** wählt FilMaNH selbst. Rechnungen aus der EU sind ein Erwerb und brauchen die
+  USt-IdNr. des Lieferanten, bei allen anderen Ländern nimmt es § 13b. Kommt Ware von außerhalb der EU, z.B. Filament
+  aus China, wähl selbst **Einfuhr (Einfuhrumsatzsteuer)**.
+- **Beträge:** Ein Betrag genügt, FilMaNH rechnet die anderen aus. **Weiterer Satz oder Kategorie** teilt eine Rechnung
+  auf.
+- **Auftrag:** Damit zählt die Rechnung in dessen [Nachkalkulation](#nachkalkulation).
 
-Hinweise oben nennen, was auffällt: Steuer passt nicht zum Satz, keine Datei, USt-IdNr. fehlt, Geringwertige
-Wirtschaftsgüter über der Grenze (800 € netto, Österreich 1.000 €) oder Anlagegüter darunter. Gibt es die
-Rechnungsnummer beim selben Lieferanten schon, zeigt „Diese Rechnung ist schon erfasst:“ die vorhandene; dieselbe
-Datei ein zweites Mal nimmt FilMaNH nicht an.
-
-**Erfassen** bzw. **Sichern** (⌘S bzw. Strg+S) legt die Rechnung mit eigener Belegnummer ab (ER-2026-0001 …).
-Rechts steht die Datei, eine E-Rechnung als lesbare Ansicht; **Lesbare Ansicht sichern …** sichert diese als PDF.
-**Datei …** hängt weitere Dateien an (bis 25 MB). Alle Dateien bleiben unverändert gespeichert; die eingelesene
-Rechnung lässt sich nicht entfernen.
-
-**Zahlung eintragen …** (bei Gutschriften **Erstattung eintragen …**) bietet **Art** (**Zahlung**, **Skonto**,
-**Nachlass**), **Mit Skonto: …**, **Zahlungsweg**, **Konto** und **Notiz**; zahlst du in der Frist den Betrag mit
-Abzug, trägt FilMaNH das Skonto selbst ein. Zahlungen aus dem Kontoauszug sind so gekennzeichnet. Der **Verlauf** hält
-fest, wann die Rechnung erfasst, geändert, bezahlt oder storniert wurde und welche Dateien dazukamen.
+Die Originaldatei bleibt unverändert gespeichert. Eine E-Rechnung zeigt FilMaNH rechts so, dass du sie lesen kannst.
+Hat der Lieferant dir etwas gutgeschrieben, hak **Gutschrift des Lieferanten** an. Falsch erfasst? **Stornieren …** im
+Rechtsklick, solange nichts bezahlt ist.
 
 #### Lieferanten
 
-**Lieferanten** listet **Aktiv** oder **Archiviert** mit **Nummer**, **Name**, **Rechnungen**, **Offen**, **Dieses
-Jahr (netto)** und **Zuletzt**. Beim Einlesen einer E-Rechnung entsteht der Lieferant von selbst, beim Sichern einer
-Eingangsrechnung mit neuem Namen ebenso. **Neuer Lieferant** bzw. ein Klick öffnet seine Daten:
-
-- **Lieferant:** **Name**, **Lieferantennummer** (**automatisch**: L-1001 …), Anschrift, **USt-IdNr.**,
-  **Steuernummer**, **Ansprechpartner**, **E-Mail**, **Telefon**, **Website**, **Unsere Kundennummer dort**.
-- **Bank:** **IBAN**, **BIC**, **Kontoinhaber**.
-- **Vorgaben** für neue Eingangsrechnungen: **Kategorie**, **Steuerfall**, **Zahlungsweg**, **Zahlungsziel (Tage)**,
-  **Skonto (%)** und **Skontofrist (Tage)**.
-- **Notiz**.
-
-Rechtsklick: **Bearbeiten …**, **Archivieren** bzw. **Wieder aktivieren**, **Löschen** (nur ohne Rechnungen).
+**Lieferanten** zeigt, bei wem du wie viel kaufst. Unter **Vorgaben** hinterlegst du, was bei jeder Rechnung gleich ist,
+z.B. Kategorie, Zahlungsweg oder Skonto. Löschen geht nur ohne Rechnungen, sonst **Archivieren**.
 
 #### Zahlen
 
-**Zahlen** listet offene Eingangsrechnungen mit **Lieferant** (Kontoinhaber, IBAN, Verwendungszweck), **Rechnung**,
-**Fällig**, **Skonto** und **Betrag**, nach Skontofrist und Fälligkeit. Angehakt sind die, die in den nächsten 7 Tagen
-fällig oder schon überfällig sind oder deren Skonto in 7 Tagen abläuft; Skonto ist angehakt, solange es angeboten ist.
+Alle offenen Rechnungen auf einmal überweisen: **Zahlen** hakt an, was in den nächsten 7 Tagen fällig wird oder dessen
+Skonto dann abläuft. **Überweisungsdatei erstellen …** sichert eine Sammelüberweisung (pain.001) fürs Onlinebanking.
+Vorher brauchst du nur deine IBAN in den Firmendaten.
 
-- **Ausführen am:** Tag der Überweisung, frühestens der nächste Bankarbeitstag. Skonto gibt es nur, wenn er in der
-  Frist liegt.
-- **Zahlungen zum Ausführungstag eintragen:** die Rechnungen gelten dann als bezahlt, mit Skonto; sonst kommt die
-  Zahlung mit dem Kontoauszug.
-- **Überweisungsdatei erstellen …** sichert eine SEPA-Sammelüberweisung (pain.001) zum Hochladen ins Onlinebanking;
-  dafür braucht es die eigene IBAN in den **Firmendaten**.
-
-Rechnungen per Lastschrift, Karte oder PayPal stehen unter **Ohne Überweisung (Lastschrift, Karte, PayPal …)**; fehlt
-die IBAN, ist sie ungültig oder die Rechnung nicht in Euro, steht der Grund in der Zeile. **In einer
-Überweisungsdatei, noch nicht bezahlt** und **Überweisungsdateien** mit **Sichern …** und **Verwerfen …** arbeiten wie
-bei den Lastschriften; verworfen werden auch die mit der Datei eingetragenen Zahlungen ohne Kontoumsatz. Im
-Kontoauszug erkennt FilMaNH die Überweisungen der Datei wieder (**Eigene Überweisung**), einzeln oder als
-Sammelbuchung.
+Lastschrift, Karte und PayPal zahlen von selbst, diese Rechnungen stehen getrennt. **Zahlungen zum Ausführungstag
+eintragen** funktioniert wie bei den [Lastschriften](#lastschriften). **Verwerfen …** entfernt hier auch die
+Zahlungen, die mit der Datei eingetragen wurden und noch nicht auf dem Kontoauszug stehen.
 
 #### Einnahmen-Überschuss
 
-**Einnahmen-Überschuss** zeigt für das laufende Jahr und die zwei davor **Einnahmen**, **Ausgaben** und **Ergebnis**
-nach Zahlungsdatum: je **Monat** **Einnahmen (netto)**, **Umsatzsteuer**, **Ausgaben (netto)**, **Vorsteuer** und
-**Ergebnis**, darunter **Ausgaben nach Kategorie** und **Anlagegüter**, die über die Nutzungsdauer abgeschrieben
-werden und im Ergebnis fehlen. Als Kleinunternehmer rechnet die Übersicht brutto. **PDF** sichert sie als vorläufig:
-ohne Abschreibungen, Privatentnahmen und -einlagen, Zahlungen an das Finanzamt und Ausgaben ohne Eingangsrechnung. Sie
-ersetzt keine Steuererklärung.
-
-Eingangsrechnungen fließen weiter: Die Vorsteuer (bei Erwerb und § 13b auch die selbst geschuldete Steuer, bei
-Einfuhr die Einfuhrumsatzsteuer) geht unter **Steuer** in die Umsatzsteuer-Voranmeldung; Skonto und Nachlass mindern
-sie im Monat der Zahlung. Das Paket für das Steuerbüro enthält die Dateien unverändert im Ordner „Eingangsrechnungen“
-mit einer Liste, der DATEV-Export bucht sie auf Kreditoren und Aufwandskonten je Kategorie (siehe
-[Für das Steuerbüro](#für-das-steuerbüro)).
+**Einnahmen-Überschuss** stellt Einnahmen und Ausgaben je Monat gegenüber, nach dem Tag der Zahlung. **PDF** sichert sie
+als vorläufig: Abschreibungen, Privatentnahmen, Zahlungen ans Finanzamt und Ausgaben ohne Rechnung fehlen. Eine
+Steuererklärung ersetzt das nicht.
 
 ### Umsatz
 
 ![Umsatz](bilder/38-umsatz.png)
 
-**Umsatz** in der Seitenleiste zeigt je **Jahr** den **Umsatz netto** aus ausgestellten Rechnungen abzüglich
-Rechnungskorrekturen, die **Umsatzsteuer** (Kleinunternehmer: den Stand zur **Kleinunternehmergrenze**),
-**Eingegangen** nach Zahlungsdatum und **Offen** mit dem überfälligen Teil. Darunter der Umsatz je Monat als Diagramm und
-Tabelle sowie **Je Kunde** mit **Anteil** und offenem Betrag; ein Klick auf den Kunden öffnet ihn.
-
-Daneben stehen die Reiter **Deckungsbeitrag** und **Kennzahlen**; das Jahr oben rechts gilt für alle drei. Gezählt
-werden Belege in der Währung unter Einstellungen › **Kosten**; wie viele des Jahres in anderer Währung fehlen, steht
-oben. **CSV** neben
-einer Überschrift sichert die Tabelle darunter als CSV-Datei.
+**Umsatz** zeigt, wie dein Jahr läuft: Umsatz netto, eingegangenes Geld, offene Beträge und der Umsatz je Kunde.
+Kleinunternehmer sehen, wie nah sie an der Grenze sind. Gezählt wird nur deine eigene Währung, Belege in anderer nennt
+ein Hinweis oben. **CSV** sichert jede Tabelle.
 
 #### Deckungsbeitrag
 
 ![Deckungsbeitrag](bilder/53-deckungsbeitrag.png)
 
-Oben **Erlös netto** aus den Positionen der Rechnungen des Jahres abzüglich Korrekturen, **Kosten**,
-**Deckungsbeitrag** und **Marge**. Deckungsbeitrag und Marge rechnen nur mit dem Erlös, zu dem Kosten bekannt sind;
-den Rest nennt **Kosten** als „ohne Kosten: … Erlös“.
+Umsatz ist nicht Gewinn. **Deckungsbeitrag** zeigt, was nach den Kosten übrig bleibt, je Kunde, Artikel oder Auftrag.
+Bei Aufträgen zählen die echten Kosten aus der [Nachkalkulation](#nachkalkulation), sonst die Kosten des Artikels.
 
-**Kunden**, **Artikel** und **Aufträge** wechseln die Tabelle:
-
-- **Kunden:** Rechnungen, Erlös, Kosten, Deckungsbeitrag und Marge je Kunde. Rechnungen eines Auftrags tragen dessen
-  Ist-Kosten aus der Nachkalkulation anteilig nach Erlös, andere Positionen die Kosten ihres Artikels.
-- **Artikel:** Menge, Erlös und Kosten aus dem Artikel (aktueller Stand). Positionen ohne Artikel stehen unter ihrer
-  Bezeichnung mit „ohne Artikel“, Anzahlungsrechnungen in einer eigenen Zeile ohne Kosten.
-- **Aufträge:** Aufträge mit Rechnungen im Jahr, Erlös und Kosten über den ganzen Auftrag wie in der Nachkalkulation
-  ([Aufträge](#aufträge)). **Deckungsbeitrag I** zieht Material, Maschine, Zukaufteile und Eingangsrechnungen ab,
-  **Deckungsbeitrag II** zusätzlich die Arbeit; die **Marge** bezieht sich auf II. Ohne erfasste Ist-Kosten gelten die
-  Kosten der Artikel, markiert mit **Plan**. Ein Klick auf die Nummer öffnet den Auftrag.
-
-Ein **!** bei den Kosten heißt unvollständig: mehr als 5 % des Erlöses ohne Kosten, eine Position ohne Kosten, ein
-ungebuchter Druck oder eine Spule ohne Preis – der Tooltip sagt, was fehlt. Negative Werte stehen rot. Ein Klick auf
-eine Spaltenüberschrift sortiert, ein zweiter kehrt die Reihenfolge um; vorgegeben ist der Deckungsbeitrag, der
-höchste oben.
+Ein **!** heißt: unvollständig. Dann fehlt zum Beispiel ein Spulenpreis, oder ein Druck ist nicht gebucht. Halt die Maus
+darauf, dann steht da, was fehlt.
 
 #### Kennzahlen
 
-- **Stand heute:** **Offene Posten**, **Überfällig**, **Zu mahnen** (wie der Mahnlauf),
-  **Aufträge fällig in 7 Tagen**, **Wiedervorlagen fällig**, **Steuermeldungen fällig** und
-  **Serienrechnungen in 7 Tagen**, unabhängig vom Jahr. Ein Klick öffnet die passende Liste.
-- **Angebote** des Jahres nach Stand (**Angenommen**, **Abgelehnt**, **Abgelaufen**, **Offen**, **Storniert**) mit
-  Anzahl und Netto. Die **Angebotsquote** ist der Anteil der angenommenen an angenommenen, abgelehnten und
-  abgelaufenen Angeboten, **nach Anzahl** und **nach Wert**.
-- **Zahlungsdauer** der Rechnungen, die im Jahr vollständig bezahlt wurden: **Ø bis zur Zahlung** vom Rechnungsdatum
-  bis zur letzten Zahlung, nach Betrag gewichtet, dazu **Ø Zahlungsziel** und **Pünktlich bezahlt**. Darunter die zehn
-  Kunden, die am längsten brauchen, mit **Ø Tage** (rot, wenn länger als das Ø Zahlungsziel) und **Verspätet**.
-- **Top-Kunden und -Artikel:** je die zehn mit dem meisten **Erlös netto** und ihrem **Anteil**.
+- **Stand heute:** Was offen, überfällig oder bald fällig ist. Ein Klick führt hin.
+- **Angebotsquote:** Wie viele deiner Angebote angenommen werden, nach Anzahl und nach Wert.
+- **Zahlungsdauer:** Wie lange deine Kunden brauchen und wer sich am meisten Zeit lässt.
+- **Top-Kunden und -Artikel:** Die zehn mit dem meisten Umsatz.
 
 ### Steuer
 
 ![Steuer](bilder/54-steuer.png)
 
-**Steuer** in der Seitenleiste bereitet die Meldungen ans Finanzamt vor, für Firmen in Deutschland und Österreich:
-**Fristen**, **Voranmeldung** (Österreich: **UVA**), **ZM** (Zusammenfassende Meldung), **OSS** und [Archiv](#archiv).
-FilMaNH übermittelt nichts selbst: Die Werte trägst du in Mein ELSTER bzw. FinanzOnline ein, Dateien lädst du dort
-hoch. Die Zahl am Menüpunkt nennt fällige Meldungen, rot, sobald eine Frist verstrichen ist.
+FilMaNH rechnet deine Meldungen ans Finanzamt aus und erinnert dich an die Fristen. **Abschicken musst du selbst:** Du
+überträgst die Werte in Mein ELSTER oder FinanzOnline oder lädst dort die Datei hoch.
 
-Grundlage sind die Angaben unter Einstellungen › **Firma** › **Steuer**:
+Vorher stellst du unter Einstellungen › **Firma** › **Steuer** ein, was für dich gilt. Dein Steuerbescheid oder dein
+Steuerbüro weiß es:
 
-- **Versteuerung:** **Soll** (nach vereinbarten Entgelten) oder **Ist** (nach vereinnahmten Entgelten).
-- **Voranmeldung:** **monatlich**, **vierteljährlich** oder **keine, nur jährlich**.
-- **Dauerfristverlängerung** (nur Deutschland): jede Voranmeldung einen Monat später. Bei monatlicher Voranmeldung
-  dazu die **Sondervorauszahlung**; FilMaNH zieht sie in der Voranmeldung für Dezember ab (Kz 39).
-- **Zusammenfassende Meldung:** **monatlich** oder **vierteljährlich**, sobald eine USt-IdNr. eingetragen ist. In
-  Österreich folgt sie dem Zeitraum der UVA.
-- **Fernverkauf in der EU:** Rechnungen an Privatkunden in anderen EU-Ländern mit der Steuer des Bestimmungslands
-  (One-Stop-Shop).
-
-Wann ein Betrag zählt:
-
-- **Soll:** mit der Leistung (Leistungsdatum, bei einem Zeitraum dessen Ende, sonst Rechnungsdatum);
-  Rechnungskorrekturen an ihrem Datum; Skonto, Nachlass und Forderungsausfall am Tag des Ausgleichs (§ 17 UStG).
-  Anzahlungen zählen erst mit der Zahlung.
-- **Ist:** mit dem Geld, auch bei Teilzahlungen; die Steuer rechnet FilMaNH aus der Zahlung heraus.
-- Immer nach Rechnung bzw. Leistung: innergemeinschaftliche Lieferungen (Rechnungsdatum, spätestens Ende des Monats
-  nach der Lieferung) und Leistungen an Unternehmen in anderen EU-Ländern.
-- Belege in anderer Währung gehen mit ihrem Kurs in Euro ein.
+- **Versteuerung:** **Soll** zählt eine Rechnung mit der Leistung, **Ist** erst mit dem Geld. Anzahlungen zählen immer
+  mit der Zahlung.
+- **Voranmeldung:** monatlich, vierteljährlich oder nur jährlich.
+- **Dauerfristverlängerung** (nur Deutschland): Jede Voranmeldung einen Monat später. Wer monatlich meldet, trägt dazu
+  die **Sondervorauszahlung** ein, FilMaNH zieht sie im Dezember ab.
+- **Zusammenfassende Meldung:** monatlich oder vierteljährlich, sobald du eine USt-IdNr. hast. In Österreich folgt sie
+  der UVA.
+- **Fernverkauf in der EU:** Für Verkäufe an Privatleute in anderen EU-Ländern über den One-Stop-Shop (OSS). FilMaNH
+  rechnet dann mit der Steuer des Ziellands.
 
 #### Fristen
 
-**Fristen** listet je Jahr alle Meldungen mit Zeitraum, Frist und Stand: **Läuft**, **Offen**, **Überfällig**,
-**Nichts zu melden** (ZM und OSS ohne Umsätze), **Gemeldet am …** oder **Seit der Meldung geändert**. **Öffnen** oder
-ein Doppelklick zeigt die Meldung. Die OSS-Meldung steht dort, sobald **Fernverkauf in der EU** an ist oder es im Jahr
-Fernverkäufe gibt.
+**Fristen** listet alle Meldungen des Jahres mit ihrem Stand. Nach dem Abschicken klickst du in der Meldung auf **Als
+gemeldet vermerken …**. Ändern sich die Zahlen danach noch, meldet sich FilMaNH: **Seit der Meldung geändert**. Dann
+schickst du eine berichtigte Meldung.
 
-- **Voranmeldung Deutschland:** am 10. des Folgemonats, mit Dauerfristverlängerung einen Monat später; bei **keine,
-  nur jährlich** am 31.07. des Folgejahres.
-- **UVA Österreich:** am 15. des zweiten Monats nach dem Zeitraum.
-- **Zusammenfassende Meldung:** in Deutschland am 25. des Folgemonats, in Österreich am Ende des Folgemonats.
-- **OSS-Meldung:** am Ende des Monats nach dem Quartal.
+| Meldung | Deutschland | Österreich |
+|---|---|---|
+| Voranmeldung (UVA) | 10. des Folgemonats, mit Dauerfristverlängerung einen Monat später | 15. des übernächsten Monats |
+| nur jährlich | 31. Juli des Folgejahres | |
+| Zusammenfassende Meldung | 25. des Folgemonats | Ende des Folgemonats |
+| OSS | Ende des Monats nach dem Quartal | ebenso |
 
 Fällt eine Frist auf ein Wochenende oder einen bundesweiten Feiertag (Österreich: auch Karfreitag und 24.12.), gilt
-der nächste Werktag – außer bei der OSS-Meldung.
+der nächste Werktag, nur bei OSS nicht. Regionale Feiertage zählen nicht.
 
-Oben stehen Hinweise zu Grenzen, jeweils mit **Einstellungen**:
+**FilMaNH warnt dich vor Grenzen:**
 
-- **Kleinunternehmer:** Grenze überschritten – in Deutschland 25.000 € im Vorjahr oder 100.000 € im laufenden Jahr, in
-  Österreich 55.000 € bzw. 60.500 € – oder im laufenden Jahr zu mehr als 80 % erreicht.
-- **Ist-Versteuerung** bei mehr als 800.000 € Umsatz im Vorjahr (Österreich 110.000 €).
-- **Voranmeldung monatlich:** in Deutschland bei mehr als 9.000 € Umsatzsteuer im Vorjahr, in Österreich bei mehr als
-  100.000 € Umsatz. **Vierteljährlich** statt jährlich in Deutschland bei mehr als 2.000 €.
-- **Zusammenfassende Meldung monatlich**, wenn die innergemeinschaftlichen Lieferungen im laufenden oder einem der
-  vier vorigen Quartale 50.000 € übersteigen.
-- **Fernverkäufe** über 10.000 €, solange **Fernverkauf in der EU** aus ist.
+| Grenze | Deutschland | Österreich |
+|---|---|---|
+| Kleinunternehmer | 25.000 € im Vorjahr, 100.000 € im laufenden Jahr | 55.000 €, im laufenden Jahr 60.500 € |
+| Ist-Versteuerung | 800.000 € Umsatz im Vorjahr | 110.000 € |
+| Voranmeldung monatlich | über 9.000 € Umsatzsteuer im Vorjahr | über 100.000 € Umsatz |
+| Voranmeldung vierteljährlich | über 2.000 € Umsatzsteuer im Vorjahr | |
+| Zusammenfassende Meldung monatlich | Lieferungen in die EU über 50.000 € im Quartal | folgt der UVA |
+| Fernverkauf | 10.000 € | 10.000 € |
 
-Kleinunternehmer sehen statt der Meldungen **Umsatz im Vorjahr** und **Umsatz in diesem Jahr** mit der jeweiligen
-Grenze; Voranmeldung und Zusammenfassende Meldung entfallen.
-
-In jeder Meldung steht oben die Frist. Ist der Zeitraum vorbei, hält **Als gemeldet vermerken …** mit **Übermittelt
-am** und **Notiz** (z.B. Transferticket) fest, dass die Meldung abgegeben ist, und merkt sich ihre Werte. Ändern sie
-sich danach, etwa durch eine Rechnung mit Leistungsdatum im Zeitraum oder eine Zahlung bei Ist-Versteuerung, steht
-dort „Seit der Meldung geändert: bitte berichtigt melden“, in Deutschland mit „(Kz 10 = 1)“.
-**Berichtigung vermerken …** hält die berichtigte Meldung fest, **Vermerk entfernen** (×) nimmt einen Vermerk zurück.
-
-Nicht vermerkte Meldungen, deren Zeitraum vorbei ist, erscheinen in der Übersicht und am Menüpunkt, bis 45 Tage nach
-der Frist; ebenso vermerkte, die sich seither geändert haben.
+Kleinunternehmer sehen statt der Meldungen ihren Umsatz und die Grenze.
 
 #### Voranmeldung
 
 ![Voranmeldung](bilder/55-voranmeldung.png)
 
-Oben Jahr und Zeitraum; vorgegeben ist der zuletzt abgelaufene. Die Tabelle zeigt die Kennzahlen des Formulars mit
-**Bemessungsgrundlage** und **Steuer**: Umsätze nach Steuersatz, steuerfreie und nicht steuerbare Umsätze, in
-Deutschland zur Information **Darin: Minderung wegen Forderungsausfall** (Kz 50). Unter **Abziehbare Vorsteuer**
-stehen Vorsteuer, innergemeinschaftliche Erwerbe und § 13b aus den Eingangsrechnungen ([Ausgaben](#ausgaben)). Unten
-**Umsatzsteuer**, **Vorsteuer** und Kz 83 **Vorauszahlung** bzw. **Überschuss** (Österreich: KZ 095 **Zahllast**). In
-Deutschland stehen die Bemessungsgrundlagen in vollen Euro, die Steuer zu Kz 81 und 86 rechnet FilMaNH wie das
-Formular daraus; Österreich rechnet mit Cent.
+Die Tabelle folgt dem Formular, mit denselben Kennzahlen. Klick auf eine, und du siehst jeden Beleg dahinter. Die
+Vorsteuer kommt aus deinen [Ausgaben](#ausgaben).
 
-Ein Klick auf eine Kennzahl zeigt die Buchungen dahinter: Datum, Beleg, Art (Rechnung, Zahlung, Skonto, Nachlass,
-Forderungsausfall), Kunde, Betrag und Steuer; die Nummer öffnet den Beleg. Belege, die sich nicht auswerten lassen,
-etwa in Fremdwährung ohne Kurs, stehen als Hinweis darunter.
-
-- **Belegliste** sichert alle Buchungen des Zeitraums als CSV, mit Kennzahl, Steuerfall und Eingangsrechnungen.
-- **PDF** sichert die Voranmeldung zum Übertragen und Ablegen: Kennzahlen, Ergebnis und darunter die Belege je
-  Kennzahl, immer auf Deutsch.
-- **Datei für FinanzOnline** (Österreich) sichert die UVA (U30) als XML zum Hochladen. Dafür braucht es unter
-  Einstellungen › **Firma** die **Steuernummer** mit 9 Ziffern (Finanzamt und Steuernummer).
+- **PDF** und **Belegliste** (CSV) sind zum Übertragen und Ablegen.
+- **Datei für FinanzOnline** (Österreich) sichert die UVA (U30) als XML. Dafür braucht es die 9-stellige Steuernummer in
+  den Firmendaten.
 
 #### Zusammenfassende Meldung
 
-**ZM** zeigt je USt-IdNr. und Art (**Innergemeinschaftliche Lieferung** oder **Sonstige Leistung**) die Summe in
-vollen Euro, mit Kunde und Zahl der Belege. Bei monatlicher Meldung in Deutschland stehen sonstige Leistungen im
-letzten Monat des Quartals, für das ganze Quartal. Unter einer Nummer steht, was fehlt: „USt-IdNr. fehlt.“, „USt-IdNr.
-ungültig.“, „USt-IdNr. laut EU-Prüfung ungültig.“ oder „USt-IdNr. nicht geprüft.“ – geprüft wird beim Kunden mit
-**Prüfen** ([Kunden](#kunden)).
-
-**Datei für ELSTER** sichert die Meldung als CSV zum Hochladen in Mein ELSTER, in Österreich **Datei für
-FinanzOnline** als XML (ohne österreichische UID-Nummern, mit Steuernummer wie oben).
+**ZM** listet Lieferungen und Leistungen an Firmen in anderen EU-Ländern, je USt-IdNr. in vollen Euro. Fehlt eine Nummer
+oder ist sie ungeprüft, steht es daneben, siehe [Kunden](#kunden). **Datei für ELSTER** (CSV) oder **Datei für
+FinanzOnline** (XML) lädst du dort hoch.
 
 #### OSS
 
-Oben **Fernverkäufe im Vorjahr** und **Fernverkäufe in diesem Jahr** – netto, an Privatkunden in anderen EU-Ländern –
-neben der **Lieferschwelle** von 10.000 €. Liegt ein Wert darüber und **Fernverkauf in der EU** ist aus, weist FilMaNH
-darauf hin. Darunter die OSS-Meldung des Quartals je **Land** und **Steuersatz** mit **Bemessungsgrundlage** und
-**Steuer**; **CSV** sichert sie zum Übertragen ins Portal (Deutschland: BZSt, Österreich: FinanzOnline). In der
-Voranmeldung stehen diese Umsätze unter Kz 45.
+Hier siehst du, wie nah du an der **Lieferschwelle** von 10.000 € bist, und darunter die Meldung des Quartals je Land.
+**CSV** sichert sie zum Übertragen ins Portal: in Deutschland beim BZSt, in Österreich in FinanzOnline.
 
 ### Archiv
 
 ![Archiv](bilder/56-archiv.png)
 
-Steuer › **Archiv** sammelt, was Betriebsprüfung und Aufbewahrung brauchen.
+Steuer › **Archiv** ist für den Tag, an dem jemand nachfragt.
 
-**Datenträgerüberlassung** (§ 147 Abs. 6 AO): Zeitraum über die Knöpfe (Vorjahr, die drei Vorjahre, dieses Jahr,
-**Alle**) oder mit **Von** und **Bis**, vorgegeben ist das Vorjahr. **Exportieren …** sichert ein ZIP nach dem
-Beschreibungsstandard der Finanzverwaltung: `index.xml` mit DTD und 13 Tabellen als CSV – Belege, Positionen,
-Umsatzsteuer, Verlauf, Zahlungen, Mahnungen, Kunden, Eingangsrechnungen mit Positionen und Zahlungen, Lieferanten,
-Kontoumsätze und Nummernkreise. Belege zählen nach Belegdatum, Zahlungen und Mahnungen nach ihrem Datum. Prüfprogramme
-wie IDEA lesen das ZIP ein. Danach steht da, wie viele Datensätze jede Tabelle hat.
+- **Datenträgerüberlassung:** Bei einer Betriebsprüfung möchte das Finanzamt deine Daten elektronisch (§ 147 Abs. 6 AO).
+  **Exportieren …** packt sie in ein ZIP, das Prüfprogramme wie IDEA lesen.
+- **Verfahrensdokumentation:** FilMaNH schreibt dir einen Entwurf, wie bei dir Rechnungen entstehen und gesichert
+  werden. Die Stellen in eckigen Klammern ergänzt du selbst.
+- **Alle Verkaufsdaten:** Ein ZIP mit allem, falls du umziehst oder eine eigene Kopie willst.
+- **Kunden mit abgelaufenen Fristen:** Ihre Daten sind zu löschen, wenn nichts dagegen spricht (Art. 17 DSGVO).
+  **Anonymisieren …** führt zum Kunden.
 
-**Verfahrensdokumentation:** ein vorbefüllter Entwurf aus Firmendaten, Nummernkreisen und Einstellungen – Abläufe,
-Unveränderbarkeit, Protokolle, Datensicherung, Aufbewahrung und internes Kontrollsystem, immer auf Deutsch. **PDF …**
-setzt ihn in deinen Briefbogen, **Text (Markdown) …** sichert ihn zum Weiterschreiben. Stellen in eckigen Klammern
-ergänzt du selbst.
+**So lange musst du aufbewahren,** gerechnet ab Ende des Jahres:
 
-**Alle Verkaufsdaten:** **Exportieren …** sichert ein ZIP mit allen Daten des Verkaufs als JSON (Firma, Kunden,
-Artikel, Belege, Aufträge, Zahlungen, Eingangsrechnungen, Kontoumsätze, Steuermeldungen und mehr) und allen Dateien:
-ausgestellte Belege, Mahnungen, Eingangsrechnungen im Original und Dateien der Aufträge. `LIESMICH.txt` beschreibt den
-Aufbau.
+| Unterlage | Deutschland | Österreich |
+|---|---|---|
+| Rechnungen, Korrekturen, Eingangsrechnungen, Kontoauszüge | 8 Jahre | 7 Jahre |
+| Angebote, Auftragsbestätigungen, Proformarechnungen, Mahnungen | 6 Jahre | 7 Jahre |
+| Verfahrensdokumentation | 10 Jahre | 7 Jahre |
+| Lieferscheine | bis zur Rechnung | 7 Jahre |
 
-**Aufbewahrung** zeigt je Art **Aufbewahrungsfrist**, **Grundlage**, **Anzahl**, die älteste Unterlage, wie viele
-abgelaufen sind (**Frist abgelaufen**) und das **Nächste Fristende**:
-
-- **Deutschland:** 8 Jahre für Rechnungen, Rechnungskorrekturen, Eingangsrechnungen und Kontoauszüge, 6 Jahre für
-  Angebote, Auftragsbestätigungen, Proformarechnungen und Mahnungen, 10 Jahre für die Verfahrensdokumentation;
-  Lieferscheine ohne Frist.
-- **Österreich:** alles 7 Jahre (§ 132 BAO).
-
-Die Frist beginnt mit dem Ende des Kalenderjahres und endet nicht, solange die Festsetzungsfrist läuft. FilMaNH löscht
-nichts von selbst.
-
-**Kunden mit abgelaufenen Fristen** listet Kunden, deren Belege alle nicht mehr aufzubewahren sind, mit
-**Aufzubewahren bis**; gesperrte sind markiert. Ihre personenbezogenen Daten sind dann zu löschen (Art. 17 DSGVO),
-sofern nichts dagegen spricht: **Anonymisieren …** öffnet den Kunden ([Kunden](#kunden)).
+Die Frist beginnt mit dem Ende des Kalenderjahres. Sie endet nicht, solange das Finanzamt die Steuer noch ändern darf
+(Festsetzungsfrist). Frag im Zweifel dein Steuerbüro. FilMaNH löscht nichts von selbst.
 
 ### Für das Steuerbüro
 
-**Für das Steuerbüro …** (Knopf oben in **Rechnungen**): **Letztes Quartal**, dieses oder letztes Jahr oder ein
-Zeitraum mit **Von** und **Bis**. **Sichern …** schreibt eine ZIP-Datei mit allen ausgestellten Belegen des Zeitraums
-als PDF, nach Belegart in Ordnern, den Mahnungen im Ordner `Mahnungen`, den Eingangsrechnungen des Zeitraums
-unverändert im Ordner `Eingangsrechnungen` und diesen Listen:
+**Für das Steuerbüro …** oben in **Rechnungen** packt alles für einen Zeitraum in ein ZIP: deine Belege und Mahnungen
+als PDF, die Eingangsrechnungen im Original und Listen als CSV. Zeitraum wählen, **Sichern …**, verschicken, fertig.
 
-- `Belege.csv`: Art, Nummer, Datum, Leistungszeitraum, Fälligkeit, Kunde mit Nummer, Land und USt-IdNr., Steuerfall,
-  Bezug (z.B. die Rechnung einer Korrektur), Beträge, Bezahlt, Status, Datei und Prüfsumme. Mahnungen stehen dort mit
-  der Rechnung als Bezug, ohne Beträge.
-- `Umsatzsteuer.csv`: Netto und Umsatzsteuer je Steuersatz aus Rechnungen und Rechnungskorrekturen, Korrekturen
-  negativ.
-- `Eingangsrechnungen.csv` (wenn es welche gibt): eigene Nummer und Rechnungsnummer, Datum, Lieferant mit USt-IdNr.
-  und Land, Kategorie, Steuerfall, Beträge in der Währung der Rechnung und in Euro, Bezahlt, Offen, Stand und
-  Fälligkeit.
+**Arbeitet dein Steuerbüro mit DATEV?** Hak **DATEV-Buchungsstapel** an (nur Deutschland). Es sagt dir, was du eintragen
+sollst, FilMaNH merkt es sich:
 
-Firmen in Deutschland legen mit **DATEV-Buchungsstapel** den Ordner `DATEV` zum Einlesen in DATEV bei. Die Angaben
-kommen vom Steuerbüro und bleiben gespeichert:
+- **Beraternummer**, **Mandantennummer** und **Kontenrahmen** (SKR 03 oder SKR 04)
+- **Debitoren** und Kreditoren: alle auf einem Sammelkonto oder jeder mit eigenem Konto, aus K-1001 wird dann z.B. 11001
+- abweichende **Konten**, falls gewünscht. Leer gelten die des Kontenrahmens. Nur für Erlöse mit 0 % Umsatzsteuer
+  musst du das Konto selbst eintragen.
 
-- **Beraternummer**, **Mandantennummer**, **Kontenrahmen** (SKR 03 oder SKR 04), **Wirtschaftsjahr beginnt**.
-- **Debitoren**: **Ein Sammelkonto** für alle Kunden (Vorgabe 10000) oder **Ein Konto je Kunde**. Dann ist das Konto
-  die Zahl unter **Konto + Kundennummer** plus die Ziffern am Ende der Kundennummer (K-1001 → 11001); Belege ohne
-  Kundennummer gehen auf die Zahl selbst. Dazu kommt `EXTF_Debitoren.csv` mit Namen, Anschrift und USt-IdNr.
-- Kreditoren für Eingangsrechnungen folgen derselben Wahl: **Kreditoren: Sammelkonto** (Vorgabe 70000) oder
-  **Kreditoren: Konto + Lieferantennummer** plus die Ziffern am Ende der Lieferantennummer, dann mit
-  `EXTF_Kreditoren.csv` (Namen, Anschrift, USt-IdNr. und Bankverbindung).
-- **Konten**: **Sachkontenlänge** und abweichende Konten, darunter eigene für **Eingangsrechnungen**. Leer gilt das
-  Konto des Kontenrahmens (grau im Feld); für 0 % Umsatzsteuer gibt es keine Vorgabe.
+Zahlungen, Skonto und Bankgebühren kommen nur mit, wenn du **Zahlungen, Skonto und Bankgebühren mitbuchen** anhakst.
+Sonst bucht sie das Steuerbüro aus den Kontoauszügen. Der Stapel ist nicht festgeschrieben, das macht die Kanzlei nach
+ihrer Prüfung. Fehlt einem Beleg in fremder Währung der Kurs, bricht das Sichern mit einem Hinweis ab.
 
-`EXTF_Buchungsstapel_….csv` enthält je Rechnung und Steuersatz eine Buchung, brutto auf das Erlöskonto (DATEV rechnet
-die Umsatzsteuer heraus): Debitor im Soll, bei Korrekturen im Haben, bar Bezahltes auf **Kasse**.
-Innergemeinschaftliche Lieferungen und Leistungen an Unternehmen in der EU tragen die USt-IdNr. des Kunden,
-Fernverkäufe (OSS) Bestimmungsland und Steuersatz. Eine Schlussrechnung bucht nur den Rest; die Anzahlungen stehen mit
-ihren eigenen Rechnungen im Stapel.
+### Briefbogen
 
-Nachlass und Forderungsausfall im Zeitraum bucht FilMaNH immer, auf Erlösschmälerungen bzw. Forderungsverluste.
-Zahlungen, Skonto und Bankgebühren kommen nur mit **Zahlungen, Skonto und Bankgebühren mitbuchen** dazu, auch zu
-Rechnungen aus früheren Zeiträumen, mit **Bank**, **Kasse** oder **PayPal** als Geldkonto; sonst bucht sie das
-Steuerbüro aus den Kontoauszügen.
+![Briefbogen](bilder/33-briefbogen.png)
 
-Eingangsrechnungen mit Datum im Zeitraum gehen brutto mit dem Kreditor im Haben auf das Konto ihrer Kategorie, die
-Vorsteuer über den BU-Schlüssel (9 für 19 %, 8 für 7 %); Erwerb, § 13b und Einfuhrumsatzsteuer auf eigene Konten, für
-Kleinunternehmer brutto ohne Vorsteuer. Stornierte bleiben weg. Ein Nachlass mindert den Aufwand immer; Zahlungen an
-Lieferanten und Skonto kommen nur mit **Zahlungen, Skonto und Bankgebühren mitbuchen** dazu.
+Logo und Farbe reichen dir nicht? **Briefbogen gestalten …** unter Einstellungen › **Firma** zeigt die Seite so, wie sie
+gedruckt wird. Jede Änderung gilt für neue Belege. Ausgestellte behalten ihr Aussehen.
 
-Der Stapel ist nicht festgeschrieben; das übernimmt die Kanzlei nach der Prüfung. Reicht der Zeitraum über zwei
-Wirtschaftsjahre, gibt es je Jahr eine Datei. Belege in anderer Währung als Euro stehen mit Währung, Kurs und
-Euro-Betrag im Stapel; fehlt einem der Kurs, bricht das Sichern mit einem Hinweis ab.
+- **Vorlage:** **Klassisch**, **Modern**, **Kompakt** oder **Leer** als Anfang.
+- **Einfügen:** Text, Bild, Linie, Fläche, Fußzeile oder Logo. Zieh sie an ihren Platz, die Griffe ändern die Größe, ein
+  Doppelklick bearbeitet Text.
+- **Feld einfügen** setzt eine Angabe aus den Firmendaten ein, z.B. die IBAN. Änderst du sie dort, ändert sie sich hier
+  mit.
+- **Ebenen** links: Was oben steht, liegt vorn. Das Auge blendet aus, das Schloss sperrt.
+- **Schrift:** Sechs sind dabei. **Auf diesem Rechner** nimmt eine installierte, **Schrift laden …** eine TTF- oder
+  OTF-Datei.
+- **Briefpapier:** Wähl das PDF deiner Druckerei oder ein Bild in A4. Seite 2 gilt für die Folgeseiten.
+
+Anschriftfeld, Infoblock und Positionen sitzen fest nach DIN 5008, damit der Fensterumschlag passt. Liegt ein Element
+im Anschriftfeld oder verdeckt es Infoblock oder Text, ist es rot umrandet.
+
+**Tasten:** Elemente rasten beim Ziehen ein, mit gedrückter ⌘-Taste (Windows: Strg) nicht. Pfeiltasten schieben um
+0,5 mm, mit ⇧ um 5 mm. ⌘Z macht rückgängig, ⌘D verdoppelt, ⌘+ und ⌘− zoomen.
+
+### Textvorlagen
+
+![Textvorlagen](bilder/40-textvorlagen.png)
+
+FilMaNH bringt Texte für Belege, Mahnungen und E-Mails mit. Möchtest du eigene, öffne Einstellungen › **Firma** ›
+**Textvorlagen** › **Bearbeiten …**.
+
+1. Links den Zweck wählen, z.B. **Rechnung** oder **1. Mahnung**, oben die Sprache.
+2. **Als eigene Vorlage anlegen** beginnt mit dem eingebauten Text.
+3. Schreiben. Rechts siehst du die Vorschau mit echten Werten.
+4. **Vorgabe für neue Belege** anhaken, damit sie ab jetzt gilt.
+
+Hast du mehrere, wählst du im Beleg und beim Mahnen neben **Texte**, welche du willst.
+
+**Platzhalter** setzt FilMaNH beim Ausstellen durch die echten Werte. Du fügst sie mit **{ }** ein, das Menü zeigt nur
+passende. Die wichtigsten:
+
+| Bereich | Platzhalter |
+|---|---|
+| Kunde | `{Anrede}`, `{Kunde}`, `{Kundennummer}`, `{Ansprechpartner}` |
+| Beleg | `{Nummer}`, `{Datum}`, `{Fällig}`, `{Gültig bis}`, `{Betreff}`, `{Bestellnummer}`, `{Auftrag}`, `{Projekt}`, `{Liefertermin}` |
+| Zeitraum | `{Leistungszeitraum}`, `{Monat}`, `{Quartal}`, `{Jahr}` |
+| Beträge | `{Betrag}`, `{Netto}`, `{Offen}`, `{Skonto}`, `{Skontobetrag}`, `{Skontodatum}` |
+| Druck | `{Material}`, `{Gewicht}`, `{Druckzeit}` aus dem Projekt des Belegs |
+| Mahnung | `{Mahnstufe}`, `{Rechnungen}`, `{Mahngebühr}`, `{Zinsen}`, `{Frist}`, `{Mehrere}` |
+| Firma | `{Firma}`, `{Absender}` |
+
+Auf dem Beleg steht die Anrede schon über dem Text, `{Anrede}` ist für E-Mails gedacht.
+
+**Text nur manchmal zeigen:** `{wenn Skonto}…{sonst}…{/wenn}` zeigt den ersten Teil, wenn es einen Wert gibt, sonst den
+zweiten. Beispiel: `{wenn Skonto}Bei Zahlung bis {Skontodatum} ziehen Sie {Skonto} ab.{sonst}Zahlbar bis {Fällig} ohne
+Abzug.{/wenn}`. `{wenn nicht Skonto}` kehrt es um. In Mahnungen gilt `{wenn Mehrere}` für Schreiben über mehrere
+Rechnungen.
 
 ## 15. Einstellungen
 
-**Einstellungen** steht in der Seitenleiste unter **Einkauf**, am Mac auch im Menü FilMaNH (⌘,).
+**Einstellungen** steht in der Seitenleiste, am Mac auch im Menü FilMaNH (⌘,).
 
-**Allgemein:** **Darstellung** (System, Hell, Dunkel), **Farben** (**Bunt** oder **Neutral**: Symbole und Karten ohne eigene Farbe), **Sprache** (wie das System, Deutsch,
-English, Español, Français, Italiano, Nederlands, Polski; spricht das System keine davon, Englisch), **Beim Schließen
-weiterlaufen**, **Mit dem Rechner starten** (empfohlen), **Mitteilungen** (Druck fertig, Spule reicht nicht, neue
-Spule erkannt), **Töne** (Druck fertig, Abbruch oder Fehler am Drucker) mit **Lautstärke**; für
-**Fertig** und **Fehler** lässt sich per **Datei wählen …** ein eigener Ton nehmen (MP3, WAV, AIFF, M4A, FLAC oder OGG,
-höchstens 15 Sekunden), **Standard** nimmt wieder den eingebauten, ▶ spielt zur Probe.
+### Allgemein
 
-**Drucker:** verbundene Drucker mit Modell, Adresse und Zustand; **Entfernen** nimmt einen heraus. **Im Netzwerk
-suchen** findet weitere Drucker, auf Wunsch auch in einem anderen Netz (**auch in Netz**); einen schon eingerichteten
-Drucker unter neuer Adresse übernimmt **Neue Adresse übernehmen**. Oder per IP-Adresse mit Name, Zugangscode und auf
-Wunsch gleich mit **Kaufpreis** hinzufügen. Ist der Drucker schon eingerichtet, heißt der Knopf **Aktualisieren**: Er
-übernimmt neue Adresse und neuen Zugangscode, die Zuordnungen bleiben.
-**Druckstunden bisher:** je Drucker der Wert vom Display. Die Druckstunden gesamt (Übersicht, Seite des
-Druckers) sind dieser Wert plus die danach erfassten Drucke; ohne Wert nur die von FilMaNH erfassten.
+- **Darstellung:** Hell, Dunkel oder wie das System.
+- **Farben:** **Bunt** oder **Neutral**. Neutral nimmt Symbolen und Karten ihre eigene Farbe.
+- **Sprache:** sieben zur Wahl. Ohne Auswahl gilt die Sprache des Systems.
+- **Beim Schließen weiterlaufen** und **Mit dem Rechner starten:** Lass am besten beides an, dann entgeht FilMaNH kein
+  Druck.
+- **Mitteilungen:** Druck fertig, Spule reicht nicht, neue Spule erkannt.
+- **Töne:** Für **Fertig** und **Fehler**. Mit **Datei wählen …** nimmst du einen eigenen, bis 15 Sekunden lang.
 
-**Innenlicht:** je Drucker **Nach dem Druck ausschalten** – nie, sofort oder nach 1, 5, 10 oder 30 Minuten. Das gilt
-nur für einen fertigen Druck; nach einem Abbruch oder Fehler bleibt das Licht an. Beginnt in der Wartezeit ein neuer
-Druck oder schaltet jemand das Licht, bleibt es, wie es ist. **Beim Druckstart an** schaltet das Licht zu Beginn jedes
-Drucks ein. Beides nur, solange FilMaNH läuft und mit dem Drucker verbunden ist.
-
-**Druckplan**: In der **Ruhezeit** beginnt kein geplanter Druck (ab Werk 22 bis 7 Uhr, abschaltbar). **Zeit zum
-Wechseln** ist die Pause zwischen zwei Drucken, ab Werk 15 Minuten. Siehe [Druckplan](#8-druckplan).
+### Drucker
 
 ![Drucker-Einstellungen](bilder/22-einst-drucker.png)
 
-**Kosten:** Währung, Mehrwertsteuer und ob Preise **Brutto** oder **Netto** angezeigt werden. Alle Beträge auf dieser
-Seite werden so angezeigt und eingegeben; intern rechnet FilMaNH netto. Die Mehrwertsteuer gilt für Strom,
-Anschaffung, Verkaufspreis und neue Spulen; jede Spule behält ihren Satz. Gebuchte Drucke behalten für den Strom Satz und Währung vom Buchen. Bei einer neuen Installation sind Währung
-und Mehrwertsteuer nach dem Land des Systems vorbelegt (USA und Kanada 0 %, weil die Umsatzsteuer dort je nach Staat
-bzw. Provinz verschieden ist; für ein Land, das FilMaNH nicht kennt, Euro und 0 %; ganz ohne Land Euro und 19 %).
+**Hinzufügen:** **Im Netzwerk suchen** findet neue Drucker. Steckt einer in einem anderen Netz, trag es daneben ein oder
+gib gleich seine IP-Adresse an. Dieselbe Eingabe hilft bei neuer Adresse oder neuem Zugangscode: Dann heißt der Knopf
+**Aktualisieren**, und Zuordnungen und Verlauf bleiben.
 
-- **Strom:** **Strompreis** je kWh und die Leistung jedes Druckers. Ohne eigene Leistung nimmt FilMaNH Bambus
-  gemessenen Durchschnitt für das Modell und das Material des Drucks (z.B. A1 mini mit PLA 80 W, P2S 200 W) – nicht
-  die Höchstleistung, die der Drucker nur kurz beim Aufheizen braucht. Gibt es keinen Messwert (z.B. Snapmaker U1), steht **Leistung fehlt** beim Drucker und in den Kosten seiner Drucke. Strom zählt die ganze Dauer eines Drucks, auch Pausen.
-- **Anschaffung der Drucker:** je Drucker **Kaufpreis** und **Nutzungsdauer** (Vorgabe 5.000 Druckstunden); daneben
-  steht, was das **je Druckstunde** ausmacht (z.B. 799 € über 5.000 h = 0,16 €). Dieser Betrag mal der Druckzeit (ohne Pausen) kommt zu jedem gebuchten Druck, auch zu älteren, immer mit dem aktuellen Kaufpreis. Ist **In die Kosten einrechnen** aus, zählt die
-  Anschaffung nirgends mit.
-- **Verkaufspreis:** **Stundensatz für deine Arbeit**, Vorgabe für den **Aufschlag** (je Projekt änderbar) und
-  **Zuschlag für Fehldrucke** – für den Preisrechner in Projekten, Drucken und Druckdatei prüfen. Der Stundensatz
-  zählt nur für die **Arbeitszeit**, die du dort einträgst, nie für die Druckzeit.
+**Druckstunden bisher:** Trag ein, was am Display des Druckers steht. FilMaNH zählt von dort weiter.
+
+**Innenlicht:** **Beim Druckstart an** und **Nach dem Druck ausschalten**, sofort oder nach bis zu 30 Minuten. Nach
+einem Abbruch bleibt das Licht an, damit du siehst, was los ist. Beides klappt nur, solange FilMaNH läuft.
+
+**Druckplan:** In der **Ruhezeit** beginnt kein geplanter Druck, ab Werk von 22 bis 7 Uhr. **Zeit zum Wechseln** ist die
+Pause zwischen zwei Drucken, ab Werk 15 Minuten.
+
+### Kosten
 
 ![Kosten](bilder/23-einst-kosten.png)
 
-**Firma:** Absender, Briefkopf, Nummern und Vorgaben für Angebote und Rechnungen, siehe [Verkauf](#14-verkauf).
+Aus diesen Angaben rechnet FilMaNH, was ein Druck kostet:
 
-**E-Mail:** Postfach und Absender für den Versand von Belegen und Mahnungen, siehe [E-Mail](#e-mail).
+- **Währung und Mehrwertsteuer:** Vorbelegt nach deinem Land. **Brutto** oder **Netto** legt fest, wie Preise angezeigt
+  und eingegeben werden.
+- **Strom:** **Strompreis** je kWh und die Leistung des Druckers. Gibst du keine an, nimmt FilMaNH Bambus gemessenen
+  Durchschnitt, z.B. 80 W für den A1 mini mit PLA. Für Drucker ohne Messwert, etwa den Snapmaker U1, steht **Leistung
+  fehlt** da, bis du sie einträgst.
+- **Anschaffung der Drucker:** Kaufpreis geteilt durch **Nutzungsdauer**. 799 € über 5.000 Druckstunden sind 0,16 € je
+  Stunde. Der Betrag zählt immer mit dem aktuellen Kaufpreis, auch bei älteren Drucken. Ohne **In die Kosten
+  einrechnen** bleibt er weg.
+- **Verkaufspreis:** Stundensatz, **Aufschlag** und **Zuschlag für Fehldrucke** für den Preisrechner. Der Stundensatz
+  gilt nur für deine Arbeitszeit, nie für die Druckzeit.
 
-**Erfassung:** Grenze für „fast leer“, Korrektur aus Wiegungen lernen, Feuchte in der Auswertung, Bambu-Spulen mit RFID automatisch anlegen,
-Druckdateien aufbewahren (Datei und Bild, oder nur Bild), Zeitraffer herunterladen und wie viel Platz Druckdateien
-und Zeitraffer höchstens belegen.
+### Firma und E-Mail
+
+Diese beiden gehören zum Verkauf und stehen dort: [Firma](#firma) und [E-Mail](#e-mail).
+
+### Erfassung
 
 ![Erfassung](bilder/24-einst-erfassung.png)
 
-- **Zeitraffer herunterladen:** einmal nach dem Druck, sobald der Drucker ihn fertig geschrieben hat. Foto,
-  Abspielen und Speichern brauchen dann den Drucker nicht mehr.
-- **Druckdateien aus dem Slicer übernehmen:** Druckst du aus Bambu Studio oder OrcaSlicer auf diesem Rechner, legt der
-  Slicer die Druckdatei kurz ab, und FilMaNH übernimmt sie. So wird auch gebucht, wenn der Drucker die Datei nicht
-  herausgibt. Einzurichten ist nichts.
-- **Feuchte in der Auswertung:** zeigt in der Auswertung „Feuchte und Fehldrucke“. Die Feuchte beim Druckstart
-  hält FilMaNH immer fest, auch wenn der Schalter aus ist.
+- Ab wann eine Spule als **fast leer** gilt
+- ob FilMaNH aus Wiegungen lernt und Bambu-Spulen mit RFID selbst anlegt
+- **Druckdateien aufbewahren:** Datei und Bild oder nur das Bild, und wie viel Platz sie höchstens belegen
+- **Zeitraffer herunterladen:** Einmal nach dem Druck. Danach brauchst du den Drucker dafür nicht mehr.
+- **Druckdateien aus dem Slicer übernehmen:** Druckst du aus Bambu Studio oder OrcaSlicer auf diesem Rechner, nimmt
+  FilMaNH die Datei gleich von dort. So wird auch gebucht, wenn der Drucker sie nicht herausgibt.
+- **Feuchte in der Auswertung:** Zeigt dort **Feuchte und Fehldrucke**. Gemessen wird auch, wenn der Schalter aus ist.
 
-**Handy:** Koppeln mit der FilMaNH-App für iPhone oder Android (die iPhone-App erscheint demnächst im App Store).
-**QR-Code zeigen** öffnet das Koppeln: In der App **Mit Rechner koppeln** antippen und den Code scannen. Es lassen sich
-beliebig viele Handys koppeln; jedes steht unter **Gekoppelte Geräte** und lässt sich dort wieder **Entfernen**. Die
-Verbindung bleibt im Heimnetz und ist verschlüsselt. Beim ersten Koppeln fragen macOS bzw. Windows, ob FilMaNH
-Verbindungen annehmen darf: **Erlauben** (unter Windows für private Netzwerke). Unter Windows zeigt die Zeile
-**Windows-Firewall**, ob die Handy-App durchkommt; sonst richtet **Freigeben** das ein.
-
-Solange kein Handy gekoppelt ist, steht unten in der Seitenleiste **Handy-App**: Ein Klick zeigt, was die Apps können,
-mit QR-Code zum Laden der Android-App. **Ausblenden** entfernt den Hinweis.
+### Handy
 
 ![Handy](bilder/28-einst-iphone.png)
 
+**QR-Code zeigen** koppelt ein Handy: In der App **Mit Rechner koppeln** antippen und scannen. Koppeln kannst du
+beliebig viele. Unter **Gekoppelte Geräte** nimmst du eins wieder heraus.
+
 ![Handy koppeln](bilder/29-iphone-koppeln.png)
 
-Was die Apps können, steht in den Handbüchern für [iPhone](iphone.md) und [Android](android.md).
+Beim ersten Mal fragt das System, ob FilMaNH Verbindungen annehmen darf. Sag **Erlauben**, unter Windows für private
+Netzwerke. Klappt es unter Windows trotzdem nicht, richtet **Freigeben** neben **Windows-Firewall** das ein.
 
-**Station:** Koppeln mit der FilMaNH Station, einem Touch-Display mit Waage und Etikettendrucker neben den Druckern
-([Image und Gehäuse](https://github.com/NikolausH76/FilMaNH-Station)). **Station erlauben** einschalten, dann an der Station den Rechner wählen. Rechner und Station
-zeigen denselben sechsstelligen Code; stimmt er, im Fenster **Station koppeln** auf **Erlauben** klicken. Gekoppelte
-Stationen stehen unter **Gekoppelte Stationen** und lassen sich dort **Entfernen**. Die Station braucht kein Handy und
-wird unabhängig davon erlaubt. Unter Windows zeigt die Zeile **Windows-Firewall**, ob die Station den Rechner findet;
-sonst richtet **Freigeben** das ein. Was die Station kann, steht im [Handbuch für die Station](station.md).
+Die Verbindung bleibt in deinem Netzwerk und ist verschlüsselt. Was die Apps können, steht in den Handbüchern für
+[iPhone](iphone.md) und [Android](android.md).
+
+### Station
 
 ![Station](bilder/30-einst-station.png)
 
+Die [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) ist ein Touch-Display neben den Druckern, auf
+Wunsch mit Waage und Etikettendrucker. So koppelst du sie:
+
+1. **Station erlauben** einschalten.
+2. An der Station diesen Rechner wählen.
+3. Beide zeigen denselben sechsstelligen Code. Stimmt er, klick auf **Erlauben**.
+
 ![Station koppeln](bilder/31-station-koppeln.png)
 
-**Hauptgerät:** Eine FilMaNH Station, die allein arbeitet, kann das Hauptgerät sein. Sie verbindet dann die Drucker
-und führt den Bestand; dieser Rechner zeigt ihn nur an und bringt ihr die Druckdateien aus Bambu Studio und
-OrcaSlicer. **Station suchen** findet sie im Heimnetz, **Koppeln** zeigt einen Code, den du an der Station erlaubst. Wird sie
-nicht gefunden, etwa in einem anderen Netzbereich, ihre **IP-Adresse** eintragen (sie steht im Router) und auf
-**Suchen** klicken.
+Findet die Station den Rechner unter Windows nicht, hilft auch hier **Freigeben** neben **Windows-Firewall**. Was sie
+kann, steht im [Handbuch für die Station](station.md).
 
-Eine neue Station ohne Bildschirm steht dort als **neu, ohne Display**. **Einrichten** koppelt sie ohne Code und fragt
-dann nach dem Übertragen der Daten, siehe [Station ohne Display](station.md#ohne-display).
+### Station als Hauptgerät
 
-Ist eine Station gekoppelt, stehen darunter ihr **Netzwerk** mit **WLAN wählen …**, **Sprache**, **Land und Zeitzone**,
-ihre Version mit **Aktualisieren** und die Knöpfe **Neu starten** und **Ausschalten**, auch bei einer Station mit
-Display (ab Station 0.9.5).
+Die Station kann auch die Führung übernehmen. Dann verfolgt sie die Drucke rund um die Uhr, und dein Rechner darf aus
+sein. FilMaNH am Rechner bedienst du wie vorher, alles, was du änderst, landet auf der Station.
 
-- **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
-  Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet
-  FilMaNH neu, und die Station ist das Hauptgerät. Dieser Rechner kann danach alles wie vorher: Was du
-  hier änderst, führt die Station aus. Handys koppelst du hier oder an der Station, sie verbinden sich mit der
-  Station. Live-Bild und Mitteilungen kommen dann über die Station, Kosten und „fast leer“ gelten wie dort; ist die
-  Station nicht erreichbar oder hat sie eine andere Version, steht das oben. Ist sie neuer, führt **Aktualisieren** daneben
-  zum Update von FilMaNH auf diesem Rechner.
-- Ist die Station aus, verbindet dieser Rechner die Drucker nach etwa 15 Sekunden selbst: Du siehst den laufenden Druck
-  und das Live-Bild, mehr geht ohne Station nicht. Gespeichert und gebucht wird dabei nichts; ist die Station wieder da,
-  kommt alles wieder von ihr. Die Zugangscodes dafür holt sich der Rechner, solange beide verbunden sind.
-- **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät: Alle Daten der Station kommen hierher, auch die
-  Zeitraffer-Videos, FilMaNH startet neu, und die Station arbeitet wieder mit diesem Rechner, ohne neues Koppeln.
-- **Zurückholen und entkoppeln …** macht dasselbe, die Station wird danach aber nicht mehr verwendet: Sie ist entkoppelt
-  und erfasst nichts mehr.
-- Ist die Station nicht mehr da, arbeitet **Ohne Station weiterarbeiten** mit ihrem letzten Stand weiter, den dieser
-  Rechner alle 30 Sekunden mitgeschrieben hat. Fotos und Zeitraffer der Drucke seit der Übertragung bleiben auf der
-  Station.
+**So geht es:**
 
-Einstellungen wie Sprache, Zeitraffer oder Autostart bleiben bei jedem Gerät; Preise und Kosten wandern mit.
+1. **Station suchen**, dann **Koppeln** und den Code an der Station erlauben. Findet FilMaNH sie nicht, trag ihre
+   IP-Adresse ein. Sie steht im Router.
+2. **Übertragen …** schickt alle Daten auf die Station, nur die Zeitraffer-Videos bleiben hier.
+3. Hat die Station die Übernahme bestätigt, startet FilMaNH neu. Fertig.
 
-**Daten:**
+Eine neue Station ohne Bildschirm heißt in der Liste **neu, ohne Display**. **Einrichten** koppelt sie ohne Code, siehe
+[Station ohne Display](station.md#ohne-display).
 
-- **Sicherung:** täglich automatisch, die letzten 14 Stände; **Jetzt sichern** legt sofort eine an, **Ordner öffnen**
-  zeigt sie. **Wiederherstellen …** holt einen Stand zurück, FilMaNH startet dann neu.
-- **Export** aller Daten als JSON; **Import** ersetzt die aktuellen Daten, sie bleiben als Sicherung erhalten.
-- Fehlen in einer Sicherung oder einem Import Belege, die schon ausgestellt sind (etwa weil die Sicherung älter ist),
-  nennt FilMaNH sie unter **Ausgestellte Belege fehlen**. **Trotzdem zurückspielen** setzt den Stand zurück; die
-  Nummern der fehlenden Belege werden danach nicht noch einmal vergeben, und die Nummernkreise vermerken die Lücke.
-- **Druckverlauf** als CSV mit allen Kosten, netto und brutto; **Datenordner** › **Öffnen** zeigt den Ordner der App.
-- Sicherung und Export enthalten die Datenbank: Spulen, Buchungen, Drucke und Einstellungen – nicht Fotos,
-  Druckdateien, 3D-Ansichten, Zeitraffer und Quelldateien. Die liegen im Datenordner (`drucke`, `fotos`, `modelle`);
-  wer umzieht, kopiert ihn mit.
-- Die Sicherungen liegen ebenfalls im Datenordner, also auf derselben Platte. **Zweiter Ordner** › **Ordner wählen
-  …** kopiert jede Sicherung zusätzlich an einen zweiten Ort – eine andere Platte, einen Stick oder einen
-  Cloud-Ordner; auch dort bleiben die letzten 14 Stände. Ist der Ordner gerade nicht erreichbar, meldet FilMaNH das
-  und holt die Kopien später nach. Stände, die es nur dort gibt, stehen mit in der Liste und lassen sich
-  wiederherstellen – etwa nach einer Neuinstallation.
-- Ist eine Station Hauptgerät, zeigt **Sicherung** ihre Sicherungen auf der SD-Karte und einem gesteckten USB-Stick.
-  **Jetzt sichern** und **Wiederherstellen …** wirken dort, zum Wiederherstellen startet die Station neu; auch
-  **Import** ersetzt ihre Daten. **Kopien an diesem Rechner** sind die täglichen Sicherungen ihres Stands auf diesem
-  Rechner.
-- **Spoolman** verbindet FilMaNH dauerhaft mit einem Spoolman-Server: Adresse eingeben, **Prüfen** zeigt, was in
-  welche Richtung dazukommt, **Verbinden** sichert und gleicht ab. Danach gleicht das Hauptgerät jede Minute ab, auf
-  Klick mit **Jetzt abgleichen** sofort:
-  - Neue Spulen kommen auf die andere Seite, mit Filament und Hersteller. In Spoolman steht die Nummer aus FilMaNH im
-    Feld **FilMaNH**.
-  - Verbrauch geht in beide Richtungen: Drucke aus FilMaNH nach Spoolman, was andere Drucker oder Programme in Spoolman
-    abbuchen, nach FilMaNH (im Verlauf der Spule **Aus Spoolman**).
-  - Lagerort, Charge, Notiz, aufgebraucht und NFC-Aufkleber gleichen sich ebenso ab. Ändern sich beide Seiten
-    zugleich, gilt FilMaNH.
-  - Löschst du in FilMaNH eine Spule, verschwindet sie auch in Spoolman, wenn FilMaNH sie dort angelegt hat und dort
-    seitdem nichts davon verbraucht wurde. Sonst bleibt sie dort stehen. In Spoolman gelöschte Spulen bleiben in
-    FilMaNH.
-  - Spulen mit anderem Durchmesser als 1,75 mm bleiben in Spoolman.
-  - **Trennen** beendet den Abgleich; was bis zum erneuten Verbinden geschieht, kommt dann nach.
-- **Aus Spoolman übernehmen** liest Spulen aus einem Spoolman-Server (Adresse eingeben, **Prüfen**) oder einer
-  Spoolman-Exportdatei (**Datei …**). Erst steht da, was gefunden wurde, dann übernimmt ein zweiter Klick die neuen
-  Spulen. Archivierte und Spulen mit anderem Durchmesser als 1,75 mm bleiben außen vor; ein erneuter Import legt
-  nichts doppelt an.
+Danach stellst du hier auch ihr WLAN, ihre Sprache und ihre Zeitzone ein, aktualisierst sie oder startest sie neu.
+
+**Gut zu wissen:**
+
+- **Ist die Station aus,** verbindet sich dieser Rechner nach etwa 15 Sekunden selbst mit den Druckern. Du siehst den
+  laufenden Druck und das Live-Bild. Gebucht wird erst wieder, wenn die Station zurück ist.
+- **Verschiedene Versionen** meldet FilMaNH oben im Fenster. Ist die Station neuer, führt **Aktualisieren** zum Update
+  von FilMaNH. Ist sie älter, aktualisierst du sie unter Einstellungen › **Station**.
+- **Zurückholen …** macht diesen Rechner wieder zum Hauptgerät, mit allen Daten der Station. Die Station arbeitet dann
+  mit ihm weiter. **Zurückholen und entkoppeln …** trennt sie ganz.
+- **Station kaputt?** **Ohne Station weiterarbeiten** nimmt den letzten Stand, den dieser Rechner alle 30 Sekunden
+  mitschreibt. Fotos und Zeitraffer der Drucke seit der Übertragung bleiben auf der Station.
+
+### Daten
 
 ![Daten](bilder/25-einst-daten.png)
 
-**Über FilMaNH:** Version, Filament-Katalog mit Stand (**Aktualisieren** lädt den neuesten), Updates, **Diagnose ›
-Kopieren** (für die Hilfe, ohne Seriennummern, Adressen und Codes), Lizenzen.
-**GitHub › Öffnen** führt zur Projektseite, **Weiterempfehlen › Link kopieren** legt ihren Link in die Zwischenablage – zum Teilen, wo du willst. **Unterstützen › Öffnen** führt zur Ko-fi-Seite: FilMaNH bleibt kostenlos, wer mag, spendiert einen Kaffee.
+**Sicherung:** FilMaNH sichert jeden Tag und behält die letzten 14 Stände. **Jetzt sichern** macht sofort eine,
+**Wiederherstellen …** holt einen Stand zurück.
+
+Die Sicherungen liegen ebenfalls im Datenordner, also auf derselben Platte. Geht die kaputt, sind sie mit weg. Wähl
+deshalb unter **Zweiter Ordner** eine andere Platte, einen Stick oder einen Cloud-Ordner. Ist der gerade nicht da, holt
+FilMaNH die Kopien nach.
+
+**Was drin ist:** Spulen, Buchungen, Drucke und Einstellungen. Fotos, Druckdateien und Zeitraffer sind zu groß dafür.
+Sie liegen im **Datenordner**. Ziehst du auf einen neuen Rechner um, kopier ihn mit.
+
+**Wenn etwas kaputtgeht:** Ist die Datenbank beschädigt, repariert FilMaNH sie beim Start oder nimmt die letzte lesbare
+Sicherung. Was passiert ist, sagt es dir. Wird der Platz auf der Festplatte knapp, warnt es rechtzeitig.
+
+**Export** und **Import:** Alle Daten als JSON-Datei. Ein Import ersetzt die aktuellen, sie bleiben als Sicherung
+erhalten. **Druckverlauf** sichert alle Drucke mit Kosten als CSV.
+
+**Rechnungen in alten Sicherungen:** Fehlen in einem alten Stand Belege, die du seither ausgestellt hast, warnt dich
+FilMaNH vor dem Zurückspielen. Ihre Nummern vergibt es danach nicht noch einmal.
+
+**Mit einer Station als Hauptgerät** liegen die Sicherungen auf deren SD-Karte und auf einem USB-Stick, wenn einer
+steckt. Dieser Rechner behält zusätzlich täglich eine Kopie. **Wiederherstellen …** und **Import** ersetzen dann die
+Daten auf der Station.
+
+### Spoolman
+
+Du nutzt Spoolman? Dann halten sich beide auf demselben Stand. Unter Einstellungen › **Daten** gibst du die Adresse ein,
+**Prüfen** zeigt, was in welche Richtung wandert, **Verbinden** legt los. Abgeglichen wird jede Minute.
+
+- **Neue Spulen** erscheinen auf der anderen Seite, mit Filament und Hersteller.
+- **Verbrauch** geht in beide Richtungen. Was andere Drucker in Spoolman abbuchen, steht in FilMaNH als **Aus
+  Spoolman**.
+- **Lagerort, Charge, Notiz und NFC-Aufkleber** gleichen sich ab. Ändern sich beide Seiten zugleich, gilt FilMaNH.
+- **Löschen:** Spulen, die du in FilMaNH löschst, verschwinden in Spoolman nur, wenn FilMaNH sie dort angelegt hat und
+  dort nichts davon verbraucht wurde. Umgekehrt löscht Spoolman nichts in FilMaNH.
+- **Trennen** beendet den Abgleich. Verbindest du dich wieder, wird alles nachgeholt.
+
+**Nur einmal umziehen?** **Aus Spoolman übernehmen** liest die Spulen vom Server oder aus einer Exportdatei, ohne
+dauerhafte Verbindung.
+
+Spulen mit einem anderen Durchmesser als 1,75 mm bleiben immer in Spoolman.
+
+### Updates und Über FilMaNH
 
 ![Über FilMaNH](bilder/26-einst-ueber.png)
 
-**Updates:** Mit **Automatisch nach Updates suchen** (ab Werk an) sucht FilMaNH stündlich nach einer neuen Version;
-**Nach Updates suchen** sucht sofort. Gibt es eine, steht **Update …** in der Seitenleiste und unter **Neu in …**,
-was sich ändert. **Updates im Hintergrund laden** (ab Werk an) lädt sie schon vorher: Dann wird sie beim nächsten Start
-von FilMaNH installiert oder sofort mit **Version … installieren**. Ist der Schalter aus, wird nur auf diesen Klick
-geladen und installiert. Jedes Update wird vorher auf seine Echtheit geprüft.
-Der Filament-Katalog frischt sich dabei von selbst auf, sobald er eine Woche alt ist.
+FilMaNH sucht stündlich nach Updates und lädt sie im Hintergrund. Installiert werden sie beim nächsten Start oder
+sofort mit **Version … installieren**. Was neu ist, steht unter **Neu in …**. Beides lässt sich abschalten. Jedes
+Update wird vor dem Installieren auf Echtheit geprüft.
 
-**Hilfe:** dieses Handbuch in der Sprache der App, dazu die Handbücher der Handy-Apps, mit Suche über alle Kapitel.
-**F1** öffnet es von überall. Unter **Tour** startet **Ganze Tour** die Tour von vorn, ein Kapitel daneben mitten
-darin; ebenso **Tour starten** in der Befehlspalette.
+Der **Filament-Katalog** hält sich selbst frisch. **Aktualisieren** holt den neuesten sofort.
+
+**Diagnose** › **Kopieren** hilft uns, wenn etwas nicht klappt, siehe [Häufige Fragen](#19-häufige-fragen).
+
+**Weiterempfehlen** kopiert den Link zu FilMaNH. **Unterstützen** führt zu Ko-fi. FilMaNH bleibt kostenlos. Wer mag,
+spendiert einen Kaffee.
+
+### Hilfe
+
+Dieses Handbuch, durchsuchbar und in deiner Sprache. **F1** öffnet es von überall. Unter **Tour** startest du die
+Einführung noch einmal, ganz oder ab einem bestimmten Kapitel.
 
 ## 16. Im Hintergrund
 
-Das Fenster zu schließen beendet FilMaNH nicht – Drucke werden weiter verfolgt (Einstellungen › Allgemein ›
-**Beim Schließen weiterlaufen**, ab Werk an).
+Schließt du das Fenster, läuft FilMaNH weiter und verfolgt deine Drucke. Du erkennst es an seinem Symbol: am Mac oben
+rechts in der Menüleiste, unter Windows unten rechts neben der Uhr.
 
-- **macOS:** Symbol oben rechts in der Menüleiste. Während eines Drucks zeigt es eine Spule in der Farbe des
-  Filaments, das gerade gedruckt wird, daneben den Fortschritt; drucken mehrere Drucker, steht je Drucker eine Spule
-  da, die Prozente in derselben Reihenfolge. Ganz beenden mit ⌘Q oder **Beenden** im Menü des Symbols.
-- **Windows:** Symbol unten rechts im Infobereich, während eines Drucks in der Farbe des Filaments (je Drucker eine
-  Spule); der Tooltip nennt alle Drucker mit Fortschritt. Windows 11 legt neue Symbole zunächst unter den Pfeil **^**; von
-  dort lässt es sich auf die Taskleiste ziehen. Ganz beenden mit **Beenden** im Menü des Symbols (Rechtsklick).
+Während eines Drucks wird das Symbol zu einer Spule in der Farbe des Filaments. Am Mac steht der Fortschritt daneben,
+unter Windows zeigt er sich, wenn du die Maus darauf hältst. Drucken mehrere Drucker, siehst du mehrere Spulen.
 
-Mit **Mit dem Rechner starten** (Einstellungen › Allgemein) läuft FilMaNH nach dem Hochfahren gleich im Hintergrund.
+**Symbol nicht zu sehen?** Windows 11 versteckt neue Symbole hinter dem Pfeil **^**. Zieh es von dort auf die
+Taskleiste.
+
+**Ganz beenden:** **Beenden** im Menü des Symbols, am Mac auch ⌘Q.
 
 ## 17. Tastatur und Scanner
 
 ![Befehle](bilder/27-befehle.png)
 
-- **⌘K** (Mac) bzw. **Strg+K** (Windows): Suche nach Spulen, Druckern, Drucken, Modellen, Kunden, Artikeln,
-  Aufträgen, Serienrechnungen, Belegen und Befehlen, etwa **Neuer Auftrag**, **Mahnlauf** oder **Steuer**.
-- In **Kunden**, **Artikel**, **Aufträge**, **Angebote** und **Rechnungen**: **⌘F** bzw. **Strg+F** sucht, **⌘N** bzw.
-  **Strg+N** legt neu an, Pfeiltasten wählen, Enter öffnet, der Rechtsklick zeigt das Kontextmenü. In **Ausgaben** legt
-  **⌘N** bzw. **Strg+N** eine Eingangsrechnung an.
-- **F1**: [Hilfe](#15-einstellungen).
-- **⌘[** oder **⌘←** (Mac) bzw. **Alt+←** (Windows), die Zurück-Taste der Maus oder der Pfeil vor dem Titel: einen
-  Schritt zurück auf dem Weg, den man gekommen ist; **⌘]** bzw. **Alt+→** oder die Vor-Taste der Maus wieder vor.
-- Eine `.gcode.3mf` auf das Fenster ziehen: Druckdatei prüfen. Bilder auf einen Druck oder ein Projekt ziehen: als
-  Fotos hinzufügen. Dateien auf ein Modell ziehen: als Quelldateien anhängen.
-- Ein Barcodescanner, der den QR-Code eines FilMaNH-Etiketts liest, öffnet direkt die Spule.
-- Der QR-Code vom Etikett eines Artikels und seine EAN öffnen den [Artikel](#bestand-und-lagerplatz).
-- Scannt er die EAN einer Spule oder ihres Kartons, öffnet sich **Neue Spule** – bei einer bekannten EAN mit dem
-  Filament schon gewählt.
+Die eine Taste, die sich zu merken lohnt: **⌘K** (Mac) oder **Strg+K** (Windows). Tipp, was du suchst, eine Spule, einen
+Kunden, einen Druck, oder was du tun willst, z.B. **Neuer Auftrag**.
+
+| Mac | Windows | Was passiert |
+|---|---|---|
+| ⌘K | Strg+K | Suche und Befehle |
+| F1 | F1 | Hilfe |
+| ⌘[ oder ⌘← | Alt+← | zurück, die Zurück-Taste der Maus geht auch |
+| ⌘] | Alt+→ | wieder vor |
+| ⌘F | Strg+F | suchen, in den Listen im Verkauf |
+| ⌘N | Strg+N | neu anlegen, in den Listen im Verkauf |
+
+**Ziehen statt klicken:** Eine Druckdatei auf dem Fenster wird geprüft. Bilder auf einem Druck oder Projekt werden
+Fotos. Dateien auf einem Modell werden angehängt.
+
+**Barcodescanner:** Scannst du das Etikett einer Spule oder eines [Artikels](#bestand-und-lagerplatz), öffnet es sich.
+Die EAN einer neuen Rolle öffnet **Neue Spule**.
 
 ## 18. Daten und Datenschutz
 
-- Alle Daten liegen auf deinem Rechner, auch Druckdateien, Fotos und Zeitraffer, im Datenordner der App
-  (Einstellungen › Daten › **Datenordner** › **Öffnen**).
-- Mit **Druckdateien aus dem Slicer übernehmen** liest FilMaNH die Druckdateien, die Bambu Studio und OrcaSlicer beim
-  Drucken auf diesem Rechner ablegen – nichts sonst.
-- Kein Konto, keine Cloud. FilMaNH liest die Drucker aus. Es schaltet nur das Innenlicht, auf Klick oder nach deiner
-  Einstellung, und bei manchen Druckern die Kamera für **Live**. Auf dem Speicher eines Druckers löscht es nur Dateien, die du
-  unter **Speicher** auswählst und bestätigst. Zugangscodes und Mail-Passwörter liegen im
-  Schlüsselbund des Systems.
-- Das Kamerabild (**Live**) kommt nur auf Klick direkt vom Drucker ins Fenster und wird nicht gespeichert.
-- Solange ein Handy gekoppelt ist oder der QR-Code zum Koppeln offen ist, nimmt FilMaNH im lokalen Netzwerk
-  verschlüsselte Verbindungen an (Port 47474, ist er belegt, einer der nächsten neun); Daten bekommen nur gekoppelte
-  Handys. Ist kein Handy mehr gekoppelt, geht der Dienst nach wenigen Minuten aus. Ins Internet geht dabei nichts.
-- Ist **Station erlauben** an, läuft dieser Dienst auch für Stationen, und FilMaNH antwortet im lokalen Netzwerk auf
-  die Suche einer Station (UDP, Port 47474). Daten bekommen nur gekoppelte Stationen.
-- Ist eine Station Hauptgerät, gehen die Daten samt Zugangscodes über die gekoppelte, verschlüsselte Verbindung auf
-  sie, und dieser Rechner holt alle 30 Sekunden ihren Bestand. Die Zugangscodes holt er ebenfalls; sie liegen in seinem
-  Schlüsselbund.
-- Ins Internet geht FilMaNH nur für die Update-Suche, die Katalog-Aktualisierung, einen
-  Spoolman-Import, wenn du einen startest, die Spoolman-Verbindung, wenn du eine einrichtest (nur zur eingegebenen
-  Adresse), für E-Mails, wenn du ein Postfach einrichtest (nur zu deinem Mailanbieter), für die USt-IdNr. eines Kunden, wenn du auf **Prüfen** klickst (sie und deine eigene gehen an den
-  EU-Dienst VIES), und für einen Shop-Link, wenn du einen einfügst oder mit dem Handy scannst (dann ruft FilMaNH genau
-  diese Seite ab – nie eine Adresse im eigenen Netzwerk).
+Kurz gesagt: Alles bleibt bei dir. Kein Konto, keine Cloud.
 
-Die vollständige Datenschutzerklärung für Programm und Apps: [DATENSCHUTZ.md](../DATENSCHUTZ.md).
+- **Alle Daten liegen auf deinem Rechner,** auch Druckdateien, Fotos und Zeitraffer. Den Ordner öffnest du unter
+  Einstellungen › **Daten** › **Datenordner**.
+- **Zugangscodes und Mail-Passwörter** liegen im Schlüsselbund des Systems.
+- **Das Kamerabild** kommt direkt vom Drucker, nur auf Klick, und wird nicht gespeichert.
+- **Am Drucker** liest FilMaNH nur. Es schaltet das Innenlicht, bei manchen Druckern für **Live** die Kamera, und löscht
+  nur Dateien, die du unter **Speicher** auswählst.
+- **Aus dem Slicer** liest FilMaNH nur die Druckdateien, die Bambu Studio und OrcaSlicer beim Drucken ablegen.
+  Abschalten kannst du das unter [Erfassung](#erfassung).
+
+**Im Netzwerk** antwortet FilMaNH nur, wenn du ein Handy gekoppelt oder **Station erlauben** eingeschaltet hast. Die
+Verbindung ist verschlüsselt, Daten bekommen nur gekoppelte Geräte (Port 47474 oder einer der nächsten neun).
+
+**Ist eine Station Hauptgerät,** liegen die Daten samt Zugangscodes auf ihr. Dieser Rechner holt sich alle 30 Sekunden
+eine Kopie des Bestands.
+
+**Ins Internet** geht FilMaNH nur dafür:
+
+- nach Updates suchen und sie laden, den Filament-Katalog auffrischen
+- E-Mails über deinen Mailanbieter senden, wenn du ein Postfach einrichtest
+- die Seite eines Shop-Links lesen, wenn du einen einfügst
+- eine USt-IdNr. beim EU-Dienst VIES prüfen, wenn du auf **Prüfen** klickst
+- die Spoolman-Adresse, die du selbst einträgst
+
+Die vollständige Datenschutzerklärung: [DATENSCHUTZ.md](../DATENSCHUTZ.md).
 
 ## 19. Häufige Fragen
 
-**Der Drucker wird nicht gefunden.** Drucker eingeschaltet und im selben Netzwerk? Liegt er in einem anderen Netz,
-unter Einstellungen › Drucker das Netz („auch in Netz“) oder die IP-Adresse eingeben. Ist schon ein Drucker aus
-diesem Netz eingerichtet, sucht FilMaNH dort von selbst mit.
+### Drucker und Verbindung
 
-**Bei einem Drucker steht „verbinde …“, obwohl er an ist.** Drucker nehmen nur wenige direkte Verbindungen aus dem
-Netzwerk gleichzeitig an. Dazu zählen auch Bambu Studio oder OrcaSlicer (wenn sie direkt mit dem Drucker verbunden
-sind), Home Assistant und ähnliche Programme – die Bambu-Handy-App nicht, sie läuft über Bambus Cloud. FilMaNH
-versucht es selbst weiter und holt den Druck nach, sobald es wieder verbunden ist; der Druck wird dadurch nicht
-gestört. Bleibt es dabei, ein anderes verbundenes Programm schließen oder die Firmware des Druckers aktualisieren.
+**Der Drucker wird nicht gefunden.** Ist er an und im selben Netzwerk? Steckt er in einem anderen, gib unter
+Einstellungen › Drucker das Netz oder seine IP-Adresse ein.
 
-**„macOS verweigert FilMaNH den Zugriff aufs lokale Netzwerk“.** Systemeinstellungen › Datenschutz & Sicherheit ›
-**Lokales Netzwerk**: FilMaNH einschalten (der Knopf **Systemeinstellungen öffnen** in der Übersicht und beim
-Hinzufügen eines Druckers führt hin), dann FilMaNH neu starten. Ist es schon an, einmal aus- und wieder einschalten.
+**Beim Drucker steht „verbinde …“, obwohl er an ist.** Drucker lassen nur wenige Verbindungen gleichzeitig zu. Auch
+Bambu Studio, OrcaSlicer und Home Assistant belegen eine, die Bambu-Handy-App dagegen nicht. Schließ eins davon.
+FilMaNH versucht es von selbst weiter und holt den Druck nach.
 
-**Der Drucker hat eine neue IP-Adresse bekommen.** Ist ein Drucker einige Minuten nicht erreichbar, sucht FilMaNH ihn
-selbst im Netz und verbindet sich unter der neuen Adresse. Klappt das nicht: unter Einstellungen › Drucker **Im
-Netzwerk suchen** und **Neue Adresse übernehmen** oder die neue IP-Adresse eingeben und **Aktualisieren** – Name,
-Zuordnungen und Verlauf bleiben erhalten.
+**„macOS verweigert FilMaNH den Zugriff aufs lokale Netzwerk“.** Schalte FilMaNH in den Systemeinstellungen unter
+Datenschutz & Sicherheit › **Lokales Netzwerk** ein und starte es neu. Der Knopf **Systemeinstellungen öffnen** in der
+Übersicht führt hin. Ist es schon an, einmal aus- und wieder
+einschalten.
 
-**„Zugangscode falsch“.** Der Code am Drucker hat sich geändert (z.B. nach einem Zurücksetzen). Unter Einstellungen ›
-Drucker die IP-Adresse und den neuen Code eingeben und **Aktualisieren** – Zuordnungen und Verlauf bleiben.
+**Der Drucker hat eine neue IP-Adresse.** FilMaNH findet ihn nach ein paar Minuten selbst wieder. Wenn nicht, klick
+unter Einstellungen › Drucker auf **Im Netzwerk suchen** und dann auf **Neue Adresse übernehmen**.
 
-**Muss ich am Drucker den LAN-Modus oder Entwicklermodus einschalten?** Nein. Nur für das Video unter **Live** muss
-**LAN Mode Liveview** an sein (siehe [Drucker](#6-drucker)). Anycubic, Flashforge und der Elegoo Centauri Carbon 2
-brauchen den LAN-Modus (siehe [Weitere Drucker](#weitere-drucker-experimentell)).
+**„Zugangscode falsch“.** Der Code am Drucker hat sich geändert, z.B. nach einem Zurücksetzen. Gib unter Einstellungen ›
+Drucker die IP-Adresse und den neuen Code ein, dann **Aktualisieren**.
 
-**Live zeigt kein Bild.** „Video über LAN ist am Drucker aus“: am Drucker **LAN Mode Liveview** einschalten.
-„Kamera belegt“: andere Live-Ansichten schließen, etwa in Bambu Studio. Liegt eine Firewall zwischen Rechner und
-Drucker, müssen die Ports 322 bzw. 6000 offen sein.
+**Muss ich den LAN-Modus oder Entwicklermodus einschalten?** Bei Bambu Lab und Snapmaker nicht. Anycubic, der Elegoo
+Centauri Carbon 2 und meist auch Flashforge brauchen den LAN-Modus, siehe
+[Weitere Drucker](#weitere-drucker-experimentell).
 
-**Der Bestand stimmt nicht.** Spule wiegen. Mit der Zeit lernt FilMaNH aus den Wiegungen und rechnet genauer.
+**Live zeigt kein Bild.** Bei „Video über LAN ist am Drucker aus“ schaltest du am Drucker **LAN Mode Liveview** ein. Bei
+„Kamera belegt“ schließt du andere Live-Ansichten, etwa in Bambu Studio.
 
-**Bei den Kosten steht „Preis fehlt“.** Eine Spule des Drucks hat keinen Preis. Unter Spule › Bearbeiten eintragen;
-die Kosten schon gebuchter Drucke rechnet FilMaNH dann nach.
+### Bestand und Kosten
 
-**Der Rechner war während eines Drucks aus oder hat geschlafen.** FilMaNH holt den Druck beim Aufwachen bzw. nächsten
-Start nach und bucht ihn – auch wenn der Drucker inzwischen aus ist.
+**Der Bestand stimmt nicht.** Einmal [wiegen](#wiegen). Aus jeder Wiegung lernt FilMaNH und rechnet danach genauer.
 
-**Wie bekomme ich ein Foto vom fertigen Teil?** Beim Senden des Drucks in Bambu Studio den Zeitraffer einschalten –
-das gilt für jeden Druck einzeln (**Druckplatte drucken › Zeitraffer**).
-Zeichnet der Drucker mit der Kamera auf, kommt das Foto auch ohne Zeitraffer. Sonst eigene Fotos im Druck
-hinzufügen.
+**„Preis fehlt“ bei den Kosten.** Eine Spule des Drucks hat keinen Preis. Trag ihn unter Spule › **Bearbeiten** ein, die
+Kosten rechnet FilMaNH nach.
 
-**Etwas funktioniert nicht.** Auf GitHub unter [Issues](https://github.com/NikolausH76/FilMaNH/issues/new/choose) das
-Formular **Fehler melden / Report a bug** ausfüllen. Hilfreich ist die Diagnose: in der App unter Einstellungen ›
-Über FilMaNH › **Diagnose** › **Kopieren**, dann in das Formular einfügen – ohne Seriennummern, Adressen und Codes.
-Am besten gleich, nachdem es passiert ist: Die Diagnose zeigt, was die Drucker zuletzt gemeldet haben und was FilMaNH
-daraus gemacht hat (Druck angelegt, beendet, gebucht), dazu das Ende des Fehlerprotokolls. Auch darin stehen keine
-Seriennummern, Adressen und Namen von Drucken. Ist die Station das Hauptgerät, kommt ihr Teil von dort. Die Protokolle
-selbst liegen als `ablauf.log` und `fehlerprotokoll.log` im Datenordner.
+**Der Rechner war während eines Drucks aus.** Macht nichts. Beim nächsten Start holt FilMaNH den Druck nach und bucht
+ihn, auch wenn der Drucker inzwischen aus ist.
+
+**Wie bekomme ich ein Foto vom fertigen Teil?** Schalt beim Senden in Bambu Studio den Zeitraffer ein, das gilt für
+jeden Druck einzeln. Oder füg im Druck ein eigenes Foto hinzu.
+
+### Hilfe bekommen
+
+**Etwas funktioniert nicht.** Schreib uns auf GitHub, am besten gleich, nachdem es passiert ist:
+
+1. In FilMaNH Einstellungen › Über FilMaNH › **Diagnose** › **Kopieren**.
+2. Auf GitHub das Formular [Fehler melden](https://github.com/NikolausH76/FilMaNH/issues/new/choose) öffnen und die
+   Diagnose dort einfügen.
+
+Die Diagnose zeigt, was die Drucker zuletzt gemeldet haben und was FilMaNH daraus gemacht hat. Seriennummern, Adressen,
+Zugangscodes und die Namen deiner Drucke stehen nicht darin.
 
 ---
 

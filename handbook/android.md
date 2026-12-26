@@ -2,8 +2,9 @@
 
 *[Deutsch](../handbuch/android.md) · English · [Handbook for the computer](README.md)*
 
-The Android app works together with FilMaNH on your computer: scan spools, put them in slots, weigh, photograph and
-edit them, view and deduct prints. The data stays on the computer. The phone only connects to it on your home network, encrypted.
+With the app, FilMaNH is there at the shelf and at the printer: scan spools, weigh them and load them, watch the
+print, deduct prints. The phone works together with FilMaNH on your computer or your station, encrypted and only on
+your home network. Your data stays there too.
 
 1. [Installing](#1-installing)
 2. [Pairing](#2-pairing)
@@ -21,31 +22,30 @@ edit them, view and deduct prints. The data stays on the computer. The phone onl
 
 ## 1. Installing
 
-- Android 9 or later.
-- On the phone, download **[FilMaNH-Android.apk](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk)** – or scan the QR code on the
-  [main page](../README.en.md#download) with your phone.
-- Open the file. The first time, Android asks whether the browser or the Files app may install apps: allow it, then
-  **Install**.
-- Updates: install the new APK the same way. Pairing and settings are kept. The app shows **New app version … – tap
-  to download** below the top bar as soon as FilMaNH on the computer belongs to a newer app (also in the settings:
-  **Download app version …**). Tapping it downloads the APK in the browser. The app itself does not go online for
-  this – it learns it from the computer.
+You need Android 9 or later.
 
-On the computer: FilMaNH is running (the window may be closed). Phone and computer are on the same Wi-Fi.
+1. On the phone, download
+   **[FilMaNH-Android.apk](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk)**, or
+   scan the QR code on the [main page](../README.en.md#download).
+2. Open the file. The first time, Android asks whether the browser may install apps. Allow it.
+3. Tap **Install**.
+
+Updates: install the new APK the same way. Pairing and settings are kept. If there is a new version, the app says
+**New app version … – tap to download** at the top.
 
 ## 2. Pairing
 
 <img src="images/android-start.png" width="240" alt="Start">
 
-1. On the computer in FilMaNH: **Settings › Phone › Show QR code**.
-2. On the phone, tap **Pair with computer**, scan the code and confirm with **Pair**. The first time, Android asks for
-   camera access: allow it.
+FilMaNH has to be running on the computer or the station, and the phone has to be on the same Wi-Fi.
 
-If the station is the main device, the QR code is there: **Settings › Computers and phones › Pair phone**.
+1. On the computer: **Settings › Phone › Show QR code**. If the station keeps the stock, go there instead: **Settings
+   › Computers and phones › Pair phone**.
+2. On the phone, tap **Pair with computer**, scan the code and confirm with **Pair**. The first time, Android asks
+   about the camera, so allow it. The camera app works too.
 
-The phone's camera app can read the code too; the link opens FilMaNH straight to the confirmation.
-
-**Try with sample data** shows the app without a computer, with made-up spools; changes are not saved.
+Just want a look first? **Try with sample data** shows the app with made-up spools, without any computer. What you
+change there isn’t saved.
 
 ## 3. Printers
 
@@ -55,26 +55,20 @@ The phone's camera app can read the code too; the link opens FilMaNH straight to
   <img src="images/android-live.png" width="240" alt="Live view">
 </p>
 
-All printers with picture, connection and the current print with layer and time left. Below, each AMS as a
-picture: every spool in its color in its window, the loaded slot marked, a slot with filament but no assigned spool
-dashed; under each window the spool number or the reported material. Plus humidity and temperature (while drying, the
-time left), then the external spool (left/right with two nozzles, as on H2D and H2C).
-On the Snapmaker U1 the four **Heads** appear as tiles **T1** to **T4** instead of an AMS, each with its spool.
-If a printer has nozzles of different sizes, the size is shown at the slot, e.g. “7 · ⌀ 0.6”.
+Here you see all printers, what they are printing and how much longer it takes. Below are the spools in the AMS, each
+in its color. The loaded slot is marked. Dashed means there is filament in the slot, but FilMaNH doesn’t know which
+spool it is. On the Snapmaker U1 you see the four heads **T1** to **T4** there.
 
-When the printer is connected, the camera on its card opens the **Live view**; the bulb switches the chamber light,
-also in the live view. If prints are not deducted, **1 print not deducted** or **… prints not deducted** appears at the
-top – a tap opens the [History](#4-history).
+- **Camera:** opens the **Live view**.
+- **Bulb:** switches the chamber light.
+- **Tap a slot:** Load a spool or take it out with **Slot is empty**. Matching spools are at the top. **Scan label**
+  is even faster.
 
-A slot opens **Which spool is in this slot?** with the assigned spool; **Slot is empty** takes it out. Under **Load
-spool** matching spools come first (same material as the printer reports for the slot, then spools not loaded
-anywhere), with a search – or **Scan label** and pick the spool by its QR code (an EAN works too if it belongs to
-exactly one spool).
+If the printer reports something other than what is entered, the app asks **Which spool is in there?** Just tap the
+right answer, e.g. **#… is in there** or **Yes, taken out**. More about this under [Matching with the
+printer](README.md#matching-with-the-printer).
 
-If a slot doesn’t match what the printer reports, a notice appears on the printer’s card while it is connected – as on
-the computer (see [Matching with the printer](README.md#matching-with-the-printer)): it asks **Which spool is in
-there?** and shows what is assigned in FilMaNH and what the printer reports. The buttons are the answers: **#… is in
-there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Still in there**.
+If a print hasn’t been deducted, it says so at the very top. A tap takes you to the [History](#4-history).
 
 ### Print plan
 
@@ -83,25 +77,27 @@ there**, **Other spool …**, **Choose spool …**, **Yes, taken out** or **Stil
   <img src="images/android-druckplan-druck.png" width="240" alt="Planned print">
 </p>
 
-**Print plan** on the printers page shows what is up next on each printer, when it would be done and whether the
-filament is loaded. Each printer’s card also shows its next print, and the notification at the end of a print names
-it.
+**Print plan** on the printers page shows what is up next, when it would be done and whether the filament is loaded.
+The notification at the end of a print also names the next one.
 
-Move a print to another matching printer with **Print on**, tick it off with **Mark as printed** or remove it.
-**Edit** changes **Quantity**, **Finish by** and **May run overnight** and shows right away when the print would run.
-**+** notes a print by name only. Add print files on the computer or at the Station (see [Print
-plan](README.md#8-print-plan)).
+In a print you can:
+
+- move it to another printer with **Print on**
+- change **Quantity**, **Finish by** and **May run overnight**
+- use **Mark as printed** to tick it off, or remove it
+
+**+** notes a print by name. You add print files on the computer or at the station.
 
 ### Models
 
 <p>
   <img src="images/android-modelle.png" width="240" alt="Models">
-  <img src="images/android-modell.png" width="240" alt="Models">
+  <img src="images/android-modell.png" width="240" alt="Model">
 </p>
 
-**Models** on the printers page shows the catalog from the computer. Tap a model to see print time, weight, cost and
-files. **Favorite** and **Want to print** mark it, **Schedule** puts a sliced file into the print plan; with several
-files or plates you choose which one. Adding and sorting is done on the computer (see [Models](README.md#11-models)).
+**Models** on the printers page is your catalog from the computer, with print time, weight and costs. **Favorite** and
+**Want to print** mark a model, **Schedule** puts it into the print plan. Adding and sorting is done on the
+[computer](README.md#11-models).
 
 ## 4. History
 
@@ -110,15 +106,13 @@ files or plates you choose which one. Adding and sorting is done on the computer
   <img src="images/android-druck.png" width="240" alt="Print">
 </p>
 
-All prints, newest first, with preview, printer, start, duration, usage and costs. **Not deducted** shows only those whose
-usage has not yet been deducted from the spools; the number also appears on the tab.
+All your prints, the newest at the top. **Not deducted** shows those whose usage hasn’t been deducted from the spools
+yet.
 
-A print shows its picture, printer, start, duration, **Status**, **Usage**, costs, note and the **Filaments** with their
-spool. If it is not deducted, every filament without a known spool shows **Choose spool** – preselected only with the
-spool that was recorded during the print or was already in the slot when it ended. Then **Deduct**. If the outcome is
-unclear or the print file is missing, this is only possible on the computer or the Station.
+**Deduct:** Open the print, tap **Choose spool** for each filament and then **Deduct**. If it is unclear how the print
+ended or the print file is missing, this only works on the computer or at the station.
 
-**Take photo** or **Choose photo** adds a photo to the print; tap it to see it large, there **Delete photo**.
+**Take photo** and **Choose photo** add a picture to the print. Tap it to see it large or delete it.
 
 ### Projects
 
@@ -127,20 +121,15 @@ unclear or the print file is missing, this is only possible on the computer or t
   <img src="images/android-projekt.png" width="240" alt="Project">
 </p>
 
-**Projects** at the top of the history shows your projects as on the computer (see [Projects](README.md#10-projects)),
-with customer, number of prints, grams and costs. **+** creates one.
+**Projects** at the top of the history brings together prints that belong together, with costs, selling price and
+photos. **+** creates one.
 
-A project shows customer and note, its prints and purchased parts, the **Total costs**, the **Selling price** with its
-calculation, and the photos.
+- **Add prints:** Tap the prints, then **Add** at the top. The × takes one out again.
+- **Add purchased part:** Screws, LEDs and whatever else goes into it, with quantity, price and photo.
+- **Edit:** Name, customer and note, plus **Labour**, **Pieces** and **Markup** for the selling price.
+- **Close** and **Delete project** are under **More** (…). The prints are kept.
 
-- **Add prints:** tap the prints, then **Add** at the top. The × takes a print out again.
-- **Add purchased part:** name, quantity, unit price and **With markup**. Tap a part to change it; you can also add
-  photos to it there.
-- **Edit:** name, customer and note, and **Labour**, **Pieces** and **Markup** for the selling price. If the markup is
-  empty, the default from the settings on the computer or the Station applies; the hourly rate is set there, too.
-- **More** (…): **Close** or **Reopen**, and **Delete project** – the prints stay.
-
-If a print belongs to a project, the print shows it; tap it to open the project.
+How the price is made up is explained under [Projects](README.md#10-projects) in the handbook for the computer.
 
 ## 5. Spools
 
@@ -150,100 +139,92 @@ If a print belongs to a project, the print shows it; tap it to open the project.
   <img src="images/android-spule-aktionen.png" width="240" alt="Spool: actions">
 </p>
 
-Search by number, brand, color, material and product; filters **In stock**, **Almost empty**, **No label** and
-**Archive**; under **No label**, **Print labels (…)** prints them all at once. The
-icon to the right of **Spools** sorts by number, remaining or brand.
+Your whole stock. At the top you search by number, brand, color or material, below that you filter, e.g. **Almost
+empty** or **No label**. The icon next to **Spools** sorts by number, remaining amount or brand.
 
-A spool shows remaining, fill, empty spool, location, when it was last weighed and dried, price, shop, purchase date,
-opening date, batch and note, plus the **History** of all bookings. The stars rate the filament; tapping the same
-star again clears the rating. Below:
+A spool shows the remaining amount, location, price and every deduction. This is what you can do there:
 
-- **Put in slot** – pick printer and slot.
-- **Weigh** – see below.
-- **Take photo** – the photo applies to all spools of this filament; **Remove photo** takes it away again.
-- **Dried today** – resets the humidity timer.
-- **Another spool like this** – new spool of the same filament.
-- **Print label** – on the label printer at the computer or the Station (Brother QL via USB).
-- **Scan EAN** – remember the spool's barcode; tapping an EAN removes it.
-- **Archive** – put the spool away; **Restore** brings an archived one back.
-- **Delete …** – remove a spool created by mistake; only works without deducted prints.
+- **Put in slot:** Choose printer and slot.
+- **Take photo:** Applies to all spools of this filament.
+- **Dried today:** Resets the reminder to dry it.
+- **Another spool like this:** For the next reel of the same kind.
+- **Print label:** On the printer set up on the computer or at the station. Under **No label** you print all missing
+  ones at once.
+- **Scan EAN:** Remembers the barcode so the app recognizes the next reel.
+- **Archive:** For empty spools. **Restore** undoes it.
+- **Delete …:** For spools created by mistake, as long as no print is deducted from them.
+
+The stars rate the filament. Tap the same star again to clear the rating.
 
 ### Weigh
 
 <img src="images/android-wiegen.png" width="240" alt="Weigh">
 
-Weigh the spool including the reel and type in the weight. FilMaNH subtracts the empty weight and shows the remaining
-amount right away. This needs the empty spool weight – if it is missing, enter it under **Edit** at **Empty spool**.
+Put the spool with its reel on the scale, type in the weight, done. FilMaNH subtracts the empty spool weight. If it
+doesn’t know one, first enter it under **Edit** at **Empty spool**.
 
 ### Edit
 
 <img src="images/android-bearbeiten.png" width="240" alt="Edit">
 
-**Edit** at the top right. Brand, product, material, color name and color apply to the filament, i.e. to all spools
-of this kind. The color comes from the color library (Standard, Matte, Silk, Galaxy, Transparent, Multicolor) or
-is typed in as a color value (#RRGGBB); **+** adds colors for gradient and multicolor filament. Also number, remaining,
-empty spool, location, minimum stock, price (gross or net), VAT, shop, purchase date, **Opened on**, batch and note.
-If the price of a spool that has already been printed with changes, **Recalculate costs of past prints with the new
-price** recalculates those as well.
+**Edit** at the top right opens all the details. Brand, product, material, color and minimum stock apply to all spools
+of this kind, the rest only to this one. You choose the color from the color library or type it in as a color value
+(#RRGGBB), **+** adds more for gradient filament.
+
+If you change the price of a spool you have already printed with, **Recalculate costs of past prints with the new
+price** recalculates the old prints.
 
 ### Shopping list
 
 <img src="images/android-einkauf.png" width="240" alt="Shopping list">
 
-The cart above the list shows how much there is to buy. **Reorder**: filaments below their minimum stock (how many are
-missing, how long the stock lasts at the usage so far, where you bought it last); **Running out soon**: lasts less than
-four weeks at the usage so far; **Almost empty**: spools below the threshold without a minimum stock. **Share** passes
-the list on as text. Without a connection it shows the last state.
+The shopping cart above the list shows what you should buy: what is below the minimum stock, what will run out in the
+next four weeks and what is almost empty. **Share** passes the list on. It also works without a connection, which is
+handy in the shop.
 
 ### NFC tags
 
 <img src="images/android-aufkleber.png" width="240" alt="Write tag">
 
-With an NFC tag on the spool, holding the phone to it is enough. The antenna is usually in the middle of the back. If
-NFC is off on the phone, the dialog offers **Turn on**.
+With an NFC tag on the spool, just hold the phone to it. The antenna is usually in the middle of the back. If NFC is
+off, the app offers **Turn on**.
 
-- **Write:** In the spool, under **NFC tags**, tap **Write tag** and hold the tag to the phone until **Tag written**
-  appears. FilMaNH writes the spool onto it in the OpenSpool format, which other programs can read too. You need an
-  NTAG215 or larger. A spool can have several tags.
-- **Read:** In the **Scan** section, hold the tag to the phone – the spool opens. A written tag also opens the app when
-  it is closed; the phone has to be unlocked for that.
-- **Unknown tag:** The app shows what is on it and, under **Which spool is this?**, the matching spools in stock; tap
-  one to assign the tag. Otherwise **Assign to a spool** or **Choose another spool**.
-- **Remove:** In the spool, tap the tag's ID, then **Remove**.
+- **Write:** In the spool, tap **Write tag** and hold the tag to the phone until **Tag written** appears.
+- **Read:** Under **Scan**, hold the phone to the tag. This also works when the app is closed, the phone just has to
+  be unlocked.
+- **Unknown tag:** The app shows what is on it and asks **Which spool is this?** One tap assigns it.
+- **Remove:** In the spool, tap the tag’s ID, then **Remove**.
 
-The assignment is stored on the computer or the Station and applies to all paired phones.
+You need tags of the type NTAG215 or larger. FilMaNH writes in the open OpenSpool format, which other programs can
+read too. A spool can have several tags, e.g. one on each side.
 
 ## 6. New spool
 
 <p>
   <img src="images/android-neue-spule.png" width="240" alt="New spool">
-  <img src="images/android-farbe.png" width="240" alt="Colour">
+  <img src="images/android-farbe.png" width="240" alt="Color">
 </p>
 
-**+** at the bottom right of the spool list. The search covers your existing filaments and the computer's catalog
-(brand, product, color). **Custom filament** to enter it yourself (color as when editing), below it the **Existing
-filaments** and the **Catalog**. Then fill, remaining now, empty spool, price, purchase, location, EAN, number and quantity, then **Create**.
+Tap **+** at the bottom right of the spool list and look for your filament. Those you have had before are at the top,
+below them is the catalog. If you can’t find it anywhere, use **Custom filament**. Price, location and everything else
+is optional. Then **Create**.
 
-**Number:** leave it empty and the spool gets the next never-used number. For your own storage system, enter it
-yourself – also the number of an empty (archived) spool, whose old label goes with it. The number of a spool in stock
-is taken. With several spools, the first gets the number you entered, the others the next free ones.
+**Number:** If you leave it empty, FilMaNH takes the next one. For your own system, enter it yourself, even that of an
+empty, archived spool. With several spools it applies to the first one.
 
-After **Create** the app offers **Print label**. Otherwise new spools appear here under **No label** and on the
-computer under **Missing labels**.
+Right after that you can use **Write tag** or **Print label**, with several spools one tag after the other.
 
 ## 7. Scan
 
-The **Scan** section recognises:
+Point the camera at it, and the app does the rest. **Scan** recognizes:
 
-- **FilMaNH label** (QR code) – opens the spool.
-- **EAN** (barcode on spool or box) – shows the spools with this EAN. Then **Create another spool** and **Assign to
-  another spool**, for a new EAN **Create new spool** and **Assign to existing spool** – or **Continue on the
-  computer**: there, **New spool** opens with the EAN.
-- **Label of an item** (QR code or its EAN) – opens the [item](#items) with stock and storage place.
-- **Link** (e.g. a product page) – **Send to computer** opens **New spool** there, and FilMaNH reads name, price and
-  shop from the page.
-- **NFC tag** – holding it to the phone opens the spool, see [NFC tags](#nfc-tags).
-- **Pairing code** – pairs with the computer.
+- **Label of a spool:** opens it.
+- **Barcode (EAN)** on reel or box: shows your spools of that kind or creates a new one. If you prefer typing on the
+  big screen, use **Continue on the computer**.
+- **Label of an item:** opens the [item](#items) with stock and storage place.
+- **Link to a shop:** **Send to computer** opens **New spool** there, and FilMaNH reads name and price from the page.
+- **NFC tag:** see [NFC tags](#nfc-tags).
+- **Pairing code:** pairs with the computer.
 
 ## 8. Sales
 
@@ -252,15 +233,12 @@ The **Scan** section recognises:
   <img src="images/android-rechnung.png" width="240" alt="Invoice">
 </p>
 
-The **Sales** tab appears once sales are set up on the computer (**Settings › Company**) or there are items with stock.
-At the top is the open amount, below it what is overdue and due for a reminder. **Orders**, **Customers** and
-**Follow-ups** lead on (with FilMaNH 2.0.0 or later on the main device). **Open**, **To remind** and **All** filter the
-issued invoices.
+**Sales** appears once it is set up on the computer or you have items with stock. At the top you see what is open,
+overdue and due for a reminder.
 
-An invoice shows the PDF – swipe to turn pages, pinch to zoom – along with the amount, payments and what is still open.
-**Share …** passes the PDF on, e.g. by email; for invoices it contains the e-invoice. **Record payment** suggests the
-open amount, within the discount period also the amount with discount; date (up to today) and note can be changed.
-Issuing, reminders and cancelling only work on the computer.
+An invoice shows its PDF and what is still missing. **Share …** passes it on, with the e-invoice already inside.
+**Record payment** suggests the open amount, within the discount period also the reduced one. Issuing, sending
+reminders and cancelling only work on the computer.
 
 ### Orders
 
@@ -269,18 +247,12 @@ Issuing, reminders and cancelling only work on the computer.
   <img src="images/android-auftrag.png" width="240" alt="Order">
 </p>
 
-At the top are the open orders, the overdue ones and those due in the next 7 days, below them the order backlog and
-the value of open quotes. **Open** shows the running orders by delivery date, **All** also paid, cancelled and lost
-ones. A missed delivery date is red, an exclamation mark flags high (orange) or urgent (red) priority; the bar shows
-how much has been delivered, the printer symbol running prints.
+Current orders by delivery date, missed ones in red. The bar shows how much has been delivered, the printer icon that
+something is being printed.
 
-An order shows customer, status and priority, **Delivery date**, **Received**, **Order number** and how much is
-**Delivered**, plus **Order value**, **Still to invoice**, **Invoiced** and **Open**. Below are the **Contact person**
-to call or write to, **Production** per project with finished and running prints, the **Items** with delivered and
-ordered quantity – for items with stock also what is in stock and what is missing –, the **Documents** – tap an invoice
-to open it –, **Delivery address** and **Note**. The flag at the top sets the **Status** by hand; **Status from
-documents** lets it follow the documents and prints again. Creating orders and writing documents is done on the
-computer.
+In the order you see production, items, stock and documents, and you call the **Contact person** directly. The flag at
+the top sets the **Status** by hand. **Status from documents** lets it follow along again. Creating orders and writing
+documents is done on the computer.
 
 ### Items
 
@@ -289,14 +261,14 @@ computer.
   <img src="images/android-artikel.png" width="240" alt="An item with stock">
 </p>
 
-**Items** shows how many of an item are in stock and where. **Reprint** filters everything below the minimum stock, the
-search finds name, number, category, EAN and storage place. The label is quicker: scan the QR code or the EAN under
-**Scan**.
+How many are left on the shelf? Scan the label or look for the item in the list.
 
-In the item, choose the quantity with **−** and **+** or tap it to type it in, then **Put in stock** or **Take out**.
-**Undo** reverses a booking. **Count** sets the stock to the counted quantity, tapping the storage place changes it.
-**Reprint** shows whether there is enough filament; **Schedule** puts the print in the [print plan](#print-plan). The
-**History** shows the latest movements. New items are created on the computer.
+- **Put in stock** and **Take out:** Choose the quantity with **−** and **+**, then tap. **Undo** takes it back.
+- **Count:** sets the stock to the counted quantity.
+- **Storage place:** tap it to change it.
+- **Reprint:** shows whether the filament is enough. **Schedule** puts the print into the [print plan](#print-plan).
+
+You create new items on the computer.
 
 ### Customers and follow-ups
 
@@ -305,63 +277,50 @@ In the item, choose the quantity with **−** and **+** or tap it to type it in,
   <img src="images/android-wiedervorlagen.png" width="240" alt="Follow-ups">
 </p>
 
-**Customers** lists the customers with number, city, open amount and due follow-ups; search finds name, number and
-city, the archive symbol at the top shows archived ones. In the customer file, **Call**, **Email**, **Map** and
-**Website** open the phone, mail app, maps and browser. Below are **Revenue**, **Open**, **Credit**, **VAT ID** and a
-**Dunning block**, then **Follow-ups**, **Activities**, **Contact person**, **Delivery addresses**, **Orders**,
-**Documents** and **Note**. A restricted customer is read-only.
+**Customers** has address, contact person, revenue and open amounts at hand. **Call**, **Email** and **Map** take you
+straight there. After a call from the customer file, the app offers to log it.
 
-The note symbol at the top right of the customer file or **Log activity** below the activities logs a **Note**, a **Call**, an **Email**, a **Meeting** or a **Follow-up**: date (up to today) or **Due on**,
-and text. If you called from the customer file, it is offered as a **Call** right away when you come back.
+**Log activity** notes a call, an email, a meeting or a **Follow-up** that reminds you on a certain day.
 
-**Follow-ups** collects the open follow-ups of all customers, **Due** (up to today) and **Later**. The circle ticks one
-off, tapping opens the customer. Done ones are listed in the customer file under activities; the tick next to one brings it back (**Reopen**).
+**Follow-ups** collects those of all customers, **Due** and **Later**. The circle ticks one off. By mistake? In the
+customer file, the tick next to it (**Reopen**) brings it back.
 
 ## 9. Settings
 
 <img src="images/android-einstellungen.png" width="240" alt="Settings">
 
-Gear at the top right. The app version is shown at the top.
+The gear at the top right.
 
-- **Appearance:** System, Light or Dark. **Background image** on or off (as on the computer until you change it
-  here).
-- **Language:** Deutsch, English, Español, Français, Italiano, Nederlands, Polski – as the phone, otherwise English; a tap opens Android's language setting for
-  FilMaNH.
-- **Computer:** name, status, FilMaNH version and address. **Pair again** replaces the pairing, **Unpair** removes
-  it. On the computer, the phone can also be removed under **Settings › Phone** (**Remove**).
-- **Notifications:** while a print is running, Android shows a notification with its progress and expected end;
-  when it ends, **Print finished** or **Print cancelled** arrives. Android asks for permission the first time.
-- With sample data: **End sample data**.
-- **Manual**, **Report a problem** and **Support FilMaNH** (Ko-fi page).
+- **Appearance:** System, light or dark, **Background image** on or off.
+- **Language:** Seven to choose from. A tap opens the Android settings.
+- **Computer:** Connection and version. **Pair again** switches to another computer, **Unpair** ends the pairing.
+- **Notifications:** During a print you see progress and end, after that **Print finished** or **Print cancelled**.
+- **Manual**, **Report a problem** and **Support FilMaNH** (Ko-fi).
 
 ## 10. Widget
 
-The **Prints** widget shows up to three running prints on the home screen: name,
-printer, progress, the expected end (“done at 5:54 PM”) and a dot in the colour of the spool currently printing. To
-add it: long-press an empty spot on the home screen › **Widgets** › **FilMaNH** › **Prints**. Tapping the widget
-opens the app.
+The **Prints** widget shows up to three current prints with progress and end on the home screen. Touch and hold an
+empty spot, then **Widgets** › **FilMaNH** › **Prints**.
 
-The widget fetches the status from the computer itself, only on your home network. Android updates it about every
-30 minutes, the app right away when it has new data. Without a connection it shows the last status with its time,
-for up to 12 hours.
+Android refreshes it about every 30 minutes. When you open the app, it is up to date right away. Without a connection
+it shows the last state with its time.
 
 ## 11. FAQ
 
-**"Computer not reachable"?** FilMaNH must be running on the computer, and the phone must be on the same Wi-Fi.
-Until then the app shows the last status with its time; changes only work again once the computer can be reached.
+**“Computer not reachable”?** Is FilMaNH running, and is the phone on the same Wi-Fi? Until the connection is up, the
+app shows the last state.
 
-**“The app and FilMaNH on the computer don’t match”?** Update the app and FilMaNH on the computer to the latest
-version.
+**Windows PC?** The firewall often blocks it. On the computer, under **Settings › Phone**, click **Allow** next to
+**Windows Firewall**.
 
-If FilMaNH runs on a **Windows PC**, the Windows Firewall often blocks it: on the computer, under **Settings › Phone**,
-click **Allow** next to **Windows Firewall** and confirm the Windows prompt.
+**“The app and FilMaNH on the computer don’t match”?** Update both to the latest version.
 
-**Does it work away from home?** No. The app only talks to the computer on your home network; nothing goes to the
+**Does it work away from home?** No. The app only talks to the computer on your home network, nothing goes to the
 internet.
 
 **Why not from Google Play?** The app comes as a file to install first. Google Play is planned.
 
-**No “Print finished” notification?** Android stops the notification during a print after at most six hours a day, and
-also when it closes the app. The notification then only comes again once the app is open.
+**No “Print finished” notification?** Android ends the display after at most six hours a day and when it closes the
+app. Open the app, and it carries on.
 
 **Several phones?** Yes, each one is paired separately.

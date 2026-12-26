@@ -2,8 +2,8 @@
 
 *Deutsch · [English](../handbook/station.md) · [Handbuch für den Rechner](README.md)*
 
-Die FilMaNH Station ist ein Touch-Display mit Waage und Etikettendrucker neben den Druckern. Sie arbeitet allein oder
-zusammen mit FilMaNH am Rechner und kann in beiden Fällen dasselbe. Image, Gehäuse und Teileliste:
+Die FilMaNH Station steht neben deinen Druckern: ein Touch-Display, auf Wunsch mit Waage, Etikettendrucker und
+NFC-Leser. Sie arbeitet allein oder zusammen mit FilMaNH am Rechner. Image, Gehäuse und Teileliste findest du unter
 [FilMaNH-Station](https://github.com/NikolausH76/FilMaNH-Station).
 
 1. [Betriebsarten](#1-betriebsarten)
@@ -20,200 +20,207 @@ zusammen mit FilMaNH am Rechner und kann in beiden Fällen dasselbe. Image, Geh�
 
 ## 1. Betriebsarten
 
-Gewählt wird bei der Einrichtung oben, später in den **Einstellungen** unter **Rechner und Handys** › **Hauptgerät**:
+Bei der Einrichtung entscheidest du, wer den Bestand führt:
 
-- **Diese Station:** Die Station verbindet sich selbst mit den Druckern, erfasst die Drucke und führt den Bestand. Ein
-  Rechner ist nicht nötig. Handys koppeln sich mit der Station.
-- **Rechner:** FilMaNH am Rechner ist das Hauptgerät, die Station zeigt und bearbeitet dessen Bestand. Am Rechner
-  unter Einstellungen › Station **Station erlauben** einschalten, an der Station den Rechner wählen und den Code
-  bestätigen.
+- **Diese Station:** Sie verbindet sich selbst mit den Druckern und bucht jeden Druck. Einen Rechner brauchst du nicht,
+  und er darf aus sein.
+- **Rechner:** FilMaNH am Rechner führt den Bestand, die Station zeigt und bearbeitet ihn. Schalte dafür am Rechner
+  unter Einstellungen › Station **Station erlauben** ein, wähl an der Station den Rechner und bestätige den Code.
 
-Ist die Station das Hauptgerät, kann FilMaNH am Rechner sie trotzdem anzeigen (siehe
-[Einstellungen › Station](README.md#15-einstellungen) im Handbuch für den Rechner).
+Umstellen kannst du das später in den **Einstellungen** unter **Rechner und Handys** › **Hauptgerät**. Führt die
+Station, kannst du FilMaNH am Rechner trotzdem benutzen wie gewohnt, siehe [Station als
+Hauptgerät](README.md#station-als-hauptgerät).
 
 ### Ohne Display
 
-Ist kein Bildschirm angeschlossen, läuft die Station ohne Oberfläche und ist selbst das Hauptgerät. Bedient wird sie mit
-FilMaNH am Rechner (Mac oder Windows, ab Version 2.1.5).
+Die Station läuft auch ohne Bildschirm. Sie führt dann den Bestand, und du bedienst sie mit FilMaNH am Rechner (ab
+Version 2.1.5).
 
-1. Das Image auf die SD-Karte schreiben, Netzwerkkabel und Strom anschließen und ein paar Minuten warten.
-2. In FilMaNH unter Einstellungen › Station auf **Station suchen** klicken. Sie steht dort als **neu, ohne Display**.
-   Wird sie nicht gefunden, ihre **IP-Adresse** aus dem Router eintragen.
-3. Auf **Einrichten** klicken, dann auf **Übertragen**. Ein Code ist nicht nötig, Sprache und Zeitzone kommen vom
-   Rechner.
-4. Für WLAN dort **WLAN wählen …** anklicken, danach das Kabel abziehen.
+1. Schreib das Image auf die SD-Karte, steck Netzwerkkabel und Strom an und warte ein paar Minuten.
+2. Klick in FilMaNH unter Einstellungen › Station auf **Station suchen**. Sie heißt dort **neu, ohne Display**. Taucht
+   sie nicht auf, trag ihre **IP-Adresse** aus dem Router ein.
+3. Klick auf **Einrichten**, dann auf **Übertragen**.
+4. Möchtest du WLAN, wähl es dort mit **WLAN wählen …** und zieh danach das Kabel ab.
 
-- Eine neue Station nimmt nur den ersten Rechner an, deshalb gleich nach dem Anschließen einrichten.
-- **Rechner verloren:** Auf der SD-Karte im Laufwerk `bootfs` eine leere Datei `filmanh-neu-koppeln` anlegen und die
-  Station starten. Sie nimmt dann einmal wieder einen Rechner an, ihre Daten bleiben.
-- Holt sich die Station ihre Daten von einem Rechner als Hauptgerät, braucht sie ein Display.
-- Wird ein Bildschirm angeschlossen, startet die Oberfläche von selbst.
-- Waage, Etikettendrucker und NFC-Leser an der Station brauchen ein Display. Ohne geht das am Rechner oder Handy.
+Eine neue Station nimmt nur den ersten Rechner an, richte sie also gleich nach dem Anschließen ein.
+
+**Rechner verloren?** Leg auf der SD-Karte im Laufwerk `bootfs` eine leere Datei `filmanh-neu-koppeln` an und starte die
+Station. Sie nimmt dann einmal einen neuen Rechner an. Ihre Daten bleiben.
+
+Waage, Etikettendrucker und NFC-Leser an der Station brauchen ein Display. Schließt du später eins an, startet die
+Oberfläche von selbst.
 
 ## 2. Start
 
-Die Kacheln führen zu **Wiegen**, **Neue Spule**, **Etikett**, **Spulen**, **Drucker**, **Verlauf**, **Modelle**, **Projekte** und
-– wenn Rechnungen eingerichtet sind – **Verkauf**. Oben stehen, wenn angeschlossen, Waage und Etikettendrucker; ein
-Punkt zeigt, ob der gekoppelte Rechner verbunden ist (grün) oder nicht (rot). Rechts geht es zu den Einstellungen.
-Das Symbol ganz rechts öffnet **Ausschalten** und **Neu starten**; erst ausschalten, dann den Stecker ziehen.
-**… zu erledigen** sammelt, was ansteht: nicht gebuchte Drucke, Spulen ohne Preis, Abweichungen im AMS, fällige
-Wartung und Filament, das getrocknet werden sollte.
+Von hier geht es überall hin: **Drucker**, **Druckplan**, **Spulen**, **Wiegen**, **Neue Spule**, **Etikett**,
+**Verlauf**, **Modelle**, **Projekte**, **Auswertung**, **Verkauf** und **Hilfe**. **Verkauf** erscheint, sobald er am
+Rechner eingerichtet ist.
 
-**Startseite anpassen:** eine Kachel lange drücken, dann verschieben oder mit dem Minus ausblenden. Ausgeblendete
-liegen unten und kommen mit einem Tipp zurück. **Zurücksetzen** stellt die gewohnte Anordnung wieder her, **Fertig**
-beendet das Anpassen. Ebenso unter **Einstellungen › Anzeige und Wetter › Startseite**.
+**… zu erledigen** sammelt, was auf dich wartet: Drucke ohne Spule, Abweichungen im AMS, fällige Wartung oder
+Filament, das getrocknet werden sollte.
 
-Die Uhr steht oben rechts auf jeder Seite. Nach drei Minuten ohne Berührung erscheint die Ruhe-Anzeige: laufende
-Drucke groß, sonst Uhr und Wetter (Ort unter **Anzeige und Wetter**). Dahinter zeigt sie das Wetter als bewegtes Bild
-– Sonne, Wolken, Nebel, Regen, Schnee, Gewitter – über einer Landschaft, die sich mit den Jahreszeiten ändert; vor
-Weihnachten wird sie jeden Tag festlicher, an Silvester und Neujahr gibt es Feuerwerk. Mit gewähltem Ort steht unter
-dem Datum, wie viele Meter Filament noch zu drucken sind bis zum Headquarter 49504; es zählt alles, was je gedruckt
-wurde, danach geht es zurück nach Hause. Ohne laufenden Druck wird sie nach einer Stunde dunkel (**Bildschirm aus**
-unter **Anzeige und Wetter**) und spart Strom, beim Touch Display 2 geht auch die Beleuchtung aus. Drucke schreibt die
-Station weiter mit; Antippen weckt sie.
+Oben siehst du Waage und Etikettendrucker, wenn sie angeschlossen sind. Der Punkt zeigt den gekoppelten Rechner: grün
+verbunden, rot nicht. Ganz rechts liegt der Aus-Knopf. **Schalt die Station immer erst dort aus**, bevor du den Stecker
+ziehst.
+
+**Startseite anpassen:** Halt eine Kachel gedrückt. Dann kannst du Kacheln verschieben, mit dem Minus ausblenden und
+unten wieder dazuholen. Statt des Schriftzugs kann dein eigenes Logo oben stehen, siehe
+[Einstellungen](#7-einstellungen).
+
+**Ruhe-Anzeige:** Nach drei Minuten ohne Berührung zeigt die Station laufende Drucke groß, sonst Uhr und Wetter. Die
+Landschaft dahinter folgt dem echten Wetter und den Jahreszeiten, und an Silvester gibt es Feuerwerk. Unter dem Datum
+siehst du, wie viele Meter Filament dir noch bis zum Headquarter 49504 fehlen. Alles, was du je gedruckt hast, zählt
+mit.
+
+Druckt nichts, geht der Bildschirm nach einer Stunde aus. Antippen weckt ihn. Mitgeschrieben wird die ganze Zeit.
 
 ## 3. Wiegen und Spulen
 
-- **Wiegen:** Spule auflegen, mit dem Scanner oder per **Spule wählen** bestimmen, **Übernehmen**. Die Station rechnet
-  mit dem Leergewicht der Spule; fehlt es, steht das dort. Ohne Waage an der Station auf das Gewicht tippen und
-  **Gewicht mit Spule** eintippen.
-- **Neue Spule:** aus dem Katalog, per Strichcode (EAN) oder mit einem Shop-Link (Scanner oder Handy). Bei
-  **Angebrochen** kommt das Gewicht von der Waage oder wird eingetippt, als **Gewicht mit Spule** oder **Rest jetzt**.
-  Ein korrigiertes **Leergewicht** gilt auch für weitere Spulen dieses Filaments. Fehlt die Farbe im Katalog, auf
-  **Andere Farbe** tippen. Später lässt sich die Farbe in der Spule mit dem Stift unter **Farbe** ändern.
-- **Etikett:** druckt das Etikett einer Spule – auf einem Brother QL direkt oder auf dem Drucker, der unter
-  **Etikettendrucker** gewählt ist. **Rest** druckt mit auf, wie viel gerade noch auf der Spule ist.
-- **Spulen:** Bestand mit Suche, Filtern nach Zustand, Material, Hersteller und Lagerort, Archiv. Eine Spule zeigt
-  Fotos und Buchungen; bearbeiten, als getrocknet markieren, archivieren und löschen geht dort. **Durchsichtig** unter
-  **Filter** zeigt alle Spulen auf einer klaren Rolle, dann ist auch bei Papprollen zu sehen, wie viel noch drauf ist.
+- **Wiegen:** Spule auflegen, scannen oder mit **Spule wählen** aussuchen, **Übernehmen**. Das Leergewicht zieht die
+  Station selbst ab. Ohne Waage tippst du auf das Gewicht und gibst es ein.
+- **Neue Spule:** Aus dem Katalog, per Strichcode oder Shop-Link. Bei **Angebrochen** kommt das Gewicht von der Waage
+  oder aus deiner Eingabe. Fehlt die Farbe im Katalog, tipp auf **Andere Farbe**.
+- **Etikett:** Druckt das Etikett einer Spule, mit **Rest** auch, was gerade noch drauf ist.
+- **Spulen:** Dein ganzer Bestand mit Suche und Filtern. In einer Spule kannst du sie bearbeiten, als getrocknet
+  markieren, archivieren oder löschen.
 
 ### NFC-Leser
 
-Mit einem NFC-Leser erkennt die Station eine Spule an ihrem Aufkleber. Geeignet ist das Modul PN532 (V3) an der
-Stiftleiste des Raspberry Pi. Am Modul Schalter 1 auf ON und Schalter 2 auf OFF stellen (I²C), die Station ausschalten
-und vom Strom trennen, dann verbinden:
+Mit einem NFC-Leser erkennt die Station eine Spule, sobald du sie davorhältst. Du brauchst das Modul PN532 (V3) und vier
+Kabel:
 
-| PN532 | Raspberry Pi |
-|---|---|
-| VCC | Pin 1 (3,3 V, nicht 5 V) |
-| SDA | Pin 3 |
-| SCL | Pin 5 |
-| GND | Pin 9 |
+1. Am Modul Schalter 1 auf ON und Schalter 2 auf OFF stellen (I²C).
+2. Die Station ausschalten und vom Strom trennen.
+3. Die Kabel an die Stiftleiste des Raspberry Pi stecken:
 
-Das Raspberry Pi Touch Display 2 passt daneben: Sein Stromkabel kommt auf die äußere Reihe, Rot auf Pin 2 und Schwarz
-auf Pin 6.
+   | PN532 | Raspberry Pi |
+   |---|---|
+   | VCC | Pin 1 (3,3 V, nicht 5 V) |
+   | SDA | Pin 3 |
+   | SCL | Pin 5 |
+   | GND | Pin 9 |
 
-Danach in den **Einstellungen** unter **System** den **NFC-Leser** auf **An** stellen; darunter steht **verbunden**.
-Steht dort **NFC-Leser hängt**, die Station ausschalten und kurz vom Strom trennen. Bleibt es dabei, die Kabel prüfen.
+4. Einschalten und in den **Einstellungen** unter **System** den **NFC-Leser** auf **An** stellen. Darunter steht dann
+   **verbunden**.
 
-- **Lesen:** Aufkleber vor den Leser halten – die Spule öffnet sich. Beim Wiegen und beim Etikett wählt er die Spule.
-- **Beschreiben:** In der Spule auf **NFC** tippen und den Aufkleber vor den Leser halten, bis **Aufkleber
-  beschrieben** erscheint. Nötig ist ein NTAG215 oder größer. Der Inhalt ist derselbe wie mit den Handy-Apps
-  (OpenSpool). Danach fragt die Station nach dem zweiten Aufkleber für die andere Seite; mit **Nur einer** bleibt es
-  bei einem. Wie viele eine Spule hat, steht neben ihrem Gewicht. Antippen zeigt sie und löst sie wieder. Bei **Neue
-  Spule** legt **Anlegen und NFC** die Spule an und beschreibt gleich den Aufkleber.
-- **Unbekannter Aufkleber:** Unter **Welche Spule ist das?** eine Spule antippen, das ordnet ihn zu. Ein leerer
-  Aufkleber wird gleich beschrieben.
-- **Neue Original-Spule** (Bambu Lab, Snapmaker): **Neue Spule** und **NFC** antippen, dann die Spule vor den Leser
-  halten. Hersteller, Material, Farbe und Füllmenge kommen vom eingebauten Chip. Danach fragt die Station nach der
-  anderen Seite, denn jede Seite hat einen eigenen Chip. Eine unbekannte Spule einfach davorhalten geht auch: dann
-  **Neue Spule anlegen** antippen.
-- **Eingebaute Chips** lassen sich auch einer vorhandenen Spule zuordnen, aber nicht beschreiben. Das AMS von Bambu
-  Lab erkennt nur die eigenen.
-- **Bambu-Spulen am Snapmaker U1** mit Extended Firmware kommen von selbst in den richtigen Kopf, wenn die Station
-  beide Seiten kennt.
-- **Lösen:** In der Spule auf den Stift tippen, dann zweimal auf die Kennung des Aufklebers.
+Das Raspberry Pi Touch Display 2 passt daneben: Sein Stromkabel kommt auf die äußere Reihe, Rot auf Pin 2, Schwarz auf
+Pin 6. Steht irgendwann **NFC-Leser hängt** da, schalte die Station aus und trenne sie kurz vom Strom. Hilft das nicht,
+prüf die Kabel.
 
-Ist der Rechner das Hauptgerät, braucht er zum Zuordnen und Beschreiben FilMaNH ab 2.1.1.
+**So benutzt du ihn:**
+
+- **Lesen:** Aufkleber davorhalten, die Spule öffnet sich. Beim Wiegen und beim Etikett wird sie gleich ausgewählt.
+- **Beschreiben:** In der Spule auf **NFC** tippen und den Aufkleber davorhalten, bis **Aufkleber beschrieben**
+  erscheint. Er muss ein NTAG215 oder größer sein. Danach kannst du einen zweiten für die andere Seite beschreiben.
+  **Anlegen und NFC** macht beides in einem Zug.
+- **Unbekannter Aufkleber:** Tipp unter **Welche Spule ist das?** auf die richtige Spule.
+- **Original-Spulen von Bambu Lab und Snapmaker** haben schon einen Chip. Tipp auf **Neue Spule** und **NFC** und
+  halte sie davor, erst die eine, dann die andere Seite. Hersteller, Material, Farbe und Füllmenge kommen vom Chip.
+- **Aufkleber lösen:** In der Spule auf den Stift, dann zweimal auf die Kennung des Aufklebers tippen.
+
+Bambu-Spulen erkennt auch ein Snapmaker U1 mit Extended Firmware: Kennt die Station beide Seiten, landen sie von
+selbst im richtigen Kopf. Das AMS von Bambu Lab erkennt dagegen nur eigene Chips, keine Aufkleber.
+
+Führt der Rechner den Bestand, braucht er für NFC FilMaNH ab 2.1.1.
 
 ## 4. Drucker
 
-Links steht der gewählte Drucker groß: Bild, laufender Druck mit Fortschritt und Restzeit, Spulen im AMS. Rechts
-stehen alle Drucker, druckende zuerst; Antippen wählt einen anderen. **Details** führt zu AMS-Slots mit Spulen,
-Innenlicht, Speicher des Druckers, Wartung und Einstellungen des Druckers. **Live-Bild** zeigt die Kamera, mit
-derselben Auswahl am Rand. **Alle Drucker anzeigen** zeigt alle Live-Bilder auf einmal. **Druckdatei prüfen** sagt vor
-dem Druck, ob die Spulen reichen und was er kostet – mit Dateien aus Bambu Studio oder OrcaSlicer am Rechner oder vom
-USB-Stick.
-Hat ein Drucker verschieden große Düsen, steht die Größe am Platz, z.B. „7 · ⌀ 0,6“.
+Der gewählte Drucker steht groß links, mit laufendem Druck, Restzeit und den Spulen im AMS. Rechts wechselst du zu den
+anderen. **Alle Drucker anzeigen** zeigt alle Live-Bilder nebeneinander.
 
-**Vergrößern:** Mit zwei Fingern wird das Live-Bild größer, ein Finger verschiebt dann den Ausschnitt. Zweimal tippen holt
-heran und wieder zurück. Genauso lässt sich jede andere Seite vergrößern. In der 3D-Ansicht dreht ein Finger das Modell,
-zwei Finger zoomen und verschieben es.
+- **Live-Bild:** Was die Kamera sieht. Bei manchen Marken schaltet die Station sie dafür ein und danach wieder aus.
+- **Details:** Slots, Innenlicht, Speicher, Wartung und die Einstellungen des Druckers.
+- **Druckdatei prüfen:** Reicht das Filament, und was kostet der Druck? Die Datei kommt vom Rechner oder vom USB-Stick.
 
-Welche Drucker gehen und was am Drucker einzustellen ist, steht im Handbuch für den Rechner unter
-[Snapmaker U1](README.md#snapmaker-u1) und [Weitere Drucker](README.md#weitere-drucker-experimentell). Bei manchen Marken
-schaltet die Station für das Live-Bild die Kamera ein und danach wieder aus.
+**Mit den Fingern:** Zwei Finger vergrößern jede Seite, auch das Live-Bild, ein Finger verschiebt sie dann. Zweimal
+tippen holt heran und wieder zurück. In der 3D-Ansicht dreht ein Finger das Modell, zwei zoomen und verschieben.
 
-Der Verbrauch eines Drucks wird von selbst gebucht. Nur wenn keine Spule in Frage kommt, steht er unter **Offen** im
-Verlauf und wartet auf die Wahl der Spule.
+Der Verbrauch wird nach jedem Druck von selbst gebucht. Findet die Station keine passende Spule, wartet der Druck im
+Verlauf unter **Offen** auf dich.
+
+Welche Drucker gehen und was du an ihnen einstellst, steht im Handbuch für den Rechner unter
+[Snapmaker U1](README.md#snapmaker-u1) und [Weitere Drucker](README.md#weitere-drucker-experimentell).
 
 ### Druckplan
 
-**Druckplan** auf der Startseite zeigt je Drucker, was als Nächstes dran ist und ob das Filament eingelegt ist;
-**Alle** zeigt den ganzen Plan. **Druck einplanen** führt zu **Druckdatei prüfen**: Datei wählen, dann **Einplanen**
-mit **Anzahl**, **Fertig bis** und **Auftrag**. **Vormerken** legt einen Druck nur mit Namen ab. Ein Tipp auf einen
-Druck legt ihn auf einen anderen passenden Drucker, hakt ihn ab, ändert oder entfernt ihn. Wie verteilt wird, steht
-unter [Druckplan](README.md#8-druckplan) im Handbuch für den Rechner.
+**Druckplan** zeigt je Drucker, was als Nächstes dran ist und ob das Filament schon eingelegt ist. **Alle** zeigt den
+ganzen Plan.
+
+**Druck einplanen** beginnt mit der Druckdatei, danach wählst du **Anzahl**, **Fertig bis** und **Auftrag**.
+**Vormerken** legt einen Druck erst einmal nur mit Namen ab. Tipp auf einen Druck, um ihn auf einen anderen Drucker zu
+legen, abzuhaken oder zu ändern. Wie FilMaNH verteilt, steht unter [Druckplan](README.md#8-druckplan).
 
 ## 5. Verlauf, Modelle und Auswertung
 
-- **Verlauf:** **Offen** zeigt, was noch nicht gebucht ist; **Alle** mit Suche, Filter (Zeitraum, Drucker, Ergebnis,
-  Material), brutto/netto und CSV auf den USB-Stick.
-- **Modelle:** der Katalog mit deinen Druckmodellen und ihren Vorschaubildern. Suchen oder nach **Favoriten**, **Will ich
-  drucken**, **Filament reicht** und Sammlung filtern; ein Modell zeigt Dateien, Drucke, Kosten und Erfolgsquote,
-  **Einplanen** legt es in den Druckplan. Hat eine 3D-Datei Fehler, steht das dabei, z.B. „3 Löcher“; repariert wird sie
-  am Rechner. Umbenennen und zusammenführen geht hier, Modelle hinzufügen und ordnen am
-  Rechner ([Modelle](README.md#11-modelle) im Handbuch für den Rechner).
-- **Auswertung:** Kennzahlen, Kosten je Monat (Monat antippen: je Tag), wofür das Geld geht, Modelle, Farben, wann
-  gedruckt wird, Abbruchgründe, Feuchte, Schätzung und Wirklichkeit, Lager – je Drucker filterbar.
+- **Verlauf:** **Offen** zeigt, was noch nicht gebucht ist, **Alle** den Rest mit Suche und Filtern. **CSV** landet
+  auf dem USB-Stick.
+- **Modelle:** Dein [Modellkatalog](README.md#11-modelle) mit Druckzeit, Gewicht und Kosten. Du kannst Modelle merken
+  und mit **Einplanen** in den Druckplan setzen. Hat ein Modell Fehler, steht es dabei, z.B. **3 Löcher**. Hinzufügen,
+  ordnen und reparieren geht am Rechner.
+- **Auswertung:** Kosten je Monat, wofür das Geld geht, Farben, Fehldrucke und mehr. Tipp auf einen Monat, um ihn Tag
+  für Tag zu sehen.
 
 ## 6. Projekte und Verkauf
 
-- **Projekte:** Kosten je Projekt aus Drucken und Zukaufteilen; anlegen, Arbeitszeit, Stückzahl und Aufschlag
-  eintragen, abschließen.
-- **Verkauf:** **Aufträge** nach Liefertermin mit Kennzahlen, Fertigung je Projekt, Lieferstand und Belegen; den
-  **Status** von Hand setzen oder den Belegen folgen lassen. **Rechnungen** mit Offen, Überfällig und Eingegangen,
-  **Zahlung eintragen**, als PDF auf den USB-Stick; **Angebote**, **Kunden** mit Aktivitäten, Ansprechpartnern und
-  **Wiedervorlagen** zum Abhaken und **Umsatz** wie am Rechner. Ist die Station das Hauptgerät, legt sie fällige
-  Serienrechnungen selbst an.
-- **Artikel** (unter **Verkauf**): Bestand, Lagerplatz und Mindestbestand. **Bestand führen** schaltet das je Artikel ein,
-  dann **Einlagern**, **Entnehmen** oder **Zählen**; der **Verlauf** hat **Rückgängig**. **Etikett** druckt das Schild fürs
-  Fach, **Nachdrucken** plant den Druck ein. Das Etikett scannen öffnet den Artikel. Aufträge zeigen je Position, wie viel
-  auf Lager liegt, wo, und was noch fehlt. Angelegt werden Artikel am Rechner.
+**Projekte** kannst du hier anlegen, mit Arbeitszeit, Stückzahl und Aufschlag versehen und abschließen.
+
+**Verkauf** zeigt, was gerade läuft:
+
+- **Aufträge** nach Liefertermin, mit Fertigung, Lieferstand und dem, was auf Lager liegt
+- **Rechnungen** mit offenen und überfälligen Beträgen. **Zahlung eintragen** geht hier, das PDF kommt auf den
+  USB-Stick.
+- **Angebote**, **Kunden** mit ihren **Wiedervorlagen** und **Umsatz**
+- **Artikel** mit Bestand und Lagerplatz
+
+### Artikel
+
+Tipp auf Verkauf › **Artikel** oder scann das Etikett am Regal. Mit **Einlagern** und **Entnehmen** änderst du den
+Bestand, mit **Zählen** setzt du ihn auf die gezählte Menge. **Rückgängig** im **Verlauf** nimmt eine Buchung zurück.
+**Lagerplatz** und **Mindestbestand** änderst du mit einem Tipp darauf, **Etikett** druckt eins.
+
+Wird es knapp, steht der Artikel unter **Nachdrucken**. **Einplanen** legt den Druck in den Druckplan. Neue Artikel
+legst du am Rechner an, dort verknüpfst du sie auch mit ihrer Druckdatei, siehe [Bestand und
+Lagerplatz](README.md#bestand-und-lagerplatz).
 
 ## 7. Einstellungen
 
-Links stehen die Bereiche mit ihrem aktuellen Stand, rechts wird gleich bedient:
+Links stehen die Bereiche, rechts stellst du ein:
 
-- **Drucker** hinzufügen und einstellen.
-- **Anzeige und Wetter:** hell oder dunkel, **Farben** (**Bunt** oder **Neutral** mit Symbolen und Karten ohne eigene
-  Farbe), **Rollenart** (**Original** oder **Durchsichtig**), **Helligkeit** (Touch Display 2), **Bild um 180° drehen**; für die
-  Ruhe-Anzeige **Wetter** (Ort, Daten von Open-Meteo.com), **Animation** passend zum Wetter und **Bildschirm aus** nach
-  15 Minuten bis 2 Stunden oder **Nie**; mit **Auch beim Drucken** geht er auch während eines Drucks aus. **Startseite**
-  › **Anpassen** und **Eigenes Logo** (vom USB-Stick oder in FilMaNH am Rechner unter **Einstellungen › Station**): Es
-  steht in der Kopfzeile und in der Ruhe-Anzeige.
-- **Töne** bei „fertig“ und „Fehler“ an oder aus, Lautstärke, Ausgabe, eigene Töne vom USB-Stick.
-- **Kosten** und **Erfassung** gelten am Hauptgerät.
-- **Etikettendrucker:** Brother QL über USB oder ein anderer Drucker (etwa Dymo LabelWriter, Zebra, ein Drucker im
-  Netz) mit Etikettenrolle oder A4-/US-Letter-Bogen wie am Rechner; bei Bögen **Beginnen bei Etikett**.
-- **Rechner und Handys:** **Hauptgerät** umstellen, gekoppelte Geräte, **Handy koppeln**. Nutzt FilMaNH am Rechner die
-  Station als Hauptgerät, bringt es ihr die Druckdateien aus Bambu Studio und OrcaSlicer von selbst; sonst lässt sich
-  dafür unter **Druckdateien vom Rechner** ein Rechner koppeln.
-- **Daten:** **Sicherungen** (SD-Karte und USB-Stick, wenn die Station das Hauptgerät ist), **Export und Import**,
-  **Spoolman**, **Katalog** der Filamente aktualisieren. Als Hauptgerät holt die Station den neuen Katalog einmal in der
-  Woche selbst.
+- **Drucker:** hinzufügen und einstellen.
+- **Anzeige und Wetter:** Startseite, eigenes Logo, hell oder dunkel, **Farben** bunt oder neutral, **Rollenart**
+  original oder durchsichtig, Helligkeit (Touch Display 2) und **Bild um 180° drehen**. Für die Ruhe-Anzeige: dein Ort
+  fürs Wetter (Daten von Open-Meteo.com), die Animation und wann der **Bildschirm aus** geht, auf Wunsch **Auch beim
+  Drucken**.
+- **Töne:** für „fertig“ und „Fehler“, auch eigene vom USB-Stick.
+- **Kosten** und **Erfassung:** gelten am Hauptgerät. Unter **Erfassung** stehen auch **Ruhezeit** und **Zeit zum
+  Wechseln** für den Druckplan.
+- **Etikettendrucker:** ein Brother QL über USB oder ein anderer, etwa Dymo LabelWriter, Zebra oder ein Drucker im
+  Netzwerk. Bei Bögen legst du mit **Beginnen bei Etikett** fest, wo es losgeht.
+- **Rechner und Handys:** **Hauptgerät**, gekoppelte Geräte und **Handy koppeln**. Unter **Druckdateien vom Rechner**
+  koppelst du einen Rechner, der der Station die Dateien aus Bambu Studio und OrcaSlicer schickt. Ist FilMaNH dort schon
+  mit ihr verbunden, macht es das von selbst.
+- **Daten:** **Sicherungen**, **Export und Import**, **Spoolman** und der Filament-**Katalog**.
 - **System:** WLAN, Land und Zeit, Sprache, **NFC-Leser**, Updates, **Neu starten** und **Ausschalten**.
+
+Das eigene Logo (PNG, JPG, WebP oder SVG) kommt **Vom USB-Stick** oder aus FilMaNH am Rechner unter Einstellungen ›
+Station. Vom Rechner geht das nur, wenn die Station das Hauptgerät ist.
 
 ## 8. USB-Stick
 
-Was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export (JSON), Verlauf
-(CSV), Belege (PDF) und die Diagnose für eine Fehlermeldung (TXT, unter **Daten** › **Export und Import**). Lesen kann
-sie Druckdateien zum Prüfen, JSON-Exporte zum Einlesen (wenn die Station das Hauptgerät ist), eigene Töne und
-dein Logo.
+Alles, was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export, Verlauf (CSV),
+Belege (PDF) und die Diagnose für eine Fehlermeldung.
+
+Lesen kann sie vom Stick Druckdateien zum Prüfen, eigene Töne, dein Logo und, als Hauptgerät, einen Export zum Einlesen.
 
 ## 9. Nur am Rechner
 
-Angebote und Rechnungen schreiben, Mahnen, Stornieren, Kunden, Artikel und Aufträge anlegen und bearbeiten,
-Lieferschein und Rechnung aus dem Auftrag, Ausgaben, Serienrechnungen, Steuer und Archiv, Firma und Briefbogen, DATEV,
-Quelldateien an Modelle hängen und im Slicer öffnen, kaputte 3D-Modelle reparieren. Die Station zeigt die Knöpfe dafür und sagt beim Antippen, wo es
-geht: am gekoppelten Rechner oder – ohne Rechner – mit einem QR-Code zum kostenlosen FilMaNH für Mac und Windows.
+Einiges braucht Tastatur und Platz und geht deshalb nur mit FilMaNH am Rechner:
+
+- Angebote und Rechnungen schreiben, mahnen, stornieren
+- Kunden, Artikel und Aufträge anlegen und bearbeiten
+- Ausgaben, Serienrechnungen, Steuer, Archiv und DATEV
+- Firma und Briefbogen einrichten
+- Modelle hinzufügen, reparieren und im Slicer öffnen
+
+Tippst du an der Station auf so einen Knopf, sagt sie dir, wo es weitergeht. Hast du noch kein FilMaNH am Rechner,
+zeigt sie einen QR-Code zum kostenlosen Download für Mac und Windows.

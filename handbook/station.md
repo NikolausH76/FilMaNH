@@ -2,8 +2,8 @@
 
 *[Deutsch](../handbuch/station.md) · English · [Handbook for the computer](README.md)*
 
-The FilMaNH Station is a touch display with a scale and a label printer next to your printers. It works on its own or
-together with FilMaNH on your computer and can do the same in both cases. Image, case and parts list:
+The FilMaNH Station sits next to your printers: a touch display, with a scale, label printer and NFC reader if you
+like. It works on its own or together with FilMaNH on the computer. You find the image, case and parts list under
 [FilMaNH-Station](https://github.com/NikolausH76/FilMaNH-Station).
 
 1. [Modes](#1-modes)
@@ -20,198 +20,208 @@ together with FilMaNH on your computer and can do the same in both cases. Image,
 
 ## 1. Modes
 
-Choose at the top during setup, later in the **Settings** under **Computers and phones** › **Main device**:
+During setup you decide who keeps the stock:
 
-- **This station:** The station connects to the printers itself, tracks the prints and keeps the inventory. No
-  computer is needed. Phones pair with the station.
-- **Computer:** FilMaNH on the computer is the main device; the station shows and edits its inventory. On the
-  computer, turn on **Allow station** under Settings › Station, then choose the computer on the station and confirm
-  the code.
+- **This station:** It connects to the printers itself and deducts every print. You don’t need a computer, and it may
+  be off.
+- **Computer:** FilMaNH on the computer keeps the stock, the station shows and edits it. For this, turn on **Allow
+  station** on the computer under Settings › Station, choose the computer on the station and confirm the code.
 
-If the station is the main device, FilMaNH on the computer can still show it (see
-[Settings › Station](README.md#15-settings) in the handbook for the computer).
+You can change this later in the **Settings** under **Computers and phones** › **Main device**. If the station is in
+charge, you can still use FilMaNH on the computer as usual, see [Station as main
+device](README.md#station-as-main-device).
 
 ### Without a display
 
-With no screen connected, the station runs without a user interface and is the main device itself. You operate it with
-FilMaNH on the computer (Mac or Windows, version 2.1.5 or later).
+The station also runs without a screen. It then keeps the stock, and you operate it with FilMaNH on the computer
+(version 2.1.5 or later).
 
-1. Write the image to the SD card, connect the network cable and power, and wait a few minutes.
-2. In FilMaNH, click **Search for station** under Settings › Station. It is listed as **new, no display**. If it is not
-   found, enter its **IP address** from your router.
-3. Click **Set up**, then **Transfer**. No code is needed; language and time zone come from the computer.
-4. For Wi-Fi, click **Choose Wi-Fi …** there, then unplug the cable.
+1. Write the image to the SD card, plug in network cable and power, and wait a few minutes.
+2. In FilMaNH, click **Search for station** under Settings › Station. It is listed there as **new, no display**. If it
+   doesn’t show up, enter its **IP address** from your router.
+3. Click **Set up**, then **Transfer**.
+4. If you want Wi-Fi, choose it there with **Choose Wi-Fi …** and then unplug the cable.
 
-- A new station accepts only the first computer, so set it up right after connecting it.
-- **Computer lost:** On the SD card, create an empty file `filmanh-neu-koppeln` in the `bootfs` drive and start the
-  station. It then accepts a computer once more; its data stay.
-- If the station gets its data from a computer as the main device, it needs a display.
-- If you connect a screen, the user interface starts by itself.
-- Scale, label printer and NFC reader on the station need a display. Without one, use the computer or phone.
+A new station only accepts the first computer, so set it up right after connecting it.
+
+**Lost the computer?** On the SD card, create an empty file `filmanh-neu-koppeln` in the `bootfs` drive and start the
+station. It then accepts a new computer once. Its data stays.
+
+Scale, label printer and NFC reader on the station need a display. If you connect one later, the user interface starts
+by itself.
 
 ## 2. Home
 
-The tiles lead to **Weigh**, **New spool**, **Label**, **Spools**, **Printers**, **History**, **Models**, **Projects** and – when
-invoices are set up – **Sales**. The top bar shows the scale and the label printer when connected; a dot shows whether
-the paired computer is connected (green) or not (red). The settings are on the right.
-The symbol on the far right opens **Shut down** and **Restart**; shut down first, then unplug. **… to do** collects what is
-pending: prints not yet booked, spools without a price, differences in the AMS, maintenance that is due and filament
-that should be dried.
+From here you get everywhere: **Printers**, **Print plan**, **Spools**, **Weigh**, **New spool**, **Label**,
+**History**, **Models**, **Projects**, **Statistics**, **Sales** and **Help**. **Sales** appears once it is set up on
+the computer.
 
-**Customize the home screen:** press and hold a tile, then move it or hide it with the minus. Hidden tiles wait at the
-bottom and come back with a tap. **Reset** restores the usual order, **Done** finishes. Also under **Settings › Display
-and weather › Home screen**.
+**… to do** collects what is waiting for you: prints without a spool, differences in the AMS, maintenance that is due
+or filament that should be dried.
 
-The clock is in the top right corner of every page. After three minutes without a touch the idle screen appears:
-running prints large, otherwise clock and weather (place under **Display and weather**). Behind them the weather is
-shown as a moving picture – sun, clouds, fog, rain, snow, thunderstorms – above a landscape that changes with the
-seasons; before Christmas it gets more festive every day, and there are fireworks on New Year's Eve and New Year's
-Day. With a place chosen, a line below the date shows how many metres of filament are left to print to HQ 49504;
-everything ever printed counts, and after that it's back home. Without a running print it goes dark after an hour
-(**Screen off** under **Display and weather**) and saves power; on Touch Display 2 the backlight turns off too. The
-station keeps recording prints; a tap wakes it.
+At the top you see the scale and the label printer if they are connected. The dot stands for the paired computer:
+green means connected, red not. The power button is on the far right. **Always shut down the station there first**
+before you unplug it.
+
+**Customize the home screen:** Press and hold a tile. Then you can move tiles, hide them with the minus and bring them
+back from the bottom. Your own logo can replace the lettering at the top, see [Settings](#7-settings).
+
+**Idle screen:** After three minutes without a touch, the station shows running prints large, otherwise clock and
+weather. The landscape behind them follows the real weather and the seasons, and there are fireworks on New Year’s
+Eve. Below the date you see how many meters of filament you still have to go to HQ 49504. Everything you have ever
+printed counts.
+
+If nothing is printing, the screen turns off after an hour. A tap wakes it. Prints are recorded the whole time.
 
 ## 3. Weighing and spools
 
-- **Weigh:** Put the spool on the scale, identify it with the scanner or **Choose spool**, then **Apply**. The station
-  uses the empty weight of the spool; if it is missing, it says so. Without a scale on the station, tap the weight and
-  enter the **Weight with spool**.
-- **New spool:** from the catalog, by barcode (EAN) or with a shop link (scanner or phone). With **Opened**, the
-  weight comes from the scale or is typed in, as **Weight with spool** or **Remaining now**. A corrected empty weight
-  also applies to further spools of this filament. If the colour is not in the catalog, tap **Other color**. Later you
-  can change the colour in the spool: tap the pencil, then **Color**.
-- **Label:** prints the label of a spool – directly on a Brother QL or on the printer chosen under **Label printer**.
-  **Remaining** also prints how much is currently left on the spool.
-- **Spools:** inventory with search, filters by state, material, brand and location, archive. A spool shows photos and
-  bookings; edit, mark as dried, archive and delete it there. **Clear** under **Filter** shows all spools on a clear
-  spool, so you can see how much is left on cardboard spools, too.
+- **Weigh:** Put the spool on the scale, scan it or pick it with **Choose spool**, then **Apply**. The station
+  subtracts the empty spool weight itself. Without a scale, tap the weight and type it in.
+- **New spool:** From the catalog, by barcode or with a shop link. With **Opened**, the weight comes from the scale or
+  from what you type in. If the color is missing from the catalog, tap **Other color**.
+- **Label:** Prints the label of a spool, with **Remaining** also what is left on it right now.
+- **Spools:** Your whole stock with search and filters. In a spool you can edit it, mark it as dried, archive or
+  delete it.
 
 ### NFC reader
 
-With an NFC reader the station recognizes a spool by its tag. The PN532 module (V3) works, connected to the pin header
-of the Raspberry Pi. On the module, set switch 1 to ON and switch 2 to OFF (I²C), shut down the station and unplug it,
-then connect:
+With an NFC reader, the station recognizes a spool as soon as you hold it to the reader. You need the PN532 module
+(V3) and four wires:
 
-| PN532 | Raspberry Pi |
-|---|---|
-| VCC | Pin 1 (3.3 V, not 5 V) |
-| SDA | Pin 3 |
-| SCL | Pin 5 |
-| GND | Pin 9 |
+1. On the module, set switch 1 to ON and switch 2 to OFF (I²C).
+2. Shut down the station and unplug it.
+3. Connect the wires to the pin header of the Raspberry Pi:
 
-The Raspberry Pi Touch Display 2 fits next to it: its power cable goes on the outer row, red on pin 2 and black on pin
-6.
+   | PN532 | Raspberry Pi |
+   |---|---|
+   | VCC | Pin 1 (3.3 V, not 5 V) |
+   | SDA | Pin 3 |
+   | SCL | Pin 5 |
+   | GND | Pin 9 |
 
-Then, in the **Settings** under **System**, set **NFC reader** to **On**; it shows **connected** below. If it says
-**NFC reader is stuck**, turn the station off and unplug it briefly. If that does not help, check the cables.
+4. Switch it on and, in the **Settings** under **System**, set the **NFC reader** to **On**. It then says
+   **connected** below.
 
-- **Read:** Hold the tag to the reader – the spool opens. When weighing or printing a label, it selects the spool.
-- **Write:** In the spool, tap **NFC** and hold the tag to the reader until **Tag written** appears. You need an
-  NTAG215 or larger. The content is the same as with the phone apps (OpenSpool). The station then asks for a second
-  tag for the other side; **Just one** leaves it at one. The number of tags is shown next to the spool’s weight. Tap
-  it to see or remove them. Under **New spool**, **Create and write NFC** creates the spool and writes its tag right
-  away.
-- **Unknown tag:** Under **Which spool is this?**, tap a spool to assign the tag. A blank tag is written right away.
-- **New original spool** (Bambu Lab, Snapmaker): Tap **New spool** and **NFC**, then hold the spool to the reader.
-  Brand, material, color and filament weight come from the built-in chip. The station then asks for the other side,
-  because each side has its own chip. You can also simply hold an unknown spool to the reader and tap **Create new
-  spool**.
-- **Built-in chips** can also be assigned to an existing spool, but not written. The Bambu Lab AMS only recognizes its
-  own.
-- **Bambu spools on the Snapmaker U1** with the Extended firmware are assigned to the right toolhead automatically
-  once the station knows both sides.
-- **Remove:** In the spool, tap the pencil, then tap the tag's ID twice.
+The Raspberry Pi Touch Display 2 fits next to it: its power cable goes on the outer row, red on pin 2, black on pin 6.
+If it ever says **NFC reader is stuck**, shut down the station and unplug it briefly. If that doesn’t help, check the
+wires.
 
-If the computer is the main device, it needs FilMaNH 2.1.1 or later for assigning and writing.
+**How to use it:**
+
+- **Read:** Hold the tag to the reader, and the spool opens. When you are weighing or printing a label, the spool is
+  selected right away.
+- **Write:** In the spool, tap **NFC** and hold the tag to the reader until **Tag written** appears. It has to be an
+  NTAG215 or larger. After that you can write a second one for the other side. **Create and write NFC** does both in
+  one go.
+- **Unknown tag:** Under **Which spool is this?**, tap the right spool.
+- **Original spools from Bambu Lab and Snapmaker** already have a chip. Tap **New spool** and **NFC** and hold them to
+  the reader, first one side, then the other. Brand, material, color and net weight come from the chip.
+- **Remove a tag:** In the spool, tap the pencil, then tap the tag’s ID twice.
+
+A Snapmaker U1 with the Extended firmware also recognizes Bambu spools: if the station knows both sides, they end up
+in the right head by themselves. The Bambu Lab AMS, on the other hand, only recognizes its own chips, not tags.
+
+If the computer keeps the stock, it needs FilMaNH 2.1.1 or later for NFC.
 
 ## 4. Printers
 
-On the left, the selected printer is shown large: picture, the current print with progress and remaining time, spools
-in the AMS. On the right are all printers, printing ones first; tap one to select it. **Details** leads to AMS slots
-with spools, chamber light, printer storage, maintenance and printer settings. **Live view** shows the camera, with
-the same selection at the side. **Show all printers** shows all live views at once. **Check print file** tells you
-before printing whether the spools are enough and what it costs – with files from Bambu Studio or OrcaSlicer on the
-computer or from a USB stick.
-If a printer has nozzles of different sizes, the size is shown at the slot, e.g. “7 · ⌀ 0.6”.
+The selected printer is shown large on the left, with the current print, time left and the spools in the AMS. On the
+right you switch to the others. **Show all printers** shows all live views side by side.
 
-**Enlarging:** Two fingers enlarge the live view, one finger then moves the visible part. Tap twice to zoom in and back
-out. Every other page can be enlarged the same way. In the 3D view, one finger turns the model, two fingers zoom and
-move it.
+- **Live view:** What the camera sees. On some brands the station turns it on for this and off again afterwards.
+- **Details:** Slots, chamber light, storage, maintenance and the printer’s settings.
+- **Check print file:** Is the filament enough, and what does the print cost? The file comes from the computer or from
+  the USB stick.
 
-Which printers work and what to set on them is in the computer manual under [Snapmaker U1](README.md#snapmaker-u1) and
-[Other printers](README.md#other-printers-experimental). On some brands the station turns the camera on for the live
-view and off again afterwards.
+**With your fingers:** Two fingers enlarge any page, including the live view, and one finger then moves it. A double
+tap zooms in and back out. In the 3D view, one finger turns the model, two fingers zoom and move it.
 
-The usage of a print is booked automatically. Only when no spool fits does it stay under **Open** in the history and
-wait for you to choose the spool.
+The usage is deducted by itself after every print. If the station finds no matching spool, the print waits for you in
+the history under **Open**.
+
+Which printers work and what to set on them is explained in the handbook for the computer under [Snapmaker
+U1](README.md#snapmaker-u1) and [Other printers](README.md#other-printers-experimental).
 
 ### Print plan
 
-**Print plan** on the home page shows what is up next on each printer and whether the filament is loaded; **All**
-shows the whole plan. **Plan a print** leads to **Check print file**: choose a file, then **Schedule** with
-**Quantity**, **Finish by** and **Order**. **Note it** notes a print by name only. Tap a print to move it to another
-matching printer, tick it off, edit or remove it. How prints are spread is explained under [Print
-plan](README.md#8-print-plan) in the computer handbook.
+**Print plan** shows for each printer what is up next and whether the filament is already loaded. **All** shows the
+whole plan.
+
+**Plan a print** starts with the print file, then you choose **Quantity**, **Finish by** and **Order**. **Note it**
+stores a print by name only for now. Tap a print to move it to another printer, tick it off or change it. How FilMaNH
+spreads the prints is explained under [Print plan](README.md#8-print-plan).
 
 ## 5. History, models and statistics
 
-- **History:** **Open** shows what is not booked yet; **All** with search, filter (period, printer, result, material),
-  gross/net and CSV to a USB stick.
-- **Models:** the catalog of your print models with their previews. Search or filter by **Favorites**, **Want to print**,
-  **Enough filament** and collection; a model shows its files, prints, costs and success rate, **Schedule** puts it into
-  the print plan. If a 3D file has errors, it says so, e.g. “3 holes”; repairing is done on the computer. Rename and merge right here; add and sort models on the computer ([Models](README.md#11-models) in the
-  computer handbook).
-- **Statistics:** key figures, costs per month (tap a month: per day), where the money goes, models, colors, when you
-  print, reasons for cancelling, humidity, estimate and reality, stock – filterable per printer.
+- **History:** **Open** shows what hasn’t been deducted yet, **All** the rest with search and filters. **CSV** goes to
+  the USB stick.
+- **Models:** Your [model catalog](README.md#11-models) with print time, weight and costs. You can mark models and put
+  them into the print plan with **Schedule**. If a model has errors, it says so, e.g. **3 holes**. Adding, sorting and
+  repairing is done on the computer.
+- **Statistics:** Costs per month, where the money goes, colors, failed prints and more. Tap a month to see it day by
+  day.
 
 ## 6. Projects and sales
 
-- **Projects:** costs per project from prints and purchased parts; create, enter working time, quantity and markup,
-  close.
-- **Sales:** **Orders** by delivery date with key figures, production per project, delivery progress and documents;
-  set the **Status** by hand or let it follow the documents. **Invoices** with open, overdue and received, **Record
-  payment**, as PDF to a USB stick; **Quotes**, **Customers** with activities, contact persons and **Follow-ups** to
-  tick off, and **Revenue** as on the computer. If the station is the main device, it creates due recurring invoices
-  itself.
-- **Items** (under **Sales**): stock, storage place and minimum stock. **Track stock** turns it on per item, then **Put in
-  stock**, **Take out** or **Count**; the **History** has **Undo**. **Label** prints the sign for the bin, **Reprint**
-  schedules the print. Scanning the label opens the item. Orders show for each line how much is in stock, where it is and
-  what is still missing. Items are created on the computer.
+You can create **Projects** here, add working time, quantity and markup, and close them.
+
+**Sales** shows what is going on:
+
+- **Orders** by delivery date, with production, delivery progress and what is in stock
+- **Invoices** with open and overdue amounts. **Record payment** works here, and the PDF goes to the USB stick.
+- **Quotes**, **Customers** with their **Follow-ups**, and **Revenue**
+- **Items** with stock and storage place
+
+### Items
+
+Tap Sales › **Items** or scan the label on the shelf. **Put in stock** and **Take out** change the stock, **Count**
+sets it to the counted quantity. **Undo** in the **History** takes back an entry. Tap **Storage place** or **Minimum
+stock** to change it, **Label** prints a label.
+
+When stock gets low, the item appears under **Reprint**. **Schedule** puts the print into the print plan. You create
+new items on the computer, where you also link them to their print file, see [Stock and storage
+place](README.md#stock-and-storage-place).
 
 ## 7. Settings
 
-The sections are on the left with their current state; they are used right there on the right:
+The sections are on the left, you change things on the right:
 
-- Add and set up **Printers**.
-- **Display and weather:** light or dark, **Colors** (**Colorful** or **Neutral**, with symbols and cards without a color
-  of their own), **Spool look** (**Original** or **Clear**), **Brightness** (Touch Display 2), **Rotate screen 180°**; for the idle screen
-  **Weather** (place, data from Open-Meteo.com), **Animation** matching the weather and **Screen off** after 15 minutes
-  to 2 hours or **Never**; with **Also while printing** it turns off during a print too. **Home screen** › **Customize**
-  and **Your logo** (from a USB stick, or in FilMaNH on the computer under **Settings › Station**): it appears in the
-  header and on the idle screen.
-- **Sounds** for “done” and “error” on or off, volume, output, your own sounds from a USB stick.
-- **Costs** and **Tracking** apply on the main device.
-- **Label printer:** Brother QL via USB or another printer (such as a Dymo LabelWriter, a Zebra or a network printer)
-  with a label roll or an A4/US Letter sheet, as on the computer; for sheets **Start at label**.
-- **Computers and phones:** switch the **Main device**, paired devices, **Pair phone**. If FilMaNH on the computer
-  uses the station as its main device, it brings the print files from Bambu Studio and OrcaSlicer by itself; otherwise
-  a computer can be paired for this under **Print files from the computer**.
-- **Data:** **Backups** (SD card and USB stick, when the station is the main device), **Export and import**,
-  **Spoolman**, update the filament **Catalog**. As the main device the station fetches the new catalog by itself once a
-  week.
+- **Printers:** add and set up.
+- **Display and weather:** home screen, your own logo, light or dark, **Colors** colorful or neutral, **Spool look**
+  original or clear, brightness (Touch Display 2) and **Rotate screen 180°**. For the idle screen: your place for the
+  weather (data from Open-Meteo.com), the animation and when **Screen off** applies, **Also while printing** if you
+  like.
+- **Sounds:** for “finished” and “error”, also your own from the USB stick.
+- **Costs** and **Tracking:** apply on the main device. **Tracking** also holds **Quiet hours** and **Time to change
+  over** for the print plan.
+- **Label printer:** a Brother QL via USB or another one, such as a Dymo LabelWriter, a Zebra or a network printer.
+  For sheets, **Start at label** sets where to begin.
+- **Computers and phones:** **Main device**, paired devices and **Pair phone**. Under **Print files from the
+  computer** you pair a computer that sends the station the files from Bambu Studio and OrcaSlicer. If FilMaNH there
+  is already connected to the station, it does this by itself.
+- **Data:** **Backups**, **Export and import**, **Spoolman** and the filament **Catalog**.
 - **System:** Wi-Fi, country and time, language, **NFC reader**, updates, **Restart** and **Shut down**.
+
+Your own logo (PNG, JPG, WebP or SVG) comes **From USB stick** or from FilMaNH on the computer under Settings ›
+Station. From the computer, this only works if the station is the main device.
 
 ## 8. USB stick
 
-What the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export (JSON), history (CSV),
-documents (PDF) and the diagnostics for a problem report (TXT, under **Data** › **Export and import**). It reads print
-files to check, JSON exports to import (when the station is the main device), your own sounds and
-your logo.
+Everything the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export, history (CSV),
+documents (PDF) and the diagnostics for a problem report.
+
+From the stick it can read print files to check, your own sounds, your logo and, as the main device, an export to
+import.
 
 ## 9. Computer only
 
-Writing quotes and invoices, reminders, cancelling, creating and editing customers, items and orders,
-delivery notes and invoices from an order, expenses, recurring invoices, tax and archive, company and letterhead,
-DATEV, attaching source files to models and opening them in the slicer, repairing broken 3D models. The station shows the buttons for these and
-tells you where it works when you tap them: on the paired computer or – without a computer – with a QR code to the
-free FilMaNH for Mac and Windows.
+Some things need a keyboard and space, so they only work with FilMaNH on the computer:
+
+- writing quotes and invoices, sending reminders, cancelling
+- creating and editing customers, items and orders
+- expenses, recurring invoices, tax, archive and DATEV
+- setting up company and letterhead
+- adding and repairing models and opening them in the slicer
+
+If you tap one of these buttons on the station, it tells you where to go. If you don’t have FilMaNH on a computer yet,
+it shows a QR code for the free download for Mac and Windows.

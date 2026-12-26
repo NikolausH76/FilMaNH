@@ -105,7 +105,7 @@ stehen unter [Weitere Drucker](handbuch/README.md#weitere-drucker-experimentell)
 Neue Versionen meldet das Programm auf dem Rechner selbst und installiert sie auf Klick. Oberfläche und Hilfe gibt es auf
 Deutsch, English, Español, Français, Italiano, Nederlands und Polski.
 
-**Handbuch:** [online](handbuch/README.md) · [als PDF](https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf) (191 Seiten) · im Programm mit F1
+**Handbuch:** [online](handbuch/README.md) · [als PDF](https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf) (162 Seiten) · im Programm mit F1
 
 ## Deine Daten bleiben bei dir
 
