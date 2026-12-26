@@ -45,6 +45,14 @@ won’t last, FilMaNH tells you when the print starts. The camera’s live view 
 Drag in your print files, set quantity and deadline, and FilMaNH assigns them to the matching printers. Long prints run
 overnight, and you see beforehand whether there is enough filament. You still start prints in the slicer or at the printer.
 
+## All your models in one place
+
+<img src="bilder/en/modelle.webp" width="100%" alt="Model catalog with collections, in front a rubber duck before and after the repair">
+
+Drop in a folder, and your 3MF, STL, STEP and OBJ files appear in the catalog with a picture. For sliced files you see right
+away how long the print takes and whether there is enough filament. If a model has holes, FilMaNH repairs it right on your
+computer.
+
 ## What a print really costs
 
 <img src="bilder/en/kosten.webp" width="100%" alt="Statistics with cost and filament per month">
@@ -72,6 +80,13 @@ printer. It works together with your computer or entirely on its own.
 
 Quotes, orders and invoices on your own letterhead, every invoice also as an e-invoice. Plus payments, reminders and the
 figures for your taxes. For businesses in Germany and Austria; if you don’t sell, you won’t see any of it.
+
+## Finished prints on the shelf
+
+<img src="bilder/en/artikel.webp" width="100%" alt="Item with stock, storage place and history, in front its label">
+
+How many are left, and where are they? Finished prints go into stock by themselves, delivery notes and invoices take them out
+again. When stock runs low, FilMaNH suggests a reprint. Scan the label on the shelf with your phone.
 
 ## Which printers work?
 

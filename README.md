@@ -45,6 +45,13 @@ Spule nicht, sagt FilMaNH beim Druckstart Bescheid. Das Live-Bild der Kamera ist
 Druckdateien hineinziehen, Anzahl und Termin angeben, und FilMaNH verteilt sie auf die passenden Drucker. Lange Drucke landen in
 der Nacht, und du siehst vorher, ob das Filament reicht. Gestartet wird wie gewohnt im Slicer oder am Drucker.
 
+## Alle Modelle an einem Ort
+
+<img src="bilder/modelle.webp" width="100%" alt="Modellkatalog mit Sammlungen, davor eine Badeente vor und nach der Reparatur">
+
+Ordner hineinziehen, und deine 3MF, STL, STEP und OBJ stehen mit Bild im Katalog. Bei geslicten Dateien siehst du gleich,
+wie lange der Druck dauert und ob das Filament reicht. Hat ein Modell Löcher, repariert FilMaNH es direkt auf deinem Rechner.
+
 ## Was ein Druck wirklich kostet
 
 <img src="bilder/kosten.webp" width="100%" alt="Auswertung mit Kosten und Filament je Monat">
@@ -72,6 +79,13 @@ Touch-Display, auf Wunsch mit Waage und Etikettendrucker. Sie arbeitet mit deine
 
 Angebote, Aufträge und Rechnungen auf eigenem Briefbogen, jede Rechnung zugleich als E-Rechnung. Dazu Zahlungen,
 Mahnungen und die Werte für die Steuer. Für Firmen in Deutschland und Österreich; wer nicht verkauft, sieht davon nichts.
+
+## Fertige Drucke im Regal
+
+<img src="bilder/artikel.webp" width="100%" alt="Artikel mit Bestand, Lagerplatz und Verlauf, davor das Etikett">
+
+Wie viele sind noch da, und wo liegen sie? Fertige Drucke kommen von selbst ins Lager, Lieferscheine und Rechnungen buchen
+sie wieder aus. Wird es knapp, schlägt FilMaNH den Nachdruck vor. Das Etikett am Regal scannst du mit dem Handy.
 
 ## Welche Drucker gehen?
 
