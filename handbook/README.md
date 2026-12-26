@@ -152,6 +152,22 @@ Right-click the page › **Customize overview**, or use the button at the very b
 
 **Done** ends customizing, **Reset** brings back the original layout. The layout applies to this computer.
 
+### Game
+
+![Game](images/90-spiel.png)
+
+**Game** in the sidebar: Lola, Mandy and Rico bring filament to the printer and keep dust mice, moths and spaghetti away
+from the print. 18 levels in three workshops. The game is an alpha version: playable, but still in the works.
+
+- **Arrow keys** or **WASD**: walk, push spools. **Space**: jump, press again in mid-air for a flip.
+- **X**: grab, build, shoot. **1**, **2**, **3**: switch character. **Esc**: pause, **M**: sound off. A game controller
+  works too.
+- Three stars per level: completed, four out of five filament scraps collected, present found.
+- At the **Workbench** (the vise in the level select room) you trade filament scraps for upgrades.
+
+The picture frames show your latest prints. The game doesn't change spools, history or printers, and your progress stays on
+this computer. To hide the entry in the sidebar, use [Customize overview](#customize-overview).
+
 ## 5. Spools
 
 ![Spools](images/05-spulen.png)
@@ -2305,10 +2321,11 @@ with **Update** and the buttons **Restart** and **Shut down** appear below, also
 
 - **Transfer …** sends all data of this computer to the station: inventory, prints with their print folders (without
   timelapse videos), photos, filament catalog and access codes. Only once the station confirms the takeover does
-  FilMaNH restart and show **FilMaNH Station is the main device.** at the top. This computer can still do everything:
+  FilMaNH restart, and the station is the main device. This computer can still do everything:
   whatever you change here, the station carries out. You pair phones here or on the station; they connect to the
   station. Live view and notifications then come through the station, and costs and “almost empty” are as set there;
-  if the station can’t be reached or has a different version, it says so at the top.
+  if the station can’t be reached or has a different version, it says so at the top. If it is newer, **Update** next to it
+  leads to the update of FilMaNH on this computer.
 - If the station is off, this computer connects to the printers itself after about 15 seconds: you see the current print
   and the live view; nothing else works without the station. Nothing is saved or booked meanwhile; once the station is
   back, everything comes from it again. The computer fetches the access codes for this while both are connected.

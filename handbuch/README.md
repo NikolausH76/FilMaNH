@@ -152,6 +152,24 @@ Mit einem Rechtsklick auf die Seite › **Übersicht anpassen** oder dem Knopf g
 **Fertig** beendet das Anpassen, **Zurücksetzen** stellt die ursprüngliche Anordnung wieder her. Die Anordnung gilt für
 diesen Rechner.
 
+### Spiel
+
+![Spiel](bilder/90-spiel.png)
+
+**Spiel** in der Seitenleiste: Lola, Mandy und Rico bringen Filament zum Drucker und halten Staubmäuse, Motten und
+Spaghetti vom Druck fern. 18 Level in drei Werkstätten. Das Spiel ist eine Alpha-Version: Es ist spielbar, aber noch in
+Arbeit.
+
+- **Pfeiltasten** oder **WASD**: laufen, Rollen schieben. **Leertaste**: springen, in der Luft noch einmal für einen
+  Salto.
+- **X**: greifen, basteln, schießen. **1**, **2**, **3**: Figur wechseln. **Esc**: Pause, **M**: Ton aus. Ein
+  Spielecontroller geht auch.
+- Drei Sterne je Level: geschafft, vier von fünf Filamentresten gesammelt, Geschenk gefunden.
+- An der **Werkbank** (Schraubstock im Auswahlraum) tauschst du Filamentreste gegen Verbesserungen.
+
+In den Bilderrahmen hängen deine letzten Drucke. Spulen, Verlauf und Drucker ändert das Spiel nicht, der Spielstand bleibt
+auf diesem Rechner. Den Eintrag in der Seitenleiste blendest du unter [Übersicht anpassen](#übersicht-anpassen) aus.
+
 ## 5. Spulen
 
 ![Spulen](bilder/05-spulen.png)
@@ -2350,10 +2368,11 @@ Display (ab Station 0.9.5).
 
 - **Übertragen …** schickt alle Daten dieses Rechners auf die Station: Bestand, Drucke mit ihren Druckordnern (ohne
   Zeitraffer-Videos), Fotos, Filament-Katalog und Zugangscodes. Erst wenn die Station die Übernahme bestätigt, startet
-  FilMaNH neu und zeigt oben **Hauptgerät ist FilMaNH Station.** Dieser Rechner kann danach alles wie vorher: Was du
+  FilMaNH neu, und die Station ist das Hauptgerät. Dieser Rechner kann danach alles wie vorher: Was du
   hier änderst, führt die Station aus. Handys koppelst du hier oder an der Station, sie verbinden sich mit der
   Station. Live-Bild und Mitteilungen kommen dann über die Station, Kosten und „fast leer“ gelten wie dort; ist die
-  Station nicht erreichbar oder hat sie eine andere Version, steht das oben.
+  Station nicht erreichbar oder hat sie eine andere Version, steht das oben. Ist sie neuer, führt **Aktualisieren** daneben
+  zum Update von FilMaNH auf diesem Rechner.
 - Ist die Station aus, verbindet dieser Rechner die Drucker nach etwa 15 Sekunden selbst: Du siehst den laufenden Druck
   und das Live-Bild, mehr geht ohne Station nicht. Gespeichert und gebucht wird dabei nichts; ist die Station wieder da,
   kommt alles wieder von ihr. Die Zugangscodes dafür holt sich der Rechner, solange beide verbunden sind.
