@@ -11,6 +11,8 @@
 - Notices with the matching action: wrong material or different colour in a slot (assign right away or add a new
   spool), unassigned spool, filament open too long, spools almost empty, maintenance due
 - Recent prints, with cost
+- **Customize the overview:** move, hide and bring back cards, take pages you don't need out of the sidebar
+- Light and dark, **colourful** or **neutral**, 7 languages, guided voice tour on first start (German and English)
 
 ## Printers and AMS
 
@@ -41,13 +43,16 @@
 
 <img src="handbook/images/06-spule.png" alt="Spool">
 
+- Add spools from a catalog with more than 7,000 filaments, by EAN scan or with the shop link
+- In 3D on the manufacturer's own spool, or all on a clear one if you prefer
 - Remaining amount, price, shop, location, rating and history for every spool
 - Weighing makes the stock exact – FilMaNH learns the deviation per filament from it
 - **USB scale** on the computer (e.g. Dymo M5): the weight is filled in when weighing and for new spools
 - Notice when filament has been open too long (PETG after 30 days, TPU after 14, PA and PC after 7)
 - Filter by state, material, brand and location; sort by fill level, name, brand and more
-- Catalog with the newest Bambu Studio profiles and your own filament presets from Bambu Studio and OrcaSlicer
+- The catalog also knows the newest Bambu Studio profiles and your own filament presets from Bambu Studio and OrcaSlicer
 - More than 80 filament colours to choose from, also multicolour and gradient
+- **Spoolman:** keep spools and usage in sync in both directions, or import them once
 
 ## Prints and cost
 
@@ -57,9 +62,12 @@
   layer reached
 - Cost per print, net and gross: material, electricity and machine time (from purchase price and service life);
   12 currencies, VAT preset per country
-- Projects: group prints per job, with a selling price from costs, labour and markup
+- **More accurate print times:** FilMaNH learns from your prints how long they really take
+- The running print in 3D: the layer being printed glows. If it finishes while you watch, it builds up once more as
+  a timelapse
+- Projects: group prints, with bought-in parts, photos and a selling price from costs, labour and markup
 - History with image, 3D view, timelapse and your own photos – also per project
-- Keep the print file and open it in the slicer; models with all prints, cost and success rate
+- Keep the print file and open it in the slicer
 
 ## Print plan
 
@@ -72,11 +80,25 @@
 - Recognises started prints and ticks them off; after each print, the notification names the next one
 - FilMaNH only plans, prints are started in the slicer or at the printer
 
+## Models
+
+<img src="handbook/images/17-modelle.png" alt="Model catalog">
+
+- All your print models in one place: drop in a folder, FilMaNH reads 3MF, STL, STEP and OBJ and picks up new files by
+  itself. The files stay where they are
+- Print time, weight and cost for sliced files, and whether there is enough filament; plan a print with one click
+- Collections, tags, favourites, a list of what you want to print, notes and a link to the source
+- Every model with all its prints, cost and success rate
+- **Repair broken models:** FilMaNH finds holes and other errors in STL and 3MF, shows before and after and saves a repaired
+  copy. All on your computer, nothing is uploaded
+
+<img src="handbook/images/18b-reparieren.png" alt="Repairing a model, before and after">
+
 ## Labels
 
 <img src="handbook/images/09-etiketten.png" alt="Labels">
 
-- Number, colour, brand, date opened and QR code; optionally print temperature, location, purchase date, price
+- Number, colour, brand, date opened and QR code; optionally amount left, print temperature, location, purchase date, price
 - Brother QL via USB directly, no driver needed (Mac); any system printer for rolls and A4/Letter sheets
 - **Missing labels** prints exactly the new spools
 - **NFC tags** in OpenSpool format: the Android app writes and reads them, FilMaNH also shows the content as a QR
@@ -99,8 +121,21 @@
 
 - For anyone who sells prints, with a business in Germany or Austria; only appears once a company is entered
 - Orders with delivery date, production per project and delivery status; customers with their own file and follow-ups
-- Quotes, order confirmations, delivery notes and invoices on your own letterhead, plus recurring invoices
+- Time tracking with a stopwatch, and planned against actual cost: was the order worth it?
+- Quotes, order confirmations, delivery notes and invoices on your own letterhead, plus down payment, partial, final,
+  collective and recurring invoices
 - Every invoice is also an **e-invoice** (ZUGFeRD)
+- Send e-mails straight from FilMaNH through your own mailbox, with text templates
+
+## Items and stock
+
+<img src="handbook/images/63-artikel-bestand.png" alt="Item with stock">
+
+- Items with price, volume prices, cost and margin, created from a project if you like
+- **Stock and storage place:** finished prints go into stock by themselves, delivery notes and invoices take them out
+- When stock runs low, FilMaNH suggests a reprint and plans it
+- Orders show what is in stock, where, and what is still missing
+- Labels with price, storage place, QR code and barcode; a scan opens the item
 
 ## Payments, expenses and tax
 
@@ -108,9 +143,20 @@
 
 - Import bank statements (CAMT, MT940, CSV) and match them to invoices; open items, early payment discount, reminders
   with default interest
-- Incoming invoices with due dates, revenue and contribution margin
+- SEPA direct debits and bank transfers as a file for online banking
+- Incoming invoices with due dates, e-invoices are read in; revenue and contribution margin
 - Figures for the VAT return, EC sales list and OSS; nothing is submitted, you do that in ELSTER or FinanzOnline
 - Export for your accountant (DATEV too) and archive for tax audits
+
+## Phone, station and more
+
+- **Apps for Android and iPhone** (iPhone as a beta): scan, assign, weigh and add spools, printers with live view,
+  notifications and widget, history, print plan, projects, models, items, orders and invoices. All in the handbook:
+  [Android](handbook/android.md) · [iPhone](handbook/iphone.md)
+- **[FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md):** a Raspberry Pi with or without
+  a display next to the printer, works with the computer or all on its own
+- Automatic backups, updates in the background, all without a cloud or an account
+- **Game (alpha)** for long prints, on Mac and Windows
 
 ## Built in, but not yet tested
 
@@ -123,6 +169,7 @@ helps.
 - **Live view on X1, P1 and P2S** (tested with H2C, A1 mini and Snapmaker U1)
 - **Labels on Windows** printed directly to a system printer
 - **USB scale on Windows** (tested on the Mac)
+- **Repairing 3D models on Windows** (tested on the Mac)
 - **NFC tags with the iPhone app** (checked with the Android app on a real tag, as well as assigning them on the
   Snapmaker U1)
 - **Drying in the AMS 2 Pro and AMS HT:** the loaded spools count as dried afterwards – not if drying was stopped

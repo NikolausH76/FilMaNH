@@ -11,6 +11,9 @@
 - Hinweise mit passender Aktion: falsches Material oder andere Farbe im Slot (direkt zuordnen oder neue Spule
   anlegen), Spule ohne Zuordnung, Filament zu lange offen, fast leere Spulen, fällige Wartung
 - Zuletzt gedruckt, mit Kosten
+- **Übersicht anpassen:** Karten verschieben, ausblenden und dazuholen, nicht benötigte Seiten aus der Seitenleiste nehmen
+- Hell und dunkel, Farben **Bunt** oder **Neutral**, 7 Sprachen, geführte Tour mit Stimme beim ersten Start (Deutsch und
+  Englisch)
 
 ## Drucker und AMS
 
@@ -40,13 +43,16 @@
 
 <img src="handbuch/bilder/06-spule.png" alt="Spule">
 
+- Neue Spulen aus einem Katalog mit über 7.000 Filamenten, per EAN-Scan oder mit dem Link zum Shop
+- In 3D auf der Rolle des Herstellers, auf Wunsch alle auf einer durchsichtigen
 - Rest, Preis, Händler, Lagerort, Bewertung und Verlauf je Spule
 - Wiegen macht den Bestand genau – FilMaNH lernt daraus die Abweichung je Filament
 - **USB-Waage** am Rechner (z. B. Dymo M5): Das Gewicht steht beim Wiegen und bei neuen Spulen gleich drin
 - Hinweis, wenn Filament zu lange offen liegt (PETG nach 30 Tagen, TPU nach 14, PA und PC nach 7)
 - Filter nach Zustand, Material, Hersteller und Lagerort; sortieren nach Füllstand, Name, Hersteller und mehr
-- Katalog mit den neuesten Bambu-Studio-Profilen und deinen eigenen Filamentprofilen aus Bambu Studio und OrcaSlicer
+- Der Katalog kennt auch die neuesten Bambu-Studio-Profile und deine eigenen Filamentprofile aus Bambu Studio und OrcaSlicer
 - Über 80 Filamentfarben zur Wahl, auch mehrfarbig und mit Verlauf
+- **Spoolman:** Spulen und Verbrauch laufend in beide Richtungen abgleichen oder einmal übernehmen
 
 ## Drucke und Kosten
 
@@ -56,9 +62,12 @@
   Schicht
 - Kosten je Druck, netto und brutto: Material, Strom und Maschinenzeit (aus Kaufpreis und Nutzungsdauer);
   12 Währungen, Mehrwertsteuer je Land vorbelegt
-- Projekte: Drucke je Auftrag bündeln, mit Verkaufspreis aus Kosten, Arbeitszeit und Aufschlag
+- **Genauere Druckzeiten:** FilMaNH lernt aus deinen Drucken, wie lange sie wirklich dauern
+- Der laufende Druck in 3D: Die Schicht, die gerade entsteht, glüht. Wird er fertig, während du zusiehst, baut er
+  sich noch einmal im Zeitraffer auf
+- Projekte: Drucke bündeln, mit Zukaufteilen, Fotos und Verkaufspreis aus Kosten, Arbeitszeit und Aufschlag
 - Verlauf mit Bild, 3D-Ansicht, Zeitraffer und eigenen Fotos – auch je Projekt
-- Druckdatei aufbewahren und im Slicer öffnen; Modelle mit allen Drucken, Kosten und Erfolgsquote
+- Druckdatei aufbewahren und im Slicer öffnen
 
 ## Druckplan
 
@@ -71,11 +80,25 @@
 - Gestartete Drucke werden erkannt und abgehakt; nach jedem Druck nennt die Mitteilung den nächsten
 - FilMaNH plant nur, gestartet wird im Slicer oder am Drucker
 
+## Modelle
+
+<img src="handbuch/bilder/17-modelle.png" alt="Modellkatalog">
+
+- Alle eigenen Druckmodelle an einem Ort: Ordner hineinziehen, FilMaNH liest 3MF, STL, STEP und OBJ und nimmt neue Dateien
+  von selbst auf. Die Dateien bleiben, wo sie sind
+- Druckzeit, Gewicht und Kosten bei geslicten Dateien, und ob das Filament reicht; einplanen mit einem Klick
+- Sammlungen, Schlagworte, Favoriten, **Will ich drucken**, Notizen und der Link zur Herkunft
+- Zu jedem Modell alle Drucke mit Kosten und Erfolgsquote
+- **Kaputte Modelle reparieren:** FilMaNH findet Löcher und andere Fehler in STL und 3MF, zeigt vorher und nachher und
+  speichert eine heile Kopie. Alles auf deinem Rechner, hochgeladen wird nichts
+
+<img src="handbuch/bilder/18b-reparieren.png" alt="Modell reparieren, vorher und nachher">
+
 ## Etiketten
 
 <img src="handbuch/bilder/09-etiketten.png" alt="Etiketten">
 
-- Nummer, Farbe, Hersteller, Öffnungsdatum und QR-Code; auf Wunsch Drucktemperatur, Lagerort, Kaufdatum, Preis
+- Nummer, Farbe, Hersteller, Öffnungsdatum und QR-Code; auf Wunsch Rest, Drucktemperatur, Lagerort, Kaufdatum, Preis
 - Brother QL per USB direkt, ohne Treiber (Mac); jeder Drucker des Systems für Rollen und A4-/Letter-Bögen
 - **Fehlende Etiketten** druckt genau die neuen Spulen
 - **NFC-Aufkleber** im OpenSpool-Format: Die Android-App beschreibt und liest sie, FilMaNH zeigt den Inhalt auch als
@@ -99,8 +122,21 @@
 - Für alle, die ihre Drucke verkaufen, mit Firma in Deutschland oder Österreich; erscheint erst, wenn eine Firma
   eingetragen ist
 - Aufträge mit Liefertermin, Fertigung je Projekt und Lieferstand; Kunden mit Akte und Wiedervorlagen
-- Angebote, Auftragsbestätigungen, Lieferscheine und Rechnungen auf eigenem Briefbogen, dazu Serienrechnungen
+- Zeiterfassung mit Stoppuhr und **Nachkalkulation:** Hat sich der Auftrag gelohnt?
+- Angebote, Auftragsbestätigungen, Lieferscheine und Rechnungen auf eigenem Briefbogen, dazu Anzahlungs-, Teil-, Schluss-,
+  Sammel- und Serienrechnungen
 - Jede Rechnung ist zugleich eine **E-Rechnung** (ZUGFeRD)
+- E-Mails direkt aus FilMaNH über dein eigenes Postfach, mit Textvorlagen
+
+## Artikel und Lager
+
+<img src="handbuch/bilder/63-artikel-bestand.png" alt="Artikel mit Bestand">
+
+- Artikel mit Preis, Staffelpreisen, Kosten und Marge, auf Wunsch gleich aus einem Projekt
+- **Bestand und Lagerplatz:** Fertige Drucke kommen von selbst ins Lager, Lieferscheine und Rechnungen buchen sie aus
+- Wird es knapp, schlägt FilMaNH das Nachdrucken vor und plant es ein
+- Aufträge zeigen, was auf Lager liegt, wo, und was noch fehlt
+- Etiketten mit Preis, Lagerplatz, QR-Code und Strichcode; ein Scan öffnet den Artikel
 
 ## Zahlungen, Ausgaben und Steuer
 
@@ -108,10 +144,21 @@
 
 - Kontoauszug einlesen (CAMT, MT940, CSV) und den Rechnungen zuordnen; offene Posten, Skonto, Mahnungen mit
   Verzugszinsen
-- Eingangsrechnungen mit Fristen, Umsatz und Deckungsbeitrag
+- SEPA-Lastschriften und Überweisungen als Datei fürs Onlinebanking
+- Eingangsrechnungen mit Fristen, E-Rechnungen werden eingelesen; Umsatz und Deckungsbeitrag
 - Werte für Voranmeldung, Zusammenfassende Meldung und OSS; übermittelt wird nichts, das machst du in ELSTER bzw.
   FinanzOnline
 - Export für das Steuerbüro (auch DATEV) und Archiv für die Betriebsprüfung
+
+## Handy, Station und mehr
+
+- **Apps für Android und iPhone** (iPhone als Beta): Spulen scannen, zuordnen, wiegen und anlegen, Drucker mit Live-Bild,
+  Mitteilungen und Widget, Verlauf, Druckplan, Projekte, Modelle, Artikel, Aufträge und Rechnungen. Alles im Handbuch:
+  [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
+- **[FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station):** Raspberry Pi mit oder ohne Display neben dem Drucker,
+  arbeitet mit dem Rechner zusammen oder ganz allein
+- Sicherungen von selbst, Updates im Hintergrund, alles ohne Cloud und ohne Konto
+- **Spiel (Alpha)** für lange Drucke, am Mac und unter Windows
 
 ## Eingebaut, aber noch nicht getestet
 
@@ -124,6 +171,7 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 - **Live-Bild bei X1, P1 und P2S** (geprüft mit H2C, A1 mini und Snapmaker U1)
 - **Etiketten unter Windows** direkt auf einen Drucker des Systems
 - **USB-Waage unter Windows** (am Mac geprüft)
+- **3D-Modelle reparieren unter Windows** (am Mac geprüft)
 - **NFC-Aufkleber mit der iPhone-App** (mit der Android-App an einem echten Aufkleber geprüft, ebenso das Zuordnen am
   Snapmaker U1)
 - **Trocknen im AMS 2 Pro und AMS HT:** Die eingelegten Spulen gelten danach als getrocknet – nicht, wenn die
