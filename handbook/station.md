@@ -66,10 +66,10 @@ before you unplug it.
 **Customize the home screen:** Press and hold a tile. Then you can move tiles, hide them with the minus and bring them
 back from the bottom. Your own logo can replace the lettering at the top, see [Settings](#7-settings).
 
-**Idle screen:** After three minutes without a touch, the station shows running prints large, otherwise clock and
-weather. The landscape behind them follows the real weather and the seasons, and there are fireworks on New Year’s
-Eve. Below the date you see how many meters of filament you still have to go to HQ 49504. Everything you have ever
-printed counts.
+**Idle screen:** After three minutes without a touch, the station shows the clock, the weather and running prints. The
+model grows along with the print. The landscape behind them follows the real weather, the time of day and the seasons,
+and there are fireworks on New Year’s Eve. Below the date you see how many meters of filament you still have to go to
+HQ 49504. Everything you have ever printed counts.
 
 If nothing is printing, the screen turns off after an hour. A tap wakes it. Prints are recorded the whole time.
 

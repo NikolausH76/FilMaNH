@@ -67,10 +67,10 @@ ziehst.
 unten wieder dazuholen. Statt des Schriftzugs kann dein eigenes Logo oben stehen, siehe
 [Einstellungen](#7-einstellungen).
 
-**Ruhe-Anzeige:** Nach drei Minuten ohne Berührung zeigt die Station laufende Drucke groß, sonst Uhr und Wetter. Die
-Landschaft dahinter folgt dem echten Wetter und den Jahreszeiten, und an Silvester gibt es Feuerwerk. Unter dem Datum
-siehst du, wie viele Meter Filament dir noch bis zum Headquarter 49504 fehlen. Alles, was du je gedruckt hast, zählt
-mit.
+**Ruhe-Anzeige:** Nach drei Minuten ohne Berührung zeigt die Station Uhr, Wetter und laufende Drucke. Das Modell
+wächst dabei mit dem Druck. Die Landschaft dahinter folgt dem echten Wetter, der Tageszeit und den Jahreszeiten, und
+an Silvester gibt es Feuerwerk. Unter dem Datum siehst du, wie viele Meter Filament dir noch bis zum Headquarter 49504
+fehlen. Alles, was du je gedruckt hast, zählt mit.
 
 Druckt nichts, geht der Bildschirm nach einer Stunde aus. Antippen weckt ihn. Mitgeschrieben wird die ganze Zeit.
 
