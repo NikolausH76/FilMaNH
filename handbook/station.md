@@ -172,6 +172,9 @@ You can create **Projects** here, add working time, quantity and markup, and clo
 - **Quotes**, **Customers** with their **Follow-ups**, and **Revenue**
 - **Items** with stock and storage place
 
+If the order has **Finishing**, **Tick off** opens the steps in large: **All** ticks off everything, **+** and **−**
+count piece by piece. You set the steps on the computer.
+
 ### Items
 
 Tap Sales › **Items** or scan the label on the shelf. **Put in stock** and **Take out** change the stock, **Count**

@@ -89,6 +89,8 @@
 - Print time, weight and cost for sliced files, and whether there is enough filament; plan a print with one click
 - Collections, tags, favourites, a list of what you want to print, notes and a link to the source
 - Every model with all its prints, cost and success rate
+- **Find duplicate models:** identical files and identical shapes; extra files go to the trash with a click, or entries are
+  merged
 - **Repair broken models:** FilMaNH finds holes and other errors in STL and 3MF, shows before and after and saves a repaired
   copy. All on your computer, nothing is uploaded
 
@@ -101,8 +103,9 @@
 - Number, colour, brand, date opened and QR code; optionally amount left, print temperature, location, purchase date, price
 - Brother QL via USB directly, no driver needed (Mac); any system printer for rolls and A4/Letter sheets
 - **Missing labels** prints exactly the new spools
-- **NFC tags** in OpenSpool format: the Android app writes and reads them, FilMaNH also shows the content as a QR
-  code for other NFC apps
+- **Print from your phone:** on any printer set up on the computer
+- **NFC tags** in OpenSpool format: the phone apps write and read them, also right after adding a spool. FilMaNH also shows
+  the content as a QR code for other NFC apps
 
 ## Statistics and shopping
 
@@ -121,6 +124,9 @@
 
 - For anyone who sells prints, with a business in Germany or Austria; only appears once a company is entered
 - Orders with delivery date, production per project and delivery status; customers with their own file and follow-ups
+- **Finishing steps:** remove supports, sand, check, pack – tick them off for each item, on the computer, at the station and
+  on your phone
+- **Dates in your calendar:** delivery date, follow-up and invoice with one click, on the computer and on your phone
 - Time tracking with a stopwatch, and planned against actual cost: was the order worth it?
 - Quotes, order confirmations, delivery notes and invoices on your own letterhead, plus down payment, partial, final,
   collective and recurring invoices
@@ -170,8 +176,8 @@ helps.
 - **Labels on Windows** printed directly to a system printer
 - **USB scale on Windows** (tested on the Mac)
 - **Repairing 3D models on Windows** (tested on the Mac)
-- **NFC tags with the iPhone app** (checked with the Android app on a real tag, as well as assigning them on the
-  Snapmaker U1)
+- **Moving duplicate models to the recycle bin on Windows** (tested on the Mac)
+- **Dates in your calendar:** with the Calendar app on the Mac, Outlook and Google Calendar
 - **Drying in the AMS 2 Pro and AMS HT:** the loaded spools count as dried afterwards – not if drying was stopped
   before half the time
 - **Spool change during a print:** AMS backup spool or swapped by hand – usage is split between both spools at that

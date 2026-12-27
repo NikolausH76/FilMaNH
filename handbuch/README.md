@@ -688,7 +688,7 @@ Dein Katalog: alle Druckmodelle von deiner Festplatte an einem Ort, mit Bild. Be
 wie lange der Druck dauert und ob das Filament reicht. Was du schon gedruckt hast, ist auch dabei.
 
 **Modelle hinzufügen:** Zieh Ordner oder Dateien ins Fenster oder klick auf **Hinzufügen …**. FilMaNH liest 3MF, STL,
-STEP und OBJ. **Die Dateien bleiben, wo sie sind.** FilMaNH verschiebt und löscht dort nichts.
+STEP und OBJ. **Die Dateien bleiben, wo sie sind.** FilMaNH verschiebt und löscht dort nichts von selbst.
 
 - **Unterordner als Sammlungen übernehmen** macht aus jedem Unterordner eine Sammlung.
 - **Neue Dateien im Ordner von selbst aufnehmen** schaut beim Start und alle zehn Minuten nach. Sofort geht es unten bei
@@ -734,6 +734,18 @@ dann genau an.
 
 In 3MF-Projekten bleiben Platten, Bemalung und Einstellungen erhalten. Nur aus PrusaSlicer-Projekten wird eine STL.
 Repariert wird auf deinem Rechner, hochgeladen wird nichts.
+
+### Doppelte Modelle
+
+![Doppelte Modelle](bilder/18c-doppelte.png)
+
+Liegt dasselbe Modell mehrmals auf der Festplatte, erscheint im Katalog der Filter **Doppelt**. Ein Klick zeigt, was
+mehrfach da ist:
+
+- **Gleiche Datei**: Der Inhalt stimmt genau überein. **In den Papierkorb …** räumt die überzählige Datei nach einer
+  Rückfrage weg. Vorher vergleicht FilMaNH beide noch einmal, und eine Datei bleibt immer.
+- **Gleiche Form**: Dasselbe Modell steht zweimal im Katalog, z.B. als STL und als 3MF. **Zusammenlegen …** macht
+  daraus einen Eintrag, beide Dateien bleiben. **Getrennt lassen** blendet den Hinweis aus.
 
 ## 12. Auswertung
 
@@ -1017,7 +1029,8 @@ Ohne Positionen nimmt der **Auftragswert** die Auftragsbestätigung oder das jü
 - **Rechnung über das Offene** und **Proformarechnung:** was noch nicht berechnet ist
 - **Anzahlungsrechnung …:** ein Anteil (vorgeschlagen 30 %) oder ein fester Betrag
 - **Teilrechnung …:** die Positionen, die du anhakst
-- **Schlussrechnung:** der Rest, die Anzahlungen schon abgezogen
+- **Schlussrechnung:** der Rest, die Anzahlungen schon abgezogen. Nach einer Anzahlung legt auch **Rechnung über das
+  Offene** sie an.
 
 Kunde, Bestellnummer, Lieferanschrift und Projekt kommen mit. Hast du schon Belege ohne Auftrag geschrieben, holt sie
 **Belege zuordnen …** im Menü **…** dazu. Sie zählen in den Summen mit, ändern aber den Stand der Positionen nicht.
@@ -1034,6 +1047,28 @@ möglich** da.
 
 **Abrechnen** macht aus allen offenen abrechenbaren Zeiten eine Rechnung im Entwurf, je Tätigkeit eine Position.
 Löschst du den Entwurf, sind die Zeiten wieder offen.
+
+#### Nacharbeit
+
+![Nacharbeit](bilder/44b-nacharbeit.png)
+
+Nach dem Drucken geht es oft weiter: Stützen ab, schleifen, prüfen, verpacken. **Nacharbeit …** unter den Positionen
+legt je Position fest, was zu tun ist. **Für künftige Aufträge am Artikel merken** übernimmt die Schritte beim
+nächsten Auftrag von selbst.
+
+Ein Klick auf einen Schritt hakt alle Stück ab, noch ein Klick nimmt das zurück. Mit einem Rechtsklick trägst du nur
+einen Teil ein, z.B. 12 von 25. Der Auftrag wird erst **Fertig**, wenn alle Schritte erledigt sind. Abhaken kannst du
+auch an der Station und mit dem Handy.
+
+#### Termine im Kalender
+
+Mit **In den Kalender** landet ein Termin im Kalender deines Rechners. Das Kalendersymbol dafür steht neben dem
+Liefertermin eines Auftrags und an jeder offenen Wiedervorlage in der Kundenakte. Bei offenen Rechnungen findest du
+**In den Kalender** im Menü **…**, eingetragen wird der Tag, an dem sie fällig sind.
+
+Dein Kalender zeigt den Eintrag, und du bestätigst ihn. Verschiebt sich der Termin später, klick noch einmal darauf
+und lösch den alten Eintrag, falls er noch da ist. Ist ein Termin vorbei, verschwindet der Knopf. Mit dem Handy geht
+es genauso.
 
 #### Nachkalkulation
 
@@ -1697,6 +1732,8 @@ Danach stellst du hier auch ihr WLAN, ihre Sprache und ihre Zeitzone ein, aktual
 
 **Gut zu wissen:**
 
+- **Handys koppelst du einmal neu,** denn sie sprechen jetzt mit der Station. Den QR-Code zeigt FilMaNH wie bisher
+  unter Einstellungen › **Handy**. Dasselbe gilt nach dem Zurückholen.
 - **Ist die Station aus,** verbindet sich dieser Rechner nach etwa 15 Sekunden selbst mit den Druckern. Du siehst den
   laufenden Druck und das Live-Bild. Gebucht wird erst wieder, wenn die Station zurück ist.
 - **Verschiedene Versionen** meldet FilMaNH oben im Fenster. Ist die Station neuer, führt **Aktualisieren** zum Update

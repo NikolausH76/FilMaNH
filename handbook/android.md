@@ -254,6 +254,9 @@ In the order you see production, items, stock and documents, and you call the **
 the top sets the **Status** by hand. **Status from documents** lets it follow along again. Creating orders and writing
 documents is done on the computer.
 
+Under **Finishing** you tick off the steps: the circle counts for all pieces, a tap on the number enters only part of
+it. You set the steps on the computer.
+
 ### Items
 
 <p>
@@ -284,6 +287,9 @@ straight there. After a call from the customer file, the app offers to log it.
 
 **Follow-ups** collects those of all customers, **Due** and **Later**. The circle ticks one off. By mistake? In the
 customer file, the tick next to it (**Reopen**) brings it back.
+
+**Add to calendar** puts follow-ups, delivery dates and due invoices into the calendar on your phone. You confirm the
+entry there, FilMaNH does not read your calendar. If a date changes, tap it again and delete the old entry.
 
 ## 9. Settings
 

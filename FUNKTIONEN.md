@@ -89,6 +89,8 @@
 - Druckzeit, Gewicht und Kosten bei geslicten Dateien, und ob das Filament reicht; einplanen mit einem Klick
 - Sammlungen, Schlagworte, Favoriten, **Will ich drucken**, Notizen und der Link zur Herkunft
 - Zu jedem Modell alle Drucke mit Kosten und Erfolgsquote
+- **Doppelte Modelle finden:** gleiche Dateien und gleiche Formen; Überzähliges kommt auf Klick in den Papierkorb oder wird
+  zusammengelegt
 - **Kaputte Modelle reparieren:** FilMaNH findet Löcher und andere Fehler in STL und 3MF, zeigt vorher und nachher und
   speichert eine heile Kopie. Alles auf deinem Rechner, hochgeladen wird nichts
 
@@ -101,8 +103,9 @@
 - Nummer, Farbe, Hersteller, Öffnungsdatum und QR-Code; auf Wunsch Rest, Drucktemperatur, Lagerort, Kaufdatum, Preis
 - Brother QL per USB direkt, ohne Treiber (Mac); jeder Drucker des Systems für Rollen und A4-/Letter-Bögen
 - **Fehlende Etiketten** druckt genau die neuen Spulen
-- **NFC-Aufkleber** im OpenSpool-Format: Die Android-App beschreibt und liest sie, FilMaNH zeigt den Inhalt auch als
-  QR-Code für andere NFC-Apps
+- **Vom Handy drucken:** auf jedem Drucker, der am Rechner eingerichtet ist
+- **NFC-Aufkleber** im OpenSpool-Format: Die Handy-Apps beschreiben und lesen sie, auch gleich nach dem Anlegen einer Spule.
+  FilMaNH zeigt den Inhalt auch als QR-Code für andere NFC-Apps
 
 ## Auswertung und Einkauf
 
@@ -122,6 +125,8 @@
 - Für alle, die ihre Drucke verkaufen, mit Firma in Deutschland oder Österreich; erscheint erst, wenn eine Firma
   eingetragen ist
 - Aufträge mit Liefertermin, Fertigung je Projekt und Lieferstand; Kunden mit Akte und Wiedervorlagen
+- **Nacharbeit:** Stützen ab, schleifen, prüfen, verpacken – je Position abhaken, am Rechner, an der Station und mit dem Handy
+- **Termine in den Kalender:** Liefertermin, Wiedervorlage und Rechnung mit einem Klick, am Rechner und mit dem Handy
 - Zeiterfassung mit Stoppuhr und **Nachkalkulation:** Hat sich der Auftrag gelohnt?
 - Angebote, Auftragsbestätigungen, Lieferscheine und Rechnungen auf eigenem Briefbogen, dazu Anzahlungs-, Teil-, Schluss-,
   Sammel- und Serienrechnungen
@@ -172,8 +177,8 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
 - **Etiketten unter Windows** direkt auf einen Drucker des Systems
 - **USB-Waage unter Windows** (am Mac geprüft)
 - **3D-Modelle reparieren unter Windows** (am Mac geprüft)
-- **NFC-Aufkleber mit der iPhone-App** (mit der Android-App an einem echten Aufkleber geprüft, ebenso das Zuordnen am
-  Snapmaker U1)
+- **Doppelte Modelle in den Papierkorb unter Windows** (am Mac geprüft)
+- **Termine in den Kalender:** mit der Kalender-App am Mac, Outlook und Google Kalender
 - **Trocknen im AMS 2 Pro und AMS HT:** Die eingelegten Spulen gelten danach als getrocknet – nicht, wenn die
   Trocknung vor der Hälfte der Zeit abgebrochen wurde
 - **Spulenwechsel im Druck:** Ersatzspule im AMS oder von Hand getauscht – der Verbrauch wird an dieser Schicht auf

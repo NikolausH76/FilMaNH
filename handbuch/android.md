@@ -258,6 +258,9 @@ Im Auftrag siehst du Fertigung, Positionen, Lagerbestand und Belege und rufst de
 Fahne oben setzt den **Status** von Hand. **Status aus den Belegen** lässt ihn wieder mitlaufen. Anlegen und Belege
 schreiben geht am Rechner.
 
+Unter **Nacharbeit** hakst du die Schritte ab: Der Kreis gilt für alle Stück, ein Tipp auf die Zahl trägt nur einen
+Teil ein. Welche Schritte es gibt, legst du am Rechner fest.
+
 ### Artikel
 
 <p>
@@ -289,6 +292,10 @@ bestimmten Tag erinnert.
 
 **Wiedervorlagen** sammelt sie von allen Kunden, **Fällig** und **Später**. Der Kreis hakt eine ab. Versehentlich? In
 der Akte holst du sie mit dem Häkchen daneben (**Wieder offen**) zurück.
+
+**In den Kalender** trägt Wiedervorlagen, Liefertermine und fällige Rechnungen in den Kalender deines Handys ein. Du
+bestätigst den Eintrag dort, FilMaNH liest deinen Kalender nicht. Verschiebt sich ein Termin, tipp noch einmal darauf
+und lösch den alten Eintrag.
 
 ## 9. Einstellungen
 

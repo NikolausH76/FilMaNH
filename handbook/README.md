@@ -686,7 +686,7 @@ Your catalog: all the print models from your hard drive in one place, with a pic
 away how long the print takes and whether the filament is enough. Whatever you have already printed is there too.
 
 **Add models:** Drag folders or files into the window or click **Add …**. FilMaNH reads 3MF, STL, STEP and OBJ. **The
-files stay where they are.** FilMaNH doesn’t move or delete anything there.
+files stay where they are.** FilMaNH doesn’t move or delete anything there on its own.
 
 - **Use subfolders as collections** turns every subfolder into a collection.
 - **Add new files in the folder automatically** checks at startup and every ten minutes. To check right away, go to
@@ -731,6 +731,18 @@ look at the result in that case.
 
 In 3MF projects, plates, painting and settings are kept. Only projects from PrusaSlicer become an STL. The repair runs
 on your computer, nothing is uploaded.
+
+### Duplicate models
+
+![Duplicate models](images/18c-doppelte.png)
+
+If the same model is on your disk more than once, the catalog shows the filter **Duplicates**. Click it to see what is
+there several times:
+
+- **Same file**: The content is exactly the same. **Move to trash …** clears away the extra file after asking you.
+  Before that, FilMaNH compares both once more, and one file always stays.
+- **Same shape**: The same model is in the catalog twice, e.g. as STL and as 3MF. **Merge …** turns it into one entry,
+  both files stay. **Keep separate** hides the note.
 
 ## 12. Statistics
 
@@ -1017,7 +1029,8 @@ declined.
 - **Invoice for the remainder** and **Pro forma invoice:** what hasn’t been invoiced yet
 - **Advance payment invoice …:** a share (30% is suggested) or a fixed amount
 - **Partial invoice …:** the items you tick
-- **Final invoice:** the rest, with the advance payments already deducted
+- **Final invoice:** the rest, with the advance payments already deducted. After an advance payment, **Invoice for the
+  remainder** creates one too.
 
 Customer, order number, delivery address and project are taken over. If you have already written documents without an
 order, **Assign documents …** in the **…** menu adds them. They count in the totals but don’t change the progress of
@@ -1034,6 +1047,27 @@ up to full minutes. Forgot to start it? **Record time** adds the time afterwards
 
 **Bill** turns all open billable time into a draft invoice, with one line per activity. If you delete the draft, the
 time is open again.
+
+#### Finishing
+
+![Finishing](images/44b-nacharbeit.png)
+
+After printing, there is often more to do: remove supports, sand, check, pack. **Finishing …** below the items sets
+what has to be done for each item. **Remember on the item for future orders** adds the steps to the next order
+automatically.
+
+A click on a step ticks it off for all pieces, another click undoes it. Right-click to enter only part of it, e.g. 12
+of 25. The order only becomes **Finished** when all steps are done. You can also tick off steps at the Station and on
+your phone.
+
+#### Dates in your calendar
+
+**Add to calendar** puts a date into the calendar on your computer. The calendar icon is next to the delivery date of
+an order and on every open follow-up in the customer file. For open invoices, **Add to calendar** is in the **…** menu
+and enters the day they are due.
+
+Your calendar shows the entry and you confirm it. If the date changes later, click it again and delete the old entry
+if it is still there. Once a date has passed, the button disappears. It works the same way on your phone.
 
 #### Post-calculation
 
@@ -1693,6 +1727,8 @@ After that you also set its Wi-Fi, its language and its time zone here, update i
 
 **Good to know:**
 
+- **Pair your phones once again,** because they now talk to the station. FilMaNH shows the QR code under Settings ›
+  **Phone** as before. The same applies after bringing the data back.
 - **If the station is off,** this computer connects to the printers itself after about 15 seconds. You see the current
   print and the live view. Usage is only deducted again once the station is back.
 - **Different versions** are reported at the top of the window. If the station is newer, **Update** takes you to the

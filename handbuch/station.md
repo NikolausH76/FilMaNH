@@ -172,6 +172,9 @@ legen, abzuhaken oder zu ändern. Wie FilMaNH verteilt, steht unter [Druckplan](
 - **Angebote**, **Kunden** mit ihren **Wiedervorlagen** und **Umsatz**
 - **Artikel** mit Bestand und Lagerplatz
 
+Steht im Auftrag **Nacharbeit**, öffnet **Abhaken** die Schritte in groß: **Alle** hakt das Ganze ab, **+** und **−**
+zählen Stück für Stück. Welche Schritte es gibt, legst du am Rechner fest.
+
 ### Artikel
 
 Tipp auf Verkauf › **Artikel** oder scann das Etikett am Regal. Mit **Einlagern** und **Entnehmen** änderst du den
