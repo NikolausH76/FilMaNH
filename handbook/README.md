@@ -620,7 +620,8 @@ color.
 
 **Print file not available.** With **Enter usage …** you enter spool and grams yourself. For Bambu spools FilMaNH
 suggests an amount from the RFID reading, but it is only rough. **Find print file again** in the **…** menu gives it
-another try.
+another try. If you have printed the same thing before, FilMaNH uses the details from that print and deducts by
+itself. Name, number of layers and duration have to match.
 
 **The spool ran out.** If the printer reports it as used up, FilMaNH sets it to 0 g and takes it out of the slot. The
 rest of the print is deducted from the next one: the backup spool in the AMS or the one you load and assign. If the

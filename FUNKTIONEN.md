@@ -60,6 +60,7 @@
 
 - Verbrauch je Slot aus der Druckdatei, mit Spülabfall (auch im Spülturm), bei einem Abbruch nur bis zur erreichten
   Schicht
+- Gibt der Drucker die Druckdatei nicht heraus, gelten die Angaben vom gleichen Druck davor (Bambu Lab)
 - Kosten je Druck, netto und brutto: Material, Strom und Maschinenzeit (aus Kaufpreis und Nutzungsdauer);
   12 Währungen, Mehrwertsteuer je Land vorbelegt
 - **Genauere Druckzeiten:** FilMaNH lernt aus deinen Drucken, wie lange sie wirklich dauern
@@ -183,7 +184,8 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
   Trocknung vor der Hälfte der Zeit abgebrochen wurde
 - **Spulenwechsel im Druck:** Ersatzspule im AMS oder von Hand getauscht – der Verbrauch wird an dieser Schicht auf
   beide Spulen aufgeteilt
-- **Druck ohne Druckdatei** (z.B. H2 ohne USB-Stick): Verbrauch je Spule eintragen, mit Vorschlag aus der RFID-Anzeige
+- **Druck ohne Druckdatei** (z.B. H2 ohne USB-Stick): Verbrauch je Spule eintragen, mit Vorschlag aus der RFID-Anzeige,
+  oder die Angaben vom gleichen Druck davor – im Simulator geprüft
 - **Snapmaker U1:** Wechsel auf einen anderen Kopf bei leerer Spule (Auto-Refill), Nachholen aus dem Druckverlauf
   und die Extended Firmware mit Anmeldung – im Simulator geprüft. Drucke erfassen und buchen läuft am Gerät, mit
   Original- und Extended Firmware.
