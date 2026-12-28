@@ -3,8 +3,8 @@
 <h1 align="center"><img src="bilder/en/titel.webp" width="100%" alt="FilMaNH – Always know what’s left on the spool. Filament management for 3D printers."></h1>
 
 <p align="center">
-  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/macOS-Download-2A59D6?style=for-the-badge" alt="Download for macOS"></a>
-  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/Windows-Download-2A59D6?style=for-the-badge" alt="Download for Windows"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH/releases/download/v2.7.1/FilMaNH_2.7.1_universal.dmg"><img src="https://img.shields.io/badge/macOS-Download-2A59D6?style=for-the-badge" alt="Download for macOS"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH/releases/download/v2.7.1/FilMaNH_2.7.1_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-Download-2A59D6?style=for-the-badge" alt="Download for Windows"></a>
   <a href="https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk"><img src="https://img.shields.io/badge/Android-Download-2A59D6?style=for-the-badge" alt="Download for Android"></a>
   <a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="https://img.shields.io/badge/Raspberry_Pi-Station-2A59D6?style=for-the-badge" alt="FilMaNH Station for the Raspberry Pi"></a>
 </p>
@@ -110,8 +110,8 @@ everything untested under [Built in, but not yet tested](FEATURES.md#built-in-bu
 
 | System | File |
 |---|---|
-| **macOS** · Apple Silicon and Intel, notarized by Apple | [`FilMaNH_…_universal.dmg`](https://github.com/NikolausH76/FilMaNH/releases/latest) |
-| **Windows** · 10 and 11, 64-bit | [`FilMaNH_…_x64-setup.exe`](https://github.com/NikolausH76/FilMaNH/releases/latest) |
+| **macOS** · Apple Silicon and Intel, notarized by Apple | [`FilMaNH_2.7.1_universal.dmg`](https://github.com/NikolausH76/FilMaNH/releases/download/v2.7.1/FilMaNH_2.7.1_universal.dmg) |
+| **Windows** · 10 and 11, 64-bit | [`FilMaNH_2.7.1_x64-setup.exe`](https://github.com/NikolausH76/FilMaNH/releases/download/v2.7.1/FilMaNH_2.7.1_x64-setup.exe) |
 | **Android** · Android 9 or later | [`FilMaNH-Android.apk`](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk) · [How to install](handbook/android.md#1-installing) |
 | **Raspberry Pi** | [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) |
 | **iPhone** | coming soon to the App Store |
