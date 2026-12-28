@@ -66,6 +66,8 @@ Meldet der Drucker etwas anderes, als eingetragen ist, fragt die App **Welche Sp
 richtige Antwort, z.B. **#… steckt drin** oder **Ja, herausgenommen**. Mehr dazu unter
 [Abgleich mit dem Drucker](README.md#abgleich-mit-dem-drucker).
 
+**Nicht verbunden?** Tipp auf **Verbindung prüfen**. Die App sagt dir, woran es liegt und was hilft.
+
 Ist ein Druck nicht gebucht, steht das ganz oben. Ein Tipp führt in den [Verlauf](#4-verlauf).
 
 ### Druckplan
@@ -140,6 +142,9 @@ Wie der Preis entsteht, steht unter [Projekte](README.md#10-projekte) im Handbuc
 Dein ganzer Bestand. Oben suchst du nach Nummer, Hersteller, Farbe oder Material, darunter filterst du, z.B. **Fast
 leer** oder **Ohne Etikett**. Die Pfeile oben links sortieren nach Nummer, Rest oder Hersteller.
 
+**Mehrere auf einmal:** Tipp oben links auf die Pfeile und dann auf **Mehrere auswählen**. Unter **Ändern** stehen
+Lagerort, Etiketten, getrocknet, Kaufangaben und Archivieren.
+
 Eine Spule zeigt Rest, Ort, Preis und jede Buchung. Das kannst du dort tun:
 
 - **In Slot legen:** Drucker und Slot wählen.
@@ -191,6 +196,9 @@ oberen Kante der Rückseite.
 - **Lesen:** Tipp unter **Scannen** oben rechts auf **Aufkleber lesen** und halt das iPhone an den Aufkleber.
 - **Unbekannter Aufkleber:** Die App zeigt, was darauf steht, und fragt **Welche Spule ist das?** Ein Tipp ordnet ihn
   zu.
+- **Spulen mit Chip ab Werk:** Manche Hersteller, z.B. Prusament, bringen einen Chip im offenen Format OpenPrintTag
+  an. Ist die Spule noch nicht im Bestand, legt **Neue Spule anlegen** sie an, mit Farbe, Füllmenge, Leergewicht und
+  EAN vom Chip.
 - **Entfernen:** In der Spule die Kennung des Aufklebers antippen, dann **Entfernen**.
 
 Du brauchst Aufkleber vom Typ NTAG215 oder größer. FilMaNH schreibt im offenen Format OpenSpool, das auch andere
@@ -300,7 +308,11 @@ Das Zahnrad oben rechts.
 - **Darstellung:** System, Hell oder Dunkel, **Hintergrundbild** ein oder aus.
 - **Sprache:** Sieben zur Wahl. Ein Tipp öffnet die Einstellungen von iOS.
 - **Rechner:** Verbindung und Version. **Neu koppeln** wechselt den Rechner, **Trennen** hebt die Kopplung auf.
-- **Mitteilungen:** Meldet, wenn ein Druck fertig oder abgebrochen ist.
+- **Mitteilungen:** Meldet, wenn ein Druck fertig oder abgebrochen ist und wenn ein Drucker mit einer Störung anhält.
+  Ist die App geschlossen, sieht das iPhone nur ab und zu nach – eine Störung kommt dann später an.
+- **Störungen, auch wenn die App zu ist:** Ab Werk aus. Eingeschaltet kommen sie sofort an, über die freie App ntfy:
+  laden, Thema kopieren, in ntfy auf **+** tippen und einsetzen. Verschickt werden nur Druckername und Grund, über
+  ntfy.sh. Der Schalter gilt für alle Handys an diesem Rechner.
 - **Handbuch** und **Fehler melden**.
 
 ## 10. Widget
@@ -321,7 +333,8 @@ auf **Freigeben**.
 
 **„App und FilMaNH auf dem Rechner passen nicht zusammen“?** Bring beide auf die neueste Version.
 
-**Geht das auch unterwegs?** Nein. Die App spricht nur in deinem Heimnetz mit dem Rechner, ins Internet geht nichts.
+**Geht das auch unterwegs?** Nein. Die App spricht nur in deinem Heimnetz mit dem Rechner, ins Internet geht nichts. Nur
+Störungen erreichen dich über ntfy auch draußen, wenn du das einschaltest.
 
 **Warum „voraussichtlich fertig“?** Ist die App zu, darf sie nur selten nachfragen. Deshalb meldet das iPhone das
 erwartete Ende. Ist sie offen, kommt **Druck fertig** oder **Druck abgebrochen**, sobald es so weit ist.

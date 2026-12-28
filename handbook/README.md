@@ -65,13 +65,13 @@ you would rather be shown around, start the **Tour**, either on first launch or 
 
 The current version is on GitHub under [Releases](https://github.com/NikolausH76/FilMaNH/releases/latest).
 
-**Mac** (Apple Silicon and Intel): Open `FilMaNH_…_universal.dmg` and drag FilMaNH into the “Applications” folder. On
+**Mac** (Apple Silicon and Intel): Open `FilMaNH….dmg` and drag FilMaNH into the “Applications” folder. On
 first launch, macOS asks whether you want to open an app from the internet. Apple has checked it, so you can agree.
 
 Don’t start FilMaNH straight from the DMG, because updates don’t work there. If it has already happened, use the
 **Move to Applications** button in the overview.
 
-**Windows 10 and 11** (64-bit): Run `FilMaNH_…_x64-setup.exe`. If Windows says “Windows protected your PC”, click
+**Windows 10 and 11** (64-bit): Run `FilMaNH….exe`. If Windows says “Windows protected your PC”, click
 **More info** and then **Run anyway**. You don’t need administrator rights.
 
 **On the printer** there is nothing to change with Bambu Lab and the Snapmaker U1. Anycubic, the Elegoo Centauri
@@ -215,6 +215,10 @@ reels.
 The printer icon at the top prints labels for all spools you see at the moment. If new spools don’t have a label yet,
 **Missing labels** appears and prints exactly those.
 
+**Change several at once:** Click the tick at the top and then the spools, with the Shift key for whole rows. In the bar
+at the bottom you change the location, print labels, mark them as dried or archive them. Shop, purchase date and price
+are under **More …**.
+
 ### New spool
 
 ![New spool](images/04-neue-spule.png)
@@ -329,6 +333,9 @@ worthwhile. The preview shows exactly what comes out of the printer.
 station if it has an NFC reader. For other NFC apps, **NFC tag** in the **…** menu shows the content as a QR code, in
 the open OpenSpool format. **Show right after adding** opens the window after every new spool.
 
+You add spools with a factory chip in the open OpenPrintTag format, e.g. Prusament, with your phone: hold it to the
+chip and tap **Create new spool**.
+
 ### Moisture
 
 Open filament absorbs moisture. FilMaNH reminds you to dry it:
@@ -374,6 +381,9 @@ if it is measurably more accurate there.
 Further down you see the printer and the AMS with your spools inside, plus humidity, temperature and a running drying
 cycle. Click a slot to [assign a spool](#assign-a-spool), or drag one in from **Spools on the shelf**. Below that come
 the humidity of the last 7 days, the external spool, the [maintenance](#maintenance) and the latest prints.
+
+**Not connected?** FilMaNH checks the reason by itself and tells you at the top of the page what helps: printer off,
+wrong network, wrong access code or blocked print files. You enter a new code right there.
 
 Some printers are special:
 
@@ -1626,7 +1636,15 @@ second. Example:
 - **Colors:** **Colorful** or **Neutral**. Neutral takes away the individual colors of icons and cards.
 - **Language:** Seven to choose from. If you don’t choose one, the system language applies.
 - **Keep running when closed** and **Launch at login:** It is best to leave both on, so FilMaNH never misses a print.
-- **Notifications:** Print finished, spool won’t last, new spool detected.
+- **Notifications:** Print finished, printer trouble, spool won’t last, new spool detected. Printer trouble names the
+  print and the reason: stopped, cancelled or no longer reachable in the middle of a print. If you paused or cancelled
+  it yourself, nothing appears. Only printers that do not say who pressed pause (most except Bambu Lab) still report
+  after a minute.
+- **Problems even when the phone app is closed:** Off by default. When on, problems reach your phone right away through
+  the free app ntfy. Get it, tap **+** there and enter the topic FilMaNH shows you. Only the printer’s name and the
+  reason are sent, through ntfy.sh. Anyone who knows the topic can read along; **New topic** locks them out. With **Own
+  server** you use your own. For iPhones it needs `upstream-base-url: "https://ntfy.sh"`, otherwise the message arrives
+  late.
 - **Sounds:** For **Finished** and **Error**. With **Choose file …** you use your own, up to 15 seconds long.
 
 ### Printers
@@ -1859,6 +1877,7 @@ stock every 30 seconds.
 
 - check for updates and download them, refresh the filament catalog
 - send emails through your mail provider if you set up a mailbox
+- send problems through ntfy if you turn that on
 - read the page of a shop link if you paste one
 - check a VAT ID with the EU service VIES if you click **Check**
 - use the Spoolman address you enter yourself
@@ -1883,8 +1902,8 @@ already on, turn it off and on again.
 **The printer has a new IP address.** FilMaNH finds it again by itself after a few minutes. If not, click **Search
 network** under Settings › Printers and then **Use new address**.
 
-**“Wrong access code”.** The code on the printer has changed, e.g. after a reset. Enter the IP address and the new
-code under Settings › Printers, then **Update**.
+**“Wrong access code”.** The code on the printer has changed, e.g. after a reset. Open the printer in the sidebar and
+enter the new one there.
 
 **Do I have to turn on LAN mode or developer mode?** Not with Bambu Lab and Snapmaker. Anycubic, the Elegoo Centauri
 Carbon 2 and usually Flashforge need LAN mode, see [Other printers](#other-printers-experimental).

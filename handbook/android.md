@@ -68,6 +68,8 @@ If the printer reports something other than what is entered, the app asks **Whic
 right answer, e.g. **#… is in there** or **Yes, taken out**. More about this under [Matching with the
 printer](README.md#matching-with-the-printer).
 
+**Not connected?** Tap **Check connection**. The app tells you the reason and what helps.
+
 If a print hasn’t been deducted, it says so at the very top. A tap takes you to the [History](#4-history).
 
 ### Print plan
@@ -142,6 +144,9 @@ How the price is made up is explained under [Projects](README.md#10-projects) in
 Your whole stock. At the top you search by number, brand, color or material, below that you filter, e.g. **Almost
 empty** or **No label**. The icon next to **Spools** sorts by number, remaining amount or brand.
 
+**Several at once:** Press and hold a spool, then tap the others. Under **Change** you find location, labels, dried,
+purchase details and archive.
+
 A spool shows the remaining amount, location, price and every deduction. This is what you can do there:
 
 - **Put in slot:** Choose printer and slot.
@@ -193,6 +198,9 @@ off, the app offers **Turn on**.
 - **Read:** Under **Scan**, hold the phone to the tag. This also works when the app is closed, the phone just has to
   be unlocked.
 - **Unknown tag:** The app shows what is on it and asks **Which spool is this?** One tap assigns it.
+- **Spools with a factory chip:** Some makers, e.g. Prusament, fit a chip in the open OpenPrintTag format. If the
+  spool is not in your stock yet, **Create new spool** adds it, with color, net weight, empty weight and EAN from the
+  chip.
 - **Remove:** In the spool, tap the tag’s ID, then **Remove**.
 
 You need tags of the type NTAG215 or larger. FilMaNH writes in the open OpenSpool format, which other programs can
@@ -301,6 +309,10 @@ The gear at the top right.
 - **Language:** Seven to choose from. A tap opens the Android settings.
 - **Computer:** Connection and version. **Pair again** switches to another computer, **Unpair** ends the pairing.
 - **Notifications:** During a print you see progress and end, after that **Print finished** or **Print cancelled**.
+  If a printer stops because of a problem, the phone tells you why.
+- **Problems, even when the app is closed:** Off by default. When on, they arrive right away through the free app ntfy:
+  get it, copy the topic, tap **+** in ntfy and paste it. Only the printer’s name and the reason are sent, through
+  ntfy.sh. The switch applies to all phones on this computer.
 - **Manual**, **Report a problem** and **Support FilMaNH** (Ko-fi).
 
 ## 10. Widget
@@ -322,7 +334,7 @@ app shows the last state.
 **“The app and FilMaNH on the computer don’t match”?** Update both to the latest version.
 
 **Does it work away from home?** No. The app only talks to the computer on your home network, nothing goes to the
-internet.
+internet. Only problems reach you elsewhere too, through ntfy, if you turn that on.
 
 **Why not from Google Play?** The app comes as a file to install first. Google Play is planned.
 

@@ -11,6 +11,8 @@
 - Notices with the matching action: wrong material or different colour in a slot (assign right away or add a new
   spool), unassigned spool, filament open too long, spools almost empty, maintenance due
 - Recent prints, with cost
+- **Problems:** If a printer stops, cancels or disappears in the middle of a print, a notification names the printer, the print and
+  the reason; if you like, also on your phone while the app is closed (via the free app ntfy)
 - **Customize the overview:** move, hide and bring back cards, take pages you don't need out of the sidebar
 - Light and dark, **colourful** or **neutral**, 7 languages, guided voice tour on first start (German and English)
 
@@ -19,6 +21,7 @@
 <img src="handbook/images/11-drucker-ams.png" alt="Printer with AMS">
 
 - Find printers on the network, take the access code from Bambu Studio or OrcaSlicer
+- **Printer not connected?** FilMaNH checks why and tells you what helps
 - **Snapmaker U1:** the four toolheads with their spools, no access code needed; if the U1 switches to another head by
   itself when a spool runs out, the usage is deducted from both spools
 - AMS, AMS 2 Pro and AMS HT as a picture: spools in their real colour, material, humidity, temperature, drying with time
@@ -47,6 +50,7 @@
 - In 3D on the manufacturer's own spool, or all on a clear one if you prefer
 - Remaining amount, price, shop, location, rating and history for every spool
 - Weighing makes the stock exact – FilMaNH learns the deviation per filament from it
+- **Change several spools at once:** location, labels, dried, archive, shop and price
 - **USB scale** on the computer (e.g. Dymo M5): the weight is filled in when weighing and for new spools
 - Notice when filament has been open too long (PETG after 30 days, TPU after 14, PA and PC after 7)
 - Filter by state, material, brand and location; sort by fill level, name, brand and more
@@ -107,6 +111,7 @@
 - **Print from your phone:** on any printer set up on the computer
 - **NFC tags** in OpenSpool format: the phone apps write and read them, also right after adding a spool. FilMaNH also shows
   the content as a QR code for other NFC apps
+- **OpenPrintTag:** hold your phone to a spool with this chip, e.g. from Prusament, and FilMaNH adds it
 
 ## Statistics and shopping
 
@@ -190,5 +195,8 @@ helps.
   the device, with the original and the Extended firmware.
 - **Klipper, Creality, Prusa, Anycubic, Elegoo and Flashforge:** built from the sources of open projects and checked in
   the simulator, not yet on a real device
+- **Reporting problems and checking the connection:** tested in the simulator, not yet on a real printer; ntfy not yet with a
+  real phone
+- **OpenPrintTag:** not yet with a real spool
 - **OrcaSlicer:** taking over access codes, print files, filament presets and recently opened projects
 - **Projects in the phone apps:** checked in the simulator and emulator, not yet on a real phone

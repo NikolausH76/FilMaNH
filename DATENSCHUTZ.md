@@ -1,6 +1,6 @@
 # FilMaNH – Datenschutz
 
-*Stand: 18. Dezember 2026 · English below*
+*Stand: 28. Dezember 2026 · English below*
 
 FilMaNH besteht aus einem Programm für Mac und Windows, Apps für iPhone und Android und der FilMaNH Station. Sie erheben keine Daten für
 den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analyse und kein Tracking.
@@ -42,7 +42,11 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
   - wenn du Spulen aus einem Spoolman-Server übernimmst oder FilMaNH mit Spoolman verbindest: zu diesem Server. Bei der
     Verbindung gehen deine Spulen und ihr Verbrauch dorthin,
   - wenn du bei einem Kunden die USt-IdNr. prüfst: zum Dienst VIES der Europäischen Kommission. Übertragen werden die
-    Nummer des Kunden und, wenn eingetragen, deine eigene.
+    Nummer des Kunden und, wenn eingetragen, deine eigene,
+  - wenn du **Störungen auch bei geschlossener Handy-App** einschaltest (ab Version 2.8.0, ab Werk aus): zum Dienst ntfy.sh
+    oder zu deinem eigenen ntfy-Server. Übertragen werden nur der Name des Druckers, der Grund der Störung und ein
+    zufälliges Thema; wer das Thema kennt, kann mitlesen. Auf dem Handy empfängt sie die App ntfy, dort gilt deren
+    [Datenschutzerklärung](https://docs.ntfy.sh/privacy/).
 - E-Mails an Kunden sendet es nur, wenn du unter Einstellungen › E-Mail ein eigenes Postfach einrichtest (ab Version
   2.1.3), und nur auf **Senden**: direkt an deinen Mailanbieter, verschlüsselt. Beim Einrichten fragt es bei der Domain
   deiner Adresse nach dem Mailserver. Mails abgerufen werden nicht; das Passwort liegt im Schlüsselbund des Rechners, mit
@@ -60,7 +64,8 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
     und für die Uhrzeit,
   - wenn du für die Ruhe-Anzeige einen Ort wählst: zum Wetterdienst Open-Meteo. Übertragen werden beim Suchen der
     eingegebene Ort und das Land, danach die auf etwa einen Kilometer gerundete Lage,
-  - für einen Shop-Link, für Spoolman und für E-Mails über dein Postfach wie das Programm auf dem Rechner.
+  - für einen Shop-Link, für Spoolman, für Störungen über ntfy und für E-Mails über dein Postfach wie das Programm auf dem
+    Rechner.
 
 ## Kontakt
 
@@ -70,7 +75,7 @@ Fragen zum Datenschutz über [Fehler melden](https://github.com/NikolausH76/FilM
 
 # FilMaNH – Privacy
 
-*As of 18 December 2026*
+*As of 28 December 2026*
 
 FilMaNH consists of a program for Mac and Windows, apps for iPhone and Android and the FilMaNH Station. None of them collects any data for the developer
 or for third parties. There is no account, no advertising, no analytics and no tracking.
@@ -110,7 +115,11 @@ or for third parties. There is no account, no advertising, no analytics and no t
   - when you import spools from a Spoolman server or connect FilMaNH to Spoolman: to that server. With the connection,
     your spools and their usage are sent there,
   - when you check a customer's VAT ID: to the VIES service of the European Commission. The customer's number and, if
-    entered, your own are sent.
+    entered, your own are sent,
+  - when you turn on **Problems even when the phone app is closed** (from version 2.8.0, off by default): to the service
+    ntfy.sh or to your own ntfy server. Only the printer's name, the reason and a random topic are sent; anyone who knows
+    the topic can read along. On the phone, the ntfy app receives them; its
+    [privacy policy](https://docs.ntfy.sh/privacy/) applies there.
 - It only sends email to customers if you set up your own mailbox under Settings › Email (from version 2.1.3), and only
   when you click **Send**: straight to your mail provider, encrypted. During setup it asks the domain of your address for
   the mail server. It never fetches mail; the password is kept in the computer's keychain, or encrypted on the station if
@@ -127,7 +136,8 @@ or for third parties. There is no account, no advertising, no analytics and no t
     time,
   - when you choose a place for the idle screen: to the weather service Open-Meteo. The place you enter and the country
     are sent when searching, after that the location rounded to about one kilometre,
-  - for a shop link, for Spoolman and for email through your mailbox, like the program on the computer.
+  - for a shop link, for Spoolman, for problems via ntfy and for email through your mailbox, like the program on the
+    computer.
 
 ## Contact
 

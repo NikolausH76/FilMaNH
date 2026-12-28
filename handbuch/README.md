@@ -64,13 +64,13 @@ sich lieber alles zeigen lässt, startet die **Tour**: beim ersten Start oder sp
 
 Die aktuelle Version liegt auf GitHub unter [Releases](https://github.com/NikolausH76/FilMaNH/releases/latest).
 
-**Mac** (Apple Silicon und Intel): Öffne `FilMaNH_…_universal.dmg` und zieh FilMaNH in den Ordner „Programme“. Beim
+**Mac** (Apple Silicon und Intel): Öffne `FilMaNH….dmg` und zieh FilMaNH in den Ordner „Programme“. Beim
 ersten Start fragt macOS, ob du die App aus dem Internet öffnen willst. Apple hat sie geprüft, du kannst zustimmen.
 
 Starte FilMaNH nicht direkt aus dem DMG, dort klappen keine Updates. Ist es doch passiert, hilft in der Übersicht der
 Knopf **In Programme verschieben**.
 
-**Windows 10 und 11** (64 Bit): Starte `FilMaNH_…_x64-setup.exe`. Meldet sich Windows mit „Der Computer wurde durch
+**Windows 10 und 11** (64 Bit): Starte `FilMaNH….exe`. Meldet sich Windows mit „Der Computer wurde durch
 Windows geschützt“, klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Administratorrechte
 brauchst du nicht.
 
@@ -215,6 +215,10 @@ zwischen **Raster** und **Liste** und zwischen zwei Arten von Rollen: **Original
 Das Druckersymbol oben druckt Etiketten für alle Spulen, die du gerade siehst. Haben neue Spulen noch keins, erscheint
 **Fehlende Etiketten** und druckt genau diese.
 
+**Mehrere auf einmal ändern:** Klick oben auf den Haken und dann auf die Spulen, mit der Umschalttaste auch ganze
+Reihen. In der Leiste unten änderst du den Lagerort, druckst Etiketten, merkst sie als getrocknet oder archivierst sie.
+Händler, Kaufdatum und Preis stehen unter **Mehr …**.
+
 ### Neue Spule
 
 ![Neue Spule](bilder/04-neue-spule.png)
@@ -329,6 +333,9 @@ Die Vorschau zeigt genau, was aus dem Drucker kommt.
 der Station mit NFC-Leser. Für andere NFC-Apps zeigt **NFC-Aufkleber** im Menü **…** den Inhalt als QR-Code, im offenen
 Format OpenSpool. **Nach dem Anlegen gleich zeigen** öffnet das Fenster nach jeder neuen Spule.
 
+Spulen mit Chip ab Werk im offenen Format OpenPrintTag, z.B. Prusament, legst du mit dem Handy an: Halt es an den Chip
+und tipp auf **Neue Spule anlegen**.
+
 ### Feuchte
 
 Offenes Filament zieht Feuchte. FilMaNH erinnert dich ans Trocknen:
@@ -373,6 +380,9 @@ nachweislich genauer ist.
 Weiter unten siehst du Drucker und AMS mit deinen Spulen darin, dazu Feuchte, Temperatur und eine laufende Trocknung.
 Klick auf einen Slot, um eine [Spule zuzuordnen](#spule-zuordnen), oder zieh sie aus **Spulen im Regal** hinein. Es
 folgen der Feuchteverlauf der letzten 7 Tage, die externe Spule, die [Wartung](#wartung) und die letzten Drucke.
+
+**Nicht verbunden?** FilMaNH sieht selbst nach, woran es liegt, und sagt dir oben auf der Seite, was hilft: Drucker aus,
+falsches Netz, falscher Zugangscode oder gesperrte Druckdateien. Einen neuen Code gibst du gleich dort ein.
 
 Einige Drucker haben Besonderheiten:
 
@@ -1631,7 +1641,15 @@ Rechnungen.
 - **Sprache:** sieben zur Wahl. Ohne Auswahl gilt die Sprache des Systems.
 - **Beim Schließen weiterlaufen** und **Mit dem Rechner starten:** Lass am besten beides an, dann entgeht FilMaNH kein
   Druck.
-- **Mitteilungen:** Druck fertig, Spule reicht nicht, neue Spule erkannt.
+- **Mitteilungen:** Druck fertig, Störung am Drucker, Spule reicht nicht, neue Spule erkannt. Eine Störung nennt den
+  Druck und den Grund: angehalten, abgebrochen oder mitten im Druck nicht mehr erreichbar. Hast du selbst Pause
+  gedrückt oder abgebrochen, kommt nichts. Nur Drucker, die nicht sagen, wer Pause gedrückt hat (die meisten außer
+  Bambu Lab), melden sich nach einer Minute trotzdem.
+- **Störungen auch bei geschlossener Handy-App:** Ab Werk aus. Eingeschaltet kommen Störungen sofort aufs Handy, über
+  die freie App ntfy. Lade sie, tipp dort auf **+** und trag das Thema ein, das FilMaNH dir zeigt. Verschickt werden nur
+  Druckername und Grund, über ntfy.sh. Wer das Thema kennt, kann mitlesen; **Neues Thema** sperrt ihn aus. Mit **Eigener
+  Server** nimmst du deinen eigenen. Für iPhones braucht er `upstream-base-url: "https://ntfy.sh"`, sonst kommt die
+  Meldung verspätet an.
 - **Töne:** Für **Fertig** und **Fehler**. Mit **Datei wählen …** nimmst du einen eigenen, bis 15 Sekunden lang.
 
 ### Drucker
@@ -1867,6 +1885,7 @@ eine Kopie des Bestands.
 
 - nach Updates suchen und sie laden, den Filament-Katalog auffrischen
 - E-Mails über deinen Mailanbieter senden, wenn du ein Postfach einrichtest
+- Störungen über ntfy schicken, wenn du das einschaltest
 - die Seite eines Shop-Links lesen, wenn du einen einfügst
 - eine USt-IdNr. beim EU-Dienst VIES prüfen, wenn du auf **Prüfen** klickst
 - die Spoolman-Adresse, die du selbst einträgst
@@ -1892,8 +1911,8 @@ einschalten.
 **Der Drucker hat eine neue IP-Adresse.** FilMaNH findet ihn nach ein paar Minuten selbst wieder. Wenn nicht, klick
 unter Einstellungen › Drucker auf **Im Netzwerk suchen** und dann auf **Neue Adresse übernehmen**.
 
-**„Zugangscode falsch“.** Der Code am Drucker hat sich geändert, z.B. nach einem Zurücksetzen. Gib unter Einstellungen ›
-Drucker die IP-Adresse und den neuen Code ein, dann **Aktualisieren**.
+**„Zugangscode falsch“.** Der Code am Drucker hat sich geändert, z.B. nach einem Zurücksetzen. Öffne den Drucker in der
+Seitenleiste und gib dort den neuen ein.
 
 **Muss ich den LAN-Modus oder Entwicklermodus einschalten?** Bei Bambu Lab und Snapmaker nicht. Anycubic, der Elegoo
 Centauri Carbon 2 und meist auch Flashforge brauchen den LAN-Modus, siehe

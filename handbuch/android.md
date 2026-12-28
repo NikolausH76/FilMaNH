@@ -68,6 +68,8 @@ Meldet der Drucker etwas anderes, als eingetragen ist, fragt die App **Welche Sp
 richtige Antwort, z.B. **#… steckt drin** oder **Ja, herausgenommen**. Mehr dazu unter
 [Abgleich mit dem Drucker](README.md#abgleich-mit-dem-drucker).
 
+**Nicht verbunden?** Tipp auf **Verbindung prüfen**. Die App sagt dir, woran es liegt und was hilft.
+
 Ist ein Druck nicht gebucht, steht das ganz oben. Ein Tipp führt in den [Verlauf](#4-verlauf).
 
 ### Druckplan
@@ -142,6 +144,9 @@ Wie der Preis entsteht, steht unter [Projekte](README.md#10-projekte) im Handbuc
 Dein ganzer Bestand. Oben suchst du nach Nummer, Hersteller, Farbe oder Material, darunter filterst du, z.B. **Fast
 leer** oder **Ohne Etikett**. Das Symbol neben **Spulen** sortiert nach Nummer, Rest oder Hersteller.
 
+**Mehrere auf einmal:** Drück lange auf eine Spule und tipp dann die anderen an. Unter **Ändern** stehen Lagerort,
+Etiketten, getrocknet, Kaufangaben und Archivieren.
+
 Eine Spule zeigt Rest, Ort, Preis und jede Buchung. Das kannst du dort tun:
 
 - **In Slot legen:** Drucker und Slot wählen.
@@ -195,6 +200,9 @@ Rückseite. Ist NFC aus, bietet die App **Einschalten** an.
   muss das Handy sein.
 - **Unbekannter Aufkleber:** Die App zeigt, was darauf steht, und fragt **Welche Spule ist das?** Ein Tipp ordnet ihn
   zu.
+- **Spulen mit Chip ab Werk:** Manche Hersteller, z.B. Prusament, bringen einen Chip im offenen Format OpenPrintTag
+  an. Ist die Spule noch nicht im Bestand, legt **Neue Spule anlegen** sie an, mit Farbe, Füllmenge, Leergewicht und
+  EAN vom Chip.
 - **Entfernen:** In der Spule die Kennung des Aufklebers antippen, dann **Entfernen**.
 
 Du brauchst Aufkleber vom Typ NTAG215 oder größer. FilMaNH schreibt im offenen Format OpenSpool, das auch andere
@@ -307,7 +315,10 @@ Das Zahnrad oben rechts.
 - **Sprache:** Sieben zur Wahl. Ein Tipp öffnet die Einstellungen von Android.
 - **Rechner:** Verbindung und Version. **Neu koppeln** wechselt den Rechner, **Trennen** hebt die Kopplung auf.
 - **Mitteilungen:** Während eines Drucks siehst du Fortschritt und Ende, danach **Druck fertig** oder **Druck
-  abgebrochen**.
+  abgebrochen**. Hält ein Drucker mit einer Störung an, meldet sich das Handy mit dem Grund.
+- **Störungen, auch wenn die App zu ist:** Ab Werk aus. Eingeschaltet kommen sie sofort an, über die freie App ntfy:
+  laden, Thema kopieren, in ntfy auf **+** tippen und einsetzen. Verschickt werden nur Druckername und Grund, über
+  ntfy.sh. Der Schalter gilt für alle Handys an diesem Rechner.
 - **Handbuch**, **Fehler melden** und **FilMaNH unterstützen** (Ko-fi).
 
 ## 10. Widget
@@ -328,7 +339,8 @@ auf **Freigeben**.
 
 **„App und FilMaNH auf dem Rechner passen nicht zusammen“?** Bring beide auf die neueste Version.
 
-**Geht das auch unterwegs?** Nein. Die App spricht nur in deinem Heimnetz mit dem Rechner, ins Internet geht nichts.
+**Geht das auch unterwegs?** Nein. Die App spricht nur in deinem Heimnetz mit dem Rechner, ins Internet geht nichts. Nur
+Störungen erreichen dich über ntfy auch draußen, wenn du das einschaltest.
 
 **Warum nicht aus Google Play?** Die App kommt zuerst als Datei zum Installieren. Google Play ist geplant.
 

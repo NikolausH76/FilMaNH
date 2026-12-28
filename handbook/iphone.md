@@ -65,6 +65,8 @@ If the printer reports something other than what is entered, the app asks **Whic
 right answer, e.g. **#… is in there** or **Yes, taken out**. More about this under [Matching with the
 printer](README.md#matching-with-the-printer).
 
+**Not connected?** Tap **Check connection**. The app tells you the reason and what helps.
+
 If a print hasn’t been deducted, it says so at the very top. A tap takes you to the [History](#4-history).
 
 ### Print plan
@@ -139,6 +141,9 @@ How the price is made up is explained under [Projects](README.md#10-projects) in
 Your whole stock. At the top you search by number, brand, color or material, below that you filter, e.g. **Almost
 empty** or **No label**. The arrows at the top left sort by number, remaining amount or brand.
 
+**Several at once:** Tap the arrows at the top left, then **Select several**. Under **Change** you find location,
+labels, dried, purchase details and archive.
+
 A spool shows the remaining amount, location, price and every deduction. This is what you can do there:
 
 - **Put in slot:** Choose printer and slot.
@@ -188,6 +193,9 @@ top edge of the back.
   **Tag written** appears. If the connection drops, the app keeps trying by itself.
 - **Read:** Under **Scan**, tap **Read tag** at the top right and hold the iPhone to the tag.
 - **Unknown tag:** The app shows what is on it and asks **Which spool is this?** One tap assigns it.
+- **Spools with a factory chip:** Some makers, e.g. Prusament, fit a chip in the open OpenPrintTag format. If the
+  spool is not in your stock yet, **Create new spool** adds it, with color, net weight, empty weight and EAN from the
+  chip.
 - **Remove:** In the spool, tap the tag’s ID, then **Remove**.
 
 You need tags of the type NTAG215 or larger. FilMaNH writes in the open OpenSpool format, which other programs can
@@ -294,7 +302,11 @@ The gear at the top right.
 - **Appearance:** System, light or dark, **Background image** on or off.
 - **Language:** Seven to choose from. A tap opens the iOS settings.
 - **Computer:** Connection and version. **Pair again** switches to another computer, **Unpair** ends the pairing.
-- **Notifications:** Tells you when a print is finished or cancelled.
+- **Notifications:** Tells you when a print is finished or cancelled and when a printer stops because of a problem.
+  While the app is closed, the iPhone only checks now and then, so a problem arrives later.
+- **Problems, even when the app is closed:** Off by default. When on, they arrive right away through the free app ntfy:
+  get it, copy the topic, tap **+** in ntfy and paste it. Only the printer’s name and the reason are sent, through
+  ntfy.sh. The switch applies to all phones on this computer.
 - **Manual** and **Report a problem**.
 
 ## 10. Widget
@@ -316,7 +328,7 @@ iOS settings under FilMaNH? Until the connection is up, the app shows the last s
 **“The app and FilMaNH on the computer don’t match”?** Update both to the latest version.
 
 **Does it work away from home?** No. The app only talks to the computer on your home network, nothing goes to the
-internet.
+internet. Only problems reach you elsewhere too, through ntfy, if you turn that on.
 
 **Why “expected to be finished”?** When the app is closed, it may only rarely check. That is why the iPhone reports
 the expected end. When it is open, **Print finished** or **Print cancelled** arrives as soon as it happens.

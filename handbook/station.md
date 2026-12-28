@@ -67,9 +67,12 @@ before you unplug it.
 back from the bottom. Your own logo can replace the lettering at the top, see [Settings](#7-settings).
 
 **Idle screen:** After three minutes without a touch, the station shows the clock, the weather and running prints. The
-model grows along with the print. The landscape behind them follows the real weather, the time of day and the seasons,
-and there are fireworks on New Year’s Eve. Below the date you see how many meters of filament you still have to go to
-HQ 49504. Everything you have ever printed counts.
+model grows along with the print. The landscape behind them follows the real weather, the time of day and the seasons.
+In the evening the lights go on in the house, at 11:30 pm they go out. On festive days something happens outside,
+matching your country: fireworks on New Year’s Eve, the bunny at Easter, pumpkins at Halloween and quite a bit more.
+Below the date you see how many meters of filament you still have to go to HQ 49504. Everything you have ever printed
+counts. On many days, it takes turns with a note about what is being celebrated somewhere in the world. At the bottom
+right you see the load and temperature of the Raspberry Pi and the free space on the card and USB storage.
 
 If nothing is printing, the screen turns off after an hour. A tap wakes it. Prints are recorded the whole time.
 
@@ -80,8 +83,8 @@ If nothing is printing, the screen turns off after an hour. A tap wakes it. Prin
 - **New spool:** From the catalog, by barcode or with a shop link. With **Opened**, the weight comes from the scale or
   from what you type in. If the color is missing from the catalog, tap **Other color**.
 - **Label:** Prints the label of a spool, with **Remaining** also what is left on it right now.
-- **Spools:** Your whole stock with search and filters. In a spool you can edit it, mark it as dried, archive or
-  delete it.
+- **Spools:** Your whole stock with search and filters. In a spool you can edit it, mark it as dried, archive or delete
+  it. With **Select** you change several at once: location, labels, dried, archive, shop and price.
 
 ### NFC reader
 
@@ -121,6 +124,9 @@ wires.
 A Snapmaker U1 with the Extended firmware also recognizes Bambu spools: if the station knows both sides, they end up
 in the right head by themselves. The Bambu Lab AMS, on the other hand, only recognizes its own chips, not tags.
 
+Prusament and other spools with OpenPrintTag carry a different type of chip that this module cannot read. Use your
+phone for those.
+
 If the computer keeps the stock, it needs FilMaNH 2.1.1 or later for NFC.
 
 ## 4. Printers
@@ -130,6 +136,7 @@ right you switch to the others. **Show all printers** shows all live views side 
 
 - **Live view:** What the camera sees. On some brands the station turns it on for this and off again afterwards.
 - **Details:** Slots, chamber light, storage, maintenance and the printer’s settings.
+- **Not connected?** Under **Details** you see the reason and what helps. You enter a new access code right there.
 - **Check print file:** Is the filament enough, and what does the print cost? The file comes from the computer or from
   the USB stick.
 
@@ -199,9 +206,10 @@ The sections are on the left, you change things on the right:
   over** for the print plan.
 - **Label printer:** a Brother QL via USB or another one, such as a Dymo LabelWriter, a Zebra or a network printer.
   For sheets, **Start at label** sets where to begin.
-- **Computers and phones:** **Main device**, paired devices and **Pair phone**. Under **Print files from the
-  computer** you pair a computer that sends the station the files from Bambu Studio and OrcaSlicer. If FilMaNH there
-  is already connected to the station, it does this by itself.
+- **Computers and phones:** **Main device**, paired devices and **Pair phone**. Under **Print files from the computer**
+  you pair a computer that sends the station the files from Bambu Studio and OrcaSlicer. If FilMaNH there is already
+  connected to the station, it does this by itself. **Problems even when the phone app is closed** sends them through
+  the app ntfy, see [General](README.md#general).
 - **Data:** **Backups**, **Export and import**, **Spoolman** and the filament **Catalog**.
 - **System:** Wi-Fi, country and time, language, **NFC reader**, updates, **Restart** and **Shut down**.
 

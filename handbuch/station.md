@@ -68,9 +68,12 @@ unten wieder dazuholen. Statt des Schriftzugs kann dein eigenes Logo oben stehen
 [Einstellungen](#7-einstellungen).
 
 **Ruhe-Anzeige:** Nach drei Minuten ohne Berührung zeigt die Station Uhr, Wetter und laufende Drucke. Das Modell
-wächst dabei mit dem Druck. Die Landschaft dahinter folgt dem echten Wetter, der Tageszeit und den Jahreszeiten, und
-an Silvester gibt es Feuerwerk. Unter dem Datum siehst du, wie viele Meter Filament dir noch bis zum Headquarter 49504
-fehlen. Alles, was du je gedruckt hast, zählt mit.
+wächst dabei mit dem Druck. Die Landschaft dahinter folgt dem echten Wetter, der Tageszeit und den Jahreszeiten.
+Abends geht im Haus das Licht an, um 23:30 Uhr geht es aus. An Festtagen passiert draußen etwas, passend zu deinem
+Land: Feuerwerk an Silvester, der Hase zu Ostern, Kürbisse an Halloween und einiges mehr. Unter dem Datum siehst du,
+wie viele Meter Filament dir noch bis zum Headquarter 49504 fehlen. Alles, was du je gedruckt hast, zählt mit. An
+vielen Tagen steht dort im Wechsel, was gerade irgendwo auf der Welt gefeiert wird. Unten rechts stehen Auslastung und
+Temperatur des Raspberry Pi und der freie Platz auf Karte und USB-Speicher.
 
 Druckt nichts, geht der Bildschirm nach einer Stunde aus. Antippen weckt ihn. Mitgeschrieben wird die ganze Zeit.
 
@@ -82,7 +85,8 @@ Druckt nichts, geht der Bildschirm nach einer Stunde aus. Antippen weckt ihn. Mi
   oder aus deiner Eingabe. Fehlt die Farbe im Katalog, tipp auf **Andere Farbe**.
 - **Etikett:** Druckt das Etikett einer Spule, mit **Rest** auch, was gerade noch drauf ist.
 - **Spulen:** Dein ganzer Bestand mit Suche und Filtern. In einer Spule kannst du sie bearbeiten, als getrocknet
-  markieren, archivieren oder löschen.
+  markieren, archivieren oder löschen. Mit **Auswählen** änderst du mehrere auf einmal: Lagerort, Etiketten, getrocknet,
+  Archiv, Händler und Preis.
 
 ### NFC-Leser
 
@@ -121,6 +125,9 @@ prüf die Kabel.
 Bambu-Spulen erkennt auch ein Snapmaker U1 mit Extended Firmware: Kennt die Station beide Seiten, landen sie von
 selbst im richtigen Kopf. Das AMS von Bambu Lab erkennt dagegen nur eigene Chips, keine Aufkleber.
 
+Prusament und andere Spulen mit OpenPrintTag haben eine andere Art Chip, die dieses Modul nicht lesen kann. Nimm dafür
+dein Handy.
+
 Führt der Rechner den Bestand, braucht er für NFC FilMaNH ab 2.1.1.
 
 ## 4. Drucker
@@ -130,6 +137,8 @@ anderen. **Alle Drucker anzeigen** zeigt alle Live-Bilder nebeneinander.
 
 - **Live-Bild:** Was die Kamera sieht. Bei manchen Marken schaltet die Station sie dafür ein und danach wieder aus.
 - **Details:** Slots, Innenlicht, Speicher, Wartung und die Einstellungen des Druckers.
+- **Nicht verbunden?** Unter **Details** steht, woran es liegt und was hilft. Einen neuen Zugangscode gibst du gleich
+  dort ein.
 - **Druckdatei prüfen:** Reicht das Filament, und was kostet der Druck? Die Datei kommt vom Rechner oder vom USB-Stick.
 
 **Mit den Fingern:** Zwei Finger vergrößern jede Seite, auch das Live-Bild, ein Finger verschiebt sie dann. Zweimal
@@ -201,7 +210,8 @@ Links stehen die Bereiche, rechts stellst du ein:
   Netzwerk. Bei Bögen legst du mit **Beginnen bei Etikett** fest, wo es losgeht.
 - **Rechner und Handys:** **Hauptgerät**, gekoppelte Geräte und **Handy koppeln**. Unter **Druckdateien vom Rechner**
   koppelst du einen Rechner, der der Station die Dateien aus Bambu Studio und OrcaSlicer schickt. Ist FilMaNH dort schon
-  mit ihr verbunden, macht es das von selbst.
+  mit ihr verbunden, macht es das von selbst. **Störungen auch bei geschlossener Handy-App** schickt sie über die App
+  ntfy, mehr dazu unter [Allgemein](README.md#allgemein).
 - **Daten:** **Sicherungen**, **Export und Import**, **Spoolman** und der Filament-**Katalog**.
 - **System:** WLAN, Land und Zeit, Sprache, **NFC-Leser**, Updates, **Neu starten** und **Ausschalten**.
 
