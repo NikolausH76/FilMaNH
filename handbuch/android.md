@@ -26,7 +26,7 @@ Du brauchst Android 9 oder neuer.
 
 1. Lad auf dem Handy die
    **[FilMaNH-Android.apk](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk)**, oder
-   scann den QR-Code auf der [Startseite](../README.md#download).
+   scann den QR-Code auf der [Startseite](../README.de.md#download).
 2. Öffne die Datei. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf. Erlaub es.
 3. Tipp auf **Installieren**.
 

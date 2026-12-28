@@ -1702,7 +1702,7 @@ Die Verbindung bleibt in deinem Netzwerk und ist verschl√ºsselt. Was die Apps k√
 
 ![Station](bilder/30-einst-station.png)
 
-Die [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) ist ein Touch-Display neben den Druckern, auf
+Die [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.de.md) ist ein Touch-Display neben den Druckern, auf
 Wunsch mit Waage und Etikettendrucker. So koppelst du sie:
 
 1. **Station erlauben** einschalten.

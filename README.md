@@ -1,147 +1,148 @@
-<p align="center"><b>Deutsch</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
-<h1 align="center"><img src="bilder/titel.webp" width="100%" alt="FilMaNH – Immer wissen, was auf der Spule ist. Filamentverwaltung für 3D-Drucker."></h1>
+<h1 align="center"><img src="bilder/en/titel.webp" width="100%" alt="FilMaNH – Always know what’s left on the spool. Filament management for 3D printers."></h1>
 
 <p align="center">
-  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/macOS-Download-2A59D6?style=for-the-badge" alt="Download für macOS"></a>
-  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/Windows-Download-2A59D6?style=for-the-badge" alt="Download für Windows"></a>
-  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk"><img src="https://img.shields.io/badge/Android-Download-2A59D6?style=for-the-badge" alt="Download für Android"></a>
-  <a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="https://img.shields.io/badge/Raspberry_Pi-Station-2A59D6?style=for-the-badge" alt="FilMaNH Station für den Raspberry Pi"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/macOS-Download-2A59D6?style=for-the-badge" alt="Download for macOS"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest"><img src="https://img.shields.io/badge/Windows-Download-2A59D6?style=for-the-badge" alt="Download for Windows"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk"><img src="https://img.shields.io/badge/Android-Download-2A59D6?style=for-the-badge" alt="Download for Android"></a>
+  <a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="https://img.shields.io/badge/Raspberry_Pi-Station-2A59D6?style=for-the-badge" alt="FilMaNH Station for the Raspberry Pi"></a>
 </p>
 
 <p align="center">
-  Kostenlos · ohne Konto · ohne Cloud · in 7 Sprachen<br>
-  <a href="handbuch/README.md">Handbuch</a> · <a href="FUNKTIONEN.md">Alle Funktionen</a> · <a href="https://github.com/NikolausH76/FilMaNH/releases">Neuigkeiten</a> · <a href="https://ko-fi.com/filmanh">Unterstützen</a>
+  Free · no account · no cloud · in 7 languages<br>
+  <a href="handbook/README.md">User guide</a> · <a href="FEATURES.md">All features</a> · <a href="https://github.com/NikolausH76/FilMaNH/releases">What’s new</a> · <a href="https://ko-fi.com/filmanh">Support</a>
 </p>
 
-FilMaNH liest deine Drucker im Heimnetz mit. Ist ein Druck fertig, zieht es den Verbrauch von der richtigen Spule ab,
-auch das Spülen beim Farbwechsel. Du siehst, was wo steckt, wie viel noch drauf ist und was der Druck gekostet hat.
+FilMaNH follows your printers on your home network. When a print is finished, it takes the usage off the right spool,
+including the purge when changing colours. You see what’s loaded where, how much is left and what the print cost.
 
-## Dem Druck beim Wachsen zusehen
+## Watch your print grow
 
-<img src="bilder/druckansicht.webp" width="100%" alt="3D-Ansicht: Der Druck wächst Schicht für Schicht, die aktuelle Schicht glüht">
+<img src="bilder/druckansicht.webp" width="100%" alt="3D view: the print grows layer by layer, the current layer glows">
 
-Der laufende Druck in 3D, aus deiner Druckdatei: Die Schicht, die gerade entsteht, glüht, der Rest steht als Umriss.
-Zwischendurch fliegt die Kamera bis an die Düse. Durch Ziehen drehst du das Modell selbst.
+The running print in 3D, from your print file: the layer being printed glows, the rest is shown as an outline. Now and
+then the camera flies right up to the nozzle. Drag to turn the model yourself.
 
-## Alle Spulen im Blick
+## All your spools at a glance
 
-<img src="bilder/spulen.webp" width="100%" alt="Spulen in ihrer echten Farbe mit Restmenge">
+<img src="bilder/en/spulen.webp" width="100%" alt="Spools in their real colour with remaining amount">
 
-Jede Spule in ihrer Farbe und so voll, wie sie wirklich ist. Neue Spulen legst du aus einem Katalog mit über
-7.000 Filamenten an, per EAN-Scan oder mit dem Link zum Shop. Dazu gibt es Etiketten mit QR-Code und NFC-Aufkleber.
+Every spool in its colour and as full as it really is. Add new spools from a catalog with more than 7,000 filaments, by
+EAN scan or with the link to the shop. Plus labels with QR codes and NFC tags.
 
-## Wissen, was im AMS steckt
+## Know what’s in the AMS
 
-<img src="bilder/drucker.webp" width="100%" alt="Drucker mit AMS 2 Pro und AMS HT, Spulen in echter Farbe">
+<img src="bilder/en/drucker.webp" width="100%" alt="Printer with AMS 2 Pro and AMS HT, spools in their real colour">
 
-Drucker und AMS wie in echt, mit Restmenge, Feuchte und Trocknung. Steckt das falsche Material drin oder reicht die
-Spule nicht, sagt FilMaNH beim Druckstart Bescheid. Das Live-Bild der Kamera ist einen Klick entfernt.
+Printers and AMS as they look, with remaining amount, humidity and drying. If the wrong material is loaded or the spool
+won’t last, FilMaNH tells you when the print starts. The camera’s live view is one click away.
 
-## Wissen, was als Nächstes kommt
+## Know what comes next
 
-<img src="bilder/plan.webp" width="100%" alt="Druckplan: nächster Druck je Drucker und Zeitstrahl für alle Drucker">
+<img src="bilder/en/plan.webp" width="100%" alt="Print plan: next print for each printer and a timeline for all printers">
 
-Druckdateien hineinziehen, Anzahl und Termin angeben, und FilMaNH verteilt sie auf die passenden Drucker. Lange Drucke landen in
-der Nacht, und du siehst vorher, ob das Filament reicht. Gestartet wird wie gewohnt im Slicer oder am Drucker.
+Drag in your print files, set quantity and deadline, and FilMaNH assigns them to the matching printers. Long prints run
+overnight, and you see beforehand whether there is enough filament. You still start prints in the slicer or at the printer.
 
-## Alle Modelle an einem Ort
+## All your models in one place
 
-<img src="bilder/modelle.webp" width="100%" alt="Modellkatalog mit Sammlungen, davor eine Badeente vor und nach der Reparatur">
+<img src="bilder/en/modelle.webp" width="100%" alt="Model catalog with collections, in front a rubber duck before and after the repair">
 
-Ordner hineinziehen, und deine 3MF, STL, STEP und OBJ stehen mit Bild im Katalog. Bei geslicten Dateien siehst du gleich,
-wie lange der Druck dauert und ob das Filament reicht. Hat ein Modell Löcher, repariert FilMaNH es direkt auf deinem Rechner.
+Drop in a folder, and your 3MF, STL, STEP and OBJ files appear in the catalog with a picture. For sliced files you see right
+away how long the print takes and whether there is enough filament. If a model has holes, FilMaNH repairs it right on your
+computer.
 
-## Was ein Druck wirklich kostet
+## What a print really costs
 
-<img src="bilder/kosten.webp" width="100%" alt="Auswertung mit Kosten und Filament je Monat">
+<img src="bilder/en/kosten.webp" width="100%" alt="Statistics with cost and filament per month">
 
-Material, Strom und Maschinenzeit, für jeden Druck und jeden Monat. Du siehst auch, was Spülabfall und Fehldrucke
-kosten und was du bald nachkaufen musst.
+Material, electricity and machine time, for every print and every month. You also see what purge waste and failed prints
+cost and what you need to buy soon.
 
-## Auch am Handy
+## On your phone, too
 
-<img src="bilder/handy.webp" width="100%" alt="Handy-App: Spulen, Drucker und Druckplan">
+<img src="bilder/en/handy.webp" width="100%" alt="Phone app: spools, printers and print plan">
 
-Spule scannen, in den Slot legen, fertig. Die App zeigt laufende Drucke als Widget und meldet sich, wenn einer fertig
-ist. Für **Android** gibt es sie [hier](handbuch/android.md#1-installieren), für das **iPhone** demnächst im App Store.
+Scan a spool, put it in the slot, done. The app shows running prints as a widget and lets you know when one is finished.
+Get it for **Android** [here](handbook/android.md#1-installing); the **iPhone** app is coming soon to the App Store.
 
-## Direkt neben dem Drucker
+## Right next to the printer
 
-<a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="bilder/station.webp" width="100%" alt="FilMaNH Station im gedruckten Gehäuse"></a>
+<a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="bilder/en/station.webp" width="100%" alt="FilMaNH Station in its printed case"></a>
 
-Die [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) zum Selberbauen: ein Raspberry Pi mit
-Touch-Display, auf Wunsch mit Waage und Etikettendrucker. Sie arbeitet mit deinem Rechner zusammen oder ganz allein.
+The [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) to build yourself: a Raspberry Pi with a touch display, optionally with a scale and a label
+printer. It works together with your computer or entirely on its own.
 
-## Wenn du deine Drucke verkaufst
+## If you sell your prints
 
-<img src="bilder/verkauf.webp" width="100%" alt="Rechnungen mit Status">
+<img src="bilder/en/verkauf.webp" width="100%" alt="Invoices with status">
 
-Angebote, Aufträge und Rechnungen auf eigenem Briefbogen, jede Rechnung zugleich als E-Rechnung. Dazu Zahlungen,
-Mahnungen und die Werte für die Steuer. Für Firmen in Deutschland und Österreich; wer nicht verkauft, sieht davon nichts.
+Quotes, orders and invoices on your own letterhead, every invoice also as an e-invoice. Plus payments, reminders and the
+figures for your taxes. For businesses in Germany and Austria; if you don’t sell, you won’t see any of it.
 
-## Fertige Drucke im Regal
+## Finished prints on the shelf
 
-<img src="bilder/artikel.webp" width="100%" alt="Artikel mit Bestand, Lagerplatz und Verlauf, davor das Etikett">
+<img src="bilder/en/artikel.webp" width="100%" alt="Item with stock, storage place and history, in front its label">
 
-Wie viele sind noch da, und wo liegen sie? Fertige Drucke kommen von selbst ins Lager, Lieferscheine und Rechnungen buchen
-sie wieder aus. Wird es knapp, schlägt FilMaNH den Nachdruck vor. Das Etikett am Regal scannst du mit dem Handy.
+How many are left, and where are they? Finished prints go into stock by themselves, delivery notes and invoices take them out
+again. When stock runs low, FilMaNH suggests a reprint. Scan the label on the shelf with your phone.
 
-## Welche Drucker gehen?
+## Which printers work?
 
-| Drucker | Stand |
+| Printer | Status |
 |---|---|
-| **Bambu Lab** A1 mini, P2S, H2C | am Gerät geprüft |
-| **Snapmaker** U1 | am Gerät geprüft |
-| **Bambu Lab** weitere Modelle | unterstützt, einzelne Funktionen noch ungeprüft |
-| **Klipper, Creality, Prusa, Anycubic, Elegoo, Flashforge** | experimentell, noch an keinem echten Gerät geprüft |
+| **Bambu Lab** A1 mini, P2S, H2C | tested on the device |
+| **Snapmaker** U1 | tested on the device |
+| **Bambu Lab** other models | supported, some features not yet tested |
+| **Klipper, Creality, Prusa, Anycubic, Elegoo, Flashforge** | experimental, not yet tested on a real device |
 
-Modelle und Einstellungen der anderen Marken
-stehen unter [Weitere Drucker](handbuch/README.md#weitere-drucker-experimentell), alles Ungeprüfte unter
-[Eingebaut, aber noch nicht getestet](FUNKTIONEN.md#eingebaut-aber-noch-nicht-getestet).
+Models and settings for the other brands are under [Other printers](handbook/README.md#other-printers-experimental),
+everything untested under [Built in, but not yet tested](FEATURES.md#built-in-but-not-yet-tested).
 
 > [!NOTE]
-> FilMaNH liest die Drucker aus. Bei Bambu Lab und am Snapmaker U1 braucht es weder LAN-Modus noch Entwicklermodus;
-> Anycubic, der Elegoo Centauri Carbon 2 und meist auch Flashforge gehen nur im LAN-Modus. Am Drucker schaltet es nur
-> das Innenlicht, auf Klick oder nach deiner Einstellung, und bei manchen Druckern die Kamera für das Live-Bild. Dateien
-> auf dem Druckerspeicher löscht es nur, wenn du es bestätigst.
+> FilMaNH reads from the printers. Bambu Lab and the Snapmaker U1 need neither LAN-only mode nor developer mode;
+> Anycubic, the Elegoo Centauri Carbon 2 and usually Flashforge only work in LAN mode. On the printer it only switches
+> the chamber light, on click or as you set it, and on some printers the camera for the live view. It deletes files on
+> the printer's storage only when you confirm.
 
 ## Download
 
-| System | Datei |
+| System | File |
 |---|---|
-| **macOS** · Apple Silicon und Intel, von Apple geprüft | [`FilMaNH_…_universal.dmg`](https://github.com/NikolausH76/FilMaNH/releases/latest) |
-| **Windows** · 10 und 11, 64 Bit | [`FilMaNH_…_x64-setup.exe`](https://github.com/NikolausH76/FilMaNH/releases/latest) |
-| **Android** · ab Android 9 | [`FilMaNH-Android.apk`](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk) · [Anleitung](handbuch/android.md#1-installieren) |
+| **macOS** · Apple Silicon and Intel, notarized by Apple | [`FilMaNH_…_universal.dmg`](https://github.com/NikolausH76/FilMaNH/releases/latest) |
+| **Windows** · 10 and 11, 64-bit | [`FilMaNH_…_x64-setup.exe`](https://github.com/NikolausH76/FilMaNH/releases/latest) |
+| **Android** · Android 9 or later | [`FilMaNH-Android.apk`](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk) · [How to install](handbook/android.md#1-installing) |
 | **Raspberry Pi** | [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) |
-| **iPhone** | demnächst im App Store |
+| **iPhone** | coming soon to the App Store |
 
-Neue Versionen meldet das Programm auf dem Rechner selbst und installiert sie auf Klick. Oberfläche und Hilfe gibt es auf
-Deutsch, English, Español, Français, Italiano, Nederlands und Polski.
+The program on your computer announces new versions itself and installs them with one click. App and help are available in
+Deutsch, English, Español, Français, Italiano, Nederlands and Polski.
 
-**Handbuch:** [online](handbuch/README.md) · [als PDF](https://github.com/NikolausH76/FilMaNH/raw/main/handbuch/FilMaNH-Handbuch.pdf) (164 Seiten) · im Programm mit F1
+**User guide:** [online](handbook/README.md) · in the program with F1
 
-## Deine Daten bleiben bei dir
+## Your data stays with you
 
-Alle Daten bleiben auf deinem Rechner – kein Konto, keine Werbung, keine Analyse. Ins Internet geht FilMaNH nur für
-Updates und den Filament-Katalog (beides auf GitHub), für einen eingefügten oder mit dem Handy gescannten Shop-Link und,
-auf Klick, für die Prüfung einer USt-IdNr. bei der EU. Mit Spoolman verbindet es sich nur, wenn du das einrichtest. Mehr
-dazu: [Datenschutzerklärung](DATENSCHUTZ.md)
+All data stays on your computer – no account, no ads, no analytics. FilMaNH only goes online for updates and the
+filament catalog (both on GitHub), for a shop link you paste or scan with your phone and, on click, for
+checking a VAT ID with the EU. It only connects to Spoolman if you set that up. More:
+[privacy statement](DATENSCHUTZ.md)
 
-## Mithelfen
+## Help out
 
-Etwas geht nicht oder fehlt? Schreib ein [Issue](https://github.com/NikolausH76/FilMaNH/issues). Besonders hilft eine
-Rückmeldung zu Druckern, die noch nicht geprüft sind.
+Something doesn’t work or is missing? Open an [issue](https://github.com/NikolausH76/FilMaNH/issues). Reports on printers
+that haven’t been tested yet are especially helpful.
 
-FilMaNH ist kostenlos und bleibt es. Das erste Ziel ist erreicht: Das Apple-Entwicklerkonto für Mac und iPhone ist bezahlt.
-Danke an alle! Als Nächstes kommt ein Drucker zum Testen, damit weitere Marken zuverlässig laufen. Wer mag, hilft auf
-[Ko-fi](https://ko-fi.com/filmanh) mit einem Kaffee.
+FilMaNH is free and will stay free. The first goal has been reached: the Apple developer account for Mac and iPhone is paid
+for. Thank you all! Next up is a printer for testing, so that more brands work reliably. If you like, help with a coffee on
+[Ko-fi](https://ko-fi.com/filmanh).
 
 ---
 
-© 2026 N. Hass. Kostenlos nutzbar, alle Rechte vorbehalten; der Quellcode ist nicht öffentlich.
-*Free to use, all rights reserved; the source code is not public.* ([Lizenz / License](LICENSE.txt))
+© 2026 N. Hass. Free to use, all rights reserved; the source code is not public.
+*Kostenlos nutzbar, alle Rechte vorbehalten; der Quellcode ist nicht öffentlich.* ([License / Lizenz](LICENSE.txt))
 
-FilMaNH ist ein unabhängiges Projekt und mit keinem Druckerhersteller verbunden. Es nutzt die lokalen Schnittstellen
-der Drucker, bei Bambu Lab das inoffizielle lokale Protokoll. *FilMaNH is an independent project and not affiliated
-with any printer manufacturer. It uses the printers’ local interfaces, for Bambu Lab the unofficial local protocol.*
+FilMaNH is an independent project and not affiliated with any printer manufacturer. It uses the printers’ local
+interfaces, for Bambu Lab the unofficial local protocol. *FilMaNH ist ein unabhängiges Projekt und mit keinem
+Druckerhersteller verbunden. Es nutzt die lokalen Schnittstellen der Drucker, bei Bambu Lab das inoffizielle lokale
+Protokoll.*

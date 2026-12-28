@@ -4,7 +4,7 @@
 
 Die FilMaNH Station steht neben deinen Druckern: ein Touch-Display, auf Wunsch mit Waage, Etikettendrucker und
 NFC-Leser. Sie arbeitet allein oder zusammen mit FilMaNH am Rechner. Image, Gehäuse und Teileliste findest du unter
-[FilMaNH-Station](https://github.com/NikolausH76/FilMaNH-Station).
+[FilMaNH-Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.de.md).
 
 1. [Betriebsarten](#1-betriebsarten)
 2. [Start](#2-start)

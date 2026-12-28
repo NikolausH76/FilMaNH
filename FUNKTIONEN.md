@@ -1,6 +1,6 @@
 # Alle Funktionen
 
-[← Zurück zur Startseite](README.md) · [English](FEATURES.md)
+[← Zurück zur Startseite](README.de.md) · [English](FEATURES.md)
 
 ## Übersicht und Hinweise
 
@@ -161,7 +161,7 @@
 - **Apps für Android und iPhone** (iPhone als Beta): Spulen scannen, zuordnen, wiegen und anlegen, Drucker mit Live-Bild,
   Mitteilungen und Widget, Verlauf, Druckplan, Projekte, Modelle, Artikel, Aufträge und Rechnungen. Alles im Handbuch:
   [Android](handbuch/android.md) · [iPhone](handbuch/iphone.md)
-- **[FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station):** Raspberry Pi mit oder ohne Display neben dem Drucker,
+- **[FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.de.md):** Raspberry Pi mit oder ohne Display neben dem Drucker,
   arbeitet mit dem Rechner zusammen oder ganz allein
 - Sicherungen von selbst, Updates im Hintergrund, alles ohne Cloud und ohne Konto
 - **Spiel (Alpha)** für lange Drucke, am Mac und unter Windows

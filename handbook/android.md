@@ -26,7 +26,7 @@ You need Android 9 or later.
 
 1. On the phone, download
    **[FilMaNH-Android.apk](https://github.com/NikolausH76/FilMaNH/releases/latest/download/FilMaNH-Android.apk)**, or
-   scan the QR code on the [main page](../README.en.md#download).
+   scan the QR code on the [main page](../README.md#download).
 2. Open the file. The first time, Android asks whether the browser may install apps. Allow it.
 3. Tap **Install**.
 

@@ -1,6 +1,6 @@
 # All features
 
-[← Back to the start page](README.en.md) · [Deutsch](FUNKTIONEN.md)
+[← Back to the start page](README.md) · [Deutsch](FUNKTIONEN.md)
 
 ## Overview and notices
 
@@ -160,7 +160,7 @@
 - **Apps for Android and iPhone** (iPhone as a beta): scan, assign, weigh and add spools, printers with live view,
   notifications and widget, history, print plan, projects, models, items, orders and invoices. All in the handbook:
   [Android](handbook/android.md) · [iPhone](handbook/iphone.md)
-- **[FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md):** a Raspberry Pi with or without
+- **[FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station):** a Raspberry Pi with or without
   a display next to the printer, works with the computer or all on its own
 - Automatic backups, updates in the background, all without a cloud or an account
 - **Game (alpha)** for long prints, on Mac and Windows

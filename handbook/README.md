@@ -1697,7 +1697,7 @@ The connection stays on your network and is encrypted. What the apps can do is d
 
 ![Station](images/30-einst-station.png)
 
-The [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station/blob/main/README.en.md) is a touch display next
+The [FilMaNH Station](https://github.com/NikolausH76/FilMaNH-Station) is a touch display next
 to your printers, with a scale and a label printer if you like. This is how you pair it:
 
 1. Turn on **Allow station**.
