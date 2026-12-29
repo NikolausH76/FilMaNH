@@ -132,9 +132,12 @@ If the computer keeps the stock, it needs FilMaNH 2.1.1 or later for NFC.
 ## 4. Printers
 
 The selected printer is shown large on the left, with the current print, time left and the spools in the AMS. On the
-right you switch to the others. **Show all printers** shows all live views side by side.
+right you switch to the others. **Show all printers** shows all live views side by side. It includes your own cameras.
 
 - **Live view:** What the camera sees. On some brands the station turns it on for this and off again afterwards.
+- **Temperature:** During a print you see nozzle, bed and chamber. Tap them to see the curves.
+- **Did it turn out well?** The station asks this after a finished print. **Waste** counts it as a failed print, without
+  an answer it counts as good.
 - **Details:** Slots, chamber light, storage, maintenance and the printer’s settings.
 - **Not connected?** Under **Details** you see the reason and what helps. You enter a new access code right there.
 - **Check print file:** Is the filament enough, and what does the print cost? The file comes from the computer or from
@@ -196,7 +199,9 @@ place](README.md#stock-and-storage-place).
 
 The sections are on the left, you change things on the right:
 
-- **Printers:** add and set up.
+- **Printers:** add and set up, plus your own network cameras.
+- **Notifications:** For each occasion, whether computer and phone notify you, and **Even when the phone app is closed**
+  through ntfy. More under [Notifications](README.md#notifications).
 - **Display and weather:** home screen, your own logo, light or dark, **Colors** colorful or neutral, **Spool look**
   original or clear, brightness (Touch Display 2) and **Rotate screen 180°**. For the idle screen: your place for the
   weather (data from Open-Meteo.com), the animation and when **Screen off** applies, **Also while printing** if you
@@ -208,8 +213,7 @@ The sections are on the left, you change things on the right:
   For sheets, **Start at label** sets where to begin.
 - **Computers and phones:** **Main device**, paired devices and **Pair phone**. Under **Print files from the computer**
   you pair a computer that sends the station the files from Bambu Studio and OrcaSlicer. If FilMaNH there is already
-  connected to the station, it does this by itself. **Problems even when the phone app is closed** sends them through
-  the app ntfy, see [General](README.md#general).
+  connected to the station, it does this by itself.
 - **Data:** **Backups**, **Export and import**, **Spoolman** and the filament **Catalog**.
 - **System:** Wi-Fi, country and time, language, **NFC reader**, updates, **Restart** and **Shut down**.
 
@@ -218,11 +222,12 @@ Station. From the computer, this only works if the station is the main device.
 
 ## 8. USB stick
 
-Everything the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export, history (CSV),
-documents (PDF) and the diagnostics for a problem report.
+Everything the station writes to a stick goes into the folder `FilMaNH-Station`: backups, export, spools and history
+(CSV), documents (PDF) and the diagnostics for a problem report.
 
-From the stick it can read print files to check, your own sounds, your logo and, as the main device, an export to
-import.
+From the stick it can read print files to check, spool lists (CSV), your own sounds, your logo and, as the main device,
+an export. You import a spool list under Settings › Data › **Export and import**, with the same preview and column
+assignment as in FilMaNH on the computer.
 
 ## 9. Computer only
 

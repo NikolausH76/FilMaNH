@@ -10,8 +10,10 @@
 - **Live-Bild** der Druckerkamera auf Klick
 - Hinweise mit passender Aktion: falsches Material oder andere Farbe im Slot (direkt zuordnen oder neue Spule
   anlegen), Spule ohne Zuordnung, Filament zu lange offen, fast leere Spulen, fällige Wartung
-- **Störungen:** Hält ein Drucker an, bricht er ab oder ist er mitten im Druck weg, kommt eine Mitteilung mit Drucker, Druck und
-  Grund; auf Wunsch auch aufs Handy, wenn die App zu ist (über die freie App ntfy)
+- **Mitteilungen, wie du sie willst:** Störung mit Grund, fertig, gleich Pause, erste Schicht fertig, Halbzeit, Bett abgekühlt,
+  Spule reicht nicht oder fast leer, AMS zu feucht, Trocknung fertig, Wartung fällig – je Anlass am Rechner, am Handy oder gar
+  nicht; auf Wunsch auch, wenn die Handy-App zu ist (über die freie App ntfy)
+- **Gut geworden?** Nach jedem Druck mit einem Klick als Ausschuss zählen, ohne Antwort gilt er als gut
 - Zuletzt gedruckt, mit Kosten
 - **Übersicht anpassen:** Karten verschieben, ausblenden und dazuholen, nicht benötigte Seiten aus der Seitenleiste nehmen
 - Hell und dunkel, Farben **Bunt** oder **Neutral**, 7 Sprachen, geführte Tour mit Stimme beim ersten Start (Deutsch und
@@ -34,7 +36,9 @@
   Flashforge (Adventurer 5M, AD5X, Creator 5, Guider 4)
 - Live-Bild: Video bei H2, X1 und P2S, laufende Einzelbilder bei P1 und A1; beim Snapmaker U1 flüssig mit Extended
   Firmware, sonst Einzelbilder
+- **Kameras:** alle Drucker auf einer Seite, auch im Vollbild, dazu eigene Netzwerkkameras (RTSP, MJPEG oder JPEG)
 - Live-Bild auskoppeln: eigenes Fenster ohne Titelleiste, frei in der Größe, auf Wunsch immer im Vordergrund
+- **Temperaturen:** Düse, Bett und Kammer mit Verlauf seit Druckbeginn, bei H2D und H2C beide Düsen
 - Feuchteverlauf der letzten 7 Tage, Druckstunden gesamt je Drucker
 - H2C und H2D mit zwei Düsen: AMS und externe Spulen je Düse
 - Beim Druckstart: falsches Material, andere Farbe, Spule reicht nicht, abrasives Filament auf weicher Düse
@@ -56,6 +60,7 @@
 - Filter nach Zustand, Material, Hersteller und Lagerort; sortieren nach Füllstand, Name, Hersteller und mehr
 - Der Katalog kennt auch die neuesten Bambu-Studio-Profile und deine eigenen Filamentprofile aus Bambu Studio und OrcaSlicer
 - Über 80 Filamentfarben zur Wahl, auch mehrfarbig und mit Verlauf
+- **Aus einer Liste:** Spulen aus Excel, Numbers, Spoolman oder Bambuddy als CSV einlesen, mit Vorschau; auch als CSV sichern
 - **Spoolman:** Spulen und Verbrauch laufend in beide Richtungen abgleichen oder einmal übernehmen
 
 ## Drucke und Kosten
@@ -196,8 +201,10 @@ das passende Gerät oder die Situation kam noch nicht vor. Wer sie nutzt: Eine k
   Original- und Extended Firmware.
 - **Klipper, Creality, Prusa, Anycubic, Elegoo und Flashforge:** nach den Quellen offener Projekte gebaut und im
   Simulator geprüft, noch an keinem echten Gerät
-- **Störungen melden und Verbindung prüfen:** im Simulator geprüft, noch an keinem echten Drucker; ntfy noch mit keinem
-  echten Handy
+- **Mitteilungen, Temperaturverlauf und Verbindungsprüfung:** im Simulator geprüft, noch an keinem echten Drucker; ntfy noch mit
+  keinem echten Handy
+- **Eigene Netzwerkkameras:** noch mit keiner echten Kamera
+- **Spulen aus einer Liste:** noch mit keinem echten Export aus Spoolman oder Bambuddy
 - **OpenPrintTag:** noch mit keiner echten Spule
 - **OrcaSlicer:** Zugangscodes, Druckdateien, Filamentprofile und zuletzt geöffnete Projekte übernehmen
 - **Projekte in den Handy-Apps:** im Simulator und Emulator geprüft, noch auf keinem echten Handy

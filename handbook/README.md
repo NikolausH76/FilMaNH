@@ -149,6 +149,8 @@ are your spools in the AMS, each in its color. A dashed ring means there is fila
 know which spool it is. Click the printer to open it. The bulb switches the light, the camera shows the [Live
 view](#live-view).
 
+**Did it turn out well?** FilMaNH asks this after every finished print. More under [Print details](#print-details).
+
 **Figures at a glance** and **Recently printed** take you to spools, statistics and history with one click.
 
 **To do** collects everything that needs you, the most urgent first. Every entry comes with its own button:
@@ -218,6 +220,12 @@ The printer icon at the top prints labels for all spools you see at the moment. 
 **Change several at once:** Click the tick at the top and then the spools, with the Shift key for whole rows. In the bar
 at the bottom you change the location, print labels, mark them as dried or archive them. Shop, purchase date and price
 are under **More …**.
+
+**From a list:** **Import …** in the **…** menu at the top reads a CSV file: your own list from Excel or Numbers (save
+it there as CSV) or the export from Spoolman or Bambuddy. FilMaNH recognizes the columns by their headings, and under
+**Columns** you can assign them yourself. Only the filament or the material is required. If the catalog knows it, it
+adds color code, density and empty spool weight. The preview shows what you will get. Spools you already have are left
+out unless you tick them. Existing spools don’t change. **Export as CSV …** saves the spools you currently see.
 
 ### New spool
 
@@ -363,6 +371,12 @@ zoom, double-click to reset the view. If your computer is too slow for this, Fil
 Below are the filaments of the print with their spools. If a different one is loaded, click it and choose the right
 one.
 
+![Temperature](images/10e-temperatur.png)
+
+**Temperature** shows nozzle, bed and chamber since the print started, on the H2D and H2C both nozzles. Move the mouse
+over a curve to see value and time. What the printer doesn’t report is left out. After the print it stays until
+everything has cooled down.
+
 **The time left is usually more accurate than on the printer.** FilMaNH learns from your prints how long preparation
 takes, and from 10% on it notices whether the print is running faster or slower than predicted. It then says
 **adjusted**. Hover over it to see the printer’s own figure. For each printer this starts after three prints, and only
@@ -405,6 +419,17 @@ Click the image to pop it out. It then carries on in a small window of its own w
 wherever you like. A click on it opens its menu with **Always on top** and **Close**. The bottom of the window shows
 the time left, the layer and the time until the next color change, and you can turn each of them off. **Back into the
 app** brings the image back in.
+
+### Cameras
+
+![Cameras](images/10f-kameras.png)
+
+**Cameras** in the sidebar shows all printers at once. Click a picture to open the printer, **Full screen** fills the
+whole screen. The entry is there once you have two cameras; before that, you open the page under Settings ›
+**Printers**. The cameras only run while you are watching.
+
+**+** adds your own network camera. Its address is in the camera’s manual or app: `rtsp://` for video (H.264), `http://`
+for pictures (MJPEG or JPEG). This has not been checked with a real camera yet.
 
 ### Light and storage
 
@@ -609,6 +634,10 @@ is missing, **Find timelapse** fetches it from the printer.
 
 **Filament and costs.** For each spool you see amount, purge waste and costs, split into material, electricity and
 machine. If it says **Price missing**, a spool has no price. The link next to it takes you there.
+
+**Did it turn out well?** FilMaNH asks this after every finished print: on the overview, on the printer’s page and on
+your phone. **Waste** counts it as a failed print in the statistics; without an answer it counts as good. The question
+goes away with the next print, after one day at the latest. You can turn it off under [Tracking](#tracking).
 
 **What else you can do:**
 
@@ -1636,15 +1665,31 @@ second. Example:
 - **Colors:** **Colorful** or **Neutral**. Neutral takes away the individual colors of icons and cards.
 - **Language:** Seven to choose from. If you don’t choose one, the system language applies.
 - **Keep running when closed** and **Launch at login:** It is best to leave both on, so FilMaNH never misses a print.
-- **Notifications:** Print finished, printer trouble, spool won’t last, new spool detected. Printer trouble names the
-  print and the reason: stopped, cancelled or no longer reachable in the middle of a print. If you paused or cancelled
-  it yourself, nothing appears. Only printers that do not say who pressed pause (most except Bambu Lab) still report
-  after a minute.
-- **Problems even when the phone app is closed:** Off by default. When on, problems reach your phone right away through
-  the free app ntfy. Get it, tap **+** there and enter the topic FilMaNH shows you. Only the printer’s name and the
-  reason are sent, through ntfy.sh. Anyone who knows the topic can read along; **New topic** locks them out. With **Own
-  server** you use your own. For iPhones it needs `upstream-base-url: "https://ntfy.sh"`, otherwise the message arrives
-  late.
+
+### Notifications
+
+![Notifications](images/21b-einst-mitteilungen.png)
+
+For each occasion you choose whether **Computer** and **Phone** notify you. On by default:
+
+- **Finished**, on both
+- **Trouble**, on both: the printer has stopped, cancelled or is no longer reachable in the middle of a print. If you
+  paused or cancelled it yourself, nothing appears. Only printers that do not say who pressed pause (most except Bambu
+  Lab) still report after a minute.
+- **Pause coming up**, on both: 5 minutes before the print stops for inserts or a color change.
+- **Spool will run out** and **New spool detected**, only on the computer
+
+Turn on the rest when you need it: **First layer done**, **Halfway**, **Bed cooled down** (the part can be removed),
+**Spool almost empty**, **AMS too humid** (from 50%), **Drying finished** and **Maintenance due**.
+
+Below that:
+
+- **Notifications on this computer:** When this is off, none appear here. The phone keeps notifying.
+- **Even when the phone app is closed:** Off by default. When on, notifications reach your phone right away through the
+  free app ntfy. Get it, tap **+** there and enter the topic FilMaNH shows you. Only the printer’s name and the
+  occasion are sent, for spools also the number and filament, never the name of the print, through ntfy.sh. Anyone who
+  knows the topic can read along; **New topic** locks them out. With **Own server** you use your own. For iPhones it
+  needs `upstream-base-url: "https://ntfy.sh"`, otherwise the message arrives late.
 - **Sounds:** For **Finished** and **Error**. With **Choose file …** you use your own, up to 15 seconds long.
 
 ### Printers
@@ -1695,6 +1740,7 @@ These two belong to sales and are explained there: [Company](#company) and [Emai
   the file straight from there. That way the usage is deducted even if the printer doesn’t hand over the file.
 - **Humidity in statistics:** Shows **Humidity and failed prints** there. Humidity is recorded even if the switch is
   off.
+- **Ask after a print: did it turn out well?** On by default.
 
 ### Phone
 
@@ -1860,8 +1906,9 @@ In short: everything stays with you. No account, no cloud.
 
 - **All data is on your computer,** including print files, photos and timelapses. You open the folder under Settings ›
   **Data** › **Data folder**.
-- **Access codes and mail passwords** are in the system keychain.
-- **The camera image** comes straight from the printer, only when you click, and is not saved.
+- **Access codes and passwords** for mail and cameras are in the system keychain.
+- **The camera image** comes straight from the printer or your own camera, only while you are watching, and is not
+  saved.
 - **On the printer**, FilMaNH only reads. It switches the chamber light, on some printers the camera for **Live**, and
   only deletes files you select under **Storage**.
 - **From the slicer**, FilMaNH only reads the print files that Bambu Studio and OrcaSlicer store while printing. You
@@ -1877,7 +1924,8 @@ stock every 30 seconds.
 
 - check for updates and download them, refresh the filament catalog
 - send emails through your mail provider if you set up a mailbox
-- send problems through ntfy if you turn that on
+- send notifications through ntfy if you turn that on: only the printer’s name and the occasion, for spools also the
+  number and filament
 - read the page of a shop link if you paste one
 - check a VAT ID with the EU service VIES if you click **Check**
 - use the Spoolman address you enter yourself

@@ -26,8 +26,9 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
 ## Programm auf dem Rechner
 
 - Es liest deine 3D-Drucker im Heimnetz aus und speichert alle Daten lokal auf deinem Rechner.
-- Auf Klick zeigt es das Live-Bild der Druckerkamera. Das Bild geht vom Drucker an deinen Rechner und, wenn du es dort
-  öffnest, an dein gekoppeltes Handy oder deine Station. Das Live-Bild wird nicht gespeichert.
+- Auf Klick zeigt es das Live-Bild der Druckerkamera und eigener Netzwerkkameras, die du einträgst (ab Version 2.9.0). Das
+  Bild geht von der Kamera an deinen Rechner und, wenn du es dort öffnest, an dein gekoppeltes Handy oder deine Station. Es
+  wird nicht gespeichert. Das Passwort einer eigenen Kamera liegt im Schlüsselbund des Rechners.
 - Solange ein Handy gekoppelt ist, nimmt es im Heimnetz verschlüsselte Verbindungen an; Daten bekommen nur gekoppelte
   Handys.
 - Ist unter Einstellungen › Station **Station erlauben** an, nimmt es außerdem Verbindungen einer FilMaNH Station an
@@ -43,10 +44,11 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
     Verbindung gehen deine Spulen und ihr Verbrauch dorthin,
   - wenn du bei einem Kunden die USt-IdNr. prüfst: zum Dienst VIES der Europäischen Kommission. Übertragen werden die
     Nummer des Kunden und, wenn eingetragen, deine eigene,
-  - wenn du **Störungen auch bei geschlossener Handy-App** einschaltest (ab Version 2.8.0, ab Werk aus): zum Dienst ntfy.sh
-    oder zu deinem eigenen ntfy-Server. Übertragen werden nur der Name des Druckers, der Grund der Störung und ein
-    zufälliges Thema; wer das Thema kennt, kann mitlesen. Auf dem Handy empfängt sie die App ntfy, dort gilt deren
-    [Datenschutzerklärung](https://docs.ntfy.sh/privacy/).
+  - wenn du Mitteilungen **Auch bei geschlossener Handy-App** einschaltest (ab Version 2.8.0, ab Werk aus): zum Dienst ntfy.sh
+    oder zu deinem eigenen ntfy-Server. Übertragen werden der Name des Druckers, der Anlass (z.B. fertig, Grund einer Störung,
+    Wartung fällig), bei Spulen auch Nummer und Filament, und ein zufälliges Thema, nie der Name des Drucks. Bis Version 2.8.0
+    gehen nur Störungen hinaus, danach alle Anlässe, die du fürs Handy eingeschaltet hast. Wer das Thema kennt, kann mitlesen.
+    Auf dem Handy empfängt sie die App ntfy, dort gilt deren [Datenschutzerklärung](https://docs.ntfy.sh/privacy/).
 - E-Mails an Kunden sendet es nur, wenn du unter Einstellungen › E-Mail ein eigenes Postfach einrichtest (ab Version
   2.1.3), und nur auf **Senden**: direkt an deinen Mailanbieter, verschlüsselt. Beim Einrichten fragt es bei der Domain
   deiner Adresse nach dem Mailserver. Mails abgerufen werden nicht; das Passwort liegt im Schlüsselbund des Rechners, mit
@@ -57,14 +59,14 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
 
 ## FilMaNH Station
 
-- Sie läuft auf deinem eigenen Raspberry Pi und speichert Spulen, Drucke und Zugangscodes dort oder zeigt den Bestand
+- Sie läuft auf deinem eigenen Raspberry Pi und speichert Spulen, Drucke, Zugangscodes und Kamera-Passwörter dort oder zeigt den Bestand
   deines Rechners. Mit Rechner und Handys verbindet sie sich nur im Heimnetz, gekoppelt und verschlüsselt.
 - Ins Internet verbindet sie sich nur
   - zur Suche nach Updates und für den Filament-Katalog (beides auf GitHub), für Sicherheitsupdates von Raspberry Pi OS
     und für die Uhrzeit,
   - wenn du für die Ruhe-Anzeige einen Ort wählst: zum Wetterdienst Open-Meteo. Übertragen werden beim Suchen der
     eingegebene Ort und das Land, danach die auf etwa einen Kilometer gerundete Lage,
-  - für einen Shop-Link, für Spoolman, für Störungen über ntfy und für E-Mails über dein Postfach wie das Programm auf dem
+  - für einen Shop-Link, für Spoolman, für Mitteilungen über ntfy und für E-Mails über dein Postfach wie das Programm auf dem
     Rechner.
 
 ## Vorführung im Browser
@@ -107,8 +109,9 @@ or for third parties. There is no account, no advertising, no analytics and no t
 ## Program on the computer
 
 - It reads your 3D printers on your home network and stores all data locally on your computer.
-- On click it shows the live image of the printer camera. The image goes from the printer to your computer and, if you
-  open it there, to your paired phone or station. The live image is not stored.
+- On click it shows the live image of the printer camera and of your own network cameras, if you add any (from version
+  2.9.0). The image goes from the camera to your computer and, if you open it there, to your paired phone or station. It is
+  not stored. The password of your own camera is kept in the computer's keychain.
 - While a phone is paired, it accepts encrypted connections on your home network; only paired phones get data.
 - While **Allow station** (Settings › Station) is on, it also accepts connections from a FilMaNH Station and answers
   its search on your home network; only paired stations get data.
@@ -123,10 +126,11 @@ or for third parties. There is no account, no advertising, no analytics and no t
     your spools and their usage are sent there,
   - when you check a customer's VAT ID: to the VIES service of the European Commission. The customer's number and, if
     entered, your own are sent,
-  - when you turn on **Problems even when the phone app is closed** (from version 2.8.0, off by default): to the service
-    ntfy.sh or to your own ntfy server. Only the printer's name, the reason and a random topic are sent; anyone who knows
-    the topic can read along. On the phone, the ntfy app receives them; its
-    [privacy policy](https://docs.ntfy.sh/privacy/) applies there.
+  - when you turn on notifications **Even when the phone app is closed** (from version 2.8.0, off by default): to the service
+    ntfy.sh or to your own ntfy server. The printer's name, the occasion (e.g. finished, the reason for a problem, maintenance
+    due), for spools also the number and filament, and a random topic are sent, never the name of the print. Up to version
+    2.8.0 only problems are sent, after that everything you have turned on for the phone. Anyone who knows the topic can read
+    along. On the phone, the ntfy app receives them; its [privacy policy](https://docs.ntfy.sh/privacy/) applies there.
 - It only sends email to customers if you set up your own mailbox under Settings › Email (from version 2.1.3), and only
   when you click **Send**: straight to your mail provider, encrypted. During setup it asks the domain of your address for
   the mail server. It never fetches mail; the password is kept in the computer's keychain, or encrypted on the station if
@@ -136,14 +140,14 @@ or for third parties. There is no account, no advertising, no analytics and no t
 
 ## FilMaNH Station
 
-- It runs on your own Raspberry Pi and stores spools, prints and access codes there, or shows the inventory of your
+- It runs on your own Raspberry Pi and stores spools, prints, access codes and camera passwords there, or shows the inventory of your
   computer. It connects to computers and phones only on your home network, paired and encrypted.
 - It only connects to the internet
   - to check for updates and for the filament catalog (both on GitHub), for Raspberry Pi OS security updates and for the
     time,
   - when you choose a place for the idle screen: to the weather service Open-Meteo. The place you enter and the country
     are sent when searching, after that the location rounded to about one kilometre,
-  - for a shop link, for Spoolman, for problems via ntfy and for email through your mailbox, like the program on the
+  - for a shop link, for Spoolman, for notifications via ntfy and for email through your mailbox, like the program on the
     computer.
 
 ## Demo in the browser

@@ -53,6 +53,8 @@ change there isn’t saved.
   <img src="images/android-drucker.png" width="240" alt="Printers">
   <img src="images/android-slot.png" width="240" alt="Slot">
   <img src="images/android-live.png" width="240" alt="Live view">
+  <img src="images/android-temperatur.png" width="240" alt="Temperature">
+  <img src="images/android-kameras.png" width="240" alt="Cameras">
 </p>
 
 Here you see all printers, what they are printing and how much longer it takes. Below are the spools in the AMS, each
@@ -60,9 +62,13 @@ in its color. The loaded slot is marked. Dashed means there is filament in the s
 spool it is. On the Snapmaker U1 you see the four heads **T1** to **T4** there.
 
 - **Camera:** opens the **Live view**.
+- **Cameras:** shows all pictures at once, as soon as there are two cameras.
+- **Temperatures:** are below the running print. Tap them to see the curves.
 - **Bulb:** switches the chamber light.
 - **Tap a slot:** Load a spool or take it out with **Slot is empty**. Matching spools are at the top. **Scan label**
   is even faster.
+- **Did it turn out well?** appears after a finished print. **Waste** counts it as a failed print, without an answer it
+  counts as good.
 
 If the printer reports something other than what is entered, the app asks **Which spool is in there?** Just tap the
 right answer, e.g. **#… is in there** or **Yes, taken out**. More about this under [Matching with the
@@ -308,11 +314,13 @@ The gear at the top right.
 - **Appearance:** System, light or dark, **Background image** on or off.
 - **Language:** Seven to choose from. A tap opens the Android settings.
 - **Computer:** Connection and version. **Pair again** switches to another computer, **Unpair** ends the pairing.
-- **Notifications:** During a print you see progress and end, after that **Print finished** or **Print cancelled**.
-  If a printer stops because of a problem, the phone tells you why.
-- **Problems, even when the app is closed:** Off by default. When on, they arrive right away through the free app ntfy:
-  get it, copy the topic, tap **+** in ntfy and paste it. Only the printer’s name and the reason are sent, through
-  ntfy.sh. The switch applies to all phones on this computer.
+- **Notifications:** During a print you see progress and end. When it is finished, you answer right in the notification
+  with **Good** or **Waste**. You also get printer trouble with the reason, **Pause coming up** and whatever else you
+  turn on for the phone on the computer under Settings › **Notifications**.
+- **Notifications even when the app is closed:** Off by default. When on, they arrive right away through the free app
+  ntfy: get it, copy the topic, tap **+** in ntfy and paste it. Only the printer’s name and the occasion are sent, for
+  spools also the number and filament, never the name of the print, through ntfy.sh. **Good** and **Waste** are not
+  available there. The switch applies to all phones on this computer.
 - **Manual**, **Report a problem** and **Support FilMaNH** (Ko-fi).
 
 ## 10. Widget
@@ -334,7 +342,7 @@ app shows the last state.
 **“The app and FilMaNH on the computer don’t match”?** Update both to the latest version.
 
 **Does it work away from home?** No. The app only talks to the computer on your home network, nothing goes to the
-internet. Only problems reach you elsewhere too, through ntfy, if you turn that on.
+internet. Only notifications through ntfy reach you elsewhere too, if you turn that on.
 
 **Why not from Google Play?** The app comes as a file to install first. Google Play is planned.
 

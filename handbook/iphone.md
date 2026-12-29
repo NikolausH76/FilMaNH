@@ -49,6 +49,8 @@ change there isn’t saved.
   <img src="images/iphone-drucker.png" width="240" alt="Printers">
   <img src="images/iphone-slot.png" width="240" alt="Slot">
   <img src="images/iphone-live.png" width="240" alt="Live view">
+  <img src="images/iphone-temperatur.png" width="240" alt="Temperature">
+  <img src="images/iphone-kameras.png" width="240" alt="Cameras">
   <img src="images/iphone-hinweis.png" width="240" alt="Notice">
 </p>
 
@@ -57,9 +59,13 @@ in its color. The loaded slot is marked. Dashed means there is filament in the s
 spool it is. On the Snapmaker U1 you see the four heads **T1** to **T4** there.
 
 - **Camera:** opens the **Live view**.
+- **Cameras:** shows all pictures at once, as soon as there are two cameras.
+- **Temperatures:** are below the running print. Tap them to see the curves.
 - **Bulb:** switches the chamber light.
 - **Tap a slot:** Load a spool or take it out with **Slot is empty**. Matching spools are at the top. **Scan label**
   is even faster.
+- **Did it turn out well?** appears after a finished print. **Waste** counts it as a failed print, without an answer it
+  counts as good.
 
 If the printer reports something other than what is entered, the app asks **Which spool is in there?** Just tap the
 right answer, e.g. **#… is in there** or **Yes, taken out**. More about this under [Matching with the
@@ -302,11 +308,14 @@ The gear at the top right.
 - **Appearance:** System, light or dark, **Background image** on or off.
 - **Language:** Seven to choose from. A tap opens the iOS settings.
 - **Computer:** Connection and version. **Pair again** switches to another computer, **Unpair** ends the pairing.
-- **Notifications:** Tells you when a print is finished or cancelled and when a printer stops because of a problem.
-  While the app is closed, the iPhone only checks now and then, so a problem arrives later.
-- **Problems, even when the app is closed:** Off by default. When on, they arrive right away through the free app ntfy:
-  get it, copy the topic, tap **+** in ntfy and paste it. Only the printer’s name and the reason are sent, through
-  ntfy.sh. The switch applies to all phones on this computer.
+- **Notifications:** print finished or cancelled, printer trouble, **Pause coming up** and whatever else you turn on for
+  the phone on the computer under Settings › **Notifications**. Touch and hold the notification of a finished print to
+  answer right there with **Good** or **Waste**. While the app is closed, the iPhone only checks now and then, so
+  everything arrives later.
+- **Notifications even when the app is closed:** Off by default. When on, they arrive right away through the free app
+  ntfy: get it, copy the topic, tap **+** in ntfy and paste it. Only the printer’s name and the occasion are sent, for
+  spools also the number and filament, never the name of the print, through ntfy.sh. **Good** and **Waste** are not
+  available there. The switch applies to all phones on this computer.
 - **Manual** and **Report a problem**.
 
 ## 10. Widget
@@ -328,7 +337,7 @@ iOS settings under FilMaNH? Until the connection is up, the app shows the last s
 **“The app and FilMaNH on the computer don’t match”?** Update both to the latest version.
 
 **Does it work away from home?** No. The app only talks to the computer on your home network, nothing goes to the
-internet. Only problems reach you elsewhere too, through ntfy, if you turn that on.
+internet. Only notifications through ntfy reach you elsewhere too, if you turn that on.
 
 **Why “expected to be finished”?** When the app is closed, it may only rarely check. That is why the iPhone reports
 the expected end. When it is open, **Print finished** or **Print cancelled** arrives as soon as it happens.

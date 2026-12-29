@@ -148,6 +148,8 @@ Spulen im AMS, jede in ihrer Farbe. Ein gestrichelter Ring heißt: Da steckt Fil
 welche Spule. Klick auf den Drucker, um ihn zu öffnen. Die Lampe schaltet das Licht, die Kamera zeigt das
 [Live-Bild](#live-bild).
 
+**Gut geworden?** fragt FilMaNH nach jedem fertigen Druck. Mehr dazu unter [Druck im Detail](#druck-im-detail).
+
 **Zahlen im Überblick** und **Zuletzt gedruckt** führen mit einem Klick zu Spulen, Auswertung und Verlauf.
 
 **Zu erledigen** sammelt alles, was dich braucht, das Dringendste zuerst. Jeder Eintrag hat seinen Knopf dabei:
@@ -218,6 +220,13 @@ Das Druckersymbol oben druckt Etiketten für alle Spulen, die du gerade siehst. 
 **Mehrere auf einmal ändern:** Klick oben auf den Haken und dann auf die Spulen, mit der Umschalttaste auch ganze
 Reihen. In der Leiste unten änderst du den Lagerort, druckst Etiketten, merkst sie als getrocknet oder archivierst sie.
 Händler, Kaufdatum und Preis stehen unter **Mehr …**.
+
+**Aus einer Liste:** **Importieren …** im Menü **…** oben liest eine CSV-Datei: deine eigene Liste aus Excel oder
+Numbers (dort als CSV sichern) oder den Export aus Spoolman oder Bambuddy. Die Spalten erkennt FilMaNH an ihrer
+Überschrift, unter **Spalten** ordnest du sie selbst zu. Nötig ist nur das Filament oder das Material. Kennt der Katalog
+es, ergänzt er Farbwert, Dichte und Leergewicht. Die Vorschau zeigt, was herauskommt. Was du schon hast, bleibt weg,
+außer du hakst es an. An vorhandenen Spulen ändert sich nichts. **Als CSV exportieren …** sichert die Spulen, die du
+gerade siehst.
 
 ### Neue Spule
 
@@ -362,6 +371,12 @@ Doppelklick setzt die Ansicht zurück. Ist dein Rechner dafür zu langsam, zeigt
 
 Darunter stehen die Filamente des Drucks mit ihren Spulen. Steckt eine andere drin, klick darauf und wähle die richtige.
 
+![Temperatur](bilder/10e-temperatur.png)
+
+**Temperatur** zeigt Düse, Bett und Kammer seit Druckbeginn, beim H2D und H2C beide Düsen. Fahr mit der Maus über eine
+Kurve, und du siehst Wert und Uhrzeit. Was der Drucker nicht meldet, fehlt. Nach dem Druck bleibt die Anzeige, bis alles
+abgekühlt ist.
+
 **Die Restzeit stimmt meist besser als am Drucker.** FilMaNH lernt aus deinen Drucken, wie lange das Vorbereiten dauert,
 und merkt ab 10 %, ob es schneller oder langsamer vorangeht als vorhergesagt. Dann steht **angepasst** dabei. Halt die
 Maus darauf, und du siehst die Angabe des Druckers. Das beginnt je Drucker nach drei Drucken und nur, wenn es dort
@@ -404,6 +419,17 @@ Ein Klick ins Bild löst es heraus: Es läuft dann in einem eigenen kleinen Fens
 machst. Zieh es, wohin du willst. Ein Klick hinein öffnet sein Menü mit **Immer im Vordergrund** und **Schließen**.
 Unten im Fenster stehen Restzeit, Schicht und die Zeit bis zum nächsten Farbwechsel, alles einzeln abschaltbar.
 **Zurück ins Programm** holt das Bild wieder herein.
+
+### Kameras
+
+![Kameras](bilder/10f-kameras.png)
+
+**Kameras** in der Seitenleiste zeigt alle Drucker zugleich. Ein Klick auf ein Bild öffnet den Drucker, **Vollbild**
+füllt den ganzen Bildschirm. Den Eintrag gibt es ab zwei Kameras, vorher öffnest du die Seite unter Einstellungen ›
+**Drucker**. Die Kameras laufen nur, solange du sie ansiehst.
+
+Mit **+** nimmst du eine eigene Netzwerkkamera dazu. Ihre Adresse steht in der Anleitung oder App der Kamera: `rtsp://`
+für Video (H.264), `http://` für Bilder (MJPEG oder JPEG). Mit einer echten Kamera ist das noch nicht geprüft.
 
 ### Licht und Speicher
 
@@ -610,6 +636,10 @@ abspielt. Fehlt er noch, holt **Zeitraffer suchen** ihn vom Drucker.
 
 **Filament und Kosten.** Du siehst je Spule Menge, Spülabfall und Kosten, aufgeteilt in Material, Strom und Maschine.
 Steht **Preis fehlt** da, hat eine Spule keinen Preis. Der Link daneben führt zu ihr.
+
+**Gut geworden?** fragt FilMaNH nach jedem fertigen Druck: auf der Übersicht, beim Drucker und am Handy. **Ausschuss**
+zählt ihn in der Auswertung als Fehldruck, ohne Antwort gilt er als gut. Die Frage verschwindet mit dem nächsten Druck,
+spätestens nach einem Tag. Abschalten kannst du sie unter [Erfassung](#erfassung).
 
 **Was du sonst tun kannst:**
 
@@ -1641,15 +1671,31 @@ Rechnungen.
 - **Sprache:** sieben zur Wahl. Ohne Auswahl gilt die Sprache des Systems.
 - **Beim Schließen weiterlaufen** und **Mit dem Rechner starten:** Lass am besten beides an, dann entgeht FilMaNH kein
   Druck.
-- **Mitteilungen:** Druck fertig, Störung am Drucker, Spule reicht nicht, neue Spule erkannt. Eine Störung nennt den
-  Druck und den Grund: angehalten, abgebrochen oder mitten im Druck nicht mehr erreichbar. Hast du selbst Pause
-  gedrückt oder abgebrochen, kommt nichts. Nur Drucker, die nicht sagen, wer Pause gedrückt hat (die meisten außer
-  Bambu Lab), melden sich nach einer Minute trotzdem.
-- **Störungen auch bei geschlossener Handy-App:** Ab Werk aus. Eingeschaltet kommen Störungen sofort aufs Handy, über
-  die freie App ntfy. Lade sie, tipp dort auf **+** und trag das Thema ein, das FilMaNH dir zeigt. Verschickt werden nur
-  Druckername und Grund, über ntfy.sh. Wer das Thema kennt, kann mitlesen; **Neues Thema** sperrt ihn aus. Mit **Eigener
-  Server** nimmst du deinen eigenen. Für iPhones braucht er `upstream-base-url: "https://ntfy.sh"`, sonst kommt die
-  Meldung verspätet an.
+
+### Mitteilungen
+
+![Mitteilungen](bilder/21b-einst-mitteilungen.png)
+
+Für jeden Anlass legst du fest, ob **Rechner** und **Handy** sich melden. Ab Werk eingeschaltet sind:
+
+- **Fertig**, auf beiden
+- **Störung**, auf beiden: Der Drucker hat angehalten, abgebrochen oder ist mitten im Druck nicht mehr erreichbar. Hast
+  du selbst Pause gedrückt oder abgebrochen, kommt nichts. Nur Drucker, die nicht sagen, wer Pause gedrückt hat (die
+  meisten außer Bambu Lab), melden sich nach einer Minute trotzdem.
+- **Gleich Pause**, auf beiden: 5 Minuten, bevor der Druck zum Einlegen oder für einen Farbwechsel anhält.
+- **Spule reicht nicht** und **Neue Spule erkannt**, nur am Rechner
+
+Den Rest schaltest du ein, wenn du ihn brauchst: **Erste Schicht fertig**, **Halbzeit**, **Bett abgekühlt** (dann lässt
+sich das Teil abnehmen), **Spule fast leer**, **AMS zu feucht** (ab 50 %), **Trocknung fertig** und **Wartung fällig**.
+
+Darunter stellst du ein:
+
+- **Mitteilungen auf diesem Rechner:** Ist das aus, erscheint hier keine mehr. Das Handy meldet weiter.
+- **Auch bei geschlossener Handy-App:** Ab Werk aus. Eingeschaltet kommen die Mitteilungen sofort aufs Handy, über die
+  freie App ntfy. Lade sie, tipp dort auf **+** und trag das Thema ein, das FilMaNH dir zeigt. Verschickt werden nur
+  Druckername und Anlass, bei Spulen auch Nummer und Filament, nie der Name des Drucks, über ntfy.sh. Wer das Thema
+  kennt, kann mitlesen; **Neues Thema** sperrt ihn aus. Mit **Eigener Server** nimmst du deinen eigenen. Für iPhones
+  braucht er `upstream-base-url: "https://ntfy.sh"`, sonst kommt die Meldung verspätet an.
 - **Töne:** Für **Fertig** und **Fehler**. Mit **Datei wählen …** nimmst du einen eigenen, bis 15 Sekunden lang.
 
 ### Drucker
@@ -1700,6 +1746,7 @@ Diese beiden gehören zum Verkauf und stehen dort: [Firma](#firma) und [E-Mail](
 - **Druckdateien aus dem Slicer übernehmen:** Druckst du aus Bambu Studio oder OrcaSlicer auf diesem Rechner, nimmt
   FilMaNH die Datei gleich von dort. So wird auch gebucht, wenn der Drucker sie nicht herausgibt.
 - **Feuchte in der Auswertung:** Zeigt dort **Feuchte und Fehldrucke**. Gemessen wird auch, wenn der Schalter aus ist.
+- **Nach dem Druck fragen: Gut geworden?** Ab Werk an.
 
 ### Handy
 
@@ -1868,8 +1915,9 @@ Kurz gesagt: Alles bleibt bei dir. Kein Konto, keine Cloud.
 
 - **Alle Daten liegen auf deinem Rechner,** auch Druckdateien, Fotos und Zeitraffer. Den Ordner öffnest du unter
   Einstellungen › **Daten** › **Datenordner**.
-- **Zugangscodes und Mail-Passwörter** liegen im Schlüsselbund des Systems.
-- **Das Kamerabild** kommt direkt vom Drucker, nur auf Klick, und wird nicht gespeichert.
+- **Zugangscodes und Passwörter** für Mail und Kameras liegen im Schlüsselbund des Systems.
+- **Das Kamerabild** kommt direkt vom Drucker oder von deiner eigenen Kamera, nur solange du es ansiehst, und wird nicht
+  gespeichert.
 - **Am Drucker** liest FilMaNH nur. Es schaltet das Innenlicht, bei manchen Druckern für **Live** die Kamera, und löscht
   nur Dateien, die du unter **Speicher** auswählst.
 - **Aus dem Slicer** liest FilMaNH nur die Druckdateien, die Bambu Studio und OrcaSlicer beim Drucken ablegen.
@@ -1885,7 +1933,8 @@ eine Kopie des Bestands.
 
 - nach Updates suchen und sie laden, den Filament-Katalog auffrischen
 - E-Mails über deinen Mailanbieter senden, wenn du ein Postfach einrichtest
-- Störungen über ntfy schicken, wenn du das einschaltest
+- Mitteilungen über ntfy schicken, wenn du das einschaltest: nur Druckername und Anlass, bei Spulen auch Nummer und
+  Filament
 - die Seite eines Shop-Links lesen, wenn du einen einfügst
 - eine USt-IdNr. beim EU-Dienst VIES prüfen, wenn du auf **Prüfen** klickst
 - die Spoolman-Adresse, die du selbst einträgst

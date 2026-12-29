@@ -50,6 +50,8 @@ Erst einmal schauen? **Beispieldaten ansehen** zeigt die App mit erfundenen Spul
   <img src="bilder/iphone-drucker.png" width="240" alt="Drucker">
   <img src="bilder/iphone-slot.png" width="240" alt="Slot">
   <img src="bilder/iphone-live.png" width="240" alt="Live-Bild">
+  <img src="bilder/iphone-temperatur.png" width="240" alt="Temperatur">
+  <img src="bilder/iphone-kameras.png" width="240" alt="Kameras">
   <img src="bilder/iphone-hinweis.png" width="240" alt="Hinweis">
 </p>
 
@@ -58,9 +60,13 @@ ihrer Farbe. Der geladene Slot ist markiert. Gestrichelt heißt: Da steckt Filam
 Spule. Beim Snapmaker U1 stehen dort die vier Köpfe **T1** bis **T4**.
 
 - **Kamera:** öffnet das **Live-Bild**.
+- **Kameras:** zeigt alle Bilder zugleich, sobald es zwei Kameras gibt.
+- **Temperaturen:** stehen unter dem laufenden Druck. Antippen zeigt die Kurven.
 - **Glühbirne:** schaltet das Innenlicht.
 - **Slot antippen:** Spule einlegen oder mit **Slot ist leer** herausnehmen. Passende Spulen stehen oben. Mit **Etikett
   scannen** geht es noch schneller.
+- **Gut geworden?** erscheint nach einem fertigen Druck. **Ausschuss** zählt ihn als Fehldruck, ohne Antwort gilt er als
+  gut.
 
 Meldet der Drucker etwas anderes, als eingetragen ist, fragt die App **Welche Spule steckt drin?** Tipp einfach auf die
 richtige Antwort, z.B. **#… steckt drin** oder **Ja, herausgenommen**. Mehr dazu unter
@@ -308,11 +314,14 @@ Das Zahnrad oben rechts.
 - **Darstellung:** System, Hell oder Dunkel, **Hintergrundbild** ein oder aus.
 - **Sprache:** Sieben zur Wahl. Ein Tipp öffnet die Einstellungen von iOS.
 - **Rechner:** Verbindung und Version. **Neu koppeln** wechselt den Rechner, **Trennen** hebt die Kopplung auf.
-- **Mitteilungen:** Meldet, wenn ein Druck fertig oder abgebrochen ist und wenn ein Drucker mit einer Störung anhält.
-  Ist die App geschlossen, sieht das iPhone nur ab und zu nach – eine Störung kommt dann später an.
-- **Störungen, auch wenn die App zu ist:** Ab Werk aus. Eingeschaltet kommen sie sofort an, über die freie App ntfy:
-  laden, Thema kopieren, in ntfy auf **+** tippen und einsetzen. Verschickt werden nur Druckername und Grund, über
-  ntfy.sh. Der Schalter gilt für alle Handys an diesem Rechner.
+- **Mitteilungen:** Druck fertig oder abgebrochen, Störungen, **Gleich Pause** und was du am Rechner unter Einstellungen
+  › **Mitteilungen** sonst noch fürs Handy einschaltest. Halt die Mitteilung zu einem fertigen Druck gedrückt, dann
+  antwortest du gleich dort mit **Gut** oder **Ausschuss**. Ist die App geschlossen, sieht das iPhone nur ab und zu nach
+  – dann kommt alles später an.
+- **Mitteilungen auch bei geschlossener App:** Ab Werk aus. Eingeschaltet kommen sie sofort an, über die freie App
+  ntfy: laden, Thema kopieren, in ntfy auf **+** tippen und einsetzen. Verschickt werden nur Druckername und Anlass,
+  bei Spulen auch Nummer und Filament, nie der Name des Drucks, über ntfy.sh. **Gut** und **Ausschuss** gibt es dort
+  nicht. Der Schalter gilt für alle Handys an diesem Rechner.
 - **Handbuch** und **Fehler melden**.
 
 ## 10. Widget
@@ -334,7 +343,7 @@ auf **Freigeben**.
 **„App und FilMaNH auf dem Rechner passen nicht zusammen“?** Bring beide auf die neueste Version.
 
 **Geht das auch unterwegs?** Nein. Die App spricht nur in deinem Heimnetz mit dem Rechner, ins Internet geht nichts. Nur
-Störungen erreichen dich über ntfy auch draußen, wenn du das einschaltest.
+Mitteilungen über ntfy erreichen dich auch draußen, wenn du das einschaltest.
 
 **Warum „voraussichtlich fertig“?** Ist die App zu, darf sie nur selten nachfragen. Deshalb meldet das iPhone das
 erwartete Ende. Ist sie offen, kommt **Druck fertig** oder **Druck abgebrochen**, sobald es so weit ist.

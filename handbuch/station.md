@@ -133,9 +133,12 @@ Führt der Rechner den Bestand, braucht er für NFC FilMaNH ab 2.1.1.
 ## 4. Drucker
 
 Der gewählte Drucker steht groß links, mit laufendem Druck, Restzeit und den Spulen im AMS. Rechts wechselst du zu den
-anderen. **Alle Drucker anzeigen** zeigt alle Live-Bilder nebeneinander.
+anderen. **Alle Drucker anzeigen** zeigt alle Live-Bilder nebeneinander, auch die deiner eigenen Kameras.
 
 - **Live-Bild:** Was die Kamera sieht. Bei manchen Marken schaltet die Station sie dafür ein und danach wieder aus.
+- **Temperatur:** Beim laufenden Druck stehen Düse, Bett und Kammer. Antippen zeigt die Kurven.
+- **Gut geworden?** fragt die Station nach einem fertigen Druck. **Ausschuss** zählt ihn als Fehldruck, ohne Antwort
+  gilt er als gut.
 - **Details:** Slots, Innenlicht, Speicher, Wartung und die Einstellungen des Druckers.
 - **Nicht verbunden?** Unter **Details** steht, woran es liegt und was hilft. Einen neuen Zugangscode gibst du gleich
   dort ein.
@@ -198,7 +201,9 @@ Lagerplatz](README.md#bestand-und-lagerplatz).
 
 Links stehen die Bereiche, rechts stellst du ein:
 
-- **Drucker:** hinzufügen und einstellen.
+- **Drucker:** hinzufügen und einstellen, dazu eigene Netzwerkkameras.
+- **Mitteilungen:** Je Anlass, ob Rechner und Handy sich melden, und **Auch bei geschlossener Handy-App** über ntfy.
+  Mehr dazu unter [Mitteilungen](README.md#mitteilungen).
 - **Anzeige und Wetter:** Startseite, eigenes Logo, hell oder dunkel, **Farben** bunt oder neutral, **Rollenart**
   original oder durchsichtig, Helligkeit (Touch Display 2) und **Bild um 180° drehen**. Für die Ruhe-Anzeige: dein Ort
   fürs Wetter (Daten von Open-Meteo.com), die Animation und wann der **Bildschirm aus** geht, auf Wunsch **Auch beim
@@ -210,8 +215,7 @@ Links stehen die Bereiche, rechts stellst du ein:
   Netzwerk. Bei Bögen legst du mit **Beginnen bei Etikett** fest, wo es losgeht.
 - **Rechner und Handys:** **Hauptgerät**, gekoppelte Geräte und **Handy koppeln**. Unter **Druckdateien vom Rechner**
   koppelst du einen Rechner, der der Station die Dateien aus Bambu Studio und OrcaSlicer schickt. Ist FilMaNH dort schon
-  mit ihr verbunden, macht es das von selbst. **Störungen auch bei geschlossener Handy-App** schickt sie über die App
-  ntfy, mehr dazu unter [Allgemein](README.md#allgemein).
+  mit ihr verbunden, macht es das von selbst.
 - **Daten:** **Sicherungen**, **Export und Import**, **Spoolman** und der Filament-**Katalog**.
 - **System:** WLAN, Land und Zeit, Sprache, **NFC-Leser**, Updates, **Neu starten** und **Ausschalten**.
 
@@ -220,10 +224,12 @@ Station. Vom Rechner geht das nur, wenn die Station das Hauptgerät ist.
 
 ## 8. USB-Stick
 
-Alles, was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export, Verlauf (CSV),
-Belege (PDF) und die Diagnose für eine Fehlermeldung.
+Alles, was die Station auf einen Stick schreibt, landet im Ordner `FilMaNH-Station`: Sicherungen, Export, Spulen und
+Verlauf (CSV), Belege (PDF) und die Diagnose für eine Fehlermeldung.
 
-Lesen kann sie vom Stick Druckdateien zum Prüfen, eigene Töne, dein Logo und, als Hauptgerät, einen Export zum Einlesen.
+Lesen kann sie vom Stick Druckdateien zum Prüfen, Spulenlisten (CSV), eigene Töne, dein Logo und, als Hauptgerät, einen
+Export. Eine Spulenliste übernimmst du unter Einstellungen › Daten › **Export und Import**, mit Vorschau und Zuordnung
+der Spalten wie in FilMaNH am Rechner.
 
 ## 9. Nur am Rechner
 

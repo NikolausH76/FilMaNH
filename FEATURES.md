@@ -11,8 +11,10 @@
 - Notices with the matching action: wrong material or different colour in a slot (assign right away or add a new
   spool), unassigned spool, filament open too long, spools almost empty, maintenance due
 - Recent prints, with cost
-- **Problems:** If a printer stops, cancels or disappears in the middle of a print, a notification names the printer, the print and
-  the reason; if you like, also on your phone while the app is closed (via the free app ntfy)
+- **Notifications your way:** problems with the reason, finished, pause coming up, first layer done, halfway, bed cooled down,
+  spool will run out or almost empty, AMS too humid, drying finished, maintenance due – for each one on the computer, on the
+  phone or not at all; if you like, also while the phone app is closed (via the free app ntfy)
+- **Did it turn out well?** Count a print as waste with one click when it's done; without an answer it counts as good
 - **Customize the overview:** move, hide and bring back cards, take pages you don't need out of the sidebar
 - Light and dark, **colourful** or **neutral**, 7 languages, guided voice tour on first start (German and English)
 
@@ -34,7 +36,9 @@
   (Adventurer 5M, AD5X, Creator 5, Guider 4)
 - Live view: video on H2, X1 and P2S, continuous still images on P1 and A1; smooth on the Snapmaker U1 with Extended
   firmware, otherwise still images
+- **Cameras:** all printers on one page, also full screen, plus your own network cameras (RTSP, MJPEG or JPEG)
 - Pop out the live view: its own window without a title bar, freely resizable, optionally always on top
+- **Temperatures:** nozzle, bed and chamber with their history since the start of the print, both nozzles on H2D and H2C
 - Humidity history of the last 7 days, total print hours per printer
 - H2C and H2D with two nozzles: AMS and external spools per nozzle
 - At print start: wrong material, different colour, spool won't last, abrasive filament on a soft nozzle
@@ -56,6 +60,7 @@
 - Filter by state, material, brand and location; sort by fill level, name, brand and more
 - The catalog also knows the newest Bambu Studio profiles and your own filament presets from Bambu Studio and OrcaSlicer
 - More than 80 filament colours to choose from, also multicolour and gradient
+- **From a list:** import spools from Excel, Numbers, Spoolman or Bambuddy as CSV, with a preview; also save them as CSV
 - **Spoolman:** keep spools and usage in sync in both directions, or import them once
 
 ## Prints and cost
@@ -195,8 +200,10 @@ helps.
   the device, with the original and the Extended firmware.
 - **Klipper, Creality, Prusa, Anycubic, Elegoo and Flashforge:** built from the sources of open projects and checked in
   the simulator, not yet on a real device
-- **Reporting problems and checking the connection:** tested in the simulator, not yet on a real printer; ntfy not yet with a
-  real phone
+- **Notifications, temperature history and connection check:** tested in the simulator, not yet on a real printer; ntfy not yet
+  with a real phone
+- **Your own network cameras:** not yet with a real camera
+- **Spools from a list:** not yet with a real export from Spoolman or Bambuddy
 - **OpenPrintTag:** not yet with a real spool
 - **OrcaSlicer:** taking over access codes, print files, filament presets and recently opened projects
 - **Projects in the phone apps:** checked in the simulator and emulator, not yet on a real phone
