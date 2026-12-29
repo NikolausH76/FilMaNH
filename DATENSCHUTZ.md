@@ -1,6 +1,6 @@
 # FilMaNH – Datenschutz
 
-*Stand: 28. Dezember 2026 · English below*
+*Stand: 29. Dezember 2026 · English below*
 
 FilMaNH besteht aus einem Programm für Mac und Windows, Apps für iPhone und Android und der FilMaNH Station. Sie erheben keine Daten für
 den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analyse und kein Tracking.
@@ -67,6 +67,13 @@ den Entwickler oder für Dritte. Es gibt kein Konto, keine Werbung, keine Analys
   - für einen Shop-Link, für Spoolman, für Störungen über ntfy und für E-Mails über dein Postfach wie das Programm auf dem
     Rechner.
 
+## Vorführung im Browser
+
+Die [Vorführung im Browser](https://nikolaush76.github.io/FilMaNH-Demo/?lang=de) läuft vollständig auf deinem Gerät. Was du dort eingibst, wird nicht
+übertragen und ist nach dem Neuladen weg. Dein Browser merkt sich nur Kleinigkeiten wie die gewählte Sprache. Ausgeliefert wird
+die Seite über GitHub Pages. Dabei verarbeitet GitHub, wie bei jeder Webseite, technische Daten wie deine IP-Adresse; es gilt die
+[Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+
 ## Kontakt
 
 Fragen zum Datenschutz über [Fehler melden](https://github.com/NikolausH76/FilMaNH/issues/new/choose).
@@ -75,7 +82,7 @@ Fragen zum Datenschutz über [Fehler melden](https://github.com/NikolausH76/FilM
 
 # FilMaNH – Privacy
 
-*As of 28 December 2026*
+*As of 29 December 2026*
 
 FilMaNH consists of a program for Mac and Windows, apps for iPhone and Android and the FilMaNH Station. None of them collects any data for the developer
 or for third parties. There is no account, no advertising, no analytics and no tracking.
@@ -138,6 +145,13 @@ or for third parties. There is no account, no advertising, no analytics and no t
     are sent when searching, after that the location rounded to about one kilometre,
   - for a shop link, for Spoolman, for problems via ntfy and for email through your mailbox, like the program on the
     computer.
+
+## Demo in the browser
+
+The [demo in the browser](https://nikolaush76.github.io/FilMaNH-Demo/?lang=en) runs entirely on your device. What you enter there is not sent anywhere and is
+gone after reloading. Your browser only remembers small things such as the chosen language. The page is served by GitHub Pages. As
+with any website, GitHub processes technical data such as your IP address;
+[GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies.
 
 ## Contact
 

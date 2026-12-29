@@ -9,6 +9,8 @@
   <a href="https://github.com/NikolausH76/FilMaNH-Station"><img src="https://img.shields.io/badge/Raspberry_Pi-Station-2A59D6?style=for-the-badge" alt="FilMaNH Station for the Raspberry Pi"></a>
 </p>
 
+<p align="center">▶ <a href="https://nikolaush76.github.io/FilMaNH-Demo/?lang=en"><b>Try it in your browser</b></a> – with sample data, no installation and no sign-up.</p>
+
 <p align="center">
   Free · no account · no cloud · in 7 languages<br>
   <a href="handbook/README.md">User guide</a> · <a href="FEATURES.md">All features</a> · <a href="https://github.com/NikolausH76/FilMaNH/releases">What’s new</a> · <a href="https://ko-fi.com/filmanh">Support</a>
