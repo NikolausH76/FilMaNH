@@ -657,10 +657,15 @@ slot, or it was only put in after the print. Choose the right one and click **De
 from when the print starts. If FilMaNH wasn’t running then, it uses the registered spool with the same material and
 color.
 
-**Print file not available.** With **Enter usage …** you enter spool and grams yourself. For Bambu spools FilMaNH
+**Print file not available.** With **Enter usage …** you enter spool and grams yourself. There is no need to wait: the
+button is already there while FilMaNH keeps looking for up to 15 minutes after the print. For Bambu spools FilMaNH
 suggests an amount from the RFID reading, but it is only rough. **Find print file again** in the **…** menu gives it
 another try. If you have printed the same thing before, FilMaNH uses the details from that print and deducts by
 itself. Name, number of layers and duration have to match.
+
+**The print file is missing every time.** The printer may not be storing sent files on its stick or card. On the X1,
+the P2S and the H2 series this is a switch in Bambu Studio: **Device › Print Options › Store Sent Files on External
+Storage**. If it is off, the printer’s page tells you.
 
 **The spool ran out.** If the printer reports it as used up, FilMaNH sets it to 0 g and takes it out of the slot. The
 rest of the print is deducted from the next one: the backup spool in the AMS or the one you load and assign. If the

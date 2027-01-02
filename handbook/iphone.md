@@ -114,8 +114,9 @@ In a print you can:
 All your prints, the newest at the top. **Not deducted** shows those whose usage hasn’t been deducted from the spools
 yet.
 
-**Deduct:** Open the print, tap **Choose spool** for each filament and then **Deduct**. If it is unclear how the print
-ended or the print file is missing, this only works on the computer or at the station.
+**Deduct:** Open the print, tap **Choose spool** for each filament and then **Deduct**. If the print file is missing,
+**Enter usage …** lets you enter spool and grams yourself. If it is unclear how the print ended, choose **Finished**
+or **Cancelled …** with the layer.
 
 **Take photo** and **Choose photo** add a picture to the print. Tap it to see it large or delete it.
 

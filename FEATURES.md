@@ -69,7 +69,8 @@
 
 - Usage per slot from the print file, with purge waste (prime tower included); for a cancelled print only up to the
   layer reached
-- If the printer does not hand over the print file, the details from the same earlier print are used (Bambu Lab)
+- If the printer does not hand over the print file, the details from the same earlier print are used (Bambu Lab).
+  Otherwise you enter the usage yourself, on the computer, at the station or on the phone
 - Cost per print, net and gross: material, electricity and machine time (from purchase price and service life);
   12 currencies, VAT preset per country
 - **More accurate print times:** FilMaNH learns from your prints how long they really take
@@ -195,6 +196,7 @@ helps.
   layer
 - **Print without a print file** (e.g. H2 without a USB drive): enter the usage per spool, with a suggestion from the
   RFID reading, or the details from the same earlier print – checked in the simulator
+- **Detecting the switch “Store Sent Files on External Storage”** (X1, P2S, H2 series): not yet on a real printer
 - **Snapmaker U1:** switching to another head because a spool ran out (auto refill), catching up from the print
   history, and the Extended firmware with login – checked in the simulator. Capturing and deducting prints works on
   the device, with the original and the Extended firmware.

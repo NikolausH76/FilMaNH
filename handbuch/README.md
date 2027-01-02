@@ -659,10 +659,15 @@ eingetragen, oder sie kam erst nach dem Druck hinein. Wähl die richtige und kli
 kann bei älteren Druckern wie P1S und A1 mini passieren. Sie melden nur beim Start, aus welchem Slot sie drucken. Lief
 FilMaNH da noch nicht, nimmt es die eingetragene Spule mit gleichem Material und gleicher Farbe.
 
-**Druckdatei nicht verfügbar.** Mit **Verbrauch eintragen …** trägst du Spule und Gramm selbst ein. Bei Bambu-Spulen
-schlägt FilMaNH eine Menge aus der RFID-Anzeige vor, die ist aber grob. **Druckdatei neu suchen** im Menü **…**
-versucht es noch einmal. Lief derselbe Druck schon einmal, nimmt FilMaNH die Angaben von damals und bucht von selbst.
-Name, Schichtzahl und Dauer müssen dafür übereinstimmen.
+**Druckdatei nicht verfügbar.** Mit **Verbrauch eintragen …** trägst du Spule und Gramm selbst ein. Du musst nicht
+warten: Der Knopf ist schon da, während FilMaNH nach dem Druck noch bis zu 15 Minuten sucht. Bei Bambu-Spulen schlägt
+FilMaNH eine Menge aus der RFID-Anzeige vor, die ist aber grob. **Druckdatei neu suchen** im Menü **…** versucht es
+noch einmal. Lief derselbe Druck schon einmal, nimmt FilMaNH die Angaben von damals und bucht von selbst. Name,
+Schichtzahl und Dauer müssen dafür übereinstimmen.
+
+**Die Druckdatei fehlt jedes Mal.** Dann legt der Drucker gesendete Dateien vielleicht nicht auf Stick oder Karte ab.
+Beim X1, beim P2S und bei der H2-Reihe ist das ein Schalter in Bambu Studio: **Gerät › Druckoptionen › Gesendete
+Dateien auf externem Speicher speichern**. Ist er aus, steht es auf der Seite des Druckers.
 
 **Die Spule lief leer.** Meldet der Drucker sie als aufgebraucht, setzt FilMaNH sie auf 0 g und nimmt sie aus dem Slot.
 Den Rest des Drucks bucht es von der nächsten: der Ersatzspule im AMS oder der, die du einlegst und zuordnest. Zeigt die

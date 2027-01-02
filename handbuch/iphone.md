@@ -115,8 +115,9 @@ In einem Druck kannst du:
 Alle deine Drucke, der neueste oben. **Nicht gebucht** zeigt die, deren Verbrauch noch nicht von den Spulen abgezogen
 ist.
 
-**Buchen:** Öffne den Druck, tipp bei jedem Filament auf **Spule wählen** und dann auf **Buchen**. Ist unklar, wie der
-Druck ausging, oder fehlt die Druckdatei, geht das nur am Rechner oder an der Station.
+**Buchen:** Öffne den Druck, tipp bei jedem Filament auf **Spule wählen** und dann auf **Buchen**. Fehlt die
+Druckdatei, trägst du mit **Verbrauch eintragen …** Spule und Gramm selbst ein. Ist unklar, wie der Druck ausging,
+wählst du **Fertig gedruckt** oder **Abgebrochen …** mit der Schicht.
 
 **Foto aufnehmen** und **Foto auswählen** legen ein Bild zum Druck. Tipp es an, um es groß zu sehen oder zu löschen.
 
